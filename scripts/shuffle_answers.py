@@ -534,17 +534,24 @@ def _shuffle_row_to_target_letter(row: dict, target_best_letter: str, rng: rando
     return row
 
 
-def _balanced_key_sequence(n: int, rng: random.Random, max_attempts: int = 500) -> list[str]:
-    """Generate a length-n sequence over A..E with guaranteed spread <= 1, zero cycles, and minimal streaks."""
+def _balanced_key_sequence(
+    n: int,
+    rng: random.Random,
+    max_attempts: int = 500,
+    fixed_counts: dict[str, int] | None = None,
+    forbidden_tail: str | None = None,
+) -> list[str]:
+    """Balance movable keys against fixed keys and prefer short, non-repeating runs."""
     if n <= 0:
         return []
-    base, rem = divmod(n, 5)
-    extra_letters = list(LETTERS_UPPER)
-    rng.shuffle(extra_letters)
-    pool = []
-    for ltr in LETTERS_UPPER:
-        cnt = base + (1 if ltr in extra_letters[:rem] else 0)
-        pool.extend([ltr] * cnt)
+    counts = {letter: int((fixed_counts or {}).get(letter, 0)) for letter in LETTERS_UPPER}
+    tie_order = list(LETTERS_UPPER)
+    rng.shuffle(tie_order)
+    pool: list[str] = []
+    for _ in range(n):
+        letter = min(tie_order, key=counts.__getitem__)
+        pool.append(letter)
+        counts[letter] += 1
 
     best_seq = list(pool)
     best_pen = float('inf')
@@ -552,7 +559,7 @@ def _balanced_key_sequence(n: int, rng: random.Random, max_attempts: int = 500) 
     for _ in range(max_attempts):
         cand = list(pool)
         rng.shuffle(cand)
-        # Compute max consecutive streak
+        # Compute max consecutive streak (including boundary with forbidden_tail if present)
         max_st = 1
         cur = 1
         for i in range(1, len(cand)):
@@ -562,6 +569,7 @@ def _balanced_key_sequence(n: int, rng: random.Random, max_attempts: int = 500) 
                     max_st = cur
             else:
                 cur = 1
+        tail_clash = cand[-1] == forbidden_tail
         # Check repeating cycle of length 3..10
         has_cycle = False
         if len(cand) >= 10:
@@ -571,11 +579,11 @@ def _balanced_key_sequence(n: int, rng: random.Random, max_attempts: int = 500) 
                 if matches / (len(cand) / plen) >= 0.8:
                     has_cycle = True
                     break
-        pen = (100 if has_cycle else 0) + max(0, max_st - 2) * 20 + max_st
+        pen = (100 if has_cycle else 0) + (50 if tail_clash else 0) + max(0, max_st - 2) * 20 + max_st
         if pen < best_pen:
             best_pen = pen
             best_seq = cand
-            if not has_cycle and max_st <= 2:
+            if not has_cycle and not tail_clash and max_st <= 2:
                 break
     return best_seq
 
@@ -587,8 +595,8 @@ def shuffle_dataframe(
 ) -> pd.DataFrame:
     """
     Stratified per-segment balanced shuffler for non-figural rows:
-    - Guarantees per-segment A-E distribution spread <= 1 (e.g. TWK 6/6/6/6/6, TKP 9/9/9/9/9)
-    - Eliminates repeating key cycles and keeps consecutive identical-key streaks <= 2
+    - Balances each segment against the keys of its fixed figural rows
+    - Prefers sequences with no repeating cycles and at most two identical keys in a row
     - Remaps all option references in discussion via two-pass placeholders
     - Enforces Zero-Score Tampering via verify_score_integrity()
     """
@@ -608,6 +616,21 @@ def shuffle_dataframe(
     if not shufflable_indices:
         return df_work
 
+    # Collect fixed (excluded/figural) key distributions & first fixed key per segment
+    fixed_counts_by_seg: dict[str, dict[str, int]] = {}
+    first_fixed_key_by_seg: dict[str, str | None] = {}
+    for idx in df_work[valid_mask & excluded_mask].index:
+        seg = str(df_work.at[idx, 'segment']).strip().upper() or 'OTHER'
+        scores = []
+        for letter in LETTERS:
+            score = pd.to_numeric(df_work.at[idx, f'score_{letter}'], errors='coerce')
+            scores.append(0 if pd.isna(score) else score)
+        if max(scores) > 0:
+            ltr = LETTERS_UPPER[scores.index(max(scores))]
+            fixed_counts_by_seg.setdefault(seg, {k: 0 for k in LETTERS_UPPER})[ltr] += 1
+            if seg not in first_fixed_key_by_seg:
+                first_fixed_key_by_seg[seg] = ltr
+
     rng = random.Random(seed)
     by_seg: dict[str, list] = {}
     for idx in shufflable_indices:
@@ -617,7 +640,13 @@ def shuffle_dataframe(
     best_df = df_work.copy()
     for seg in sorted(by_seg.keys()):
         seg_indices = by_seg[seg]
-        target_seq = _balanced_key_sequence(len(seg_indices), rng, max_attempts=max_attempts)
+        target_seq = _balanced_key_sequence(
+            len(seg_indices),
+            rng,
+            max_attempts=max_attempts,
+            fixed_counts=fixed_counts_by_seg.get(seg),
+            forbidden_tail=first_fixed_key_by_seg.get(seg),
+        )
         for idx, target_ltr in zip(seg_indices, target_seq):
             row_dict = best_df.loc[idx].to_dict()
             shuffled_row = _shuffle_row_to_target_letter(row_dict, target_ltr, rng)

@@ -1,0 +1,221 @@
+"""Unit tests for hardened P2 anti-bias, EYD V, KBBI VI, Figural v2.0, and streak guards in validate_question_pack.py & shuffle_answers.py."""
+from __future__ import annotations
+
+import random
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT / "scripts"))
+
+import shuffle_answers as shuf  # noqa: E402
+import validate_question_pack as vqp  # noqa: E402
+
+
+def _make_twk(num: int, best_idx: int, opt_texts: list[str], *, sub_cat: str = "Integritas") -> dict:
+    labels = ["A", "B", "C", "D", "E"]
+    best_lbl = labels[best_idx]
+    return {
+        "id": f"twk-{num:03d}",
+        "number": num,
+        "segment": "TWK",
+        "sub_category": sub_cat,
+        "content": f"Kasus integritas unik nomor {num} di instansi daerah tertentu.",
+        "image_url": None,
+        "discussion": f"Jawaban yang benar adalah **Opsi {best_lbl}**. Penjelasan kasus nomor {num}.",
+        "options": [
+            {"label": lbl, "content": opt_texts[i], "score": 5 if i == best_idx else 0, "image_url": None}
+            for i, lbl in enumerate(labels)
+        ],
+    }
+
+
+def _make_tkp(num: int, texts_by_score: dict[int, str], order: tuple[int, ...] = (5, 4, 3, 2, 1)) -> dict:
+    labels = ["A", "B", "C", "D", "E"]
+    opts = [
+        {"label": labels[i], "content": texts_by_score[sc], "score": sc, "image_url": None}
+        for i, sc in enumerate(order)
+    ]
+    best_lbl = next(o["label"] for o in opts if o["score"] == 5)
+    disc_lines = [f"Jawaban dengan skor tertinggi adalah **Opsi {best_lbl}** (5 poin).", ""]
+    for o in sorted(opts, key=lambda x: -x["score"]):
+        disc_lines.append(f"- **Opsi {o['label']} ({o['score']} poin):** Alasan spesifik konteks kasus nomor {num}.")
+    return {
+        "id": f"tkp-{num:03d}",
+        "number": num,
+        "segment": "TKP",
+        "sub_category": "Pelayanan Publik",
+        "content": f"Skenario layanan publik unik nomor {num} untuk uji psikometris.",
+        "image_url": None,
+        "discussion": "\n".join(disc_lines),
+        "options": opts,
+    }
+
+
+def test_latex_rupiah_detected_in_block_math():
+    errs, warns = vqp.check_latex("Hitung:\n\n$$\n\\text{Rp}128.000 \\times 2 = \\text{Rp}256.000\n$$")
+    assert not errs
+    assert any("$$" in w for w in warns)
+
+
+def test_figural_legacy_composite_warns():
+    q = {
+        "id": "fig-60",
+        "number": 60,
+        "segment": "TIU",
+        "sub_category": "Figural",
+        "content": "Pilih gambar lanjutan.",
+        "image_url": "https://example.supabase.co/storage/v1/object/public/exam-assets/q60_figural.png",
+        "discussion": "Jawaban yang benar adalah **Opsi A**.",
+        "options": [
+            {"label": lbl, "content": f"Gambar {lbl}", "score": 5 if lbl == "A" else 0, "image_url": None}
+            for lbl in "ABCDE"
+        ],
+    }
+    summary = vqp.validate_pack([q], partial=True)
+    assert any(w.code == "figural_legacy_composite" for w in summary.warnings)
+
+
+def test_kbbi_eyd_guard_catches_typos_and_ignores_italic_english():
+    q_bad = _make_twk(
+        1,
+        0,
+        [
+            "mendukung komunitas pengrajin lokal secara adil",
+            "menolak ajakan tidak transparan dari rekan kerja",
+            "melaporkan potensi konflik kepentingan secara tertulis",
+            "menjaga tata kelola arsip instansi dengan tertib",
+            "mengutamakan pelayanan publik secara akuntabel",
+        ],
+    )
+    q_ok = _make_twk(
+        2,
+        1,
+        [
+            "menjalankan prosedur layanan sesuai aturan berlaku",
+            "menghormati hak hidup sebagai prinsip hukum utama",
+            "menyampaikan laporan kerja tepat pada waktunya",
+            "menjaga kerahasiaan dokumen instansi pemerintah",
+            "melayani pemohon tanpa membeda-bedakan golongan",
+        ],
+    )
+    q_ok["discussion"] = "Jawaban yang benar adalah **Opsi B**. Prinsip *non-derogable rights* wajib dilindungi."
+    s_bad = vqp.validate_pack([q_bad], partial=True)
+    s_ok = vqp.validate_pack([q_ok], partial=True)
+    assert any(w.code == "kbbi_eyd_nonstandard" for w in s_bad.warnings)
+    assert not any(w.code == "kbbi_eyd_nonstandard" for w in s_ok.warnings)
+
+
+def test_twk_reverse_and_forward_length_bias_detected():
+    rev_qs = [
+        _make_twk(
+            i,
+            i % 5,
+            [
+                "jawaban singkat tepat" if j == i % 5 else f"pengecoh nomor {i} pilihan {j} yang ditulis jauh lebih panjang bertele-tele sekali"
+                for j in range(5)
+            ],
+        )
+        for i in range(1, 21)
+    ]
+    fwd_qs = [
+        _make_twk(
+            i,
+            i % 5,
+            [
+                f"jawaban benar nomor {i} pilihan {j} yang sangat panjang rinci komprehensif mendalam sekali"
+                if j == i % 5
+                else "pengecoh pendek biasa"
+                for j in range(5)
+            ],
+        )
+        for i in range(1, 21)
+    ]
+    assert any(w.code == "twk_reverse_length_bias" for w in vqp.validate_pack(rev_qs, partial=True).warnings)
+    assert any(w.code == "twk_forward_length_bias" for w in vqp.validate_pack(fwd_qs, partial=True).warnings)
+
+
+def test_tkp_reverse_length_excuse_comma_splice_and_open_vocab_detected():
+    biased_tkp = []
+    for i in range(1, 26):
+        biased_tkp.append(
+            _make_tkp(
+                65 + i,
+                {
+                    5: f"Menyelesaikan perkara {i} secara terbuka bersama mitra dan warga.",
+                    4: f"Menjelaskan prosedur perkara {i} kepada pemohon dengan ramah, karena antrean sedang cukup padat hari ini.",
+                    3: f"Mencatat laporan perkara {i} di buku register, yang menjadi kewajiban Anda, untuk ditinjau minggu depan nanti.",
+                    2: f"Agar jadwal kerja harian tidak terganggu, menunda pemeriksaan berkas perkara {i} sampai rekan unit lain kembali bertugas.",
+                    1: f"Karena keterbatasan petugas loket hari ini, meminta pemohon perkara {i} datang kembali pada hari kerja berikutnya saja.",
+                },
+                order=(5, 4, 3, 2, 1),
+            )
+        )
+    summary = vqp.validate_pack(biased_tkp, partial=True)
+    codes = {w.code for w in summary.warnings}
+    assert "tkp_reverse_length_bias" in codes
+    assert "tkp_excuse_starter_bias" in codes
+    assert "tkp_comma_splice" in codes
+    assert "tkp_eyd_comma" in codes
+    assert "tkp_open_vocab_lexical_tell" in codes
+    assert "tkp_conjunction_pair_bias" in codes
+
+
+def test_shuffle_dataframe_guarantees_max_streak_le_2_and_accounts_for_figural():
+    rows = []
+    # 29 non-figural TIU + 6 figural TIU (fixed keys C, C, D, A, E, B)
+    for num in range(31, 60):
+        rows.append(
+            {
+                "number": num,
+                "segment": "TIU",
+                "sub_category": "Berhitung",
+                "content": f"Hitung soal {num}",
+                "discussion": "Jawaban yang benar adalah **Opsi A**.",
+                "option_a": "10",
+                "score_a": 5,
+                "option_b": "20",
+                "score_b": 0,
+                "option_c": "30",
+                "score_c": 0,
+                "option_d": "40",
+                "score_d": 0,
+                "option_e": "50",
+                "score_e": 0,
+            }
+        )
+    fig_keys = ["C", "C", "D", "A", "E", "B"]
+    for idx, fk in enumerate(fig_keys, 60):
+        row = {
+            "number": idx,
+            "segment": "TIU",
+            "sub_category": "Figural",
+            "content": f"Figural {idx}",
+            "discussion": f"Jawaban yang benar adalah **Opsi {fk}**.",
+        }
+        for ltr in "abcde":
+            row[f"option_{ltr}"] = ""
+            row[f"score_{ltr}"] = 5 if ltr.upper() == fk else 0
+        rows.append(row)
+
+    df = pd.DataFrame(rows)
+    shuffled = shuf.shuffle_dataframe(df, seed=77)
+    all_keys = []
+    for _, r in shuffled.iterrows():
+        all_keys.append(max("ABCDE", key=lambda letter: int(r[f"score_{letter.lower()}"])))
+    # Check full 35 TIU distribution spread <= 1 (exact 7-7-7-7-7!) and max_streak <= 2
+    counts = {letter: all_keys.count(letter) for letter in "ABCDE"}
+    assert max(counts.values()) - min(counts.values()) <= 1, f"Unbalanced TIU keys: {counts}"
+    max_st, cur = 1, 1
+    for i in range(1, len(all_keys)):
+        cur = cur + 1 if all_keys[i] == all_keys[i - 1] else 1
+        max_st = max(max_st, cur)
+    assert max_st <= 2, f"Streak > 2 detected: {all_keys}"
+
+
+def test_skewed_fixed_keys_leave_all_movable_slots_available():
+    keys = shuf._balanced_key_sequence(3, random.Random(1), fixed_counts={"A": 6})
+    assert len(keys) == len(set(keys)) == 3
+    assert "A" not in keys

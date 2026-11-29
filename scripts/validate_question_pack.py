@@ -293,8 +293,12 @@ def check_latex(text: str) -> tuple[list[str], list[str]]:
     inline_count = no_block.count("$")
     if inline_count % 2 != 0:
         errors.append("Tanda inline LaTeX $ tidak berpasangan.")
+    for math_span in re.findall(r"\$\$(.+?)\$\$", cleaned, flags=re.DOTALL):
+        if re.search(r"(?:\bRp\.?|\\(?:text|mathrm)\s*\{\s*Rp\.?\s*\})\s*\d", math_span):
+            warnings.append("Format Rupiah (Rp...) berada di dalam block math $$...$$; tulis Rupiah di luar KaTeX.")
+            break
     for math_span in re.findall(r"\$(.+?)\$", no_block, flags=re.DOTALL):
-        if re.search(r"\bRp\.?\s*\d", math_span):
+        if re.search(r"(?:\bRp\.?|\\(?:text|mathrm)\s*\{\s*Rp\.?\s*\})\s*\d", math_span):
             warnings.append("Format Rupiah (Rp...) berada di dalam $...$; tulis Rupiah di luar KaTeX.")
             break
     outside_math = re.sub(r"\$.*?\$", " ", no_block, flags=re.DOTALL)
@@ -623,6 +627,15 @@ def validate_pack(
             has_any_img = bool(q["image_url"]) or any(o.get("image_url") for o in opts)
             if not has_any_img:
                 summary.errors.append(Issue("ERROR", num, "figural_missing_image", "Soal Figural wajib memiliki image_url soal atau gambar opsi."))
+            elif q["image_url"] and not any(o.get("image_url") for o in opts):
+                summary.warnings.append(
+                    Issue(
+                        "WARNING",
+                        num,
+                        "figural_legacy_composite",
+                        "Soal Figural masih memakai format gambar komposit legacy (semua opsi tanpa image_url); gunakan format v2.0 ramah mobile (soal.png + opsi-a..e.png + pembahasan.png).",
+                    )
+                )
             for img_label, img_val in [("soal", q["image_url"]), *[(f"opsi {o['label']}", o.get("image_url")) for o in opts]]:
                 if img_val and ("127.0.0.1" in img_val or "localhost" in img_val or img_val.startswith("gambar/")):
                     summary.warnings.append(
@@ -631,6 +644,83 @@ def validate_pack(
                             num,
                             "local_image_url",
                             f"image_url [{img_label}] masih lokal ({img_val}); ganti ke URL publik Supabase exam-assets sebelum produksi.",
+                        )
+                    )
+
+        # High-precision KBBI VI / EYD V typo guard (skip Bahasa Indonesia where nonstandard forms may be intentional distractors)
+        if sub_cat.lower() != "bahasa indonesia":
+            kbbi_rules = [
+                (r"\bpengrajin\b", "pengrajin -> perajin (KBBI VI)"),
+                (r"\bterlanjur\b", "terlanjur -> telanjur (KBBI VI)"),
+                (r"\bantar-(?=[a-z])", "antar-... -> serangkai tanpa tanda hubung sebelum huruf kecil (EYD V)"),
+                (r"\bnon-(?=[a-z])", "non-... -> serangkai tanpa tanda hubung sebelum huruf kecil (EYD V)"),
+                (r"\banti-(?=[a-z])", "anti-... -> serangkai tanpa tanda hubung sebelum huruf kecil (EYD V)"),
+            ]
+            kbbi_hits: list[str] = []
+            for field_name, txt in [
+                ("soal", q["content"]),
+                ("pembahasan", q["discussion"]),
+                *[(f"opsi {o['label']}", o["content"]) for o in opts],
+            ]:
+                # Strip italicized foreign terms (e.g. *non-derogable rights*) without crossing bold **...** spans
+                txt_id = re.sub(r"(?<!\*)\*[^*\n]{2,60}\*(?!\*)", " ", txt)
+                for pat, note in kbbi_rules:
+                    if re.search(pat, txt_id):
+                        kbbi_hits.append(f"[{field_name}] {note}")
+            if kbbi_hits:
+                summary.warnings.append(
+                    Issue(
+                        "WARNING",
+                        num,
+                        "kbbi_eyd_nonstandard",
+                        "Bentuk tidak baku KBBI VI / EYD V terdeteksi: " + "; ".join(kbbi_hits[:3]),
+                    )
+                )
+
+        # TKP EYD V comma-splice & unnatural comma hygiene per option
+        if seg == "TKP":
+            for o in opts:
+                otxt = o["content"]
+                if not otxt:
+                    continue
+                if re.search(r",\s+yang\b[^,]{3,80},\s+[a-z]", otxt, flags=re.IGNORECASE):
+                    summary.warnings.append(
+                        Issue(
+                            "WARNING",
+                            num,
+                            "tkp_comma_splice",
+                            f"Opsi {o['label']} memuat sisipan koma restriktif ', yang ..., ' yang melanggar EYD V.",
+                        )
+                    )
+                elif re.search(
+                    r",\s+(?:menunda|menghentikan|mengundang|mengurangi|membiarkan|memberi|memutus|membuka|menyimpan|menghindari)\b[^,]{3,65},\s+(?:agar|supaya|sampai|sehingga|hingga|serta)\b",
+                    otxt,
+                    flags=re.IGNORECASE,
+                ):
+                    summary.warnings.append(
+                        Issue(
+                            "WARNING",
+                            num,
+                            "tkp_comma_splice",
+                            f"Opsi {o['label']} memuat sisipan klausa partisipial tak gramatikal (comma splice).",
+                        )
+                    )
+                elif re.search(r",\s+(?:karena|agar|supaya|sehingga|bahwa)\b", otxt, flags=re.IGNORECASE):
+                    summary.warnings.append(
+                        Issue(
+                            "WARNING",
+                            num,
+                            "tkp_eyd_comma",
+                            f"Opsi {o['label']} menempatkan koma tidak baku sebelum konjungsi subordinatif (karena/agar/supaya/sehingga/bahwa).",
+                        )
+                    )
+                elif otxt.count(",") == 1 and re.search(r",\s+atau\b", otxt, flags=re.IGNORECASE):
+                    summary.warnings.append(
+                        Issue(
+                            "WARNING",
+                            num,
+                            "tkp_eyd_comma",
+                            f"Opsi {o['label']} menempatkan koma tidak perlu sebelum 'atau' pada perincian dua unsur.",
                         )
                     )
 
@@ -711,11 +801,55 @@ def validate_pack(
                 )
             )
 
+    def _expected_blind_score(
+        qs_subset: list[dict[str, Any]],
+        key_fn: Any,
+        *,
+        pick_max: bool = True,
+        scale_to: float | None = None,
+    ) -> float:
+        total_exp = 0.0
+        for q_item in qs_subset:
+            vals = [(key_fn(o["content"]), int(o["score"])) for o in q_item["options"]]
+            target = max(v for v, _ in vals) if pick_max else min(v for v, _ in vals)
+            tied = [s for v, s in vals if v == target]
+            total_exp += sum(tied) / len(tied)
+        if scale_to is not None and qs_subset:
+            return total_exp * (scale_to / len(qs_subset))
+        return total_exp
+
+    # TWK bidirectional length-bias audit (forward & reverse vs BKN Passing Grade 65/150)
+    twk_qs = [q for q in questions if q["segment"] == "TWK" and len(q["options"]) == 5]
+    if len(twk_qs) >= 15:
+        twk_long_char = _expected_blind_score(twk_qs, lambda s: len(s.strip()), pick_max=True, scale_to=30.0)
+        twk_short_char = _expected_blind_score(twk_qs, lambda s: len(s.strip()), pick_max=False, scale_to=30.0)
+        if twk_long_char >= 60.0:
+            summary.warnings.append(
+                Issue(
+                    "WARNING",
+                    None,
+                    "twk_forward_length_bias",
+                    f"Bias panjang maju TWK: memilih opsi karakter terpanjang mencetak {twk_long_char:.1f}/150 (target < 60, PG BKN = 65).",
+                )
+            )
+        if twk_short_char >= 55.0:
+            summary.warnings.append(
+                Issue(
+                    "WARNING",
+                    None,
+                    "twk_reverse_length_bias",
+                    f"Over-koreksi bias panjang terbalik TWK: memilih opsi karakter terpendek mencetak {twk_short_char:.1f}/150 (target < 55, PG BKN = 65).",
+                )
+            )
+
     tkp_qs = [q for q in questions if q["segment"] == "TKP" and len(q["options"]) == 5]
     if len(tkp_qs) >= 10:
         tkp_char_longest = 0
         tkp_comma_strict_max = 0
         comma_heuristic_expected = 0.0
+        excuse_low = 0
+        excuse_high = 0
+        excuse_re = re.compile(r"^\s*(?:karena|agar|demi|supaya|selama|asalkan|mengingat)\b", re.IGNORECASE)
         for q in tkp_qs:
             opts = q["options"]
             best = max(opts, key=lambda o: o["score"])
@@ -728,48 +862,181 @@ def validate_pack(
             comma_heuristic_expected += sum(item[1] for item in top_c_items) / len(top_c_items)
             if len(top_c_items) == 1 and top_c_items[0][2]:
                 tkp_comma_strict_max += 1
+            for o in opts:
+                if excuse_re.search(o["content"]):
+                    if o["score"] <= 3:
+                        excuse_low += 1
+                    else:
+                        excuse_high += 1
+
         char_ratio = tkp_char_longest / len(tkp_qs)
         comma_ratio = tkp_comma_strict_max / len(tkp_qs)
-        scaled_score = comma_heuristic_expected * (45.0 / len(tkp_qs))
-        if char_ratio > 0.35:
+        scaled_comma_max = comma_heuristic_expected * (45.0 / len(tkp_qs))
+        scaled_comma_min = _expected_blind_score(tkp_qs, lambda s: s.count(","), pick_max=False, scale_to=45.0)
+        scaled_word_max = _expected_blind_score(tkp_qs, word_count, pick_max=True, scale_to=45.0)
+        scaled_char_max = _expected_blind_score(tkp_qs, lambda s: len(s.strip()), pick_max=True, scale_to=45.0)
+        scaled_word_min = _expected_blind_score(tkp_qs, word_count, pick_max=False, scale_to=45.0)
+        scaled_char_min = _expected_blind_score(tkp_qs, lambda s: len(s.strip()), pick_max=False, scale_to=45.0)
+
+        if char_ratio > 0.35 or scaled_word_max >= 162.0 or scaled_char_max >= 162.0:
             summary.warnings.append(
                 Issue(
                     "WARNING",
                     None,
                     "tkp_char_length_bias",
-                    f"Opsi skor 5 TKP paling panjang secara karakter pada {char_ratio*100:.1f}% soal ({tkp_char_longest}/{len(tkp_qs)}; target <= 35%).",
+                    f"Bias panjang maju TKP: skor 5 terpanjang (karakter) pada {char_ratio*100:.1f}% soal (buta kata+={scaled_word_max:.1f}, kar+={scaled_char_max:.1f}/225; target < 162 & rasio <= 35%).",
                 )
             )
-        if comma_ratio > 0.35 or scaled_score >= 166.0:
+        if scaled_word_min >= 162.0 or scaled_char_min >= 162.0:
+            summary.warnings.append(
+                Issue(
+                    "WARNING",
+                    None,
+                    "tkp_reverse_length_bias",
+                    f"Over-koreksi bias panjang terbalik TKP: memilih opsi terpendek mencetak kata-={scaled_word_min:.1f}/225, kar-={scaled_char_min:.1f}/225 (target < 162, PG BKN = 166).",
+                )
+            )
+        if comma_ratio > 0.35 or scaled_comma_max >= 162.0:
             summary.warnings.append(
                 Issue(
                     "WARNING",
                     None,
                     "tkp_comma_bias",
-                    f"Kebocoran sinyal koma/3-aksi paralel pada TKP: skor 5 memiliki koma terbanyak pada {comma_ratio*100:.1f}% soal (heuristik buta koma = {scaled_score:.1f}/225; target < 166 & rasio <= 35%).",
+                    f"Kebocoran sinyal koma/3-aksi paralel pada TKP: skor 5 memiliki koma terbanyak pada {comma_ratio*100:.1f}% soal (heuristik buta koma+ = {scaled_comma_max:.1f}/225; target < 162 & rasio <= 35%).",
+                )
+            )
+        if scaled_comma_min >= 162.0:
+            summary.warnings.append(
+                Issue(
+                    "WARNING",
+                    None,
+                    "tkp_reverse_comma_bias",
+                    f"Over-koreksi bias koma terbalik TKP: memilih opsi koma tersedikit mencetak {scaled_comma_min:.1f}/225 (target < 162, PG BKN = 166).",
+                )
+            )
+        if excuse_low - excuse_high >= 5:
+            summary.warnings.append(
+                Issue(
+                    "WARNING",
+                    None,
+                    "tkp_excuse_starter_bias",
+                    f"Asimetri pembuka klausa alasan (Karena/Agar/Demi/Supaya/Selama/Asalkan): {excuse_low} pada skor 1–3 vs {excuse_high} pada skor 4–5; ubah ke kalimat aktif berawalan verba.",
                 )
             )
 
-    # Key distribution & consecutive streaks
+        # Open-vocabulary single-token ceiling + multi-token conjunction tell scanner (prevents lexical tell migration!)
+        if len(tkp_qs) >= 20:
+            vocab_freq: Counter[str] = Counter()
+            for q in tkp_qs:
+                for o in q["options"]:
+                    for tok in set(re.findall(r"[a-z]{3,}", o["content"].lower())):
+                        vocab_freq[tok] += 1
+            worst_tok = ""
+            worst_tok_score = 0.0
+            for tok, freq in vocab_freq.items():
+                if freq < 5:
+                    continue
+                tok_re = re.compile(rf"\b{tok}\b", re.IGNORECASE)
+                sc = _expected_blind_score(
+                    tkp_qs,
+                    lambda s, r=tok_re: 1 if r.search(s) else 0,
+                    pick_max=True,
+                    scale_to=45.0,
+                )
+                if sc > worst_tok_score:
+                    worst_tok_score = sc
+                    worst_tok = tok
+            if worst_tok_score >= 166.0:
+                summary.warnings.append(
+                    Issue(
+                        "WARNING",
+                        None,
+                        "tkp_open_vocab_lexical_tell",
+                        f"Kebocoran lexical tell 1-kata TKP: memilih opsi mengandung '{worst_tok}' secara buta mencetak {worst_tok_score:.1f}/225 (>= PG BKN 166); seimbangkan distribusi kata tersebut lintas bobot 5→1.",
+                    )
+                )
+            dan_bersama_score = _expected_blind_score(
+                tkp_qs,
+                lambda s: (1 if re.search(r"\bdan\b", s, re.I) else 0) + (2 if re.search(r"\bbersama\b", s, re.I) else 0),
+                pick_max=True,
+                scale_to=45.0,
+            )
+            if dan_bersama_score >= 166.0:
+                summary.warnings.append(
+                    Issue(
+                        "WARNING",
+                        None,
+                        "tkp_conjunction_pair_bias",
+                        f"Kebocoran pasangan leksikal 'dan'+'bersama' pada TKP: heuristik buta mencetak {dan_bersama_score:.1f}/225 (>= PG BKN 166).",
+                    )
+                )
+            sambil_serta_excuse = _expected_blind_score(
+                tkp_qs,
+                lambda s: (
+                    (2 if re.search(r"\bsambil\b", s, re.I) else 0)
+                    + (1 if re.search(r"\bserta\b", s, re.I) else 0)
+                    + (1 if re.search(r"\bsekaligus\b", s, re.I) else 0)
+                    - (2 if excuse_re.search(s) else 0)
+                ),
+                pick_max=True,
+                scale_to=45.0,
+            )
+            if sambil_serta_excuse >= 166.0:
+                summary.warnings.append(
+                    Issue(
+                        "WARNING",
+                        None,
+                        "tkp_lexical_surface_bias",
+                        f"Kebocoran sinyal permukaan (sambil/serta/sekaligus vs pembuka alasan) pada TKP: heuristik buta mencetak {sambil_serta_excuse:.1f}/225 (>= PG BKN 166).",
+                    )
+                )
+
+    # Key distribution & consecutive streaks (check ALL questions per segment in exact number order)
+    all_keys_by_seg: dict[str, list[str]] = {"TWK": [], "TIU": [], "TKP": []}
+    for q in sorted(questions, key=lambda x: x["number"]):
+        seg = q["segment"]
+        opts = q["options"]
+        if seg in all_keys_by_seg and len(opts) == 5:
+            best_opts = [o for o in opts if o["score"] == 5]
+            if len(best_opts) == 1:
+                all_keys_by_seg[seg].append(best_opts[0]["label"])
+
     for seg, keys in key_by_seg.items():
         if not keys:
             continue
         dist = {ltr: keys.count(ltr) for ltr in LETTERS}
         summary.key_distribution[seg] = dist
-        if not partial and len(keys) >= 20:
+        full_keys = all_keys_by_seg.get(seg, keys)
+        if not partial and len(full_keys) >= 20:
             max_streak = 1
             cur = 1
-            for idx in range(1, len(keys)):
-                if keys[idx] == keys[idx - 1]:
+            for idx in range(1, len(full_keys)):
+                if full_keys[idx] == full_keys[idx - 1]:
                     cur += 1
                     max_streak = max(max_streak, cur)
                 else:
                     cur = 1
-            if max_streak >= 4:
-                summary.warnings.append(Issue("WARNING", None, "key_streak", f"Segmen {seg} memiliki {max_streak} kunci huruf sama berturut-turut (jalankan --shuffle)."))
-            spread = max(dist.values()) - min(dist.values())
-            if spread > 5:
-                summary.warnings.append(Issue("WARNING", None, "key_imbalance", f"Distribusi kunci {seg} kurang seimbang: {dist} (jalankan --shuffle)."))
+            if max_streak >= 3:
+                summary.warnings.append(
+                    Issue(
+                        "WARNING",
+                        None,
+                        "key_streak",
+                        f"Segmen {seg} memiliki {max_streak} kunci huruf sama berturut-turut (batas RULES.md <= 2; jalankan --shuffle).",
+                    )
+                )
+            full_dist = {ltr: full_keys.count(ltr) for ltr in LETTERS}
+            spread = max(full_dist.values()) - min(full_dist.values())
+            max_allowed_spread = 2 if seg == "TIU" else 1
+            if spread > max_allowed_spread:
+                summary.warnings.append(
+                    Issue(
+                        "WARNING",
+                        None,
+                        "key_imbalance",
+                        f"Distribusi kunci {seg} kurang seimbang: {full_dist} (spread={spread}, target <= {max_allowed_spread}; jalankan --shuffle).",
+                    )
+                )
 
     return summary
 
