@@ -12,7 +12,7 @@ Salin blok ini, ganti `gen04`, judul paket, seed (`4`), dan pilih profil (`stand
 Buatkan 1 paket lengkap SKD CPNS (110 soal siap impor ke TOCPNS) secara mandiri:
 - Kode paket: gen04
 - Judul paket: Tryout SKD CPNS 2026 #4
-- Profil TIU: standard   (pilih "standard" ala Packet 1-10/14-15, atau "hots" ala Packet 11-13)
+- Profil TIU: standard (simulasi SKD 2026). Untuk latihan pengayaan HOTS-UTBK, beri judul pengayaan dan gunakan --profile legacy saat memvalidasi.
 - Seed sampling contoh: 4
 - Seed pengurutan blok & acak kunci: 404   (WAJIB beda dari paket sebelumnya agar urutan blok & kunci tidak sama!)
 - Folder kerja: data/generated/gen04/
@@ -30,18 +30,18 @@ Aturan kerja (jaga konteks tetap ringan & presisi!):
 4. Cara membuat variasi & kualitas per segmen:
    - TWK (#1–30): Buat kasus, instansi, & tokoh baru; patuhi 6 sub-tipe wajib Bahasa Indonesia (Ide Pokok, Inti/Struktur Kalimat, Simpulan/Judul, Kalimat Efektif, Kata Baku/Diksi/Imbuhan, EYD V). Cek pasal/ejaan di docs/question-authoring/references/ secara on-demand (grep/potongan baris saja). Pembahasan (~60–110 kata) DILARANG berupa 1 paragraf padat: mulai "Jawaban yang benar adalah **Opsi X**." lalu `\n\n` diikuti penjelasan konsep/pasal, lalu `\n\n` alasan penolakan pengecoh terkuat (bullet `- **Opsi Y:** ...` bila >1 pengecoh).
    - TIU Verbal & Numerik (#31–59): Pertahankan konsep & kompleksitas contoh, tetapi PARAFRASE kalimat, ganti konteks/angka, dan variasikan target pertanyaan (jangan ulang arketipe persis pada nomor yang sama seperti paket sebelumnya!).
-     * TIU-1 wajib 2 Analogi Kata + 2 Analogi Kalimat; Silogisme wajib 3 Kuantor + 1 Implikasi/Kontraposisi; Deret wajib 3 pola berbeda (termasuk 1 loncat/2-larik & 1 cari suku awal `..., a, b`).
+     * TIU-1 memuat 4 tugas menarik simpulan, menilai penjelasan atau membuat prediksi dari beberapa pengamatan; Silogisme wajib 3 Kuantor + 1 Implikasi/Kontraposisi; Deret wajib 3 pola berbeda (termasuk 1 loncat/2-larik & 1 cari suku awal `..., a, b`).
      * Buktikan SELURUH #35–59 di data/generated/gen04/verify/verify_tiu_math_logic.py (Fraction/Decimal untuk numerik, permutations untuk analitis, truth table/uji model himpunan nyata untuk silogisme — dilarang assert True kosong!).
      * KaTeX WAJIB kompatibel remark-math v6: gunakan inline `$...$` (desimal `0{,}75`, Rupiah `Rp50.000` DI LUAR `$...$`, tabel kuantitatif pakai Markdown `| P | Q |`). Untuk block math, WAJIB multi-baris (`$$` buka dan `$$` tutup pada baris sendiri, sejajar indentasi bila di dalam daftar bernomor) — DILARANG menulis `$$...$$` dalam 1 baris karena merender inline!
      * Pembahasan TIU WAJIB terstruktur bertahap (anti-wall-of-text): baris 1 "Jawaban yang benar adalah **Opsi X**." lalu `\n\n` diikuti langkah bernomor (`1.`, `2.`, `3.`, ...) per baris + block math multi-baris `$$\n...\n$$` untuk persamaan kunci.
      * Untuk soal Analitis visual (meja bundar, rute/graf) dan Deret loncat/mundur, buat diagram ilustrasi pembahasan berlatar `#FFFFFF` di data/generated/gen04/gambar/ dengan NAMA BERKAS & JUDUL BEBAS NOMOR SOAL (contoh: `diagram_meja_bundar.png`, `diagram_graf_rute.png`, `diagram_deret_2larik.png`, `diagram_deret_mundur.png` — DILARANG menulis `(Soal #39)` di judul PNG atau `q39_pembahasan.png` agar tetap konsisten pasca pengurutan blok!). Sisipkan sebagai `![Diagram ilustrasi meja bundar](gambar/diagram_meja_bundar.png)` (ganti ke URL publik Supabase saat upload).
-   - TIU Figural (#60–65): Ikuti Prompt 3. Buat 6 soal deterministik (2 Analogi, 2 Ketidaksamaan, 1 Serial, 1 Matriks 3×3) dengan minimal 4 mekanisme penalaran berbeda & minimal 2 kriteria objektif per soal. WAJIB format gambar TERPISAH ramah mobile di `data/generated/gen04/gambar/figural/q060/{soal,opsi-a,opsi-b,opsi-c,opsi-d,opsi-e,pembahasan}.png` (total 42 PNG B&W `#111827` di atas `#FFFFFF`), `option.content = ""`, `option.image_url = <path/URL>`, buktikan `assert` 5 state unik + 5 SHA-256 PNG opsi unik, dan sebar kunci 6 soal lintas huruf `A–E` (jangan menumpuk di 1–2 huruf!). Simpan skrip di `data/generated/gen04/verify/generate_figural.py`.
+   - TIU Figural (#60–65): Ikuti Prompt 3. Buat 6 soal deterministik (2 Analogi Gambar, 2 Serial Gambar, 2 Penalaran Matriks) dengan minimal 4 mekanisme penalaran berbeda & minimal 2 kriteria objektif per soal. WAJIB format gambar TERPISAH ramah mobile di `data/generated/gen04/gambar/figural/q060/{soal,opsi-a,opsi-b,opsi-c,opsi-d,opsi-e,pembahasan}.png` (total 42 PNG B&W `#111827` di atas `#FFFFFF`), `option.content = ""`, `option.image_url = <path/URL>`, buktikan `assert` 5 state unik + 5 SHA-256 PNG opsi unik, dan sebar kunci 6 soal lintas huruf `A–E` (jangan menumpuk di 1–2 huruf!). Simpan skrip di `data/generated/gen04/verify/generate_figural.py`.
    - TKP (#66–110): Buat skenario kerja & tokoh baru; panjang 5 opsi seimbang secara kata MAUPUN karakter (selisih skor 5 vs rata-rata lain <= 5 kata); kontras skor 5 vs 4 tegas; skor 1 tetap terdengar wajar/rasional (bukan kartun); **ANTI-BIAS KOMA**: variasikan kalimat 0-koma (1 klausa) dan berkoma (2–3 aksi) secara merata di semua bobot 5–4–3–2–1 agar tidak kena `tkp_comma_bias`! Pembahasan WAJIB memakai format bullet per baris (anti-wall-of-text): baris 1 "Jawaban dengan skor tertinggi adalah **Opsi X** (5 poin)." lalu `\n\n` diikuti daftar 5 bullet berurutan 5→1 (`- **Opsi X (5 poin):** ...` sampai `1 poin`) dengan alasan SUBSTANTIF spesifik konteks — DILARANG frasa template robotik ("Usulnya adalah...", "Tindakan ini memberi respons terbatas", "mendapat bobot paling rendah dalam rubrik").
    - Pastikan tidak ada tanda hubung `-` menggantung di akhir teks opsi mana pun.
 5. INSPEKSI VISUAL WAJIB: Setelah render, buka & periksa langsung SELURUH PNG Figural (42 file / panel kompositnya) DAN seluruh PNG diagram pembahasan TIU untuk memastikan 0 label bertumpuk, 0 garis terpotong, 0 opsi terlihat kembar, dan terbaca jelas di layar ponsel.
-6. Validasi setiap batch segera: python scripts/validate_question_pack.py <file_batch> --partial.
+6. Validasi setiap batch segera: python scripts/validate_question_pack.py <file_batch> --profile skd-2026 --partial.
 7. Setelah 18 batch lulus, gabungkan ke data/generated/gen04/gen04-bank-soal.json lalu jalankan pipeline pengelompokan blok + acak kunci seimbang:
-   python scripts/validate_question_pack.py data/generated/gen04/gen04-bank-soal.json --shuffle --group-by-blocks --seed <SEED_BLOK> --export-json data/generated/gen04/gen04-bank-soal-final.json --export-csv data/generated/gen04/gen04-impor-final.csv --export-xlsx data/generated/gen04/gen04-impor-final.xlsx --report data/generated/gen04/audit-report.md --export-blind-audit data/generated/gen04/cross_audit/
+   python scripts/validate_question_pack.py data/generated/gen04/gen04-bank-soal.json --profile skd-2026 --shuffle --group-by-blocks --seed <SEED_BLOK> --export-json data/generated/gen04/gen04-bank-soal-final.json --export-csv data/generated/gen04/gen04-impor-final.csv --export-xlsx data/generated/gen04/gen04-impor-final.xlsx --report data/generated/gen04/audit-report.md --export-blind-audit data/generated/gen04/cross_audit/
    Catatan `--group-by-blocks` (Aturan Baku Urutan Server):
    - TWK (#1–30): 5 blok sub-materi terkumpul utuh, urutan antar-blok berganti antar-paket.
    - TIU (#31–65): 3 rumpun besar berurutan (`Verbal → Numerik → Figural`), tiap sub-materi granular terkumpul utuh dalam 1 blok (tidak pernah terpencar lintas nomor), urutan sub-blok di dalam Verbal & Numerik berganti antar-paket.
@@ -61,7 +61,7 @@ Aturan kerja (jaga konteks tetap ringan & presisi!):
 *Jalankan `python scripts/sample_anchor_questions.py --batch TWK-X --count 4` lalu tempel hasilnya di bagian contoh.*
 
 ```text
-Buatkan tepat [5/6/8] soal TWK sub_category "[Nasionalisme / Integritas / Bela Negara / Pilar Negara / Bahasa Indonesia]" nomor [X–Y] dengan gaya, panjang kalimat, dan tingkat kesulitan setara soal contoh berikut, menggunakan kasus, instansi, dan tokoh yang sepenuhnya baru (juga berbeda dari paket generated sebelumnya).
+Buatkan tepat [5/6/8] soal TWK sub_category "[Nasionalisme / Integritas / Bela Negara / Empat Konsensus Kebangsaan / Bahasa Indonesia]" nomor [X–Y] dengan gaya, panjang kalimat, dan tingkat kesulitan setara soal contoh berikut, menggunakan kasus, instansi, dan tokoh yang sepenuhnya baru (juga berbeda dari paket generated sebelumnya).
 
 Aturan wajib:
 1. Fakta pasal UUD 1945, UU ASN 20/2023, UU Bela Negara 23/2019, serta ejaan KBBI VI & EYD V wajib 100% akurat (jangan mengarang pasal/ayat, dan jangan mengulang pasal/kata baku yang sudah keluar di paket sebelumnya).
@@ -83,11 +83,11 @@ Contoh soal acuan (dari Packet 1–15):
 *Jalankan `python scripts/sample_anchor_questions.py --batch TIU-X --profile standard --count 5` lalu tempel hasilnya.*
 
 ```text
-Buatkan tepat [4/6/7] soal TIU dengan `sub_category` granular persis "[Analogi / Silogisme / Analitis / Berhitung / Deret Angka / Perbandingan Kuantitatif / Soal Cerita]" (DILARANG pakai label umum "Verbal"/"Numerik") nomor [X–Y] dengan mempertahankan KONSEP dan KOMPLEKSITAS contoh berikut, tetapi WAJIB parafrase struktur kalimat, ganti konteks/objek, ganti seluruh angka, serta buat 4 pengecoh baru yang realistis!
+Buatkan tepat [4/6/7] soal TIU dengan `sub_category` granular persis "[Penalaran Induktif / Silogisme / Analitis / Berhitung / Deret Angka / Perbandingan Kuantitatif / Soal Cerita]" (DILARANG pakai label umum "Verbal"/"Numerik") nomor [X–Y] dengan mempertahankan KONSEP dan KOMPLEKSITAS contoh berikut, tetapi WAJIB parafrase struktur kalimat, ganti konteks/objek, ganti seluruh angka, serta buat 4 pengecoh baru yang realistis!
 
 Aturan wajib:
 1. Khusus kuota variasi:
-   - Jika Analogi (4 soal): wajib tepat 2 Analogi Kata + 2 Analogi Kalimat.
+   - Untuk 4 soal Penalaran Induktif, variasikan prediksi, penjelasan, pola dan batas sampel. Sertakan bukti dari stimulus dan alasan setiap pengecoh lebih lemah.
    - Jika Silogisme (4 soal): wajib 3 Kuantor (Semua/Sebagian) + 1 Implikasi/Kontraposisi (Jika–Maka).
    - Jika Analitis (4 soal): wajib 4 skenario berbeda (Meja Bundar/Posisi, Urutan/Peringkat, Jadwal/Seleksi Tabel, Rute/Graf).
    - Jika Deret Angka (3 soal): wajib 3 pola berbeda — (a) loncat/2-larik, (b) operasi bergantian (minimal 1 mencari suku awal "..., a, b"), (c) bertingkat/Fibonacci/deret pecahan.
@@ -114,7 +114,7 @@ Contoh soal acuan (dari Packet 1–15):
 
 ---
 
-## Prompt 2B — Batch TIU Profil HOTS-UTBK (Ala `Packet 11–13`: Kecukupan Data, Kesetaraan Operasi, & Pola Tabel 2D)
+## Prompt 2B — Pengayaan di luar simulasi SKD 2026, profil HOTS-UTBK (Ala `Packet 11–13`: Kecukupan Data, Kesetaraan Operasi, & Pola Tabel 2D)
 
 *Jalankan `python scripts/sample_anchor_questions.py --batch TIU-4 --profile hots` atau `--batch TIU-5 --profile hots` lalu tempel hasilnya.*
 
@@ -143,9 +143,8 @@ Contoh soal acuan (dari Packet 11–13):
 ```text
 Tulis skrip Python (Pillow atau matplotlib) di `data/generated/<kode_paket>/verify/generate_figural.py` untuk membuat 6 soal TIU Figural orisinal dalam FORMAT GAMBAR TERPISAH (ramah mobile, 7 PNG per soal = total 42 PNG) di `data/generated/<kode_paket>/gambar/figural/q060/` s.d. `q065/`:
 - q060 & q061: Analogi Gambar (mis. perubahan unsur pada dua kelompok garis, refleksi + komposisi bidang, atau analogi spasial lipatan/muka kubus).
-- q062 & q063: Ketidaksamaan Gambar (4 opsi berbagi dua sifat objektif yang dapat diperiksa, mis. keterhubungan & lintasan tertutup, atau simetri & paritas blok; tepat 1 opsi menyimpang).
-- q064: Serial Gambar (4 kotak urutan yang diteruskan ke kotak ke-5, mis. penambahan/penghapusan segmen pada dua sub-unsur).
-- q065: Matriks 3×3 (tentukan sel kanan-bawah `?` berdasarkan komposisi garis/bidang atau kelengkapan dua kelompok unsur di setiap baris & kolom).
+- q062 & q063: Serial Gambar (4 kotak urutan yang diteruskan ke kotak ke-5, mis. penambahan/penghapusan segmen pada dua sub-unsur).
+- q064 & q065: Penalaran Matriks 3×3 (tentukan sel kanan-bawah `?` berdasarkan komposisi garis/bidang atau kelengkapan dua kelompok unsur di setiap baris & kolom).
 
 Struktur berkas wajib per soal (`q060`..`q065`):
 - `soal.png` (panel soal/prompt saja — tanpa panel opsi A–E di dalamnya!)
@@ -154,14 +153,14 @@ Struktur berkas wajib per soal (`q060`..`q065`):
 
 Aturan keras:
 1. Petakan minimal 4 mekanisme penalaran berbeda dalam setiap paket (dan hindari mengulang mekanisme identik dari paket generated sebelumnya). Mengganti bentuk, isian, arah, atau letak penanda pada templat yang sama tetap dihitung sebagai satu mekanisme. Batasi rotasi atau pergeseran titik sebagai mekanisme utama maksimal satu soal per paket.
-2. Setiap soal harus dapat diselesaikan dengan minimal 2 kriteria objektif yang relevan. Gunakan distraktor yang tampak masuk akal ketika peserta hanya memeriksa satu kriteria. Evaluasi kelima opsi dengan fungsi deterministik yang sama: untuk Ketidaksamaan, tepat 4 opsi memenuhi kedua kriteria dan tepat 1 menyimpang; untuk tipe lain, tepat 1 opsi memenuhi kedua kriteria.
+2. Setiap soal harus dapat diselesaikan dengan minimal 2 kriteria objektif yang relevan. Gunakan distraktor yang tampak masuk akal ketika peserta hanya memeriksa satu kriteria. Evaluasi kelima opsi dengan fungsi deterministik yang sama: tepat satu opsi memenuhi kedua kriteria.
 3. Buktikan dengan `assert` di Python bahwa:
    - kelima state opsi A–E berbeda,
    - kelima berkas PNG `opsi-a.png`..`opsi-e.png` memiliki SHA-256 hash yang 100% berbeda,
    - hasil evaluasi cocok dengan kunci.
    Sebar huruf kunci 6 soal figural lintas huruf `A–E` (maksimal 2 soal berbagi huruf kunci yang sama, hindari kunci menumpuk di A/B saja).
 4. Palet & keterbacaan mobile: latar putih bersih (`#FFFFFF`), garis hitam tajam (`#111827`), stroke tegas & kontras tinggi (B&W), tanpa bocoran warna kunci pada `soal.png` maupun `opsi-*.png`. WAJIB inspeksi visual semua PNG hasil render pada lebar layar ponsel (0 tabrakan garis, 0 potongan tepi, 0 label buram).
-5. Sertakan JSON untuk 6 soal dengan `sub_category: "Figural"`, `image_url` menunjuk ke `soal.png`, setiap opsi memiliki `"content": ""` (kosong, BUKAN teks `"Gambar A"`!) dan `"image_url"` menunjuk ke `opsi-a.png`..`opsi-e.png` (nanti diganti URL HTTPS Supabase `exam-assets/figural/<kode_paket>/q06X/...`). Mulai pembahasan dengan `"Jawaban yang benar adalah **Opsi <HURUF>**."` diikuti `\n\n`, langkah bernomor menjelaskan kedua kriteria, dan sisipan `![Diagram pembahasan figural](<URL_PEMBAHASAN>)`. Gunakan istilah CPNS netral tanpa nama aplikasi, watermark, atau referensi sumber.
+5. Sertakan JSON untuk 6 soal dengan `sub_category` sesuai tugas (`Analogi Gambar`, `Serial Gambar` atau `Penalaran Matriks`), `image_url` menunjuk ke `soal.png`, setiap opsi memiliki `"content": ""` (kosong, BUKAN teks `"Gambar A"`!) dan `"image_url"` menunjuk ke `opsi-a.png`..`opsi-e.png` (nanti diganti URL HTTPS Supabase `exam-assets/figural/<kode_paket>/q06X/...`). Mulai pembahasan dengan `"Jawaban yang benar adalah **Opsi <HURUF>**."` diikuti `\n\n`, langkah bernomor menjelaskan kedua kriteria, dan sisipan `![Diagram pembahasan figural](<URL_PEMBAHASAN>)`. Gunakan istilah CPNS netral tanpa nama aplikasi, watermark, atau referensi sumber.
 ```
 
 ---
@@ -171,7 +170,7 @@ Aturan keras:
 *Jalankan `python scripts/sample_anchor_questions.py --batch TKP-X --count 5` lalu tempel hasilnya.*
 
 ```text
-Buatkan tepat [7/8/9] soal TKP dengan `sub_category` persis "[Pelayanan Publik / Jejaring Kerja / Sosial Budaya / Teknologi Informasi dan Komunikasi / Profesionalisme / Anti Radikalisme]" nomor [X–Y] dengan gaya dilema kerja ASN/publik, panjang soal, dan tingkat kesulitan setara contoh berikut, menggunakan latar instansi, profesi, dan situasi yang beragam serta sepenuhnya baru (tidak mengulang kasus/tokoh dari paket sebelumnya).
+Buatkan tepat [7/8/9] soal TKP dengan `sub_category` persis "[Pelayanan Publik / Jejaring Kerja / Sosial Budaya / Adaptasi terhadap Perkembangan Teknologi Informasi dan Komunikasi / Profesionalisme / Anti Radikalisme]" nomor [X–Y] dengan gaya dilema kerja ASN/publik, panjang soal, dan tingkat kesulitan setara contoh berikut, menggunakan latar instansi, profesi, dan situasi yang beragam serta sepenuhnya baru (tidak mengulang kasus/tokoh dari paket sebelumnya).
 
 Aturan wajib:
 1. Wajib 5 bobot unik: 5, 4, 3, 2, 1 (tanpa nilai kembar):

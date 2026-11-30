@@ -14,8 +14,8 @@ Aturan ini dirancang **presisi, terukur, dan bebas jargon** agar setiap paket 11
    - **TIU Numerik, Deret, Perbandingan Kuantitatif, Soal Cerita, Silogisme, Analitis (`#35–59`):**
      - Pertahankan **konsep matematis/logika dan kompleksitas** soal contoh, tetapi **WAJIB parafrase struktur kalimat, ganti konteks/objek, ganti seluruh angka**, dan variasikan target pertanyaan (mis. dari *total pekerja* menjadi *tambahan pekerja*, atau deret mundur mencari suku awal `..., a, b`).
      - Hitung ulang jawaban eksak + 4 pengecoh baru via skrip Python (`Fraction`/`Decimal`/`permutations`/truth table).
-   - **TIU Analogi (`#31–34`) & Figural (`#60–65`):**
-     - Analogi wajib tepat **2 Analogi Kata + 2 Analogi Kalimat**.
+   - **TIU Penalaran Induktif (`#31–34`) & Figural (`#60–65`):**
+     - Tulis beberapa pengamatan yang dapat dibandingkan, lalu minta simpulan atau prediksi yang paling didukung. Jelaskan batas sampel dan alasan menolak setiap pengecoh.
      - Figural dibuat deterministik dengan **Python (`Pillow`/`matplotlib`)** dalam **format gambar terpisah ramah mobile** (`soal.png` + `opsi-a..e.png` + `pembahasan.png` = 42 PNG per 6 soal), mencakup **Matriks 3×3**, memakai minimal **4 mekanisme penalaran berbeda per paket**, dan minimal **2 kriteria objektif per soal**. Buktikan dengan `assert` bahwa 5 state opsi **dan 5 SHA-256 hash PNG opsi** seluruhnya unik serta kuncinya tunggal dan tersebar merata lintas `A–E`. Ikuti Prompt 3 di [PROMPTS.md](file:///d:/ProjectAI/Test-CPNS/docs/question-authoring/PROMPTS.md).
    - **TWK (`#1–30`) & TKP (`#66–110`):**
      - Buat kasus/dilema, instansi, dan tokoh yang **sepenuhnya baru** dengan tingkat kesulitan setara contoh.
@@ -65,10 +65,10 @@ Setiap soal **WAJIB** menggunakan label granular persis ejaannya di bawah ini (d
 
 | Segmen | `sub_category` Granular Kanonik (Wajib Persis Ejaannya) | Rumpun / Pemetaan |
 | :--- | :--- | :--- |
-| **TWK** | `Nasionalisme`, `Integritas`, `Bela Negara`, `Pilar Negara`, `Bahasa Indonesia` | 5 blok utuh (urutan blok berganti antar-paket) |
-| **TIU (Standar)** | `Analogi`, `Silogisme`, `Analitis`, `Berhitung`, `Deret Angka`, `Perbandingan Kuantitatif`, `Soal Cerita`, `Figural` | Rumpun `Verbal` (`Analogi`, `Silogisme`, `Analitis`) → Rumpun `Numerik` (`Berhitung`, `Deret Angka`, `Perbandingan Kuantitatif`, `Soal Cerita`) → Rumpun `Figural` (`Figural`) |
-| **TIU (HOTS)** | Tambahan khusus Profil B: `Kecukupan Data`, `Kesetaraan Operasi`, `Pola Bilangan` | Semua terpetakan ke rumpun `Numerik` |
-| **TKP** | `Pelayanan Publik`, `Jejaring Kerja`, `Sosial Budaya`, `Teknologi Informasi dan Komunikasi`, `Profesionalisme`, `Anti Radikalisme` | 6 blok utuh (urutan blok berganti antar-paket) |
+| **TWK** | `Nasionalisme`, `Integritas`, `Bela Negara`, `Empat Konsensus Kebangsaan`, `Bahasa Indonesia` | 5 blok utuh (urutan blok berganti antar-paket) |
+| **TIU (Standar)** | `Penalaran Induktif`, `Silogisme`, `Analitis`, `Berhitung`, `Deret Angka`, `Perbandingan Kuantitatif`, `Soal Cerita`, `Analogi Gambar`, `Serial Gambar`, `Penalaran Matriks` | Rumpun `Verbal` (`Penalaran Induktif`, `Silogisme`, `Analitis`) → Rumpun `Numerik` (`Berhitung`, `Deret Angka`, `Perbandingan Kuantitatif`, `Soal Cerita`) → Rumpun `Figural` (analogi gambar, serial, matriks) |
+| **TIU (HOTS)** | Profil pengayaan (`--profile legacy` pada validator): `Kecukupan Data`, `Kesetaraan Operasi`, `Pola Bilangan` | Semua terpetakan ke rumpun `Numerik` |
+| **TKP** | `Pelayanan Publik`, `Jejaring Kerja`, `Sosial Budaya`, `Adaptasi terhadap Perkembangan Teknologi Informasi dan Komunikasi`, `Profesionalisme`, `Anti Radikalisme` | 6 blok utuh (urutan blok berganti antar-paket) |
 
 ### C. Format Excel / CSV Siap Import (`/admin/questions`)
 Sheet bernama **`Impor`** dengan kolom wajib sesuai [admin_import.py](file:///d:/ProjectAI/Test-CPNS/backend/api/v1/endpoints/admin_import.py):
@@ -136,10 +136,10 @@ Seluruh aturan berikut diverifikasi otomatis oleh [validate_question_pack.py](fi
    - **Anti-Bias Koma Dua Arah & EYD V Murni:** Variasikan struktur 0 koma dan 1–2 koma secara alami di seluruh bobot `5–4–3–2–1` (`tkp_comma_bias` & `tkp_reverse_comma_bias` keduanya `< 162/225`). **Dilarang** menyuntikkan koma artifisial/tak gramatikal (*comma splice*, `, yang ..., `, `, karena/agar/supaya/sehingga/bahwa`, `, atau` dua unsur) demi mengejar hitungan koma — memicu `tkp_comma_splice` / `tkp_eyd_comma`.
    - **Anti-Bias Pembuka Alasan & *Open-Vocabulary Lexical Tell*:** Seluruh opsi TKP wajib diawali verba aktif baku (hindari asimetri pembuka `Karena/Agar/Demi/Supaya/Selama/Asalkan` pada skor 1–3 — memicu `tkp_excuse_starter_bias`). Sebarkan kata penghubung (`dan`, `serta`, `sambil`, `bersama`, `dengan`, `sekaligus`) secara merata lintas skor `5–1` agar **tidak satu pun kata tunggal di seluruh kosakata TKP (`W1Tok`) maupun pasangan `dan+bersama` menembus PG 166/225** (memicu `tkp_open_vocab_lexical_tell` / `tkp_conjunction_pair_bias`).
    - **Kebakuan KBBI VI / EYD V & Figural v2.0:** Validator otomatis memperingatkan ejaan tidak baku berulang (`pengrajin` → `perajin`, `terlanjur` → `telanjur`, `antar-`/`non-`/`anti-` sebelum huruf kecil) di luar soal `Bahasa Indonesia`, serta menolak format gambar Figural komposit *legacy* (`figural_legacy_composite`).
-   - Jalankan `--shuffle --group-by-blocks --seed <SEED_UNIK_PAKET>` sebelum ekspor `.xlsx` agar:
+   - Jalankan `--profile skd-2026 --shuffle --group-by-blocks --seed <SEED_UNIK_PAKET>` sebelum ekspor `.xlsx` agar:
      1. Distribusi kunci `A–E` seimbang di setiap segmen (`spread <= 1` untuk TWK/TKP, `<= 2` untuk TIU termasuk Figural, bebas siklus, **`max_streak <= 2`** — streak `>= 3` memicu `key_streak`).
      2. **TWK (`#1–30`)** berkelompok utuh sesuai 5 blok sub-materi, dengan urutan antar-blok berganti antar-paket.
-     3. **TIU (`#31–65`)** berkelompok sesuai rumpun (`Verbal → Numerik → Figural`), dengan setiap sub-materi granular (mis. seluruh *Deret Angka*, seluruh *Berhitung*, seluruh *Analogi*) terkumpul utuh dalam 1 blok dan urutan antar sub-blok berganti antar-paket.
+     3. **TIU (`#31–65`)** berkelompok sesuai rumpun (`Verbal → Numerik → Figural`), dengan setiap sub-materi granular (mis. seluruh *Deret Angka*, seluruh *Berhitung*, seluruh *Penalaran Induktif*) terkumpul utuh dalam 1 blok dan urutan antar sub-blok berganti antar-paket.
      4. **TKP (`#66–110`)** berkelompok utuh sesuai 6 blok aspek, dengan urutan antar-blok berganti antar-paket.
      5. Gunakan `--seed` berbeda antar-paket agar arketipe khas (seperti *Meja Bundar*, *Informasi tidak cukup*, *Matriks 3×3*) tidak jatuh pada nomor yang sama persis di paket berturut-turut.
 

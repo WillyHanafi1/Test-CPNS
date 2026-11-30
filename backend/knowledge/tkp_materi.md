@@ -1,4 +1,4 @@
-# Materi TKP CPNS 2024: Tes Karakteristik Pribadi
+# Materi TKP CPNS 2026: Tes Karakteristik Pribadi
 
 Gunakan panduan ini untuk memilih jawaban dengan skor tertinggi (Poin 5) di modul TKP.
 
@@ -12,7 +12,7 @@ Gunakan panduan ini untuk memilih jawaban dengan skor tertinggi (Poin 5) di modu
 | **Pelayanan Publik** | Respons cepat, proaktif mencari solusi, fokus pada kepuasan pelanggan, anti-birokrasi kaku. |
 | **Jejaring Kerja** | Kolaboratif, asertif, meredam ego, terbuka terhadap kritik fungsional, inklusif. |
 | **Sosial Budaya** | Mudah berbaur (akulturasi), empati tinggi terhadap adat istiadat, anti-intoleransi, netral. |
-| **Pemanfaatan TIK** | Menggunakan teknologi untuk efisiensi, autodidak belajar software baru, inisiatif digitalisasi. |
+| **Adaptasi terhadap Perkembangan Teknologi Informasi dan Komunikasi** | Mempelajari perubahan cara kerja, menggunakan teknologi sesuai kebutuhan, serta menjaga hak akses dan kerahasiaan. |
 | **Profesionalisme** | Memisahkan urusan pribadi & kerja, prioritas tugas negara, tetap kerja prima saat krisis. |
 | **Anti-Radikalisme** | Kritis memverifikasi hoaks/SARA, berani melapor sesuai regulasi, komitmen Pancasila mutlak. |
 

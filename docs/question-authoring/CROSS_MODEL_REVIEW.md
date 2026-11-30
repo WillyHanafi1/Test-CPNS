@@ -86,7 +86,7 @@ Tugasmu (WAJIB KERJAKAN DARI NOL):
 ```text
 Peran: Kamu adalah Auditor Visual Soal TIU Figural SKD CPNS.
 
-Terlampir paket gambar terpisah soal Figural (`soal.png` dan 5 opsi `opsi-a.png`..`opsi-e.png`, mencakup Analogi, Ketidaksamaan, Serial, dan Matriks 3×3) beserta teks soal tanpa kunci.
+Terlampir paket gambar terpisah soal Figural (`soal.png` dan 5 opsi `opsi-a.png`..`opsi-e.png`, mencakup Analogi Gambar, Serial Gambar dan Penalaran Matriks) beserta teks soal tanpa kunci.
 Untuk SETIAP soal, lakukan hal berikut SEBELUM melihat kunci:
 1. Sebutkan pola transformasi geometris yang kamu lihat secara objektif (rotasi, pencerminan, garis acuan, jumlah sisi/garis, posisi sudut, pergantian warna/arsiran, aturan matriks baris/kolom).
 2. Pilih 1 opsi jawaban (A/B/C/D/E) yang paling tepat menurut analisismu.

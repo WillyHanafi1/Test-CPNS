@@ -1,6 +1,6 @@
-# Materi TIU CPNS 2024: Tes Intelegensia Umum
+# Materi TIU CPNS 2026: Tes Intelegensia Umum
 
-Gunakan trik cepat ini untuk menghemat waktu pada soal TIU (Analogi, Silogisme, Numerik).
+TIU menguji kemampuan verbal, numerik dan figural. Pada penalaran induktif, bandingkan pengamatan, periksa hasil yang menyimpang, lalu pilih penjelasan atau prediksi yang paling didukung untuk kondisi serupa.
 
 ## 1. Silogisme (Hukum Logika Deduktif)
 Jangan gunakan asumsi dunia nyata. Gunakan aturan sintaksis kaku:
@@ -18,7 +18,7 @@ Jangan gunakan asumsi dunia nyata. Gunakan aturan sintaksis kaku:
 
 ## 3. Kemampuan Figural (Logika Visual)
 - **Eliminasi Parsial**: Jangan lihat seluruh gambar sekaligus. Fokus pada 1 elemen (misal: satu panah kecil), lacak pergerakannya, eliminasi pilihan yang salah, baru cek elemen kedua.
-- **Mental Rotation**: Putar seluruh pilihan gambar ke satu arah yang sama dalam pikiran untuk menemukan gambar yang anomali (Odd One Out).
+- **Analogi gambar**. Temukan perubahan yang menghubungkan pasangan contoh dan terapkan pada gambar sasaran. Untuk serial, uji aturan pada setiap perpindahan panel.
 - **Hukum Matriks (3x3)**:
   - **Superposisi**: Gambar 1 + Gambar 2 = Gambar 3.
   - **Pembatalan**: Garis yang sama di kotak 1 & 2 akan hilang di kotak 3.

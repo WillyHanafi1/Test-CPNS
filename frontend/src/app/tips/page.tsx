@@ -31,7 +31,7 @@ const TIPS: TipItem[] = [
     tag: "Aturan Resmi",
     title: "Pahami Komposisi Soal & Wajib Lolos Ketiga Passing Grade",
     summary:
-      "SKD terdiri dari 110 soal dalam 100 menit (maksimal 550 poin). Pada jalur umum, kamu wajib melampaui ketiga ambang batas sekaligus: TWK minimal 65 (30 soal, benar +5), TIU minimal 80 (35 soal, benar +5), dan TKP minimal 166 (45 soal, skala poin 1–5). Nilai total tinggi tetap gugur jika salah satu subtes di bawah ambang batas.",
+      "SKD terdiri dari 110 soal dalam 100 menit (maksimal 550 poin). Pada jalur umum, kamu perlu memenuhi ketiga ambang batas sekaligus, yaitu TWK minimal 65 (30 soal, benar +5), TIU minimal 80 (35 soal, benar +5), dan TKP minimal 166 (45 soal, skala poin 1–5). Nilai total tinggi tetap gugur jika salah satu subtes di bawah ambang batas.",
   },
   {
     number: "03",
@@ -66,14 +66,14 @@ const TIPS: TipItem[] = [
     tag: "Strategi TIU",
     title: "Sapu Bersih Soal Berpola Cepat Lebih Dulu",
     summary:
-      "Pada subtes TIU, kerjakan terlebih dahulu soal yang cepat diselesaikan seperti analogi verbal, silogisme, deret angka, dan figural. Setelah poin cepat aman, barulah fokus mengerjakan soal cerita atau perhitungan numerik panjang.",
+      "Pada subtes TIU, kerjakan terlebih dahulu soal yang cepat diselesaikan seperti penalaran induktif, silogisme, deret angka, dan figural. Setelah poin cepat aman, barulah fokus mengerjakan soal cerita atau perhitungan numerik panjang.",
   },
   {
     number: "08",
     tag: "Strategi TWK",
     title: "Fokus Penalaran Kasus HOTS, Bukan Sekadar Hafalan Pasal",
     summary:
-      "Soal TWK modern lebih banyak menguji penalaran implementasi nilai Pancasila, integritas, bela negara, pilar negara, dan kalimat efektif bahasa Indonesia dalam situasi nyata—bukan sekadar hafalan tanggal atau bunyi pasal.",
+      "Soal TWK modern lebih banyak menguji penalaran implementasi nilai Pancasila, integritas, bela negara, empat konsensus kebangsaan, dan kalimat efektif bahasa Indonesia dalam situasi nyata—bukan sekadar hafalan tanggal atau bunyi pasal.",
   },
   {
     number: "09",
@@ -119,7 +119,7 @@ export default function TipsCpnsPage() {
               </p>
               <h2 id="acuan-skd">Ambang batas &amp; waktu pengerjaan</h2>
             </div>
-            <span className="badge badge-green">KepmenPANRB 321/2024</span>
+            <a className="badge badge-green" href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf">KepmenPANRB 674/2026</a>
           </div>
 
           <div className="score-grid" style={{ marginBottom: 14 }}>
@@ -141,7 +141,7 @@ export default function TipsCpnsPage() {
             Formasi khusus: <strong>Cumlaude &amp; Diaspora</strong> kumulatif
             &ge; 311 (TIU &ge; 85);{" "}
             <strong>Disabilitas &amp; Putra/Putri Papua</strong> kumulatif &ge;
-            286 (TIU &ge; 60; waktu 130 menit untuk disabilitas netra).
+            286 (TIU &ge; 60). Waktu 130 menit berlaku bagi pelamar disabilitas sensorik netra yang melamar pada kebutuhan khusus penyandang disabilitas. Ambang olahragawan berprestasi mengikuti nilai terendah pelamar pada kebutuhan khusus tersebut.
           </p>
         </section>
 

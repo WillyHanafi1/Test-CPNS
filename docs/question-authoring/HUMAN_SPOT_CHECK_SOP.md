@@ -31,7 +31,7 @@ Buka seluruh berkas di `data/generated/<kode_paket>/gambar/figural/q06*/{soal,op
 
 | Kelompok Sampel (`sub_category`) | Jumlah | Fokus Pemeriksaan Editor Manusia |
 | :--- | :-: | :--- |
-| **TWK Pasal / Hukum** (`Pilar Negara`, `Nasionalisme`, `Integritas`, `Bela Negara`) | 2 soal | Skenario terasa Indonesia & realistis, nomor pasal akurat terhadap `uud_1945_lengkap.md` / `uu_20_2023_asn_lengkap.md`, dan tidak mengulang pasal dari paket sebelumnya. |
+| **TWK Pasal / Hukum** (`Empat Konsensus Kebangsaan`, `Nasionalisme`, `Integritas`, `Bela Negara`) | 2 soal | Skenario terasa Indonesia & realistis, nomor pasal akurat terhadap `uud_1945_lengkap.md` / `uu_20_2023_asn_lengkap.md`, dan tidak mengulang pasal dari paket sebelumnya. |
 | **TWK `Bahasa Indonesia`** | 1 soal | Baca lantang kalimat pada kunci jawaban: efektif, tidak rancu, dan sesuai EYD V/KBBI VI. |
 | **TIU `Analitis` & `Silogisme`** | 2 soal | Pecahkan cepat: premis jelas (tidak multitafsir), hanya ada 1 solusi sah, dan diagram pembahasan (jika ada) cocok dengan teks & tanpa `(Soal #XX)`. |
 | **TIU Numerik KaTeX** (`Berhitung` / `Deret Angka` / `Perbandingan Kuantitatif` / `Soal Cerita`) | 1 soal | Periksa satuan (jam vs menit, km vs meter, tambahan pekerja vs total pekerja), tabel Markdown rapi, block math multi-baris (`$$` di baris sendiri), serta desimal & Rupiah benar. |

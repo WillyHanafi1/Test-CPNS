@@ -58,7 +58,17 @@ DEFAULT_REFERENCES = discover_default_references()
 
 LETTERS = ["A", "B", "C", "D", "E"]
 REQUIRED_SEGMENTS = {"TWK": 30, "TIU": 35, "TKP": 45}
-FIGURAL_HINTS = ("figural", "analogi gambar", "serial gambar", "ketidaksamaan gambar")
+FIGURAL_HINTS = ("figural", "analogi gambar", "serial gambar", "ketidaksamaan gambar", "penalaran matriks", "matriks 3×3")
+
+# Editorial coverage of the indicators in Lampiran I.F.1. The regulation sets
+# quotas per segment. It does not specify how many questions each indicator gets.
+SKD_2026 = {
+    "TWK": {"Nasionalisme", "Integritas", "Bela Negara", "Empat Konsensus Kebangsaan", "Bahasa Indonesia"},
+    "TIU": {"Silogisme", "Penalaran Induktif", "Analitis", "Berhitung", "Deret Angka",
+            "Perbandingan Kuantitatif", "Soal Cerita", "Serial Gambar", "Analogi Gambar", "Penalaran Matriks"},
+    "TKP": {"Pelayanan Publik", "Jejaring Kerja", "Sosial Budaya", "Profesionalisme", "Anti Radikalisme",
+            "Adaptasi terhadap Perkembangan Teknologi Informasi dan Komunikasi"},
+}
 
 CANONICAL_SUB_CATEGORIES: dict[str, set[str]] = {
     "TWK": {
@@ -98,6 +108,9 @@ CANONICAL_SUB_CATEGORIES: dict[str, set[str]] = {
         "Anti Radikalisme",
     },
 }
+
+for segment, topics in SKD_2026.items():
+    CANONICAL_SUB_CATEGORIES[segment].update(topics)
 
 AI_ARTIFACT_PATTERNS = [
     (r"\bsebagai\s+(?:model\s+)?ai\b", "Terdeteksi frasa meta 'Sebagai AI'."),
@@ -371,6 +384,7 @@ def validate_pack(
     questions: list[dict[str, Any]],
     *,
     partial: bool = False,
+    profile: str = "legacy",
     reference_questions: list[tuple[str, dict[str, Any]]] | None = None,
     ref_pack_count: int = 0,
     similarity_threshold: float = 0.50,
@@ -390,6 +404,17 @@ def validate_pack(
 
     seg_counter = Counter(q["segment"] for q in questions)
     summary.segment_counts = dict(seg_counter)
+    if profile == "skd-2026":
+        for seg, required in SKD_2026.items():
+            present = {q["sub_category"] for q in questions if q["segment"] == seg}
+            missing = sorted(required - present)
+            if missing and not partial:
+                summary.errors.append(Issue("ERROR", None, "missing_2026_topics",
+                                            f"{seg} belum mencakup {', '.join(missing)}."))
+        for q in questions:
+            if q["sub_category"] not in SKD_2026.get(q["segment"], set()):
+                summary.errors.append(Issue("ERROR", q["number"], "topic_outside_2026",
+                                            f"Materi di luar profil SKD 2026: {q['sub_category']}."))
 
     # 1. Full pack count & contiguous numbering
     numbers = [q["number"] for q in questions]
@@ -1188,7 +1213,7 @@ def shuffle_tiu_question_order(questions: list[dict[str, Any]], seed: int = 42) 
     return sorted(non_tiu + reordered_nf + reordered_fig, key=lambda x: x["number"])
 
 
-TIU_VERBAL_SUBS = {"Analogi", "Silogisme", "Analitis", "Verbal"}
+TIU_VERBAL_SUBS = {"Analogi", "Penalaran Induktif", "Silogisme", "Analitis", "Verbal"}
 TIU_FIGURAL_SUBS = {"Figural", "Analogi Gambar", "Serial Gambar", "Ketidaksamaan Gambar", "Matriks 3×3"}
 
 
@@ -1386,6 +1411,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="TOCPNS Question Pack Quality Gate & Exporter")
     parser.add_argument("input_file", help="Path ke file JSON, CSV, atau XLSX paket soal.")
     parser.add_argument("--partial", action="store_true", help="Mode batch parsial (tidak wajib 110 soal penuh).")
+    parser.add_argument("--profile", choices=["legacy", "skd-2026"], default="legacy",
+                        help="Gunakan skd-2026 untuk memeriksa label dan cakupan simulasi kebutuhan umum.")
     parser.add_argument("--no-ref", action="store_true", help="Lewati cek kemiripan terhadap seluruh paket referensi.")
     parser.add_argument("--similarity-threshold", type=float, default=0.50, help="Ambang batas kemiripan TWK/TKP terhadap referensi (default 0.50; TIU otomatis < 0.85).")
     parser.add_argument("--shuffle", action="store_true", help="Acak posisi opsi A-E non-figural secara seimbang (500x) & remap pembahasan.")
@@ -1445,6 +1472,7 @@ def main() -> int:
     summary = validate_pack(
         questions,
         partial=args.partial,
+        profile=args.profile,
         reference_questions=ref_questions,
         ref_pack_count=ref_pack_count,
         similarity_threshold=args.similarity_threshold,

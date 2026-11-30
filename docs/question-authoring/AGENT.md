@@ -40,7 +40,9 @@ data/generated/<kode_paket>/
 ## 2. Alur Eksekusi 5 Langkah Inti
 
 ### Langkah 1 — Siapkan Folder, Pilih Profil, & Tetapkan Seed Unik
-Buat `data/generated/<kode_paket>/{batches,verify,gambar/figural}` serta `used_entities.txt` kosong. Pastikan `<kode_paket>` unik (mis. `gen04` — jangan gunakan `vol17`/`vol18`/`vol19` yang sudah dipakai `Packet 1–3`). Pilih profil TIU: `standard` (default) atau `hots` (ala `Packet 11–13`), dan tetapkan `--seed` yang **berbeda dari paket sebelumnya** untuk `--group-by-blocks --shuffle`.
+Buat `data/generated/<kode_paket>/{batches,verify,gambar/figural}` serta `used_entities.txt` kosong. Pastikan `<kode_paket>` unik (mis. `gen04` — jangan gunakan `vol17`/`vol18`/`vol19` yang sudah dipakai `Packet 1–3`). Pilih profil sampler `standard` untuk simulasi SKD 2026 atau `hots` untuk latihan pengayaan, dan tetapkan `--seed` yang **berbeda dari paket sebelumnya** untuk `--group-by-blocks --shuffle`.
+
+Semua contoh validasi di bawah memakai `--profile skd-2026` untuk simulasi kebutuhan umum. Untuk paket pengayaan HOTS, gunakan `--profile legacy` pada validator.
 
 ### Langkah 2 — Kerjakan 18 Batch Kecil Secara Bertahap (atau Paralel per Segmen)
 *Tips anti-context-drift:* Bila lingkungan mendukung subagent, bagi pekerjaan menjadi 4 pekerja terpisah (**TWK `1–30`**, **TIU Non-Figural `31–59`**, **TIU Figural `60–65`**, **TKP `66–110`**) dengan daftar nama tokoh terpisah per segmen agar kualitas TKP `#90–110` tetap setajam soal `#1`.
@@ -51,11 +53,11 @@ Untuk setiap batch sesuai [BLUEPRINT.md](file:///d:/ProjectAI/Test-CPNS/docs/que
   1. Ambil contoh tepat topik: `python scripts/sample_anchor_questions.py --batch TWK-X --count 5 --seed <S>`.
   2. Tulis kasus & tokoh baru (catat tokoh ke `used_entities.txt`), pastikan `sub_category` kanonik terisi dan tidak mengulang pasal/kata baku dari paket `data/generated/*` sebelumnya. Pada `TWK-5`, wajib isi 6 sub-tipe Bahasa Indonesia berbeda.
   3. Verifikasi pasal/ejaan *on-demand* di `docs/question-authoring/references/`.
-  4. Validasi segera: `python scripts/validate_question_pack.py data/generated/<kode_paket>/batches/twk_X.json --partial`.
+  4. Validasi segera: `python scripts/validate_question_pack.py data/generated/<kode_paket>/batches/twk_X.json --profile skd-2026 --partial`.
 
 - **Batch TIU Verbal & Numerik (`TIU-1` s.d. `TIU-6`, nomor awal `31–59`):**
   1. Ambil contoh tepat sub-jenis: `python scripts/sample_anchor_questions.py --batch TIU-X --profile <standard|hots> --count 5 --seed <S>`.
-  2. Parafrase kalimat, ganti konteks/objek, ubah angka dan variasi target pertanyaan. Wajib isi `sub_category` **granular** (`Analogi`, `Silogisme`, `Analitis`, `Berhitung`, `Deret Angka`, `Perbandingan Kuantitatif`, `Soal Cerita`, atau HOTS `Kecukupan Data`/`Kesetaraan Operasi`/`Pola Bilangan` — DILARANG `"Verbal"`/`"Numerik"`). Pastikan `TIU-1` tepat **2 Analogi Kata + 2 Analogi Kalimat** dan Deret memakai **3 pola berbeda**.
+  2. Parafrase kalimat, ganti konteks/objek, ubah angka dan variasi target pertanyaan. Wajib isi `sub_category` **granular** (`Penalaran Induktif`, `Silogisme`, `Analitis`, `Berhitung`, `Deret Angka`, `Perbandingan Kuantitatif`, `Soal Cerita`, atau HOTS `Kecukupan Data`/`Kesetaraan Operasi`/`Pola Bilangan` — DILARANG `"Verbal"`/`"Numerik"`). Pastikan `TIU-1` memuat empat induksi berbasis pengamatan dengan batas generalisasi yang jelas dan Deret memakai **3 pola berbeda**.
   3. **Wajib Python Verifier (`verify/verify_tiu_math_logic.py`):**
      - **Numerik (`#43–59`):** `fractions.Fraction` / `decimal.Decimal` (untuk *Kecukupan Data*, uji seluruh 4 kondisi kecukupan).
      - **Analitis (`#39–42`):** `itertools.permutations` membuktikan **tepat 1 solusi unik**.
@@ -66,29 +68,29 @@ Untuk setiap batch sesuai [BLUEPRINT.md](file:///d:/ProjectAI/Test-CPNS/docs/que
      - Block math **WAJIB multi-baris** (`$$` buka & tutup pada baris terpisah, sejajar indentasi bila di dalam daftar bernomor — DILARANG `$$...$$` 1 baris!).
      - Mulai `Jawaban yang benar adalah **Opsi X**.`, lalu `\n\n` diikuti daftar langkah bernomor (`1.`, `2.`, ...) per baris.
      - Khusus soal Analitis visual (meja bundar, rute graf) & Deret loncat/mundur, buat diagram ilustrasi berlatar `#FFFFFF` dengan **nama berkas & judul bebas nomor soal** (`gambar/diagram_meja_bundar.png`, `gambar/diagram_graf_rute.png`, `gambar/diagram_deret_2larik.png`, `gambar/diagram_deret_mundur.png` — DILARANG `q39_pembahasan.png` atau judul `(Soal #39)`!) dan sisipkan di pembahasan. **Buka & periksa visual seluruh diagram PNG** agar tidak ada teks bertumpuk.
-  5. Validasi batch dengan `--partial`.
+  5. Validasi batch dengan `--profile skd-2026 --partial`.
 
 - **Batch TIU Figural (`TIU-7`, nomor awal `60–65`):**
   1. Ambil contoh referensi pola: `python scripts/sample_anchor_questions.py --batch TIU-7 --count 4 --seed <S>`.
-  2. Tulis `verify/generate_figural.py` (Pillow/matplotlib) membuat **42 PNG terpisah ramah mobile** di `gambar/figural/q060/` s.d. `q065/` (`soal.png`, `opsi-a.png`..`opsi-e.png`, `pembahasan.png` per soal — **2 Analogi, 2 Ketidaksamaan, 1 Serial, 1 Matriks 3×3**):
+  2. Tulis `verify/generate_figural.py` (Pillow/matplotlib) membuat **42 PNG terpisah ramah mobile** di `gambar/figural/q060/` s.d. `q065/` (`soal.png`, `opsi-a.png`..`opsi-e.png`, `pembahasan.png` per soal — **2 Analogi Gambar, 2 Serial Gambar, 2 Penalaran Matriks**):
      - Minimal **4 mekanisme penalaran berbeda** per paket & minimal **2 kriteria objektif** per soal.
      - Wajib `assert` keunikan **5 state opsi** (`A–E`) **DAN 5 SHA-256 hash PNG opsi** sebelum selesai.
      - Sebar huruf kunci 6 soal lintas huruf `A–E` (jangan menumpuk di A/B saja).
      - Latar `#FFFFFF`, garis hitam tajam `#111827`, tanpa bocoran warna kunci pada `soal.png`/`opsi-*.png`, dan judul `pembahasan.png` bebas nomor `(Soal #XX)`.
   3. **Buka dan periksa visual** seluruh PNG hasil render (soal, 5 opsi, dan pembahasan) pada ukuran layar ponsel; perbaiki bila ada garis/simbol bertabrakan, terpotong, atau terlalu tipis.
-  4. Tulis JSON batch (`sub_category: "Figural"`, `image_url` ke `soal.png`, setiap opsi `"content": ""` dan `"image_url"` ke `opsi-a..e.png`, pembahasan memuat `pembahasan.png`) dan validasi dengan `--partial`.
+  4. Tulis JSON batch (`sub_category` sesuai tugas (`Analogi Gambar`, `Serial Gambar` atau `Penalaran Matriks`), `image_url` ke `soal.png`, setiap opsi `"content": ""` dan `"image_url"` ke `opsi-a..e.png`, pembahasan memuat `pembahasan.png`) dan validasi dengan `--profile skd-2026 --partial`.
 
 - **Batch TKP (`TKP-1` s.d. `TKP-6`, nomor awal `66–110`):**
   1. Ambil contoh tepat aspek: `python scripts/sample_anchor_questions.py --batch TKP-X --count 5 --seed <S>`.
   2. Buat dilema realistis baru (catat instansi & tokoh di `used_entities.txt`), pastikan panjang 5 opsi seimbang secara kata maupun karakter (`selisih <= 5 kata`), variasikan kalimat 0-koma dan berkoma di semua bobot `5–1` (anti `tkp_comma_bias`), kontras `5 vs 4` tegas, dan skor `1` tetap terdengar wajar/rasional.
   3. Pembahasan mulai `Jawaban dengan skor tertinggi adalah **Opsi X** (5 poin).` lalu `\n\n` diikuti daftar bullet 5 baris terurut `5 → 1`: `- **Opsi X (5 poin):** ...` sampai `- **Opsi V (1 poin):** ...` dengan alasan **substantif spesifik konteks** (DILARANG frasa template robotik seperti *"Usulnya adalah..."* atau *"Tindakan ini memberi respons terbatas"*).
-  4. Validasi tiap batch dengan `--partial` (pastikan **0 Hard Errors** dan **0 warning** termasuk `tkp_length_bias`, `tkp_comma_bias`, `tkp_boilerplate_discussion`, `trailing_hyphen_option`, `discussion_wall_of_text`).
+  4. Validasi tiap batch dengan `--profile skd-2026 --partial` (pastikan **0 Hard Errors** dan **0 warning** termasuk `tkp_length_bias`, `tkp_comma_bias`, `tkp_boilerplate_discussion`, `trailing_hyphen_option`, `discussion_wall_of_text`).
 
-### Langkah 3 — Gabungkan, Quality Gate (vs `Packet 1–15` + `generated/*`), `--shuffle --group-by-blocks`, & Uji KaTeX Frontend
+### Langkah 3 — Gabungkan, Quality Gate (vs `Packet 1–15` + `generated/*`), `--profile skd-2026 --shuffle --group-by-blocks`, & Uji KaTeX Frontend
 Gabungkan seluruh 18 batch ke `data/generated/<kode_paket>/<kode_paket>-bank-soal.json` (urut `1..110`), lalu jalankan satu perintah ini dengan `--seed` unik untuk paket tersebut:
 
 ```powershell
-python scripts/validate_question_pack.py data/generated/<kode_paket>/<kode_paket>-bank-soal.json --shuffle --group-by-blocks --seed <SEED_UNIK> --export-json data/generated/<kode_paket>/<kode_paket>-bank-soal-final.json --export-csv data/generated/<kode_paket>/<kode_paket>-impor-final.csv --export-xlsx data/generated/<kode_paket>/<kode_paket>-impor-final.xlsx --report data/generated/<kode_paket>/audit-report.md --export-blind-audit data/generated/<kode_paket>/cross_audit/
+python scripts/validate_question_pack.py data/generated/<kode_paket>/<kode_paket>-bank-soal.json --profile skd-2026 --shuffle --group-by-blocks --seed <SEED_UNIK> --export-json data/generated/<kode_paket>/<kode_paket>-bank-soal-final.json --export-csv data/generated/<kode_paket>/<kode_paket>-impor-final.csv --export-xlsx data/generated/<kode_paket>/<kode_paket>-impor-final.xlsx --report data/generated/<kode_paket>/audit-report.md --export-blind-audit data/generated/<kode_paket>/cross_audit/
 ```
 
 Lalu verifikasi hasil `.xlsx` final **dan** uji render KaTeX memakai parser frontend (`remark-math` + `rehype-katex`):

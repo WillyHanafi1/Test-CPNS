@@ -219,3 +219,24 @@ def test_skewed_fixed_keys_leave_all_movable_slots_available():
     keys = shuf._balanced_key_sequence(3, random.Random(1), fixed_counts={"A": 6})
     assert len(keys) == len(set(keys)) == 3
     assert "A" not in keys
+
+
+def test_skd_2026_checks_topics_per_segment_and_allows_partial_batches():
+    legacy = _make_twk(1, 0, list("abcde"), sub_cat="Pilar Negara")
+    assert not vqp.validate_pack([legacy], partial=True).errors
+    result = vqp.validate_pack([legacy], partial=True, profile="skd-2026")
+    assert {e.code for e in result.errors} == {"topic_outside_2026"}
+    legacy["sub_category"] = "Empat Konsensus Kebangsaan"
+    assert not vqp.validate_pack([legacy], partial=True, profile="skd-2026").errors
+    result = vqp.validate_pack([legacy], profile="skd-2026")
+    missing = [e.message for e in result.errors if e.code == "missing_2026_topics"]
+    assert len(missing) == 3
+    assert any("Penalaran Induktif" in message for message in missing)
+
+
+def test_skd_2026_matrix_stays_with_fixed_image_answers_and_induction_with_verbal():
+    matrix = {"sub_category": "Penalaran Matriks"}
+    assert vqp.is_figural(matrix)
+    assert matrix["sub_category"] in shuf.EXCLUDED_SUB_CATS
+    assert vqp._tiu_rumpun(matrix) == "Figural"
+    assert vqp._tiu_rumpun({"sub_category": "Penalaran Induktif"}) == "Verbal"

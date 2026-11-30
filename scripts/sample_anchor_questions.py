@@ -34,6 +34,8 @@ def _norm(text: str | None) -> str:
 
 def classify_tiu_subtype(q: dict[str, Any]) -> str:
     topic = q.get("topic") or q.get("sub_category") or ""
+    if topic == "Penalaran Induktif":
+        return topic
     stem = _norm(q.get("content"))
     disc = _norm(q.get("discussion"))
     opts = q.get("options") or []
@@ -42,10 +44,12 @@ def classify_tiu_subtype(q: dict[str, Any]) -> str:
     sd_tbl = len((q.get("source_details") or {}).get("tables") or [])
 
     if topic == "Figural" or q.get("image") or q.get("image_url"):
-        if any(k in full for k in ["matriks", "3x3", "3 x 3", "jaring-jaring", "kubus"]):
-            return "Figural: Matriks 3x3"
-        if any(k in full for k in ["tidak sama", "ketidaksamaan", "ketaksamaan", "gambar yang berbeda", "paling berbeda"]) and not any(k in stem for k in ["selanjutnya", "berikutnya", "tanda tanya"]):
+        if any(k in stem for k in ["menyimpang", "ketidaksamaan", "ketaksamaan", "gambar yang berbeda", "paling berbeda"]) or ("tidak sama" in full and "tanda tanya" not in stem):
             return "Figural: Ketidaksamaan"
+        if any(k in stem for k in ["jaring-jaring", "lipatan", "dilipat"]) and "pasangan" not in stem:
+            return "Figural: Pengayaan Spasial"
+        if any(k in full for k in ["matriks", "3x3", "3 x 3"]):
+            return "Figural: Matriks 3x3"
         if any(k in full for k in ["analogi", "hubungan gambar", "pasangan gambar", "gambar pertama ke gambar kedua", "gambar 1 ke gambar 2"]) and not any(k in stem for k in ["selanjutnya", "berikutnya", "deret"]):
             return "Figural: Analogi"
         return "Figural: Serial"
@@ -157,19 +161,19 @@ BATCH_SPECS: dict[str, dict[str, Any]] = {
     "TWK-1": {"segment": "TWK", "topic": "Nasionalisme", "desc": "TWK #1-6 Nasionalisme (6 soal)"},
     "TWK-2": {"segment": "TWK", "topic": "Integritas", "desc": "TWK #7-11 Integritas (5 soal)"},
     "TWK-3": {"segment": "TWK", "topic": "Bela Negara", "desc": "TWK #12-16 Bela Negara (5 soal)"},
-    "TWK-4": {"segment": "TWK", "topic": "Pilar Negara", "desc": "TWK #17-24 Pilar Negara (8 soal)"},
+    "TWK-4": {"segment": "TWK", "topic": "Pilar Negara", "desc": "TWK #17-24 Empat Konsensus Kebangsaan (8 soal)"},
     "TWK-5": {"segment": "TWK", "topic": "Bahasa Indonesia", "subtypes": ["BI: Ide Pokok", "BI: Inti/Struktur Kalimat", "BI: Simpulan/Bacaan", "BI: Kalimat Efektif", "BI: Kata Baku/Diksi", "BI: EYD/Tanda Baca"], "desc": "TWK #25-30 Bahasa Indonesia (6 soal, 6 sub-tipe)"},
-    "TIU-1": {"segment": "TIU", "subtypes": ["Analogi Kata", "Analogi Kalimat"], "desc": "TIU #31-34 Analogi (2 Kata + 2 Kalimat)"},
+    "TIU-1": {"segment": "TIU", "subtypes": ["Penalaran Induktif"], "desc": "TIU #31-34 Penalaran Induktif (4 soal)"},
     "TIU-2": {"segment": "TIU", "subtypes": ["Silogisme Kuantor", "Silogisme Implikasi"], "desc": "TIU #35-38 Silogisme (3 Kuantor + 1 Implikasi)"},
     "TIU-3": {"segment": "TIU", "subtypes": ["Analitis"], "desc": "TIU #39-42 Penalaran Analitis (4 soal)"},
     "TIU-4": {"segment": "TIU", "subtypes": ["Berhitung", "Deret Angka"], "hots_subtypes": ["Kesetaraan Operasi", "Pola Bilangan Tabel"], "desc": "TIU #43-48 Standar: 3 Berhitung + 3 Deret | HOTS: 3 Kesetaraan + 3 Pola Tabel"},
     "TIU-5": {"segment": "TIU", "subtypes": ["Perbandingan Kuantitatif"], "hots_subtypes": ["Kecukupan Data"], "desc": "TIU #49-52 Standar: 4 Perbandingan Kuantitatif | HOTS: 4-6 Kecukupan Data"},
     "TIU-6": {"segment": "TIU", "subtypes": ["Soal Cerita"], "hots_subtypes": ["Kecukupan Data", "Soal Cerita", "Berhitung"], "desc": "TIU #53-59 Soal Cerita & Tabel Data (7 soal)"},
-    "TIU-7": {"segment": "TIU", "subtypes": ["Figural: Analogi", "Figural: Ketidaksamaan", "Figural: Serial", "Figural: Matriks 3x3"], "desc": "TIU #60-65 Figural (2 Analogi, 2 Ketidaksamaan, 1 Serial, 1 Matriks 3x3)"},
+    "TIU-7": {"segment": "TIU", "subtypes": ["Figural: Analogi", "Figural: Serial", "Figural: Matriks 3x3"], "desc": "TIU #60-65 Figural (2 analogi gambar, 2 serial, 2 matriks)"},
     "TKP-1": {"segment": "TKP", "topic": "Pelayanan Publik", "desc": "TKP #66-74 Pelayanan Publik (9 soal)"},
     "TKP-2": {"segment": "TKP", "topic": "Jejaring Kerja", "desc": "TKP #75-82 Jejaring Kerja (8 soal)"},
     "TKP-3": {"segment": "TKP", "topic": "Sosial Budaya", "desc": "TKP #83-89 Sosial Budaya (7 soal)"},
-    "TKP-4": {"segment": "TKP", "topic": "Teknologi Informasi dan Komunikasi", "desc": "TKP #90-96 TIK (7 soal)"},
+    "TKP-4": {"segment": "TKP", "topic": "Teknologi Informasi dan Komunikasi", "desc": "TKP #90-96 Adaptasi TIK (7 soal)"},
     "TKP-5": {"segment": "TKP", "topic": "Profesionalisme", "desc": "TKP #97-103 Profesionalisme (7 soal)"},
     "TKP-6": {"segment": "TKP", "topic": "Anti Radikalisme", "desc": "TKP #104-110 Anti Radikalisme (7 soal)"},
 }
@@ -221,7 +225,7 @@ def pick_balanced(pool: list[dict[str, Any]], count: int, rng: random.Random, su
 
 def format_compact(item: dict[str, Any], include_discussion: bool = True) -> dict[str, Any]:
     out = {
-        "anchor_ref": f"Packet {item['packet']} #{item['number']} (Sumber {item['source_group']})",
+        "anchor_ref": item.get("anchor_ref") or f"Packet {item['packet']} #{item['number']} (Sumber {item['source_group']})",
         "segment": item["segment"],
         "topic": item["topic"],
         "subtype": item["subtype"],
@@ -257,6 +261,12 @@ def main() -> int:
         return 0
 
     corpus = load_corpus()
+    if (args.batch or "").upper() == "TIU-1" or args.subtype == "Penalaran Induktif":
+        path = REPO_ROOT / "docs/question-authoring/references/contoh-induksi-2026.json"
+        for q in json.loads(path.read_text(encoding="utf-8")):
+            corpus.append({**q, "topic": q["sub_category"], "subtype": q["sub_category"],
+                           "packet": "contoh", "source_group": "2026",
+                           "anchor_ref": f"Contoh editorial induksi 2026 #{q['number']}"})
     if not corpus:
         print("[ERROR] Tidak ada file *-bank-soal.json ditemukan di data/Packet */outputs/", file=sys.stderr)
         return 2

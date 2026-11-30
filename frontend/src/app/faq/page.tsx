@@ -32,7 +32,7 @@ export default function Help() {
           ],
           [
             "Apakah hasil latihan berarti lulus seleksi resmi?",
-            "Simulasi memakai acuan kebutuhan umum SKD CPNS 2024 dari KepmenPANRB Nomor 321 Tahun 2024 (TWK 65 · TIU 80 · TKP 166). Untuk seleksi resmi, ikuti aturan tahun dan formasi yang kamu lamar.",
+            "Simulasi memakai acuan kebutuhan umum SKD CPNS 2026 dari KepmenPANRB Nomor 674 Tahun 2026 (TWK 65 · TIU 80 · TKP 166). Untuk seleksi resmi, ikuti aturan tahun dan formasi yang kamu lamar.",
           ],
           [
             "Di mana pembahasan dan analisis kelemahan topik tersedia?",

@@ -244,7 +244,7 @@ export default function PackageDetail() {
         </Link>
       </div>
       <p className="muted mt-3 text-sm">
-        Acuan simulasi kebutuhan umum adalah KepmenPANRB Nomor 321 Tahun 2024.
+        Acuan simulasi kebutuhan umum adalah KepmenPANRB Nomor 674 Tahun 2026.
         Periksa aturan resmi sesuai tahun dan formasi yang kamu lamar.
       </p>
     </AppShell>

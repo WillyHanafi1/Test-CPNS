@@ -4,6 +4,8 @@ Direktori ini berisi panduan **ringkas, presisi, dan bebas kelebihan konteks** u
 
 ---
 
+Simulasi kebutuhan umum mengikuti [KepmenPANRB 674 Tahun 2026](../../2026kepmenpanrb674.md). Gunakan validator `--profile skd-2026` untuk paket baru. Contoh induksi tersedia di [bank contoh editorial](references/contoh-induksi-2026.json). Profil HOTS-UTBK tersedia untuk latihan pengayaan.
+
 ## 1. Dokumen Inti (Dibaca AI Agent di Awal Sesi)
 
 | Berkas | Fungsi |

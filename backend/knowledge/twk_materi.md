@@ -1,6 +1,6 @@
-# Materi TWK CPNS 2024: Wawasan Kebangsaan
+# Materi TWK CPNS 2026: Wawasan Kebangsaan
 
-Gunakan panduan ini untuk menjawab soal TWK (Nasionalisme, Integritas, Bela Negara, Pilar Negara).
+Gunakan panduan ini untuk menjawab soal TWK (Nasionalisme, Integritas, Bela Negara, Empat Konsensus Kebangsaan dan Bahasa Indonesia).
 
 ## 1. Diferensiasi Konsep Identitas Kebangsaan
 | Konsep | Definisi & Fokus | Kata Kunci Soal |
@@ -10,7 +10,10 @@ Gunakan panduan ini untuk menjawab soal TWK (Nasionalisme, Integritas, Bela Nega
 | **Bela Negara** | Tindakan pragmatis & kewajiban konstitusional sesuai fungsi/profesi. | **DETEKSI PROFESI**: (Contoh: Perawat vaksinasi di daerah terpencil, Guru mengajar di pelosok). |
 | **Patriotisme** | Pengorbanan ekstrem (jiwa, raga, harta) demi eksistensi negara. | Pertempuran fisik, menyerahkan aset pribadi saat krisis, kerelaan mati demi negara. |
 
-## 2. Pilar Negara: Pancasila (Aplikasi Nilai)
+## 2. Empat Konsensus Kebangsaan
+
+Pancasila, UUD NRI 1945, NKRI dan Bhinneka Tunggal Ika menjadi acuan. Pada kasus pusat dan daerah, periksa hubungan kewenangan dalam NKRI. Pada kasus perbedaan budaya, periksa bagaimana keputusan menjaga persatuan sekaligus menghormati perbedaan. Untuk penerapan Pancasila, gunakan konteks tiap sila.
+
 - **Sila 1 (Spiritualitas)**: Toleransi beragama, kebebasan ibadah, penolakan penistaan.
 - **Sila 2 (Kemanusiaan)**: HAM, penolakan bullying/perundungan, kesetaraan gender, misi kemanusiaan global.
 - **Sila 3 (Persatuan)**: Menjaga keselamatan bangsa di atas pribadi, gotong royong lintas suku, lawan hoaks pemecah belah.

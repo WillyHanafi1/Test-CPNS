@@ -50,6 +50,8 @@ EXCLUDED_SUB_CATS = [
     "Analogi Gambar",
     "Serial Gambar",
     "Ketidaksamaan Gambar",
+    "Penalaran Matriks",
+    "Matriks 3×3",
     "Figural",
 ]
 

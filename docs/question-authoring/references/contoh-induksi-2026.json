@@ -1,0 +1,138 @@
+[
+  {
+    "number": 1,
+    "segment": "TIU",
+    "sub_category": "Penalaran Induktif",
+    "content": "Dua puskesmas mengirim pengingat sehari sebelum kunjungan dan jumlah janji terlewat turun. Di puskesmas ketiga, pesan baru terkirim setelah jam pelayanan dan jumlahnya tetap. Dugaan mana yang layak diuji?",
+    "options": [
+      {
+        "label": "A",
+        "content": "Semua pasien yang absen tidak memiliki telepon.",
+        "score": 0
+      },
+      {
+        "label": "B",
+        "content": "Waktu sampainya pesan mungkin memengaruhi manfaat pengingat.",
+        "score": 5
+      },
+      {
+        "label": "C",
+        "content": "Puskesmas ketiga memiliki pasien terbanyak.",
+        "score": 0
+      },
+      {
+        "label": "D",
+        "content": "Pengingat menjamin kehadiran seluruh pasien.",
+        "score": 0
+      },
+      {
+        "label": "E",
+        "content": "Jumlah dokter menentukan keterlambatan pesan.",
+        "score": 0
+      }
+    ],
+    "discussion": "Perbedaan waktu kirim menyertai perbedaan hasil. Jenis pasien, ukuran puskesmas dan jumlah dokter belum dibandingkan."
+  },
+  {
+    "number": 2,
+    "segment": "TIU",
+    "sub_category": "Penalaran Induktif",
+    "content": "Pendataan kebutuhan warga melalui rapat siang menempatkan layanan pagi di urutan pertama. Wawancara terpisah dengan pekerja sif siang lebih sering menyebut layanan sore. Apa batas kesimpulan rapat?",
+    "options": [
+      {
+        "label": "A",
+        "content": "Warga memilih pagi dan sore dengan jumlah tepat sama.",
+        "score": 0
+      },
+      {
+        "label": "B",
+        "content": "Sebagian besar warga pasti memilih sore.",
+        "score": 0
+      },
+      {
+        "label": "C",
+        "content": "Pilihan peserta rapat lebih mewakili warga yang dapat hadir siang.",
+        "score": 5
+      },
+      {
+        "label": "D",
+        "content": "Hasil rapat membuktikan waktu kerja warga sama.",
+        "score": 0
+      },
+      {
+        "label": "E",
+        "content": "Kedua kelompok berubah pikiran setelah diwawancarai.",
+        "score": 0
+      }
+    ],
+    "discussion": "Cara merekrut responden menentukan siapa yang terwakili. Data ini belum memberi bobot masing-masing kelompok dalam populasi."
+  },
+  {
+    "number": 3,
+    "segment": "TIU",
+    "sub_category": "Penalaran Induktif",
+    "content": "Sebuah kios menimbang beras dengan dua alat pada pagi dan siang. Selisih bacaan membesar saat satu alat berada dekat pintu berangin. Selisih mengecil ketika pintu ditutup. Pengamatan lanjutan mana paling membantu?",
+    "options": [
+      {
+        "label": "A",
+        "content": "Ganti beban dan alat setiap kali menimbang.",
+        "score": 0
+      },
+      {
+        "label": "B",
+        "content": "Catat harga jual beras selama sepekan.",
+        "score": 0
+      },
+      {
+        "label": "C",
+        "content": "Ulangi hanya pengukuran yang selisihnya besar.",
+        "score": 0
+      },
+      {
+        "label": "D",
+        "content": "Timbang beban acuan dengan alat yang sama saat pintu bergantian terbuka dan tertutup.",
+        "score": 5
+      },
+      {
+        "label": "E",
+        "content": "Bandingkan hasil timbangan pagi tanpa mencatat lokasi alat.",
+        "score": 0
+      }
+    ],
+    "discussion": "Menahan beban serta alat tetap sambil mengubah kondisi pintu menguji dugaan pengaruh angin dengan pembanding."
+  },
+  {
+    "number": 4,
+    "segment": "TIU",
+    "sub_category": "Penalaran Induktif",
+    "content": "Dua kelas yang mengoreksi draf surat secara berpasangan lebih sering membetulkan sapaan. Perubahan pada kelengkapan lampiran kecil di kedua kelas. Di tugas berikutnya, guru ingin memperkirakan jenis perbaikan yang paling mungkin terulang. Apa prediksi yang didukung?",
+    "options": [
+      {
+        "label": "A",
+        "content": "Semua lampiran akan lengkap setelah koreksi berpasangan.",
+        "score": 0
+      },
+      {
+        "label": "B",
+        "content": "Jumlah surat yang selesai pasti berlipat dua.",
+        "score": 0
+      },
+      {
+        "label": "C",
+        "content": "Efeknya sama besar pada semua unsur surat.",
+        "score": 0
+      },
+      {
+        "label": "D",
+        "content": "Kelas yang belum diamati pasti tidak memperbaiki sapaan.",
+        "score": 0
+      },
+      {
+        "label": "E",
+        "content": "Perbaikan sapaan lebih mungkin terulang bila tugas dan cara koreksi serupa.",
+        "score": 5
+      }
+    ],
+    "discussion": "Prediksi yang paling dekat dengan bukti mempertahankan kondisi tugas dan membedakan jenis kesalahan yang diamati."
+  }
+]
