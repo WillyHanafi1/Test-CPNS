@@ -749,6 +749,101 @@ def validate_pack(
                         )
                     )
 
+        # Regression guards against OCR corruption, truncated discussions, missing bold markup, and 2026 obsolete terms
+        full_fields = [
+            ("soal", q["content"]),
+            ("pembahasan", q["discussion"]),
+            *[(f"opsi {o['label']}", o["content"]) for o in opts],
+        ]
+        if re.search(
+            r"\b(?:sehingga hanya|belum sekuat|belum selengkap|Oleh karena itu, pilihan ini|serta|dan hanya|Oleh karena itu)\.\s*(?:\n|$)",
+            q["discussion"] or "",
+        ):
+            summary.errors.append(
+                Issue(
+                    "ERROR",
+                    num,
+                    "truncated_discussion",
+                    "Pembahasan terpotong di tengah klausa (diakhiri 'serta.'/'sehingga hanya.'/'belum sekuat.'/'Oleh karena itu.').",
+                )
+            )
+
+        ocr_pat = re.compile(
+            r"\b(?:I-JUD|IJU|IJMKM|I-Jntuk|RI-JU|RULI|88M|kesar-naan|menumt:xhkcm|llingkungan|llokasi|apa apo|soling)\b"
+        )
+        for field_name, txt in full_fields:
+            m_ocr = ocr_pat.search(txt or "")
+            if m_ocr:
+                summary.errors.append(
+                    Issue(
+                        "ERROR",
+                        num,
+                        "ocr_corruption",
+                        f"Terdeteksi artefak OCR '{m_ocr.group(0)}' pada {field_name}.",
+                    )
+                )
+                break
+
+        if re.search(r"(?:bercetak|dicetak)\s+tebal", q["content"] or "", flags=re.IGNORECASE):
+            if "**" not in (q["content"] or "") and "<b>" not in (q["content"] or "").lower():
+                summary.errors.append(
+                    Issue(
+                        "ERROR",
+                        num,
+                        "bold_ref_missing_markup",
+                        "Pokok soal merujuk 'bercetak tebal' tetapi tidak ada markup **...** pada teks soal.",
+                    )
+                )
+
+        dup_word_pat = re.compile(r"\b(?:searah\s+arah\s+jarum\s+jam|dan\s+dan)\b", flags=re.IGNORECASE)
+        for field_name, txt in full_fields:
+            m_dup = dup_word_pat.search(txt or "")
+            if m_dup:
+                summary.warnings.append(
+                    Issue(
+                        "WARNING",
+                        num,
+                        "duplicate_word_typo",
+                        f"Terdeteksi typo kata ganda '{m_dup.group(0)}' pada {field_name}.",
+                    )
+                )
+                break
+
+        if profile == "skd-2026":
+            obs_pat = re.compile(
+                r"\b(?:pilar\s+negara|pilar\s+pancasila|kepmenpan[\s-]*rb\s*(?:no\.?|nomor)?\s*321|321/2024|kemenkominfo|puebi)\b",
+                flags=re.IGNORECASE,
+            )
+            for field_name, txt in full_fields:
+                m_obs = obs_pat.search(txt or "")
+                if m_obs:
+                    summary.warnings.append(
+                        Issue(
+                            "WARNING",
+                            num,
+                            "obsolete_2026_terms",
+                            f"Istilah usang '{m_obs.group(0)}' terdeteksi pada {field_name} (perbarui sesuai 2026: Empat Konsensus Kebangsaan / Komdigi / EYD V).",
+                        )
+                    )
+                    break
+
+        # Mixed trailing-period giveaway guard on non-figural TKP/TWK options (e.g. ONLY key ends with '.')
+        if not fig and len(opts) == 5 and seg in ("TWK", "TKP"):
+            ends_dot = [bool((o["content"] or "").strip().endswith(".")) for o in opts]
+            dot_cnt = sum(ends_dot)
+            if dot_cnt in (1, 4):
+                best_idx = max(range(5), key=lambda idx: int(opts[idx]["score"]))
+                is_key_odd = (dot_cnt == 1 and ends_dot[best_idx]) or (dot_cnt == 4 and not ends_dot[best_idx])
+                if is_key_odd:
+                    summary.warnings.append(
+                        Issue(
+                            "WARNING",
+                            num,
+                            "mixed_option_period",
+                            f"Sinyal format titik akhir opsi: hanya kunci Opsi {opts[best_idx]['label']} yang berbeda tanda titik akhirnya dibanding 4 pengecoh lain.",
+                        )
+                    )
+
         # Originality vs reference corpus (all Packet 1..N)
         if not fig and ref_indexed:
             q_blob = q["content"] + " " + " ".join(o["content"] for o in opts)
@@ -864,6 +959,42 @@ def validate_pack(
                     None,
                     "twk_reverse_length_bias",
                     f"Over-koreksi bias panjang terbalik TWK: memilih opsi karakter terpendek mencetak {twk_short_char:.1f}/150 (target < 55, PG BKN = 65).",
+                )
+            )
+
+    # Penalaran Induktif extreme length-bias guard (prevents all-shortest or all-longest giveaways)
+    ind_qs = [
+        q for q in questions
+        if q.get("sub_category") == "Penalaran Induktif" and len(q["options"]) == 5
+    ]
+    if len(ind_qs) >= 3:
+        ind_long = 0
+        ind_short = 0
+        for q_ind in ind_qs:
+            opts_ind = q_ind["options"]
+            best_ind = max(opts_ind, key=lambda o: o["score"])
+            lens_ind = [len((o["content"] or "").strip()) for o in opts_ind]
+            blen = len((best_ind["content"] or "").strip())
+            if blen == max(lens_ind) and lens_ind.count(blen) == 1:
+                ind_long += 1
+            if blen == min(lens_ind) and lens_ind.count(blen) == 1:
+                ind_short += 1
+        if ind_long / len(ind_qs) >= 0.75:
+            summary.warnings.append(
+                Issue(
+                    "WARNING",
+                    None,
+                    "induktif_length_bias",
+                    f"Bias panjang maju Penalaran Induktif: kunci menjadi opsi terpanjang pada {ind_long}/{len(ind_qs)} soal (target < 75%).",
+                )
+            )
+        if ind_short / len(ind_qs) >= 0.75:
+            summary.warnings.append(
+                Issue(
+                    "WARNING",
+                    None,
+                    "induktif_length_bias",
+                    f"Bias panjang terbalik Penalaran Induktif: kunci menjadi opsi terpendek pada {ind_short}/{len(ind_qs)} soal (target < 75%).",
                 )
             )
 
@@ -1214,7 +1345,7 @@ def shuffle_tiu_question_order(questions: list[dict[str, Any]], seed: int = 42) 
 
 
 TIU_VERBAL_SUBS = {"Analogi", "Penalaran Induktif", "Silogisme", "Analitis", "Verbal"}
-TIU_FIGURAL_SUBS = {"Figural", "Analogi Gambar", "Serial Gambar", "Ketidaksamaan Gambar", "Matriks 3×3"}
+TIU_FIGURAL_SUBS = {"Figural", "Analogi Gambar", "Serial Gambar", "Ketidaksamaan Gambar", "Matriks 3×3", "Penalaran Matriks"}
 
 
 def _tiu_rumpun(q: dict[str, Any]) -> str:

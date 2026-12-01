@@ -119,7 +119,7 @@ export default function TipsCpnsPage() {
               </p>
               <h2 id="acuan-skd">Ambang batas &amp; waktu pengerjaan</h2>
             </div>
-            <a className="badge badge-green" href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf">KepmenPANRB 674/2026</a>
+            <a className="badge badge-green" href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf" target="_blank" rel="noopener noreferrer">KepmenPANRB 674/2026</a>
           </div>
 
           <div className="score-grid" style={{ marginBottom: 14 }}>

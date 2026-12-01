@@ -238,5 +238,43 @@ def test_skd_2026_matrix_stays_with_fixed_image_answers_and_induction_with_verba
     matrix = {"sub_category": "Penalaran Matriks"}
     assert vqp.is_figural(matrix)
     assert matrix["sub_category"] in shuf.EXCLUDED_SUB_CATS
+    assert matrix["sub_category"] in vqp.TIU_FIGURAL_SUBS
     assert vqp._tiu_rumpun(matrix) == "Figural"
     assert vqp._tiu_rumpun({"sub_category": "Penalaran Induktif"}) == "Verbal"
+
+
+def test_regression_guards_catch_truncation_ocr_bold_dup_obsolete_and_induktif_bias():
+    # 1. Truncated discussion + OCR + obsolete term + duplicate word
+    bad = _make_twk(1, 0, ["Opsi A cukup panjang.", "Opsi B cukup panjang.", "Opsi C cukup panjang.", "Opsi D cukup panjang.", "Opsi E cukup panjang."], sub_cat="Empat Konsensus Kebangsaan")
+    bad["content"] = "Makna kata bercetak tebal menurut I-JUD 1945 dan pilar negara adalah?"
+    bad["discussion"] = "Jawaban yang benar adalah **Opsi A**. Pola searah arah jarum jam serta."
+    res = vqp.validate_pack([bad], partial=True, profile="skd-2026")
+    err_codes = {e.code for e in res.errors}
+    warn_codes = {w.code for w in res.warnings}
+    assert {"truncated_discussion", "ocr_corruption", "bold_ref_missing_markup"} <= err_codes
+    assert {"duplicate_word_typo", "obsolete_2026_terms"} <= warn_codes
+
+    # 2. Penalaran Induktif extreme length bias (4/4 shortest)
+    ind_qs = []
+    for i in range(1, 5):
+        ind_qs.append({
+            "number": i,
+            "segment": "TIU",
+            "sub_category": "Penalaran Induktif",
+            "content": f"Pengamatan induktif nomor {i} di tiga lokasi berbeda menunjukkan pola yang menarik untuk diuji.",
+            "options": [
+                {"label": "A", "content": "Kunci sangat pendek.", "score": 5},
+                {"label": "B", "content": "Pengecoh pertama sengaja dibuat jauh lebih panjang daripada opsi kunci.", "score": 0},
+                {"label": "C", "content": "Pengecoh kedua juga jauh lebih panjang daripada opsi kunci jawaban.", "score": 0},
+                {"label": "D", "content": "Pengecoh ketiga dibuat panjang untuk menguji deteksi bias terbalik.", "score": 0},
+                {"label": "E", "content": "Pengecoh keempat tetap jauh lebih panjang daripada opsi kunci asli.", "score": 0},
+            ],
+            "discussion": "Jawaban yang benar adalah **Opsi A**. Opsi A paling didukung data pengamatan.",
+        })
+    res_ind = vqp.validate_pack(ind_qs, partial=True, profile="skd-2026")
+    assert any(w.code == "induktif_length_bias" for w in res_ind.warnings)
+
+    # 3. Key-only trailing period giveaway on TKP/TWK
+    mp = _make_twk(2, 0, ["Opsi A dengan titik.", "Opsi B tanpa titik", "Opsi C tanpa titik", "Opsi D tanpa titik", "Opsi E tanpa titik"], sub_cat="Nasionalisme")
+    res_mp = vqp.validate_pack([mp], partial=True, profile="skd-2026")
+    assert any(w.code == "mixed_option_period" for w in res_mp.warnings)
