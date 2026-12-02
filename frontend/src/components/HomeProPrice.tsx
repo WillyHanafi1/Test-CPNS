@@ -26,8 +26,13 @@ const FALLBACK_OFFER = {
   duration_days: 365,
 };
 
-export default function HomeProPrice() {
-  const { data } = useResource<MembershipOffer>("/membership/offer");
+export default function HomeProPrice({
+  initialOffer = null,
+}: {
+  initialOffer?: MembershipOffer | null;
+}) {
+  const { data: fetched } = useResource<MembershipOffer>("/membership/offer");
+  const data = fetched ?? initialOffer;
   const price = data?.price ?? FALLBACK_OFFER.price;
   const normalPrice = data ? data.normal_price : FALLBACK_OFFER.normal_price;
   const isEarlyBird =

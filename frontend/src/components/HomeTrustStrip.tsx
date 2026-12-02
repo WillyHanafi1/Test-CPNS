@@ -4,9 +4,13 @@ import { useResource } from "@/lib/useResource";
 import { buildTrustMetrics, type PublicStats } from "@/lib/home-stats";
 import styles from "./home-preview.module.css";
 
-export default function HomeTrustStrip() {
+export default function HomeTrustStrip({
+  initialStats = null,
+}: {
+  initialStats?: PublicStats | null;
+}) {
   const { data } = useResource<PublicStats>("/public/stats");
-  const metrics = buildTrustMetrics(data);
+  const metrics = buildTrustMetrics(data ?? initialStats);
 
   if (!metrics.length) return null;
 

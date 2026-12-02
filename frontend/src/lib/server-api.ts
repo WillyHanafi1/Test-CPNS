@@ -1,6 +1,7 @@
 import { cache } from "react";
 import type { PackageInfo } from "@/lib/api";
 import type { MembershipOffer } from "@/components/HomeProPrice";
+import type { PublicStats } from "@/lib/home-stats";
 
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -65,5 +66,11 @@ export const fetchPublicPackage = cache(
 export const fetchPublicMembershipOffer = cache(
   async (): Promise<MembershipOffer | null> => {
     return fetchPublicJson<MembershipOffer>("/membership/offer", 600);
+  },
+);
+
+export const fetchPublicStats = cache(
+  async (): Promise<PublicStats | null> => {
+    return fetchPublicJson<PublicStats>("/public/stats", 300);
   },
 );

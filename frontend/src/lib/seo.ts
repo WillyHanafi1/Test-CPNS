@@ -26,7 +26,28 @@ export const BRAND_COLOR = "#4f46e5";
 export const DEFAULT_TITLE =
   "TOCPNS — Simulasi CAT SKD CPNS 2026 (TWK, TIU, TKP)";
 export const DEFAULT_DESCRIPTION =
-  "Ruang latihan SKD CPNS 2026 sesuai KepmenPANRB 674/2026 dengan simulasi CAT 110 soal 100 menit, soal penalaran HOTS TWK, TIU, TKP, dan pembahasan lengkap.";
+  "Simulasi CAT SKD CPNS 2026 sesuai KepmenPANRB 674/2026: 110 soal HOTS TWK, TIU, TKP dalam 100 menit, skor ambang batas, dan pembahasan lengkap.";
+
+/**
+ * Stable, verifiable ISO 8601 dates (+07:00 WIB) aligned between visible UI bylines,
+ * JSON-LD Article schema, and sitemap <lastmod>. Update only on meaningful content revisions.
+ */
+export const CONTENT_DATES = {
+  home: "2026-12-02T12:00:00+07:00",
+  catalog: "2026-12-02T12:00:00+07:00",
+  upgrade: "2026-12-02T12:00:00+07:00",
+  tipsPublished: "2026-11-28T09:00:00+07:00",
+  tipsModified: "2026-12-02T12:00:00+07:00",
+  passingGradePublished: "2026-12-02T18:00:00+07:00",
+  passingGradeModified: "2026-12-02T18:00:00+07:00",
+  kisiKisiPublished: "2026-12-02T18:00:00+07:00",
+  kisiKisiModified: "2026-12-02T18:00:00+07:00",
+  faq: "2026-12-02T12:00:00+07:00",
+  donasi: "2026-11-25T12:00:00+07:00",
+  support: "2026-11-25T12:00:00+07:00",
+  legal: "2026-11-25T12:00:00+07:00",
+  packagesRevision: "2026-12-02T12:00:00+07:00",
+} as const;
 
 export const DEFAULT_KEYWORDS = [
   "tryout cpns",
@@ -73,6 +94,15 @@ export function canonicalUrl(path = "/"): string {
   return `${SITE_URL}${withoutTrailing}`;
 }
 
+export function truncateMetaDescription(text: string, maxLength = 158): string {
+  const clean = text.replace(/\s+/g, " ").trim();
+  if (clean.length <= maxLength) return clean;
+  const sliced = clean.slice(0, maxLength - 1);
+  const lastSpace = sliced.lastIndexOf(" ");
+  const boundary = lastSpace > maxLength * 0.65 ? lastSpace : maxLength - 1;
+  return `${sliced.slice(0, boundary).replace(/[.,;:—-]+$/, "")}…`;
+}
+
 export interface PageMetadataInput {
   title: string;
   description: string;
@@ -82,6 +112,8 @@ export interface PageMetadataInput {
   absoluteTitle?: boolean;
   noIndex?: boolean;
   ogImagePath?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
 }
 
 export function buildPageMetadata({
@@ -93,8 +125,11 @@ export function buildPageMetadata({
   absoluteTitle = false,
   noIndex = false,
   ogImagePath = "/opengraph-image",
+  publishedTime,
+  modifiedTime,
 }: PageMetadataInput): Metadata {
   const url = canonicalUrl(path);
+  const safeDescription = truncateMetaDescription(description, 158);
   const socialTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
   const socialImage = {
     url: canonicalUrl(ogImagePath),
@@ -105,7 +140,7 @@ export function buildPageMetadata({
 
   return {
     title: absoluteTitle ? { absolute: title } : title,
-    description,
+    description: safeDescription,
     ...(keywords?.length ? { keywords } : {}),
     alternates: {
       canonical: url,
@@ -117,13 +152,15 @@ export function buildPageMetadata({
       url,
       siteName: SITE_NAME,
       title: socialTitle,
-      description,
+      description: safeDescription,
       images: [socialImage],
+      ...(type === "article" && publishedTime ? { publishedTime } : {}),
+      ...(type === "article" && modifiedTime ? { modifiedTime } : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: socialTitle,
-      description,
+      description: safeDescription,
       images: [socialImage.url],
     },
   };
@@ -250,18 +287,37 @@ export function buildFaqJsonLd(
   };
 }
 
-export function buildTipsArticleJsonLd(
-  tips: readonly { number: string; title: string; summary: string }[],
-) {
+export interface ArticleJsonLdInput {
+  headline: string;
+  description: string;
+  path: string;
+  imagePath: string;
+  datePublished: string;
+  dateModified: string;
+  about?: string[];
+  steps?: readonly { position: number; name: string; text: string }[];
+}
+
+export function buildArticleJsonLd({
+  headline,
+  description,
+  path,
+  imagePath,
+  datePublished,
+  dateModified,
+  about = [],
+  steps,
+}: ArticleJsonLdInput) {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "Tips CPNS — 10 Strategi & Panduan Lulus SKD CAT BKN 2026",
-    description:
-      "10 saran terbaik lulus SKD CPNS sesuai KepmenPANRB 674/2026: target 1 tryout sehari, ambang batas TWK/TIU/TKP, urutan TKP-TWK-TIU, dan manajemen waktu 100 menit.",
+    headline,
+    description: truncateMetaDescription(description, 158),
     inLanguage: "id-ID",
-    mainEntityOfPage: canonicalUrl("/tips"),
-    image: `${SITE_URL}/tips/opengraph-image`,
+    mainEntityOfPage: canonicalUrl(path),
+    image: canonicalUrl(imagePath),
+    datePublished,
+    dateModified,
     author: {
       "@type": "Organization",
       name: SITE_NAME,
@@ -270,18 +326,46 @@ export function buildTipsArticleJsonLd(
     publisher: {
       "@id": `${SITE_URL}/#organization`,
     },
+    ...(about.length
+      ? {
+          about: about.map((name) => ({ "@type": "Thing", name })),
+        }
+      : {}),
+    ...(steps?.length
+      ? {
+          hasPart: steps.map((step) => ({
+            "@type": "HowToStep",
+            position: step.position,
+            name: step.name,
+            text: step.text,
+          })),
+        }
+      : {}),
+  };
+}
+
+export function buildTipsArticleJsonLd(
+  tips: readonly { number: string; title: string; summary: string }[],
+) {
+  return buildArticleJsonLd({
+    headline: "Tips CPNS — 10 Strategi & Panduan Lulus SKD CAT BKN 2026",
+    description:
+      "10 strategi lulus SKD CPNS 2026 sesuai KepmenPANRB 674/2026: 1 tryout sehari, ambang batas TWK/TIU/TKP, urutan TKP-TWK-TIU, dan manajemen waktu 100 menit.",
+    path: "/tips",
+    imagePath: "/tips/opengraph-image",
+    datePublished: CONTENT_DATES.tipsPublished,
+    dateModified: CONTENT_DATES.tipsModified,
     about: [
-      { "@type": "Thing", name: "Seleksi Kompetensi Dasar (SKD) CPNS 2026" },
-      { "@type": "Thing", name: "KepmenPANRB Nomor 674 Tahun 2026" },
-      { "@type": "Thing", name: "Simulasi CAT BKN" },
+      "Seleksi Kompetensi Dasar (SKD) CPNS 2026",
+      "KepmenPANRB Nomor 674 Tahun 2026",
+      "Simulasi CAT BKN",
     ],
-    hasPart: tips.map((tip) => ({
-      "@type": "HowToStep",
+    steps: tips.map((tip) => ({
       position: Number(tip.number),
       name: tip.title,
       text: tip.summary,
     })),
-  };
+  });
 }
 
 export function buildPackageJsonLd(pack: PackageInfo) {
@@ -289,9 +373,11 @@ export function buildPackageJsonLd(pack: PackageInfo) {
     "@context": "https://schema.org",
     "@type": "Quiz",
     name: pack.title,
-    description:
+    description: truncateMetaDescription(
       pack.description ||
-      `Simulasi CAT SKD CPNS ${pack.title} terdiri dari ${pack.question_count} soal TWK, TIU, dan TKP dengan durasi ${pack.duration_minutes} menit serta pembahasan lengkap.`,
+        `Simulasi CAT SKD CPNS ${pack.title}: ${pack.question_count} soal TWK, TIU, TKP dalam ${pack.duration_minutes} menit dengan pembahasan lengkap.`,
+      158,
+    ),
     url: canonicalUrl(`/catalog/${pack.id}`),
     inLanguage: "id-ID",
     educationalLevel: "Seleksi CPNS (SKD)",

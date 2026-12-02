@@ -13,7 +13,7 @@ export const revalidate = 300;
 export const metadata: Metadata = buildPageMetadata({
   title: "TOCPNS Pro — Akses Semua Paket Tryout SKD CPNS 1 Tahun",
   description:
-    "Upgrade ke TOCPNS Pro dengan sekali bayar Rp50.000 untuk akses 365 hari seluruh paket soal SKD CPNS (TWK, TIU, TKP), pembahasan lengkap, dan evaluasi sub-topik tanpa auto-debit.",
+    "Upgrade ke TOCPNS Pro sekali bayar Rp50.000 untuk akses 365 hari semua paket SKD CPNS (TWK, TIU, TKP), pembahasan lengkap, dan tanpa auto-debit.",
   path: "/catalog/upgrade",
   keywords: [
     "tocpns pro",

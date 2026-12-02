@@ -16,6 +16,12 @@ import {
   DEFAULT_KEYWORDS,
   DEFAULT_TITLE,
 } from "@/lib/seo";
+import {
+  fetchPublicMembershipOffer,
+  fetchPublicStats,
+} from "@/lib/server-api";
+
+export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
   title: DEFAULT_TITLE,
@@ -49,12 +55,17 @@ const HOME_FAQS = [
   },
 ] as const;
 
-export default function Home() {
+export default async function Home() {
+  const [initialStats, initialOffer] = await Promise.all([
+    fetchPublicStats(),
+    fetchPublicMembershipOffer(),
+  ]);
+
   return (
     <AppShell>
       <JsonLd data={buildWebSiteJsonLd()} />
       <JsonLd data={buildOrganizationJsonLd()} />
-      <JsonLd data={buildWebApplicationJsonLd()} />
+      <JsonLd data={buildWebApplicationJsonLd(initialOffer?.price ?? 50000)} />
       <JsonLd data={buildFaqJsonLd(HOME_FAQS)} />
       <section className="hero-home">
         <div>
@@ -101,7 +112,7 @@ export default function Home() {
         </section>
       </section>
 
-      <HomeTrustStrip />
+      <HomeTrustStrip initialStats={initialStats} />
 
       <div className="home-section">
         <HomeExamPreview />
@@ -161,7 +172,7 @@ export default function Home() {
           </article>
 
           <article className="panel stack" style={{ borderColor: "var(--accent-border)" }}>
-            <HomeProPrice />
+            <HomeProPrice initialOffer={initialOffer} />
             <h3>Latihan dengan lebih banyak paket</h3>
             <ul className="check-list muted">
               <li>

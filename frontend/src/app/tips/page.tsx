@@ -1,21 +1,25 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Flame, Lightbulb } from "lucide-react";
+import { ArrowRight, BookOpen, Flame, Lightbulb } from "lucide-react";
 import AppShell from "@/components/AppShell";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import {
   buildBreadcrumbJsonLd,
   buildPageMetadata,
   buildTipsArticleJsonLd,
+  CONTENT_DATES,
 } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Tips CPNS — Strategi & Panduan Lulus SKD CAT BKN 2026",
   description:
-    "10 saran terbaik lulus SKD CPNS 2026 sesuai KepmenPANRB 674/2026: konsisten 1 tryout sehari selama sebulan, ambang batas TWK/TIU/TKP, urutan pengerjaan TKP-TWK-TIU, dan manajemen waktu CAT BKN.",
+    "10 strategi lulus SKD CPNS 2026 sesuai KepmenPANRB 674/2026: 1 tryout sehari, ambang batas TWK/TIU/TKP, urutan TKP-TWK-TIU, dan aturan 54 detik CAT BKN.",
   path: "/tips",
   type: "article",
   ogImagePath: "/tips/opengraph-image",
+  publishedTime: CONTENT_DATES.tipsPublished,
+  modifiedTime: CONTENT_DATES.tipsModified,
   keywords: [
     "tips cpns 2026",
     "strategi lulus skd cpns",
@@ -134,6 +138,17 @@ export default function TipsCpnsPage() {
         ])}
       />
       <JsonLd data={buildTipsArticleJsonLd(TIPS)} />
+      <Breadcrumbs
+        items={[
+          { name: "Beranda", path: "/" },
+          { name: "Tips CPNS", path: "/tips" },
+        ]}
+      />
+      <p className="muted" style={{ fontSize: 13, marginBottom: 16 }}>
+        Diperbarui{" "}
+        <time dateTime={CONTENT_DATES.tipsModified}>2 Desember 2026</time> ·
+        Mengacu KepmenPANRB Nomor 674 Tahun 2026
+      </p>
       <div className="stack" style={{ maxWidth: 880 }}>
         <section className="panel" aria-labelledby="acuan-skd">
           <div className="between" style={{ flexWrap: "wrap", gap: 8 }}>
@@ -220,6 +235,46 @@ export default function TipsCpnsPage() {
               </li>
             ))}
           </ol>
+        </section>
+
+        <section className="panel stack" aria-labelledby="panduan-terkait">
+          <div className="inline" style={{ gap: 10 }}>
+            <BookOpen size={19} color="var(--accent)" aria-hidden="true" />
+            <h2 id="panduan-terkait">Pelajari aturan &amp; kisi-kisi lengkap 2026</h2>
+          </div>
+          <div
+            className="two-column"
+            style={{ gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}
+          >
+            <article className="panel stack" style={{ padding: 20 }}>
+              <span className="eyebrow" style={{ margin: 0 }}>KEPMENPANRB 674/2026</span>
+              <h3>Passing Grade SKD CPNS 2026</h3>
+              <p className="muted" style={{ fontSize: 14 }}>
+                Tabel lengkap ambang batas jalur umum, Cumlaude, Diaspora, Disabilitas, Putra/Putri Papua, dan aturan pakai nilai SKD 2024.
+              </p>
+              <Link
+                className="button button-small button-secondary"
+                href="/panduan/passing-grade-cpns-2026"
+              >
+                Baca tabel passing grade
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </article>
+            <article className="panel stack" style={{ padding: 20 }}>
+              <span className="eyebrow" style={{ margin: 0 }}>LAMPIRAN I SKD</span>
+              <h3>Kisi-Kisi Materi TWK, TIU &amp; TKP</h3>
+              <p className="muted" style={{ fontSize: 14 }}>
+                Rincian resmi 30 soal TWK, 35 soal TIU (verbal, numerik, figural), dan 45 soal TKP beserta fokus indikator jawaban tertinggi.
+              </p>
+              <Link
+                className="button button-small button-secondary"
+                href="/panduan/kisi-kisi-skd-twk-tiu-tkp"
+              >
+                Lihat kisi-kisi lengkap
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </article>
+          </div>
         </section>
 
         <section className="feature-card between" style={{ flexWrap: "wrap" }}>

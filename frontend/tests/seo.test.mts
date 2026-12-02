@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 const seo = await import("../src/lib/seo");
 const robotsModule = await import("../src/app/robots");
 const manifestModule = await import("../src/app/manifest");
+const sitemapModule = await import("../src/app/sitemap");
 
 test("canonicalUrl normalizes paths against production origin", () => {
   assert.equal(seo.SITE_URL, "https://tocpns.my.id");
@@ -111,4 +112,40 @@ test("manifest.ts returns valid Indonesian PWA manifest with square icons", () =
   assert.equal(mf.start_url, "/");
   assert.ok(Array.isArray(mf.icons) && mf.icons.length >= 2);
   assert.equal(mf.icons[0].sizes, "192x192");
+});
+
+test("truncateMetaDescription clamps long descriptions cleanly at word boundaries", () => {
+  const longText =
+    "Ini adalah deskripsi panjang tentang latihan SKD CPNS 2026 sesuai KepmenPANRB 674/2026 dengan 110 soal TWK, TIU, TKP yang harus dipotong rapi agar tidak terpotong buruk di hasil pencarian Google.";
+  const result = seo.truncateMetaDescription(longText, 158);
+  assert.ok(result.length <= 158);
+  assert.equal(result.endsWith("…"), true);
+});
+
+test("Article JSON-LD includes ISO 8601 datePublished and dateModified with timezone", () => {
+  const article = seo.buildArticleJsonLd({
+    headline: "Passing Grade SKD CPNS 2026",
+    description: "Tabel resmi nilai ambang batas SKD CPNS 2026.",
+    path: "/panduan/passing-grade-cpns-2026",
+    imagePath: "/panduan/passing-grade-cpns-2026/opengraph-image",
+    datePublished: seo.CONTENT_DATES.passingGradePublished,
+    dateModified: seo.CONTENT_DATES.passingGradeModified,
+  });
+  assert.equal(article["@type"], "Article");
+  assert.match(article.datePublished, /\+07:00$/);
+  assert.match(article.dateModified, /\+07:00$/);
+  assert.equal(
+    article.image,
+    "https://tocpns.my.id/panduan/passing-grade-cpns-2026/opengraph-image",
+  );
+});
+
+test("sitemap.ts includes evergreen panduan routes and uses stable ISO timestamps", async () => {
+  const first = await sitemapModule.default();
+  const second = await sitemapModule.default();
+  const urls = first.map((item) => item.url);
+  assert.ok(urls.includes("https://tocpns.my.id/panduan/passing-grade-cpns-2026"));
+  assert.ok(urls.includes("https://tocpns.my.id/panduan/kisi-kisi-skd-twk-tiu-tkp"));
+  assert.equal(first[0].lastModified, second[0].lastModified);
+  assert.match(String(first[0].lastModified), /\+07:00$/);
 });

@@ -1,30 +1,42 @@
 import type { MetadataRoute } from "next";
-import { canonicalUrl } from "@/lib/seo";
+import { canonicalUrl, CONTENT_DATES } from "@/lib/seo";
 import { fetchPublicPackages } from "@/lib/server-api";
 
 export const dynamic = "force-dynamic";
 
 const STATIC_ROUTES: {
   path: string;
+  lastModified: string;
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
   priority: number;
 }[] = [
-  { path: "/", changeFrequency: "weekly", priority: 1.0 },
-  { path: "/catalog", changeFrequency: "daily", priority: 0.95 },
-  { path: "/tips", changeFrequency: "monthly", priority: 0.9 },
-  { path: "/catalog/upgrade", changeFrequency: "monthly", priority: 0.85 },
-  { path: "/faq", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/donasi", changeFrequency: "weekly", priority: 0.7 },
-  { path: "/support", changeFrequency: "monthly", priority: 0.6 },
-  { path: "/terms", changeFrequency: "yearly", priority: 0.4 },
-  { path: "/privacy", changeFrequency: "yearly", priority: 0.4 },
+  { path: "/", lastModified: CONTENT_DATES.home, changeFrequency: "weekly", priority: 1.0 },
+  { path: "/catalog", lastModified: CONTENT_DATES.catalog, changeFrequency: "daily", priority: 0.95 },
+  { path: "/tips", lastModified: CONTENT_DATES.tipsModified, changeFrequency: "monthly", priority: 0.9 },
+  {
+    path: "/panduan/passing-grade-cpns-2026",
+    lastModified: CONTENT_DATES.passingGradeModified,
+    changeFrequency: "monthly",
+    priority: 0.9,
+  },
+  {
+    path: "/panduan/kisi-kisi-skd-twk-tiu-tkp",
+    lastModified: CONTENT_DATES.kisiKisiModified,
+    changeFrequency: "monthly",
+    priority: 0.9,
+  },
+  { path: "/catalog/upgrade", lastModified: CONTENT_DATES.upgrade, changeFrequency: "monthly", priority: 0.85 },
+  { path: "/faq", lastModified: CONTENT_DATES.faq, changeFrequency: "monthly", priority: 0.8 },
+  { path: "/donasi", lastModified: CONTENT_DATES.donasi, changeFrequency: "weekly", priority: 0.7 },
+  { path: "/support", lastModified: CONTENT_DATES.support, changeFrequency: "monthly", priority: 0.6 },
+  { path: "/terms", lastModified: CONTENT_DATES.legal, changeFrequency: "yearly", priority: 0.4 },
+  { path: "/privacy", lastModified: CONTENT_DATES.legal, changeFrequency: "yearly", priority: 0.4 },
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
     url: canonicalUrl(route.path),
-    lastModified: now,
+    lastModified: route.lastModified,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
   }));
@@ -32,7 +44,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const packages = await fetchPublicPackages(100);
   const packageEntries: MetadataRoute.Sitemap = packages.map((pkg) => ({
     url: canonicalUrl(`/catalog/${pkg.id}`),
-    lastModified: now,
+    lastModified: CONTENT_DATES.packagesRevision,
     changeFrequency: "weekly",
     priority: 0.8,
   }));
