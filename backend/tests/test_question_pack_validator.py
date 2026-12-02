@@ -278,3 +278,108 @@ def test_regression_guards_catch_truncation_ocr_bold_dup_obsolete_and_induktif_b
     mp = _make_twk(2, 0, ["Opsi A dengan titik.", "Opsi B tanpa titik", "Opsi C tanpa titik", "Opsi D tanpa titik", "Opsi E tanpa titik"], sub_cat="Nasionalisme")
     res_mp = vqp.validate_pack([mp], partial=True, profile="skd-2026")
     assert any(w.code == "mixed_option_period" for w in res_mp.warnings)
+
+
+def test_equivalent_math_options_guard_catches_algebraic_duplicates():
+    cases = [
+        (["$A>B$", "$A=B$", "$A-B>0$", "$A-B<0$", "$B-A>250{.}000$"], 3),
+        (["$X=Y$", "$X<Y$", "$-X<Y$", "$-X>Y$", "$X>-Y$"], 3),
+        (["$X<Y$", "$0{,}5X=Y$", "$2X=3Y$", "$X>Y$", "$X=1{,}5Y$"], 3),
+        (["$A = B$", "$A > B$", "$A < B$", "$2A = B$", "$2A = 2B$"], 1),
+        (["$X=Y$", "$X>2Y$", "$X<\\frac{1}{2}Y$", "$X>Y$", "$2X<Y$"], 3),
+    ]
+    for idx, (opts, key_idx) in enumerate(cases, 1):
+        q = {
+            "number": idx,
+            "segment": "TIU",
+            "sub_category": "Perbandingan Kuantitatif",
+            "content": "Tentukan hubungan antara dua kuantitas berikut.",
+            "options": [
+                {"label": "ABCDE"[i], "content": opts[i], "score": 5 if i == key_idx else 0}
+                for i in range(5)
+            ],
+            "discussion": f"Jawaban yang benar adalah **Opsi {'ABCDE'[key_idx]}**.\n\n1. Perbandingan langsung.",
+        }
+        res = vqp.validate_pack([q], partial=True, profile="skd-2026")
+        assert any(e.code == "equivalent_math_options" for e in res.errors), f"Case {idx} missed: {opts}"
+
+    clean_q = {
+        "number": 9,
+        "segment": "TIU",
+        "sub_category": "Perbandingan Kuantitatif",
+        "content": "Tentukan hubungan antara X dan Y.",
+        "options": [
+            {"label": "A", "content": "$X > Y$", "score": 5},
+            {"label": "B", "content": "$X < Y$", "score": 0},
+            {"label": "C", "content": "$X = Y$", "score": 0},
+            {"label": "D", "content": "$2X = 3Y$", "score": 0},
+            {"label": "E", "content": "$X = 2Y$", "score": 0},
+        ],
+        "discussion": "Jawaban yang benar adalah **Opsi A**.\n\n1. Diperoleh X lebih besar dari Y.",
+    }
+    res_clean = vqp.validate_pack([clean_q], partial=True, profile="skd-2026")
+    assert not any(e.code == "equivalent_math_options" for e in res_clean.errors)
+
+
+def test_split_sub_category_blocks_warns_on_fragmented_full_pack():
+    qs = []
+    # 30 TWK contiguous
+    twk_plan = [("Nasionalisme", 6), ("Integritas", 5), ("Bela Negara", 5), ("Empat Konsensus Kebangsaan", 8), ("Bahasa Indonesia", 6)]
+    num = 1
+    for sub, cnt in twk_plan:
+        for _ in range(cnt):
+            qs.append(_make_twk(num, num % 5, [f"Opsi A soal {num} cukup", f"Opsi B soal {num} cukup", f"Opsi C soal {num} cukup", f"Opsi D soal {num} cukup", f"Opsi E soal {num} cukup"], sub_cat=sub))
+            num += 1
+    # 35 TIU with Deret Angka intentionally split across Berhitung
+    tiu_subs = (
+        ["Penalaran Induktif"] * 4
+        + ["Silogisme"] * 4
+        + ["Analitis"] * 4
+        + ["Deret Angka"] * 2
+        + ["Berhitung"] * 4
+        + ["Deret Angka"] * 1
+        + ["Perbandingan Kuantitatif"] * 4
+        + ["Soal Cerita"] * 6
+        + ["Analogi Gambar"] * 2
+        + ["Serial Gambar"] * 2
+        + ["Penalaran Matriks"] * 2
+    )
+    for sub in tiu_subs:
+        is_f = sub in ("Analogi Gambar", "Serial Gambar", "Penalaran Matriks")
+        key_idx = num % 5
+        qs.append({
+            "number": num,
+            "segment": "TIU",
+            "sub_category": sub,
+            "content": f"Soal TIU {num} untuk uji blok.",
+            "image_url": "https://example.com/s.png" if is_f else None,
+            "options": [
+                {"label": "ABCDE"[i], "content": "" if is_f else f"Nilai {num}-{i}", "score": 5 if i == key_idx else 0, "image_url": f"https://example.com/o{i}.png" if is_f else None}
+                for i in range(5)
+            ],
+            "discussion": f"Jawaban yang benar adalah **Opsi {'ABCDE'[key_idx]}**.\n\n1. Langkah uji.",
+        })
+        num += 1
+    # 45 TKP contiguous
+    tkp_plan = [
+        ("Pelayanan Publik", 9), ("Jejaring Kerja", 8), ("Sosial Budaya", 7),
+        ("Adaptasi terhadap Perkembangan Teknologi Informasi dan Komunikasi", 7),
+        ("Profesionalisme", 7), ("Anti Radikalisme", 7),
+    ]
+    for sub, cnt in tkp_plan:
+        for _ in range(cnt):
+            qs.append({
+                "number": num,
+                "segment": "TKP",
+                "sub_category": sub,
+                "content": f"Kasus TKP {num} untuk uji blok.",
+                "options": [
+                    {"label": "ABCDE"[i], "content": f"Menjalankan langkah kerja {num} varian {i}.", "score": ((i + num) % 5) + 1}
+                    for i in range(5)
+                ],
+                "discussion": f"Jawaban dengan skor tertinggi adalah **Opsi {'ABCDE'[(4 - num) % 5]}** (5 poin).",
+            })
+            num += 1
+    res = vqp.validate_pack(qs, partial=False, profile="skd-2026")
+    assert any(w.code == "split_sub_category_blocks" and "Deret Angka" in w.message for w in res.warnings)
+

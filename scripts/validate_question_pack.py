@@ -32,6 +32,7 @@ import re
 import sys
 from collections import Counter
 from dataclasses import dataclass, field
+from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
@@ -370,6 +371,100 @@ def extract_tkp_claimed_scores(discussion: str) -> dict[str, int]:
     return found
 
 
+def canonical_linear_relation(option_text: str) -> tuple[str, tuple[tuple[str, Fraction], ...]] | None:
+    """
+    Canonicalize a pure linear algebraic equation/inequality option such as
+    '$A>B$', '$A-B>0$', '$2X=3Y$', '$X=1{,}5Y$', '$-X<Y$', '$X>-Y$', '$X<\\frac{1}{2}Y$', '$2X<Y$'.
+    Returns None if the option contains prose or nonlinear terms.
+    """
+    if not option_text:
+        return None
+    s = option_text.strip()
+    if "$" not in s and not re.fullmatch(r"[A-Za-z0-9\s\+\-\*/\.,<>=\\\{\}]+", s):
+        return None
+    s = s.replace("$", "").strip()
+    s = s.replace("{,}", ".").replace("{.}", "")
+    s = re.sub(r"\\(?:le|leq)\b", "<=", s)
+    s = re.sub(r"\\(?:ge|geq)\b", ">=", s)
+    s = re.sub(r"\\(?:cdot|times)\b", "", s)
+    s = re.sub(r"\s+", "", s)
+    # Replace \frac{a}{b} with (a/b) token
+    s = re.sub(r"\\frac\{(-?\d+(?:\.\d+)?)\}\{(-?\d+(?:\.\d+)?)\}", r"(\1/\2)", s)
+
+    op_m = re.search(r"(<=|>=|=|<|>)", s)
+    if not op_m:
+        return None
+    op = op_m.group(1)
+    lhs_s, rhs_s = s[: op_m.start()], s[op_m.end() :]
+    if not lhs_s or not rhs_s or re.search(r"[<>=]", rhs_s):
+        return None
+
+    def parse_side(expr: str) -> dict[str, Fraction] | None:
+        expr = expr.replace(",", ".")
+        if not expr:
+            return None
+        if expr[0] not in "+-":
+            expr = "+" + expr
+        # Split into signed terms
+        terms = re.findall(r"[+-][^+-]+", expr)
+        if "".join(terms) != expr:
+            return None
+        coeffs: dict[str, Fraction] = {}
+        for term in terms:
+            sign = -1 if term[0] == "-" else 1
+            body = term[1:]
+            # Match optional number/fraction and optional single variable
+            m = re.fullmatch(r"(?:\((\d+(?:\.\d+)?)/(\d+(?:\.\d+)?)\)|(\d+(?:\.\d+)?))?([A-Za-z])?", body)
+            if not m or (m.group(1) is None and m.group(3) is None and m.group(4) is None):
+                return None
+            if m.group(1) is not None:
+                denom = Fraction(m.group(2))
+                if denom == 0:
+                    return None
+                val = Fraction(m.group(1)) / denom
+            elif m.group(3) is not None:
+                val = Fraction(m.group(3))
+            else:
+                val = Fraction(1)
+            key = m.group(4) or "__CONST__"
+            coeffs[key] = coeffs.get(key, Fraction(0)) + sign * val
+        return coeffs
+
+    lhs = parse_side(lhs_s)
+    rhs = parse_side(rhs_s)
+    if lhs is None or rhs is None:
+        return None
+
+    diff: dict[str, Fraction] = {}
+    for k in set(lhs) | set(rhs):
+        v = lhs.get(k, Fraction(0)) - rhs.get(k, Fraction(0))
+        if v != 0:
+            diff[k] = v
+    if not diff:
+        return None
+
+    # Require at least one variable so pure numeric comparisons aren't misread
+    if all(k == "__CONST__" for k in diff):
+        return None
+
+    # Normalize direction: convert > to < and >= to <= by multiplying by -1
+    if op == ">":
+        op = "<"
+        diff = {k: -v for k, v in diff.items()}
+    elif op == ">=":
+        op = "<="
+        diff = {k: -v for k, v in diff.items()}
+
+    ordered_keys = sorted(k for k in diff if k != "__CONST__") + (["__CONST__"] if "__CONST__" in diff else [])
+    lead = diff[ordered_keys[0]]
+    if op == "=":
+        scale = lead
+    else:
+        scale = abs(lead)
+    norm_items = tuple((k, diff[k] / scale) for k in ordered_keys)
+    return (op, norm_items)
+
+
 def check_ai_artifacts(text: str) -> list[str]:
     hits: list[str] = []
     if not text:
@@ -498,6 +593,23 @@ def validate_pack(
                 if cnt > 1:
                     dup_labels = [lbl for lbl, t in norm_opts if t == dup_txt]
                     summary.errors.append(Issue("ERROR", num, "duplicate_option", f"Opsi {' & '.join(dup_labels)} memiliki teks identik."))
+
+            if seg == "TIU" and not fig:
+                rel_groups: dict[Any, list[str]] = {}
+                for o in opts:
+                    sig = canonical_linear_relation(o["content"])
+                    if sig is not None:
+                        rel_groups.setdefault(sig, []).append(f"{o['label']} ({o['content']})")
+                for members in rel_groups.values():
+                    if len(members) > 1:
+                        summary.errors.append(
+                            Issue(
+                                "ERROR",
+                                num,
+                                "equivalent_math_options",
+                                f"Opsi ekuivalen secara matematis: {' ≡ '.join(members)}.",
+                            )
+                        )
 
             # Score integrity
             scores = sorted(o["score"] for o in opts)
@@ -1191,6 +1303,36 @@ def validate_pack(
                         None,
                         "key_imbalance",
                         f"Distribusi kunci {seg} kurang seimbang: {full_dist} (spread={spread}, target <= {max_allowed_spread}; jalankan --shuffle).",
+                    )
+                )
+
+    # Sub-category block contiguity check (BLUEPRINT.md standard for full SKD 2026 packs)
+    if not partial and profile == "skd-2026":
+        ordered_qs = sorted(questions, key=lambda x: x["number"])
+
+        def _find_split_subs(sub_seq: list[str]) -> list[str]:
+            seen: set[str] = set()
+            prev: str | None = None
+            broken: list[str] = []
+            for item in sub_seq:
+                if item != prev:
+                    if item in seen and item not in broken:
+                        broken.append(item)
+                    seen.add(item)
+                    prev = item
+            return broken
+
+        twk_split = _find_split_subs([q["sub_category"] for q in ordered_qs if q["segment"] == "TWK"])
+        tiu_nf_split = _find_split_subs([q["sub_category"] for q in ordered_qs if q["segment"] == "TIU" and not is_figural(q)])
+        tkp_split = _find_split_subs([q["sub_category"] for q in ordered_qs if q["segment"] == "TKP"])
+        for seg_lbl, broken in (("TWK", twk_split), ("TIU", tiu_nf_split), ("TKP", tkp_split)):
+            if broken:
+                summary.warnings.append(
+                    Issue(
+                        "WARNING",
+                        None,
+                        "split_sub_category_blocks",
+                        f"Blok sub_category {seg_lbl} terpecah lintas nomor: {', '.join(broken)} (jalankan --group-by-blocks).",
                     )
                 )
 

@@ -14,7 +14,7 @@ Jangan gunakan asumsi dunia nyata. Gunakan aturan sintaksis kaku:
 - **Identitas Aljabar**: Manfaatkan $a^2 - b^2 = (a - b)(a + b)$ untuk menghitung selisih kuadrat besar.
 - **Perbandingan**:
   - **Senilai (Arah Sama)**: $\frac{A_1}{B_1} = \frac{A_2}{B_2}$ (Kuintitas barang vs Harga).
-  - **Berbalik Nilai (Arah Berlawanan)**: $A_1 \times B_1 = $A_2 \times B_2$ (Jumlah pekerja vs Waktu penyelesaian).
+  - **Berbalik Nilai (Arah Berlawanan)**: $A_1 \times B_1 = A_2 \times B_2$ (Jumlah pekerja vs Waktu penyelesaian).
 
 ## 3. Kemampuan Figural (Logika Visual)
 - **Eliminasi Parsial**: Jangan lihat seluruh gambar sekaligus. Fokus pada 1 elemen (misal: satu panah kecil), lacak pergerakannya, eliminasi pilihan yang salah, baru cek elemen kedua.
