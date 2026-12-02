@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import AppShell from "@/components/AppShell";
+import { buildNoIndexMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildNoIndexMetadata(
+  "Halaman Tidak Ditemukan",
+);
+
 export default function NotFound() {
   return (
     <AppShell

@@ -2,12 +2,29 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Flame, Lightbulb } from "lucide-react";
 import AppShell from "@/components/AppShell";
+import JsonLd from "@/components/JsonLd";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildTipsArticleJsonLd,
+} from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Tips CPNS — Strategi & Panduan Lulus SKD CAT BKN | TOCPNS",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Tips CPNS — Strategi & Panduan Lulus SKD CAT BKN 2026",
   description:
-    "10 saran terbaik lulus SKD CPNS: konsisten 1 tryout sehari selama sebulan, ambang batas TWK/TIU/TKP, urutan pengerjaan TKP-TWK-TIU, dan manajemen waktu CAT BKN.",
-};
+    "10 saran terbaik lulus SKD CPNS 2026 sesuai KepmenPANRB 674/2026: konsisten 1 tryout sehari selama sebulan, ambang batas TWK/TIU/TKP, urutan pengerjaan TKP-TWK-TIU, dan manajemen waktu CAT BKN.",
+  path: "/tips",
+  type: "article",
+  ogImagePath: "/tips/opengraph-image",
+  keywords: [
+    "tips cpns 2026",
+    "strategi lulus skd cpns",
+    "passing grade cpns 2026",
+    "kepmenpanrb 674 2026",
+    "urutan mengerjakan skd tkp twk tiu",
+    "aturan 54 detik cat bkn",
+  ],
+});
 
 interface TipItem {
   number: string;
@@ -110,6 +127,13 @@ export default function TipsCpnsPage() {
         </Link>
       }
     >
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Beranda", path: "/" },
+          { name: "Tips CPNS", path: "/tips" },
+        ])}
+      />
+      <JsonLd data={buildTipsArticleJsonLd(TIPS)} />
       <div className="stack" style={{ maxWidth: 880 }}>
         <section className="panel" aria-labelledby="acuan-skd">
           <div className="between" style={{ flexWrap: "wrap", gap: 8 }}>

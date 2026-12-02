@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AppShell from "@/components/AppShell";
+import JsonLd from "@/components/JsonLd";
 import {
   SUPPORT_EMAIL,
   SUPPORT_WHATSAPP_DISPLAY,
   whatsappHref,
 } from "@/lib/contact";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Ketentuan Layanan — TOCPNS",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Ketentuan Layanan",
   description:
-    "Syarat dan ketentuan penggunaan platform latihan simulasi CAT CPNS, keanggotaan Pro, donasi, dan kebijakan transaksi.",
-};
+    "Syarat dan ketentuan penggunaan platform latihan simulasi CAT CPNS, keanggotaan Pro, donasi, dan kebijakan transaksi di TOCPNS.",
+  path: "/terms",
+});
 
 export default function TermsPage() {
   return (
@@ -19,6 +22,12 @@ export default function TermsPage() {
       title="Ketentuan layanan"
       description="Aturan dasar yang sederhana dan transparan agar ruang belajar tetap nyaman bagi semua peserta."
     >
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Beranda", path: "/" },
+          { name: "Ketentuan Layanan", path: "/terms" },
+        ])}
+      />
       <div className="stack" style={{ maxWidth: 820 }}>
         <section className="panel stack">
           <h2>1. Ruang lingkup & independensi layanan</h2>

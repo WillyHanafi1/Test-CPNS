@@ -1,12 +1,61 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check, BookOpen } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import HomeTrustStrip from "@/components/HomeTrustStrip";
 import HomeExamPreview from "@/components/HomeExamPreview";
 import HomeProPrice from "@/components/HomeProPrice";
+import JsonLd from "@/components/JsonLd";
+import {
+  buildFaqJsonLd,
+  buildOrganizationJsonLd,
+  buildPageMetadata,
+  buildWebApplicationJsonLd,
+  buildWebSiteJsonLd,
+  DEFAULT_DESCRIPTION,
+  DEFAULT_KEYWORDS,
+  DEFAULT_TITLE,
+} from "@/lib/seo";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: DEFAULT_TITLE,
+  absoluteTitle: true,
+  description: DEFAULT_DESCRIPTION,
+  path: "/",
+  keywords: DEFAULT_KEYWORDS,
+});
+
+const HOME_FAQS = [
+  {
+    question: "Jenis soal apa yang ada di TOCPNS?",
+    answer:
+      "Latihan mencakup soal pengetahuan, penerapan, dan penalaran (HOTS) dalam simulasi TWK, TIU, dan TKP.",
+  },
+  {
+    question: "Apakah saya bisa mencoba latihan gratis?",
+    answer:
+      "Kamu bisa memilih paket berlabel Gratis di katalog, mengerjakan simulasi CAT, dan membaca pembahasan setelah ujian.",
+  },
+  {
+    question: "Apakah Paket Pro diperpanjang otomatis?",
+    answer:
+      "Satu pembayaran memberi 365 hari akses Pro. Untuk memperpanjang, kamu bisa membeli akses lagi.",
+  },
+  {
+    question:
+      "Siapa yang bisa saya hubungi jika ada kendala akun atau pembayaran?",
+    answer:
+      "Hubungi admin melalui WhatsApp atau email di halaman Kontak. Halaman tersebut bisa dibuka sebelum masuk akun.",
+  },
+] as const;
+
 export default function Home() {
   return (
     <AppShell>
+      <JsonLd data={buildWebSiteJsonLd()} />
+      <JsonLd data={buildOrganizationJsonLd()} />
+      <JsonLd data={buildWebApplicationJsonLd()} />
+      <JsonLd data={buildFaqJsonLd(HOME_FAQS)} />
       <section className="hero-home">
         <div>
           <span className="badge hero-label">Ruang latihan CPNS</span>
@@ -152,30 +201,13 @@ export default function Home() {
           </div>
         </div>
         <div className="stack">
-          {[
-            [
-              "Jenis soal apa yang ada di TOCPNS?",
-              "Latihan mencakup soal pengetahuan, penerapan, dan penalaran (HOTS) dalam simulasi TWK, TIU, dan TKP.",
-            ],
-            [
-              "Apakah saya bisa mencoba latihan gratis?",
-              "Kamu bisa memilih paket berlabel Gratis di katalog, mengerjakan simulasi CAT, dan membaca pembahasan setelah ujian.",
-            ],
-            [
-              "Apakah Paket Pro diperpanjang otomatis?",
-              "Satu pembayaran memberi 365 hari akses Pro. Untuk memperpanjang, kamu bisa membeli akses lagi.",
-            ],
-            [
-              "Siapa yang bisa saya hubungi jika ada kendala akun atau pembayaran?",
-              "Hubungi admin melalui WhatsApp atau email di halaman Kontak. Halaman tersebut bisa dibuka sebelum masuk akun.",
-            ],
-          ].map(([q, a]) => (
-            <details className="panel" key={q}>
+          {HOME_FAQS.map(({ question, answer }) => (
+            <details className="panel" key={question}>
               <summary style={{ cursor: "pointer", fontWeight: 650 }}>
-                {q}
+                {question}
               </summary>
               <p className="muted" style={{ marginTop: 12 }}>
-                {a}
+                {answer}
               </p>
             </details>
           ))}

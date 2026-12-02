@@ -147,6 +147,8 @@ export default function AppShell({
           <FooterVisitorStats />
         </div>
         <div className="app-footer-links">
+          <Link href="/catalog">Paket Soal</Link>
+          <Link href="/catalog/upgrade">Paket Pro</Link>
           <Link href="/tips">Tips CPNS</Link>
           <Link href="/faq">Bantuan</Link>
           <Link href="/support">Kontak</Link>

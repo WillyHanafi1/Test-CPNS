@@ -1,0 +1,114 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+
+const seo = await import("../src/lib/seo");
+const robotsModule = await import("../src/app/robots");
+const manifestModule = await import("../src/app/manifest");
+
+test("canonicalUrl normalizes paths against production origin", () => {
+  assert.equal(seo.SITE_URL, "https://tocpns.my.id");
+  assert.equal(seo.canonicalUrl("/"), "https://tocpns.my.id");
+  assert.equal(seo.canonicalUrl(""), "https://tocpns.my.id");
+  assert.equal(seo.canonicalUrl("/catalog/"), "https://tocpns.my.id/catalog");
+  assert.equal(seo.canonicalUrl("tips"), "https://tocpns.my.id/tips");
+});
+
+test("buildPageMetadata creates canonical, OpenGraph, Twitter, and robots tags", () => {
+  const meta = seo.buildPageMetadata({
+    title: "Tips CPNS",
+    description: "Strategi lulus SKD CPNS 2026.",
+    path: "/tips",
+    type: "article",
+  });
+
+  assert.equal(meta.title, "Tips CPNS");
+  assert.equal(meta.alternates?.canonical, "https://tocpns.my.id/tips");
+  assert.equal(meta.openGraph?.url, "https://tocpns.my.id/tips");
+  assert.equal(meta.openGraph?.siteName, "TOCPNS");
+  assert.equal(meta.openGraph?.locale, "id_ID");
+  assert.equal(meta.openGraph?.title, "Tips CPNS | TOCPNS");
+  assert.equal(meta.twitter?.title, "Tips CPNS | TOCPNS");
+  assert.ok(Array.isArray(meta.openGraph?.images) && meta.openGraph.images.length === 1);
+  assert.ok(Array.isArray(meta.twitter?.images) && meta.twitter.images.length === 1);
+});
+
+test("buildNoIndexMetadata disables indexing for private routes", () => {
+  const meta = seo.buildNoIndexMetadata("Panel Admin");
+  assert.equal(meta.title, "Panel Admin");
+  assert.deepEqual(meta.robots, seo.NOINDEX_ROBOTS);
+});
+
+test("serializeJsonLd escapes closing script tags safely", () => {
+  const serialized = seo.serializeJsonLd({
+    title: "</script><script>alert(1)</script>",
+  });
+  assert.equal(serialized.includes("<"), false);
+  assert.equal(serialized.includes("\\u003c/script>"), true);
+});
+
+test("JSON-LD builders produce valid schema.org payloads without AI claims", () => {
+  const website = seo.buildWebSiteJsonLd();
+  const org = seo.buildOrganizationJsonLd();
+  const app = seo.buildWebApplicationJsonLd(50000);
+  const breadcrumbs = seo.buildBreadcrumbJsonLd([
+    { name: "Beranda", path: "/" },
+    { name: "Tips CPNS", path: "/tips" },
+  ]);
+  const faq = seo.buildFaqJsonLd([
+    { question: "Apa itu TOCPNS?", answer: "Platform latihan SKD CPNS." },
+  ]);
+  const product = seo.buildProProductJsonLd(50000, 365);
+
+  assert.equal(website["@type"], "WebSite");
+  assert.equal(website.name, "TOCPNS");
+  assert.equal(org["@type"], "EducationalOrganization");
+  assert.equal(app["@type"], "WebApplication");
+  assert.equal(app.offers.length, 2);
+  assert.equal(app.offers[1].price, 50000);
+  assert.equal(breadcrumbs.itemListElement[1].position, 2);
+  assert.equal(faq.mainEntity[0]["@type"], "Question");
+  assert.equal(product.offers.priceCurrency, "IDR");
+
+  const combined = JSON.stringify([
+    website,
+    org,
+    app,
+    breadcrumbs,
+    faq,
+    product,
+    seo.DEFAULT_DESCRIPTION,
+    seo.DEFAULT_KEYWORDS,
+  ]).toLowerCase();
+  assert.equal(/\bai\b/.test(combined), false);
+});
+
+test("robots.ts disallows private routes and references sitemap", () => {
+  const config = robotsModule.default();
+  assert.equal(config.sitemap, "https://tocpns.my.id/sitemap.xml");
+  assert.equal(config.host, "https://tocpns.my.id");
+  const rule = Array.isArray(config.rules) ? config.rules[0] : config.rules;
+  const disallow = Array.isArray(rule.disallow)
+    ? rule.disallow
+    : [rule.disallow];
+  for (const blocked of [
+    "/api/",
+    "/admin/",
+    "/dashboard",
+    "/account",
+    "/exam/",
+    "/session/",
+    "/payment/",
+    "/reset-password",
+  ]) {
+    assert.ok(disallow.includes(blocked), `Expected robots to disallow ${blocked}`);
+  }
+});
+
+test("manifest.ts returns valid Indonesian PWA manifest with square icons", () => {
+  const mf = manifestModule.default();
+  assert.equal(mf.short_name, "TOCPNS");
+  assert.equal(mf.lang, "id");
+  assert.equal(mf.start_url, "/");
+  assert.ok(Array.isArray(mf.icons) && mf.icons.length >= 2);
+  assert.equal(mf.icons[0].sizes, "192x192");
+});

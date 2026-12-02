@@ -1,114 +1,65 @@
-"use client";
-import { useEffect, useState } from "react";
-import Link from "next/link";
-import { Sparkles } from "lucide-react";
-import AppShell, {
-  Loading,
-  ErrorPanel,
-  EmptyState,
-} from "@/components/AppShell";
-import { PackageCard } from "@/components/PackageCard";
-import { useResource } from "@/lib/useResource";
-import { PackageInfo } from "@/lib/api";
-import { useAuth } from "@/context/AuthContext";
-export default function Catalog() {
-  const { user } = useAuth();
-  const [search, setSearch] = useState("");
-  const [query, setQuery] = useState("");
-  const [page, setPage] = useState(0);
-  const [filter, setFilter] = useState("Semua");
-  useEffect(() => {
-    const t = setTimeout(() => {
-      setQuery(search);
-      setPage(0);
-    }, 300);
-    return () => clearTimeout(t);
-  }, [search]);
-  const { data, error, loading, reload } = useResource<PackageInfo[]>(
-    `/packages?limit=12&skip=${page * 12}&search=${encodeURIComponent(query)}${filter === "Semua" ? "" : "&progress=" + (filter === "Selesai" ? "finished" : "unattempted")}`,
-  );
-  const items = data || [];
+import type { Metadata } from "next";
+import CatalogClient from "./CatalogClient";
+import JsonLd from "@/components/JsonLd";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  canonicalUrl,
+} from "@/lib/seo";
+import { fetchPublicPackages } from "@/lib/server-api";
+
+export const revalidate = 300;
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Katalog Paket Soal Tryout SKD CPNS 2026",
+  description:
+    "Pilih paket simulasi CAT SKD CPNS 2026 (TWK, TIU, TKP) gratis maupun Paket Pro. Tersedia 110 soal HOTS per paket dengan timer 100 menit dan pembahasan lengkap.",
+  path: "/catalog",
+  keywords: [
+    "katalog tryout cpns",
+    "paket soal skd cpns 2026",
+    "tryout cpns gratis",
+    "latihan soal hots twk tiu tkp",
+  ],
+});
+
+export default async function CatalogPage() {
+  const initialPackages = await fetchPublicPackages(12);
+
+  const collectionJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Katalog Paket Soal SKD CPNS — TOCPNS",
+    description:
+      "Daftar paket simulasi CAT SKD CPNS (TWK, TIU, TKP) lengkap dengan soal penalaran HOTS dan pembahasan.",
+    url: canonicalUrl("/catalog"),
+    inLanguage: "id-ID",
+    ...(initialPackages.length > 0
+      ? {
+          mainEntity: {
+            "@type": "ItemList",
+            numberOfItems: initialPackages.length,
+            itemListElement: initialPackages.map((pkg, idx) => ({
+              "@type": "ListItem",
+              position: idx + 1,
+              name: pkg.title,
+              url: canonicalUrl(`/catalog/${pkg.id}`),
+            })),
+          },
+        }
+      : {}),
+  };
+
   return (
-    <AppShell
-      title="Paket soal"
-      description="Pilih paket simulasi SKD, lalu pelajari pembahasannya setelah ujian."
-      action={
-        !user?.is_pro ? (
-          <Link className="button button-secondary" href="/catalog/upgrade">
-            Upgrade Pro
-          </Link>
-        ) : (
-          <span className="badge badge-green">Akses semua paket Pro aktif</span>
-        )
-      }
-    >
-      <div className="hots-strip" role="note">
-        <Sparkles size={15} aria-hidden="true" />
-        <span>
-          Latihan mencakup soal pengetahuan, penerapan, dan penalaran <strong>(HOTS)</strong>.
-        </span>
-      </div>
-      <label className="field" style={{ maxWidth: 510 }}>
-        Cari paket
-        <input
-          className="input"
-          placeholder="Nama paket latihan…"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-      </label>
-      <div className="filters" aria-label="Status latihan">
-        {(user ? ["Semua", "Belum dikerjakan", "Selesai"] : ["Semua"]).map(
-          (f) => (
-            <button
-              className="filter"
-              aria-pressed={filter === f}
-              onClick={() => {
-                setFilter(f);
-                setPage(0);
-              }}
-              key={f}
-            >
-              {f}
-            </button>
-          ),
-        )}
-      </div>
-      {error ? (
-        <ErrorPanel message={error} retry={reload} />
-      ) : loading ? (
-        <Loading label="Menyiapkan paket latihan…" />
-      ) : items.length ? (
-        <div className="package-grid">
-          {items.map((p) => (
-            <PackageCard key={p.id} {...p} />
-          ))}
-        </div>
-      ) : (
-        <EmptyState title="Belum ada paket pada pilihan ini">
-          <p>Coba kata kunci lain atau lihat semua status pada halaman ini.</p>
-        </EmptyState>
-      )}
-      <div
-        className="inline"
-        style={{ justifyContent: "center", marginTop: 30 }}
-      >
-        <button
-          className="button button-secondary"
-          disabled={page === 0 || loading}
-          onClick={() => setPage((n) => n - 1)}
-        >
-          Sebelumnya
-        </button>
-        <span className="muted">Halaman {page + 1}</span>
-        <button
-          className="button button-secondary"
-          disabled={loading || !data || data.length < 12}
-          onClick={() => setPage((n) => n + 1)}
-        >
-          Berikutnya
-        </button>
-      </div>
-    </AppShell>
+    <>
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Beranda", path: "/" },
+          { name: "Paket Soal", path: "/catalog" },
+        ])}
+      />
+      <JsonLd data={collectionJsonLd} />
+      <CatalogClient initialPackages={initialPackages} />
+    </>
   );
 }

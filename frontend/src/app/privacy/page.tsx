@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import AppShell from "@/components/AppShell";
+import JsonLd from "@/components/JsonLd";
 import {
   mailtoHref,
   SUPPORT_EMAIL,
   SUPPORT_WHATSAPP_DISPLAY,
 } from "@/lib/contact";
+import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Kebijakan Privasi — TOCPNS",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Kebijakan Privasi",
   description:
     "Penjelasan mengenai data yang dikumpulkan, penyimpanan sesi latihan, visibilitas peringkat dan donasi, serta perlindungan privasi di TOCPNS.",
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (
@@ -19,6 +22,12 @@ export default function PrivacyPage() {
       title="Kebijakan privasi"
       description="Kami hanya mengumpulkan data yang benar-benar diperlukan untuk menjalankan simulasi dan mencatat progres belajarmu."
     >
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: "Beranda", path: "/" },
+          { name: "Kebijakan Privasi", path: "/privacy" },
+        ])}
+      />
       <div className="stack" style={{ maxWidth: 820 }}>
         <section className="panel stack">
           <h2>1. Data yang kami kumpulkan</h2>

@@ -184,6 +184,8 @@ services:
         NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${NEXT_PUBLIC_GOOGLE_CLIENT_ID:-}
         NEXT_PUBLIC_DOKU_CLIENT_ID: ${NEXT_PUBLIC_DOKU_CLIENT_ID:-}
         NEXT_PUBLIC_DOKU_ENVIRONMENT: ${NEXT_PUBLIC_DOKU_ENVIRONMENT:-sandbox}
+    environment:
+      INTERNAL_API_URL: http://backend:8001
     init: true
     read_only: true
     tmpfs:
