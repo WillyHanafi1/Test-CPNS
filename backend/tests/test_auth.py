@@ -81,6 +81,17 @@ class TestMe:
         resp = await client.get("/api/v1/auth/me")
         assert resp.status_code == 401
 
+    async def test_me_optional_unauthenticated_returns_200_null(self, client: AsyncClient):
+        resp = await client.get("/api/v1/auth/me?optional=1")
+        assert resp.status_code == 200
+        assert resp.json() is None
+
+    async def test_me_optional_authenticated_returns_user(self, client: AsyncClient, test_user):
+        cookies = await login_and_get_cookies(client, "testuser@example.com", "TestPassword123")
+        resp = await client.get("/api/v1/auth/me?optional=1", cookies=cookies)
+        assert resp.status_code == 200
+        assert resp.json()["email"] == "testuser@example.com"
+
 
 class TestLogout:
     async def test_logout_clears_cookie(self, client: AsyncClient, test_user):

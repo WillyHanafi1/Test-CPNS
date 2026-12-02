@@ -49,14 +49,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const refreshSession = useCallback(async () => {
     try {
       const d = await api<
-        User & {
+        (User & {
           profile?: {
             full_name?: string;
             phone_number?: string | null;
             target_instansi?: string | null;
           };
-        }
-      >("/auth/me");
+        }) | null
+      >("/auth/me?optional=1");
+      if (!d || !d.id) {
+        setUser(null);
+        return;
+      }
       setUser({
         ...d,
         full_name: d.profile?.full_name,

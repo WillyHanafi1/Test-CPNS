@@ -72,6 +72,8 @@ ALLOWED_PUBLIC_PATHS = frozenset({
     "/history",
     "/leaderboard",
     "/login",
+    "/panduan/kisi-kisi-skd-twk-tiu-tkp",
+    "/panduan/passing-grade-cpns-2026",
     "/payment/failed",
     "/payment/success",
     "/privacy",

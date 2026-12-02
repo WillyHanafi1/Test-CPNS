@@ -3,7 +3,7 @@ import path from "node:path";
 import { DONATION_DESIGNS } from "../src/lib/donation-designs";
 
 test.beforeEach(async ({ page }) => {
-  await page.route("**/api/v1/auth/me", (route) =>
+  await page.route("**/api/v1/auth/me*", (route) =>
     route.fulfill({ status: 401, json: { detail: "Not authenticated" } }),
   );
 });

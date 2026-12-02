@@ -7,6 +7,8 @@ def test_path_normalization_and_bot_detection():
     assert normalize_visit_path("/") == "/"
     assert normalize_visit_path("/catalog?page=2#top") == "/catalog"
     assert normalize_visit_path("/catalog/upgrade") == "/catalog/upgrade"
+    assert normalize_visit_path("/panduan/passing-grade-cpns-2026") == "/panduan/passing-grade-cpns-2026"
+    assert normalize_visit_path("/panduan/kisi-kisi-skd-twk-tiu-tkp") == "/panduan/kisi-kisi-skd-twk-tiu-tkp"
     assert normalize_visit_path("/catalog/550e8400-e29b-41d4-a716-446655440000") == "/catalog/[id]"
     assert normalize_visit_path("/session/abc123/result") == "/session/[id]/result"
     assert normalize_visit_path("/admin") is None
@@ -111,3 +113,51 @@ async def test_visitor_beacon_dedup_heartbeat_and_admin_analytics(client, admin_
     top_map = {item["path"]: item["pageviews"] for item in body["top_pages"]}
     assert top_map["/"] == 2
     assert top_map["/catalog/[id]"] == 1
+
+
+def test_all_rate_limited_routes_declare_response_parameter():
+    """With slowapi headers_enabled=True, every @limiter.limit endpoint returning a dict needs `response: Response`."""
+    import inspect
+    from fastapi.routing import APIRoute
+    from backend.main import app
+    from backend.core.rate_limiter import limiter
+
+    assert limiter._headers_enabled is True
+    missing = []
+    for route in app.routes:
+        if not isinstance(route, APIRoute):
+            continue
+        endpoint = route.endpoint
+        func_key = f"{endpoint.__module__}.{endpoint.__name__}"
+        if func_key in limiter._route_limits:
+            params = inspect.signature(endpoint).parameters
+            if "response" not in params:
+                missing.append(f"{route.path} ({func_key})")
+    assert missing == [], f"Rate-limited routes missing `response: Response`: {missing}"
+
+
+async def test_public_visit_succeeds_when_rate_limiter_is_enabled(client):
+    from limits.storage import MemoryStorage
+    from limits.strategies import FixedWindowRateLimiter
+    from backend.core.rate_limiter import limiter
+
+    prev_enabled = limiter.enabled
+    prev_storage = limiter._storage
+    prev_limiter = limiter._limiter
+    limiter._storage = MemoryStorage()
+    limiter._limiter = FixedWindowRateLimiter(limiter._storage)
+    limiter.enabled = True
+    try:
+        resp = await client.post(
+            "/api/v1/public/visit",
+            json={"path": "/panduan/passing-grade-cpns-2026", "heartbeat": False},
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0"},
+        )
+        assert resp.status_code == 200, resp.text
+        assert resp.json()["recorded"] is True
+        assert resp.json()["path"] == "/panduan/passing-grade-cpns-2026"
+        assert "X-RateLimit-Limit" in resp.headers
+    finally:
+        limiter.enabled = prev_enabled
+        limiter._storage = prev_storage
+        limiter._limiter = prev_limiter

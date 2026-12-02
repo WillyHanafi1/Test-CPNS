@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, Request
+from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import select, func
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -80,6 +80,7 @@ async def stats(db: AsyncSession = Depends(get_async_session)):
 @limiter.limit("120/minute")
 async def track_visit(
     request: Request,
+    response: Response,
     body: VisitBeaconRequest,
     db: AsyncSession = Depends(get_async_session),
 ):

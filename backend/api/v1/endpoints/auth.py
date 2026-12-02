@@ -320,9 +320,18 @@ async def logout(request: Request, response: Response):
     )
     return {"message": "Successfully logged out"}
 
-@router.get("/me", response_model=UserWithProfile)
-async def get_me(current_user: User = Depends(get_current_user)):
-    return current_user
+@router.get("/me", response_model=Optional[UserWithProfile])
+async def get_me(
+    request: Request,
+    optional: bool = False,
+    db: AsyncSession = Depends(get_async_session),
+):
+    try:
+        return await get_current_user(request, db)
+    except HTTPException as exc:
+        if optional and exc.status_code in (401, 403):
+            return None
+        raise
 
 # --- New Endpoints ---
 
@@ -354,8 +363,9 @@ async def forgot_password(
 @router.post("/reset-password")
 @limiter.limit("3/hour")
 async def reset_password(
-    request: Request, 
-    payload: ResetPasswordRequest = Body(...), 
+    request: Request,
+    response: Response,
+    payload: ResetPasswordRequest = Body(...),
     db: AsyncSession = Depends(get_async_session)
 ):
     """Reset password using a valid reset token."""
