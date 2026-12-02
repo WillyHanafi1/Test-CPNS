@@ -1,12 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import "./donations.css";
-import "./donation-community.css";
 
 import { AuthProvider } from "@/context/AuthContext";
 import { Toaster } from "react-hot-toast";
-import { GoogleOAuthProvider } from "@react-oauth/google";
 import { ThemeProvider } from "@/context/ThemeContext";
 import VisitorTracker from "@/components/VisitorTracker";
 import { themeBootstrap } from "@/lib/theme";
@@ -86,8 +83,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const googleClientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || "";
-
   return (
     <html lang="id" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
@@ -100,24 +95,22 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <ThemeProvider>
-          <GoogleOAuthProvider clientId={googleClientId}>
-            <AuthProvider>
-              <VisitorTracker />
-              {children}
+          <AuthProvider>
+            <VisitorTracker />
+            {children}
 
-              <Toaster
-                toastOptions={{
-                  style: {
-                    background: "var(--surface)",
-                    color: "var(--ink)",
-                    border: "1px solid var(--line)",
-                    borderRadius: 12,
-                    boxShadow: "var(--shadow)",
-                  },
-                }}
-              />
-            </AuthProvider>
-          </GoogleOAuthProvider>
+            <Toaster
+              toastOptions={{
+                style: {
+                  background: "var(--surface)",
+                  color: "var(--ink)",
+                  border: "1px solid var(--line)",
+                  borderRadius: 12,
+                  boxShadow: "var(--shadow)",
+                },
+              }}
+            />
+          </AuthProvider>
         </ThemeProvider>
       </body>
     </html>
