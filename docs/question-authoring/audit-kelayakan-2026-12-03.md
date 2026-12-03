@@ -2,6 +2,8 @@
 
 **Tunda persetujuan tayang penuh.** Audit 2.310 soal pada revisi aktif menemukan 12 butir kritis di paket 6, 10, 12, 13, 14, 15, 17, dan 18. Butir tersebut perlu dikoreksi atau diganti sebelum dipakai untuk menilai peserta.
 
+**Tindak lanjut pada 3 Desember 2026.** Keputusan di atas berlaku untuk revisi yang diaudit. Seluruh 115 butir bertemuan kemudian diperbaiki dan revisi baru untuk 21 paket telah terbit. [Hasil perbaikan dan verifikasi produksi](perbaikan-kelayakan-skd-2026-12-03.md)
+
 | Segmen | Soal diperiksa | Kritis | Mayor | Editorial | Butir bertemuan |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | TWK | 630 | 5 | 18 | 5 | 28 |

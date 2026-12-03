@@ -544,6 +544,9 @@ def validate_pack(
             summary.errors.append(Issue("ERROR", num, "empty_content", "Teks pertanyaan kosong."))
         if not q["discussion"]:
             summary.errors.append(Issue("ERROR", num, "empty_discussion", "Pembahasan wajib diisi."))
+        elif _sync_discussion_alt_number(q["discussion"], num) != q["discussion"]:
+            summary.warnings.append(Issue("WARNING", num, "discussion_alt_number_mismatch",
+                                          "Nomor soal pada deskripsi gambar pembahasan berbeda dari nomor tayang."))
 
         sub_cat = q["sub_category"]
         if not sub_cat:
@@ -1410,8 +1413,8 @@ def _sync_discussion_alt_number(discussion: str, new_num: int) -> str:
     if not discussion or "![" not in discussion:
         return discussion
     return re.sub(
-        r"(!\[[^\]]*\bsoal\s*#?)(\d+)([^\]]*\])",
-        lambda m: f"{m.group(1)}{new_num}{m.group(3)}",
+        r"(!\[[^\]\n]*\bsoal\s*(?:(?:nomor|no\.)\s*)?#?\s*)(\d+)([^\]\n]*\])",
+        lambda m: m.group(0) if int(m.group(2)) == new_num else f"{m.group(1)}{new_num}{m.group(3)}",
         discussion,
         flags=re.IGNORECASE,
     )

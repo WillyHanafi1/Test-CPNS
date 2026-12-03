@@ -60,6 +60,24 @@ def test_latex_rupiah_detected_in_block_math():
     assert any("$$" in w for w in warns)
 
 
+def test_discussion_image_question_numbers_follow_renumbering():
+    question = _make_twk(4, 0, ["Membuka rapat", "Menutup loket", "Meninjau laporan", "Mengantar surat", "Memanggil saksi"])
+    discussion = (
+        "Lihat soal nomor 17. ![Diagram pembahasan soal #17](https://example.org/17.png) "
+        "![Diagram pola dua larik soal nomor 19](https://example.org/19.png) "
+        "![Pola kali 2 pada soal no. 04](https://example.org/4.png)"
+    )
+    question["discussion"] += "\n" + discussion
+    assert "discussion_alt_number_mismatch" in {
+        issue.code for issue in vqp.validate_pack([question], partial=True).warnings
+    }
+    question["discussion"] = vqp._sync_discussion_alt_number(question["discussion"], 4)
+    assert discussion.replace("soal #17]", "soal #4]").replace("soal nomor 19]", "soal nomor 4]") in question["discussion"]
+    assert "discussion_alt_number_mismatch" not in {
+        issue.code for issue in vqp.validate_pack([question], partial=True).warnings
+    }
+
+
 def test_figural_legacy_composite_warns():
     q = {
         "id": "fig-60",
