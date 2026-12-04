@@ -270,7 +270,7 @@ function UsersAdminContent() {
       <AdminPageHeader
         eyebrow="Komunitas"
         title="Pengguna"
-        subtitle={`Total ${total} akun terdaftar. Klik baris pengguna untuk mengelola akses Paket Pro, peran, dan status akun.`}
+        subtitle={`${total} akun terdaftar. Pilih akun untuk mengelola akses Pro, peran, dan statusnya.`}
       />
 
       <AdminFilterBar
@@ -442,7 +442,7 @@ function UsersAdminContent() {
                 }}
                 tone="warning"
                 label="Aktifkan Paket Pro"
-                description="Membuka akses seluruh paket soal berlabel Pro untuk akun ini."
+                description="Beri akun ini akses ke semua paket Pro."
               />
 
               {editPro && (
@@ -507,7 +507,7 @@ function UsersAdminContent() {
               <p className="text-xs text-muted leading-relaxed">
                 {isSelf
                   ? "Demi keamanan, kamu tidak dapat menurunkan peran akun admin yang sedang kamu gunakan."
-                  : "Mengubah peran otomatis mencabut sesi login sebelumnya agar hak akses langsung sinkron."}
+                  : "Setelah peran berubah, pengguna harus masuk lagi untuk memakai akses barunya."}
               </p>
             </section>
 

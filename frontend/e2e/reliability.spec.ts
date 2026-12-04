@@ -91,7 +91,7 @@ test("payment progress updates without losing the page and keeps the mobile layo
     }),
   ).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: "Pembayaran berhasil diverifikasi." }),
+    page.getByRole("heading", { name: "Pembayaran berhasil" }),
   ).toBeVisible({ timeout: 12000 });
   await expect(
     page.getByText("Pro aktif sampai", { exact: false }),

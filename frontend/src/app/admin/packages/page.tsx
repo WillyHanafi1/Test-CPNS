@@ -556,7 +556,7 @@ function PackagesAdminContent() {
       <AdminPageHeader
         eyebrow="Konten Ujian"
         title="Paket ujian"
-        subtitle={`Kelola ${total} paket simulasi SKD, komposisi 110 soal, dan status revisi tayang.`}
+        subtitle={`Kelola ${total} paket SKD, susunan soal, dan versi yang tampil di katalog.`}
         actions={
           <button
             type="button"
@@ -637,7 +637,7 @@ function PackagesAdminContent() {
           data={packages}
           loading={loading}
           emptyIcon={<PackageIcon className="h-6 w-6" />}
-          emptyText="Belum ada paket ditemukan"
+          emptyText="Tak ada paket yang cocok"
           emptyHint="Ubah filter pencarian atau buat paket draft baru."
         />
       )}
@@ -820,7 +820,7 @@ function PackagesAdminContent() {
                   setFormData({ ...formData, is_published: checked })
                 }
                 tone="success"
-                label="Status tayang (Published)"
+                label="Status tayang"
                 description="Matikan sementara ke Draft bila ingin mengedit atau mengimpor ulang soal."
               />
             ) : (

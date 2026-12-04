@@ -17,7 +17,7 @@ export function ReferralWidget() {
           {user.is_pro ? "Setiap 3 teman aktif bisa menambah 30 hari Pro." : "Buka TO 2 dengan 1 teman aktif dan TO 3 dengan total 2 teman aktif."}
         </p>
       </div>
-      <Link className="button button-secondary" href="/referral">Lihat bonus dan undangan <ArrowRight size={16} aria-hidden="true" /></Link>
+      <Link className="button button-secondary" href="/referral">Buka Referral <ArrowRight size={16} aria-hidden="true" /></Link>
     </section>
   );
 }

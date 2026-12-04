@@ -409,7 +409,7 @@ function FeedbackAdminContent() {
           data={items}
           loading={loading}
           emptyIcon={<MessageSquare className="h-6 w-6" />}
-          emptyText="Belum ada masukan ditemukan"
+          emptyText="Tak ada masukan yang cocok"
           emptyHint="Semua laporan peserta akan tampil di sini untuk ditinjau."
           onRowClick={openTriage}
         />

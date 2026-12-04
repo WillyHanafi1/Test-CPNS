@@ -143,7 +143,7 @@ export default function ExamSidebar({ onClose }: ExamSidebarProps) {
 
       {/* Connection Status */}
       <div className="bg-indigo-500/10 rounded-xl p-3 border border-indigo-500/20">
-        <p className="text-[10px] text-indigo-400 font-bold uppercase tracking-wider mb-1">Status Autosave</p>
+        <p className="text-[10px] text-indigo-400 font-bold uppercase tracking-wider mb-1">Simpan otomatis</p>
         <div className="flex items-center space-x-2">
           <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
           <span className="text-xs text-slate-300">Jawaban tersimpan otomatis</span>

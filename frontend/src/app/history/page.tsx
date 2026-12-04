@@ -24,7 +24,7 @@ export default function History() {
   return (
     <AppShell
       title="Riwayat latihan"
-      description="Lihat kembali hasilmu dan pelajari pembahasan setiap percobaan."
+      description="Buka hasil dan pembahasan tryout yang sudah kamu kerjakan."
       action={
         <div className="inline">
           <Link
@@ -51,7 +51,7 @@ export default function History() {
           title={
             page === 0
               ? "Perjalananmu dimulai dari sini"
-              : "Tidak ada sesi pada halaman ini"
+              : "Tidak ada latihan di halaman ini"
           }
         >
           <p>Belum ada latihan. Pilih satu paket untuk memulai.</p>

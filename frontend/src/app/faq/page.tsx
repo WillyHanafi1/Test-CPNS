@@ -56,12 +56,12 @@ const FAQ_ITEMS: ReadonlyArray<{ question: string; answer: string; invitation?: 
   {
     question: "Apa yang termasuk dalam Paket Pro?",
     answer:
-      "Semua paket soal peserta yang terbit dan siap selama masa aktif (365 hari sejak pembayaran terverifikasi). Tidak ada tagihan berulang otomatis. Jadwal dan aturan percobaan tryout terjadwal tetap berlaku.",
+      "Kamu bisa mengerjakan semua paket yang sudah terbit selama 365 hari setelah pembayaran dikonfirmasi. Bayar sekali. Untuk tryout terjadwal, ikuti jadwal dan aturan paketnya.",
   },
   {
     question: "Bagaimana jika koneksi terputus saat ujian?",
     answer:
-      "Pilihan yang belum mendapat konfirmasi ditandai sebagai tertunda dan dicoba lagi ketika koneksi pulih. Waktu tetap berjalan di server. Setelah waktu habis, kamu akan melihat hasil berdasarkan jawaban yang sudah diterima dan pemberitahuan jika ada pilihan terakhir dari tab ini yang belum tercatat.",
+      "Waktu ujian tetap berjalan. Jawaban yang belum terkirim ditandai dan dikirim ulang saat koneksi kembali. Hasil dihitung dari jawaban yang sudah tersimpan. Kamu akan diberi tahu jika ada jawaban yang belum tercatat.",
   },
   {
     question: "Apakah hasil latihan berarti lulus seleksi resmi?",
@@ -71,17 +71,17 @@ const FAQ_ITEMS: ReadonlyArray<{ question: string; answer: string; invitation?: 
   {
     question: "Di mana pembahasan dan analisis kelemahan topik tersedia?",
     answer:
-      "Buka Riwayat, pilih sesi yang selesai, lalu tekan Pembahasan. Untuk melihat tren nilai dan sub-topik yang perlu diperkuat, buka halaman Statistik & Topik dari Beranda atau Riwayat. Hasil latihan sendiri tetap dapat dibaca sesudah masa Pro berakhir.",
+      "Buka Riwayat, pilih tryout yang sudah selesai, lalu tekan Pembahasan. Di Statistik & Topik, kamu bisa melihat perkembangan skor dan topik yang perlu dilatih lagi. Hasil latihannya tetap bisa kamu buka setelah Pro berakhir.",
   },
   {
     question: "Bagaimana pembayaran diverifikasi dan bagaimana jika tertunda?",
     answer:
-      "Status transaksi diperiksa langsung di server melalui DOKU. Kembali dari halaman pembayaran tidak otomatis berarti transaksi berhasil. Jika status masih menunggu atau mengalami kendala, buka Riwayat Transaksi di Akun atau hubungi kami dengan menyertakan ID Transaksi (Order ID).",
+      "Kami mencocokkan pembayaran dengan catatan DOKU. Kalau statusnya masih menunggu, cek Riwayat Transaksi di Akun. Jika butuh bantuan, hubungi admin dan sertakan ID transaksi (Order ID).",
   },
   {
     question: "Bagaimana jika lupa password atau kesulitan masuk akun?",
     answer:
-      "Gunakan link Lupa password pada halaman Masuk untuk menerima link reset password melalui email, atau masuk menggunakan akun Google yang terdaftar. Jika masih terkendala, hubungi WhatsApp atau Email admin kami tanpa perlu masuk akun.",
+      "Pilih Lupa password di halaman Masuk untuk mendapat link lewat email, atau gunakan akun Google yang sudah terdaftar. Kalau masih sulit masuk, hubungi admin lewat WhatsApp atau email.",
   },
 ];
 

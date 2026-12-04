@@ -180,7 +180,7 @@ async def get_current_user(
     if not user.is_active:
         raise HTTPException(status_code=403, detail="Account is inactive")
     if payload.get('version', 0) != user.auth_version:
-        raise HTTPException(401, "Sesi berakhir. Silakan masuk kembali.")
+        raise HTTPException(401, "Sesi masukmu sudah berakhir. Masuk lagi untuk melanjutkan.")
     request.state.authenticated_user_id = str(user.id)
     return user
 
@@ -261,7 +261,7 @@ async def login(
     if await _is_login_locked(normalized_email):
         raise HTTPException(
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
-            detail="Terlalu banyak percobaan masuk gagal untuk akun ini. Silakan coba lagi nanti.",
+            detail="Terlalu banyak percobaan masuk. Coba lagi nanti.",
             headers={"Retry-After": str(app_settings.LOGIN_LOCKOUT_SECONDS)},
         )
 
@@ -391,7 +391,7 @@ async def reset_password(
         .execution_options(synchronize_session=False))
     if changed.rowcount != 1:
         await db.rollback()
-        raise HTTPException(400, "Tautan reset sudah digunakan atau kedaluwarsa. Silakan minta tautan baru.")
+        raise HTTPException(400, "Link reset sudah dipakai atau kedaluwarsa. Minta link baru.")
     await db.commit()
     await _clear_login_failures(user.email)
     
@@ -454,7 +454,7 @@ async def google_login(
             if user.auth_provider == "local":
                 raise HTTPException(
                     status_code=status.HTTP_400_BAD_REQUEST,
-                    detail="Email ini sudah terdaftar dengan password. Silakan login menggunakan email dan password."
+                    detail="Email ini sudah terdaftar. Masuk dengan email dan password."
                 )
             
             # Jika user mendaftar via Google, atau ingin update provider (opsional)
@@ -465,7 +465,7 @@ async def google_login(
                 await db.commit()
             
         if not user.is_active:
-            raise HTTPException(403, 'Akun belum aktif. Hubungi bantuan untuk pemeriksaan.')
+            raise HTTPException(403, 'Akun belum aktif. Hubungi admin untuk bantuan.')
         # Create session
         expire_minutes = _session_expire_minutes(user)
         access_token = create_access_token(
@@ -494,5 +494,5 @@ async def google_login(
         logger.error(f"Google login internal error: {str(e)}", exc_info=True)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, 
-            detail="Terjadi kesalahan saat memproses login Google. Silakan coba lagi."
+            detail="Gagal masuk dengan Google. Coba lagi."
         )

@@ -80,7 +80,7 @@ export default function Operations() {
       <AdminPageHeader
         eyebrow="Operasi"
         title="Kesehatan layanan"
-        subtitle="Periksa antrean skoring, worker, webhook pembayaran, dan status backup dari satu tempat."
+        subtitle="Pantau antrean penilaian, worker, notifikasi pembayaran, dan backup."
         actions={
           <button
             type="button"
@@ -225,7 +225,7 @@ export default function Operations() {
       )}
 
       <section className="panel stack">
-        <h2>Pekerjaan yang belum selesai</h2>
+        <h2>Proses yang belum selesai</h2>
         {queue.loading ? (
           <Loading />
         ) : queue.error ? (
@@ -314,7 +314,7 @@ export default function Operations() {
               setError(
                 e instanceof Error
                   ? e.message
-                  : "Pemeriksaan belum dapat dimulai.",
+                  : "Gagal menjadwalkan pemeriksaan ulang. Coba lagi.",
               );
             } finally {
               setBusy(false);

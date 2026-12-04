@@ -78,7 +78,7 @@ export default function ExamHeader({ onToggleSidebar }: ExamHeaderProps) {
           <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 max-w-sm w-full shadow-2xl animate-in zoom-in-95 duration-200">
             <h3 className="text-xl font-bold text-white mb-2">Akhiri Ujian?</h3>
             <p className="text-slate-400 text-sm mb-6">
-              Apakah Anda yakin ingin mengakhiri ujian dan mengumpulkan jawaban sekarang? Anda tidak dapat mengubah jawaban setelah ini.
+              Kumpulkan jawaban sekarang? Setelah dikumpulkan, jawaban terkunci.
             </p>
             <div className="flex gap-3 justify-end">
               <Button

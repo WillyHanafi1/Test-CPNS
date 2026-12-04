@@ -118,7 +118,7 @@ export default function AdminDashboard() {
       <AdminPageHeader
         eyebrow="Command Center"
         title="Ringkasan platform"
-        subtitle="Pantau antrean tindak lanjut, performa konten, dan aktivitas transaksi dari satu layar."
+        subtitle="Lihat hal yang perlu ditangani, aktivitas peserta, dan transaksi terbaru."
         actions={
           <>
             <button

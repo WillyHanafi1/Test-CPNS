@@ -36,7 +36,7 @@ function Form() {
           </p>
         </div>
         {params.get("registered") && (
-          <p className="notice">Akun berhasil dibuat. Silakan masuk.</p>
+          <p className="notice">Akunmu sudah siap. Masuk untuk mulai latihan.</p>
         )}
         {error && <ErrorPanel message={error} />}
         <InvitationField />
@@ -117,13 +117,13 @@ function Form() {
                   setError(
                     e instanceof Error
                       ? e.message
-                      : "Belum berhasil masuk melalui Google.",
+                      : "Gagal masuk dengan Google. Coba lagi.",
                   );
                 } finally {
                   setBusy(false);
                 }
               }}
-              onError={() => setError("Belum berhasil masuk melalui Google.")}
+              onError={() => setError("Gagal masuk dengan Google. Coba lagi.")}
             />
           </>
         )}

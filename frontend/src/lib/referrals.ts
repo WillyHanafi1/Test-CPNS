@@ -5,9 +5,9 @@ const deviceKey = "tocpns_ref_device";
 const updatedEvent = "tocpns-invitation";
 const day = 86_400;
 
-export const invitationTitle = "Undang teman";
+export const invitationTitle = "Referral";
 export const tryoutBonusRequirement = "Syaratnya minimal 55 soal terjawab dan 10 menit pengerjaan.";
-export const proInvitationReward = "Setiap 3 teman aktif menambah 30 hari Pro. Mereka harus daftar saat kamu masih Pro. Maksimal 90 hari per tahun kalender (WIB).";
+export const proInvitationReward = "Dapat 30 hari tambahan untuk setiap 3 teman aktif yang daftar saat kamu masih Pro. Batas bonusnya 90 hari per tahun kalender (WIB).";
 
 export function normalizeInvitation(value: string | null) {
   const code = (value ?? "").trim().toUpperCase();

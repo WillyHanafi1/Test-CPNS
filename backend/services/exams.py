@@ -240,7 +240,7 @@ async def save(db, session, question_id, option_id, mutation_id, expected_revisi
 
 def require_writer(session, writer_epoch, writer_id):
     if session.writer_epoch != writer_epoch or (session.writer_id and session.writer_id != writer_id):
-        raise HTTPException(409, {"code": "writer_conflict", "message": "Sesi dilanjutkan di tab/perangkat lain."})
+        raise HTTPException(409, {"code": "writer_conflict", "message": "Ujian ini sedang kamu buka di tab atau perangkat lain."})
 
 
 def check_deadline(session, mode, now):

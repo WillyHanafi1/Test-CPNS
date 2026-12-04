@@ -6,12 +6,10 @@ export default function Failed() {
   return (
     <AppShell
       title="Pembayaran belum selesai"
-      description="Jangan khawatir, kamu dapat memeriksa catatan transaksi atau menghubungi bantuan jika membutuhkan konfirmasi."
     >
       <section className="panel stack" style={{ maxWidth: 620 }}>
         <p className="muted">
-          Periksa status transaksi di akun sebelum mencoba pembayaran kembali
-          agar tidak terjadi pembayaran ganda.
+          Cek riwayat transaksi sebelum bayar lagi agar tidak bayar dua kali.
         </p>
         <div className="inline">
           <Link className="button" href="/account">
@@ -23,7 +21,7 @@ export default function Failed() {
           <a
             className="button button-secondary"
             href={whatsappHref(
-              "Halo Admin TOCPNS, saya mengalami kendala saat melakukan pembayaran...",
+              "Halo Admin TOCPNS, saya mengalami kendala saat membayar.",
             )}
             target="_blank"
             rel="noreferrer"

@@ -69,7 +69,7 @@ export default function Dashboard() {
                   ? active.package_title
                   : latest
                     ? latest.package_title
-                    : "Pilih paket gratis untuk mengenal simulasi CAT."}
+                    : "Mulai simulasi CAT dengan TO 1 gratis."}
               </p>
             </div>
             <Link
@@ -85,7 +85,7 @@ export default function Dashboard() {
               {active
                 ? "Lanjutkan"
                 : latest
-                  ? "Pelajari pembahasan"
+                  ? "Buka pembahasan"
                   : "Pilih paket"}
               <ArrowRight size={16} />
             </Link>

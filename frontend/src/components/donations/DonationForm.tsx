@@ -127,7 +127,7 @@ export default function DonationForm({
           );
           if (!result.redirect_url || !result.order_id)
             throw new Error(
-              "Link pembayaran belum tersedia. Silakan coba lagi.",
+              "Link pembayaran belum muncul. Coba lagi.",
             );
           const target = dokuCheckoutUrl(result.redirect_url);
           rememberPayment(result.order_id, user.id);
@@ -136,7 +136,7 @@ export default function DonationForm({
           setError(
             failure instanceof Error
               ? failure.message
-              : "Pembayaran belum dapat disiapkan. Silakan coba lagi.",
+              : "Gagal membuka pembayaran. Coba lagi.",
           );
         } finally {
           submitting.current = false;

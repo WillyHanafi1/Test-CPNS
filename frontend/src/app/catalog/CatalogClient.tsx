@@ -42,10 +42,10 @@ export default function CatalogClient({
       action={
         !user?.is_pro ? (
           <Link className="button button-secondary" href="/catalog/upgrade">
-            Upgrade Pro
+            Lihat Paket Pro
           </Link>
         ) : (
-          <span className="badge badge-green">Akses semua paket Pro aktif</span>
+          <span className="badge badge-green">Pro aktif</span>
         )
       }
     >
@@ -94,8 +94,8 @@ export default function CatalogClient({
           ))}
         </div>
       ) : (
-        <EmptyState title="Belum ada paket pada pilihan ini">
-          <p>Coba kata kunci lain atau lihat semua status pada halaman ini.</p>
+        <EmptyState title="Tak ada paket yang cocok">
+          <p>Coba kata kunci lain atau pilih filter Semua.</p>
         </EmptyState>
       )}
       <div

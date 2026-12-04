@@ -105,8 +105,8 @@ export default function AnalyticsAdmin() {
     <div className="space-y-6">
       <AdminPageHeader
         eyebrow="Analitik"
-        title="Performa & keuangan platform"
-        subtitle={donationsEnabled ? "Pantau tren pendapatan Paket Pro vs donasi, rata-rata skor TWK/TIU/TKP, dan paket yang paling aktif dikerjakan." : "Pantau pendapatan Paket Pro, skor SKD, dan aktivitas latihan peserta."}
+        title="Analitik"
+        subtitle={donationsEnabled ? "Pantau pendapatan Pro dan donasi, rata-rata skor, dan paket yang paling sering dikerjakan." : "Pantau pendapatan Pro, skor SKD, dan aktivitas latihan peserta."}
         actions={
           <div
             className="inline-flex items-center rounded-xl border border-line bg-surface p-1"
@@ -175,7 +175,7 @@ export default function AnalyticsAdmin() {
           loading={exams.loading}
         />
         <AdminStatCard
-          label="Peserta & sesi live"
+          label="Peserta & ujian berlangsung"
           value={(ov?.participants_count ?? ov?.total_users ?? 0).toLocaleString("id-ID")}
           hint={`${ov?.active_exams ?? 0} sedang ujian · ${ov?.pro_users_count ?? 0} Pro`}
           icon={ov?.active_exams ? Activity : Users}
@@ -453,7 +453,7 @@ export default function AnalyticsAdmin() {
             </div>
           ) : topAttempted.length === 0 ? (
             <div className="rounded-xl border border-dashed border-line bg-surface-subtle/40 p-8 text-center text-sm text-muted">
-              Belum ada sesi ujian selesai untuk meranking paket terpopuler.
+              Paket terpopuler akan muncul setelah ada ujian yang selesai.
             </div>
           ) : (
             <div className="space-y-2.5">
@@ -509,7 +509,7 @@ export default function AnalyticsAdmin() {
             <div className="h-56 rounded-xl bg-surface-subtle animate-pulse" />
           ) : revenueMix.length === 0 ? (
             <div className="flex flex-1 min-h-[220px] items-center justify-center rounded-xl border border-dashed border-line bg-surface-subtle/40 p-6 text-center text-xs text-muted">
-              Belum ada transaksi berhasil untuk dipecah per sumber pendapatan.
+              Rincian pendapatan akan muncul setelah ada transaksi yang berhasil.
             </div>
           ) : (
             <>

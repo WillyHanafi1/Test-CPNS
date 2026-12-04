@@ -160,7 +160,7 @@ export default function Runner({ id }: { id: string }) {
           Object.keys(current.pending).length
         ) {
           setError(
-            "Ada jawaban yang belum terkirim. Pulihkan koneksi sebelum waktu habis.",
+            "Ada jawaban yang belum terkirim. Cek koneksimu sebelum waktu habis.",
           );
           return;
         }
@@ -187,7 +187,7 @@ export default function Runner({ id }: { id: string }) {
           setError(
             e instanceof Error
               ? e.message
-              : "Pengumpulan belum berhasil. Coba lagi.",
+              : "Gagal mengirim jawaban. Coba kumpulkan lagi.",
           );
       } finally {
         if (!submitted) {
@@ -423,14 +423,14 @@ export default function Runner({ id }: { id: string }) {
             <p className="notice" role="status">
               Waktu ujian sudah habis.{" "}
               {online
-                ? "Sistem sedang mengonfirmasi jawaban yang diterima."
-                : "Sambungkan kembali untuk melihat status pengumpulan."}
+                ? "Kami sedang mengecek jawaban yang berhasil terkirim."
+                : "Cek koneksi untuk melihat status jawabanmu."}
             </p>
           ) : (
             !online && (
               <div className="notice notice-warning">
                 <CloudOff size={18} aria-hidden="true" /> Koneksi terputus.
-                Waktu tetap berjalan. Jawaban tertunda belum diterima server.
+                Waktu tetap berjalan. Jawaban yang tertunda akan dikirim saat koneksi kembali.
               </div>
             )
           )}
@@ -455,7 +455,7 @@ export default function Runner({ id }: { id: string }) {
                     setError(
                       e instanceof Error
                         ? e.message
-                        : "Belum dapat mengambil alih.",
+                        : "Gagal melanjutkan ujian di sini. Coba lagi.",
                     );
                   }
                 }}

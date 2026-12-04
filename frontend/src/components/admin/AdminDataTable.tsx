@@ -29,7 +29,7 @@ export function AdminDataTable<T extends { id: string | number }>({
   data,
   loading = false,
   emptyIcon,
-  emptyText = "Belum ada data ditemukan",
+  emptyText = "Belum ada data",
   emptyHint,
   selectedIds = new Set(),
   onSelectToggle,

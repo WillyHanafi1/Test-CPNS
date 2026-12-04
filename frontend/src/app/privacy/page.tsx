@@ -125,11 +125,11 @@ export default function PrivacyPage() {
         <section className="panel stack">
           <h2>5. Penyimpanan & pengelolaan data</h2>
           <p className="muted">
-            Profil dan riwayat latihan disimpan untuk menyediakan akun dan
-            progres belajar. Cadangan terenkripsi disimpan bergilir untuk
-            pemulihan layanan. Catatan transaksi yang masih diperlukan untuk
-            pembukuan atau penyelesaian sengketa dapat dipertahankan setelah
-            akun ditutup.
+            Kami menyimpan profil dan riwayat latihan agar kamu bisa memakai
+            akun dan melihat perkembanganmu. Kami menyimpan cadangan data
+            terenkripsi untuk memulihkan layanan jika perlu. Setelah akun
+            ditutup, kami mungkin masih menyimpan catatan transaksi untuk
+            pembukuan atau penyelesaian sengketa.
           </p>
           <p className="muted">
             Kamu dapat memperbarui nama lengkap, nomor telepon, dan target

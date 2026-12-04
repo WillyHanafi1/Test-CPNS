@@ -86,7 +86,7 @@ test("deadline submission retries after reconnect and reports only choices the s
   expect(submissions).toBe(0);
   await page.clock.fastForward(100 * 60_000);
   await expect(
-    page.getByText(/Sambungkan kembali untuk melihat status pengumpulan/),
+    page.getByText("Cek koneksi untuk melihat status jawabanmu."),
   ).toBeVisible();
   expect(submissions).toBe(0);
 

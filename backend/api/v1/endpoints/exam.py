@@ -154,7 +154,7 @@ async def autosave_answer(
     )
     session = session_result.scalar_one_or_none()
     if not session:
-        raise HTTPException(status_code=404, detail="Sesi ujian tidak ditemukan atau bukan milik Anda")
+        raise HTTPException(status_code=404, detail="Sesi ujian tidak ditemukan.")
 
     # 2. Redis-based rate limiting (atomic with Lua-like logic in Python)
     rate_key = f"rate_limit:autosave:{current_user.id}"
@@ -190,7 +190,7 @@ async def autosave_answer(
 
     now_ts = datetime.now(timezone.utc).timestamp()
     if now_ts > float(end_time_ts):
-        raise HTTPException(status_code=403, detail="Waktu ujian telah habis. Jawaban tidak dapat disimpan.")
+        raise HTTPException(status_code=403, detail="Waktu ujian sudah habis. Jawaban baru tidak bisa disimpan.")
 
     # 4. Validation - Option integrity (Redis Set for Performance & Security)
     valid_options_key = f"valid_options:{session_id}"
@@ -290,7 +290,7 @@ async def finish_exam(
         # Celery accepted the task
         return {
             "status": "processing",
-            "message": "Ujian telah selesai. Skor sedang dihitung di latar belakang.",
+            "message": "Jawaban sudah terkumpul. Kami sedang menghitung skormu.",
             "total_score": 0
         }
     except Exception as e:

@@ -53,18 +53,15 @@ function Status() {
     return () => clearInterval(t);
   }, [data?.status, reload, slow, refreshSession]);
   return (
-    <AppShell
-      title="Status pembayaran"
-      description="Kami memeriksa catatan transaksi di server."
-    >
+    <AppShell title="Status pembayaran">
       {authLoading || (loading && !data) ? (
-        <Loading label="Memverifikasi transaksi…" />
+        <Loading label="Mengecek pembayaran…" />
       ) : error ? (
         <ErrorPanel message={error} retry={reload} />
       ) : !order ? (
         <section className="panel stack">
-          <h2>Pilih transaksi yang ingin diperiksa.</h2>
-          <p className="muted">Tidak ada ID transaksi pada halaman ini.</p>
+          <h2>Pilih transaksi dari riwayatmu</h2>
+          <p className="muted">Buka riwayat transaksi untuk mengecek pembayaran.</p>
           <div className="inline">
             <Link className="button" href="/account">
               Buka riwayat transaksi
@@ -98,7 +95,7 @@ function Status() {
             {data?.status === "success"
               ? donationsEnabled && data.transaction_type === "donation"
                 ? "Terima kasih atas dukunganmu."
-                : "Pembayaran berhasil diverifikasi."
+                : "Pembayaran berhasil"
               : data?.status === "pending"
                 ? "Pembayaran masih menunggu konfirmasi."
                 : "Pembayaran belum berhasil."}
@@ -109,8 +106,10 @@ function Status() {
                 ? "Dukunganmu sudah tercatat. Terima kasih telah membantu ruang latihan ini tetap berjalan."
                 : data.transaction_type === "pro_upgrade" && data.is_pro
                   ? `Pro aktif ${data.expires_at ? "sampai " + dateLabel(data.expires_at) : "tanpa batas waktu"}.`
-                  : "Transaksi tercatat berhasil. Periksa detail akses melalui akun."
-              : "Kembali dari halaman penyedia pembayaran tidak otomatis berarti pembayaran berhasil. Periksa kembali atau lanjutkan melalui riwayat transaksi."}
+                  : "Cek detail transaksi dan aksesmu di halaman Akun."
+              : data?.status === "pending"
+                ? "Kamu bisa cek status terbaru atau lanjut bayar dari riwayat transaksi."
+                : "Buka riwayat transaksi atau hubungi admin untuk bantuan."}
           </p>
           {data?.amount && (
             <p>
@@ -122,9 +121,8 @@ function Status() {
           )}
           {slow && data?.status === "pending" && (
             <p className="notice" role="status">
-              Konfirmasi membutuhkan waktu lebih lama. Kamu boleh menutup
-              halaman ini dan memeriksa lewat Akun. Hindari membayar ulang
-              sebelum statusnya jelas.
+              Konfirmasi masih berlangsung. Cek lagi dari riwayat transaksi di Akun
+              sebelum kamu membayar ulang.
             </p>
           )}
           <p className="muted transaction-id" style={{ fontSize: 13 }}>

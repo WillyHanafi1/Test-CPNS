@@ -110,14 +110,12 @@ export default function TermsPage() {
         <section className="panel stack">
           <h2>{enabled ? 5 : 4}. Kebijakan kendala transaksi & pengembalian dana</h2>
           <p className="muted">
-            Apabila terjadi pembayaran ganda (*double payment*) atau dana telah
-            terpotong tetapi status transaksi belum aktif setelah proses
-            verifikasi server, silakan hubungi kontak resmi kami dengan
-            menyertakan <strong>ID Transaksi (Order ID)</strong>, waktu
-            pembayaran, dan bukti yang sudah menyamarkan informasi sensitif.
-            Kami akan mencocokkan pembayaran dengan catatan DOKU dan memberi
-            kabar tentang aktivasi akses atau pengembalian kelebihan bayar.
-            Waktu pengembalian mengikuti kanal pembayaran yang digunakan.
+            Kalau kamu bayar dua kali atau saldo sudah terpotong tetapi pembayaran
+            belum dikonfirmasi, hubungi kontak resmi kami. Sertakan{" "}
+            <strong>ID transaksi (Order ID)</strong>, waktu pembayaran, dan bukti
+            bayar yang sudah menyamarkan informasi sensitif. Kami akan mengecek
+            catatan DOKU dan memberi kabar soal akses atau pengembalian kelebihan
+            bayar. Lama pengembalian bergantung pada metode pembayaranmu.
           </p>
         </section>
 

@@ -75,7 +75,7 @@ export default function Progress() {
   return (
     <AppShell
       title="Statistik & Topik"
-      description="Ringkasan nilai asli dan penguasaan sub-materi dari latihan yang sudah selesai."
+      description="Lihat perkembangan skor dan topik yang masih perlu kamu latih."
       action={
         <div className="inline">
           <Link className="button button-small button-secondary" href="/history">
@@ -221,7 +221,7 @@ export default function Progress() {
                 </p>
               </div>
               {weakPoints.loading ? (
-                <Loading label="Menganalisis sub-topik…" />
+                <Loading label="Memuat analisis topik…" />
               ) : !weakPoints.data?.length ? (
                 <p className="muted">
                   Data sub-topik akan muncul setelah jawaban sesi tercatat.
@@ -282,7 +282,7 @@ export default function Progress() {
             </div>
 
             {mastery.loading ? (
-              <Loading label="Memuat penguasaan topik…" />
+              <Loading label="Memuat hasil per topik…" />
             ) : mastery.error ? (
               <ErrorPanel message={mastery.error} retry={mastery.reload} />
             ) : !topics.length ? (

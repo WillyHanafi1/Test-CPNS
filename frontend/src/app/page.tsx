@@ -155,7 +155,7 @@ export default async function Home() {
             <ul className="check-list muted">
               <li>
                 <Check size={18} />
-                <span>Mulai dengan 110 soal TO 1 gratis. <Link href="/referral">Undang teman</Link> untuk buka TO 2 dan TO 3.</span>
+                <span>Mulai dengan 110 soal TO 1 gratis. Buka TO 2 dan TO 3 lewat <Link href="/referral">Referral</Link>.</span>
               </li>
               <li>
                 <Check size={18} />

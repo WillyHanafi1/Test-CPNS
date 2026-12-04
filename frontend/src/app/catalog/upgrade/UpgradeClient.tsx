@@ -30,8 +30,8 @@ export default function UpgradeClient({
     Boolean(data?.payment_methods?.includes("QRIS"));
   return (
     <AppShell
-      title="Upgrade ke Paket Pro"
-      description="Buka akses semua paket soal Pro yang tersedia, lengkap dengan hasil dan pembahasan."
+      title="Paket Pro"
+      description="Kerjakan semua paket tryout dan pelajari pembahasan setiap soal."
     >
       {loading && !data ? (
         <Loading />
@@ -45,9 +45,9 @@ export default function UpgradeClient({
               {[
                 `Akses semua paket soal Pro yang terbit dan siap dikerjakan, termasuk paket baru yang dirilis hingga target ${targetPackages} paket selama masa aktif.`,
                 "Pembahasan lengkap tersedia setelah latihan selesai.",
-                "Latihan mandiri dapat diulang tanpa batas; acara terjadwal mengikuti aturannya.",
+                "Ulangi latihan mandiri kapan saja. Tryout terjadwal mengikuti aturan masing-masing.",
                 "Evaluasi tren skor dan sub-topik kelemahan untuk latihan yang lebih terarah.",
-                "Hasil dan pembahasan sesi sendiri tetap dapat dibaca setelah masa Pro berakhir.",
+                "Kamu tetap bisa membuka hasil dan pembahasan latihanmu setelah Pro berakhir.",
               ].map((t) => (
                 <li key={t}>
                   <Check size={19} />
@@ -161,7 +161,7 @@ export default function UpgradeClient({
                     setPayError(
                       e instanceof Error
                         ? e.message
-                        : "Pembayaran belum dapat dimulai.",
+                        : "Gagal membuka halaman pembayaran. Coba lagi.",
                     );
                     setBusy(false);
                   }

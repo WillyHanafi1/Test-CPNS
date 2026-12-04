@@ -28,7 +28,7 @@ export default function SupportClient() {
   return (
     <AppShell
       title="Kontak & Bantuan"
-      description="Hubungi admin secara langsung atau kirim masukan untuk membantu merawat TOCPNS."
+      description="Hubungi admin jika kamu butuh bantuan atau ingin mengirim saran."
     >
       <div className="two-column">
         <div className="stack">
@@ -60,7 +60,7 @@ export default function SupportClient() {
                 <a
                   className="button button-small"
                   href={whatsappHref(
-                    "Halo Admin TOCPNS, saya membutuhkan bantuan terkait...",
+                    "Halo Admin TOCPNS, saya butuh bantuan soal…",
                   )}
                   target="_blank"
                   rel="noreferrer"

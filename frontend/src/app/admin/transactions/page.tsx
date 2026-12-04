@@ -156,7 +156,7 @@ function TransactionsAdminContent() {
   const handleOverrideStatus = async (newStatus: "pending" | "success" | "failed") => {
     if (!selected) return;
     if (!overrideReason.trim()) {
-      toast.error("Isi alasan perubahan status untuk jejak audit.");
+      toast.error("Masukkan alasan agar perubahan tercatat di riwayat audit.");
       return;
     }
     setActionLoading(true);
@@ -409,7 +409,7 @@ function TransactionsAdminContent() {
           data={transactions}
           loading={loading}
           emptyIcon={<CreditCard className="h-6 w-6" />}
-          emptyText="Belum ada transaksi ditemukan"
+          emptyText="Tak ada transaksi yang cocok"
           emptyHint="Coba ubah filter tipe, status, atau kata kunci Order ID."
           onRowClick={(t) => {
             setOverrideReason("");
@@ -538,7 +538,7 @@ function TransactionsAdminContent() {
               <div className="flex items-center gap-2">
                 <ShieldAlert className="h-4 w-4 text-warning" />
                 <h3 className="text-sm font-semibold text-ink">
-                  Pembaruan status manual (tercatat di audit)
+                  Ubah status pembayaran
                 </h3>
               </div>
 

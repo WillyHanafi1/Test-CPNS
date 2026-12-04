@@ -1,4 +1,4 @@
-# Akses tryout dan program Undang teman
+# Akses tryout dan program Referral
 
 | Peserta | Akses yang diperoleh |
 | --- | --- |
@@ -10,7 +10,7 @@
 
 Aktivasi dihitung saat hasil TO 1 resmi selesai diproses, dengan sedikitnya 55 soal berbeda dijawab dan durasi sedikitnya 10 menit. Jawaban boleh salah. Mengulang TO 1 bisa memenuhi syarat yang sebelumnya terlewat. Setiap teman hanya dihitung sekali. Sesi lama dapat dilanjutkan dan riwayat hasil tetap bisa dibaca. Percobaan baru mengikuti akses akun saat itu.
 
-Status Pro pengajak dicatat ketika temannya mendaftar. Setiap tiga aktivasi dari kelompok ini menambah 30 hari, dengan batas 90 hari per tahun kalender WIB. Masa aktif yang masih tersisa ikut dipertahankan. Peserta dapat melihat progres di halaman Undang teman. Admin dapat melihat tingkat berbagi, tingkat aktivasi, K-factor dan konversi ke Pro di halaman analitik.
+Status Pro pengajak dicatat ketika temannya mendaftar. Setiap tiga aktivasi dari kelompok ini menambah 30 hari, dengan batas 90 hari per tahun kalender WIB. Masa aktif yang masih tersisa ikut dipertahankan. Peserta dapat melihat progres di halaman Referral. Admin dapat melihat tingkat berbagi, tingkat aktivasi, K-factor dan konversi ke Pro di halaman analitik.
 
 ## Menampilkan atau menyembunyikan donasi
 

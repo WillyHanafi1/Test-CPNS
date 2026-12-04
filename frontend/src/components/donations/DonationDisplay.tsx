@@ -43,7 +43,7 @@ export function useDonations(period: DonationPeriod = "month", limit = 10) {
     error:
       state.error ||
       (state.data && !valid
-        ? "Data dukungan belum dapat ditampilkan. Silakan coba lagi."
+        ? "Gagal memuat daftar dukungan. Coba lagi."
         : ""),
   };
 }

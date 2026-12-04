@@ -53,7 +53,7 @@ export async function api<T>(
               throw new ApiError(
                 response.status,
                 "invalid_response",
-                "Respons belum dapat dikonfirmasi. Silakan coba lagi.",
+                "Server belum memberi konfirmasi. Coba lagi.",
               );
             return {};
           });
@@ -64,7 +64,7 @@ export async function api<T>(
         typeof detail === "object" ? detail?.code : "",
         typeof detail === "string"
           ? detail
-          : detail?.message || "Permintaan belum berhasil. Silakan coba lagi.",
+          : detail?.message || "Ada kendala. Coba lagi.",
         detail,
       );
     }
@@ -166,6 +166,6 @@ export const fetcher = async (url: string) => {
     credentials: "include",
     cache: "no-store",
   });
-  if (!response.ok) throw new Error("Data belum dapat dimuat.");
+  if (!response.ok) throw new Error("Gagal memuat data.");
   return response.json();
 };

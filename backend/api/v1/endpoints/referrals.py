@@ -45,7 +45,7 @@ async def my_referrals(request: Request, response: Response, user: User = Depend
 async def record_share(request: Request, response: Response, payload: ReferralShare,
                        user: User = Depends(get_current_user), db: AsyncSession = Depends(get_async_session)):
     if not settings.REFERRALS_ENABLED or user.role != "participant":
-        raise HTTPException(403, "Program undangan sedang tidak tersedia.")
+        raise HTTPException(403, "Referral sedang dijeda.")
     await referrals.record_referral_identity(db, user, request, request.headers.get("X-Referral-Device"))
     db.add(AuditEvent(actor_id=user.id, action="referral.share", entity_id=str(user.id),
                       details={"channel": payload.channel}))

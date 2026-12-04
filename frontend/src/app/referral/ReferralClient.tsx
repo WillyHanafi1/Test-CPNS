@@ -115,7 +115,7 @@ export default function ReferralClient() {
   const { user, loading } = useAuth();
   const { data, error, reload } = useResource<ReferralSummary>("/referrals/me", user?.role === "participant");
   return (
-    <AppShell title={invitationTitle}>
+    <AppShell title={invitationTitle} description="Bagikan link ke teman untuk buka tryout gratis atau tambah masa aktif Pro.">
       {loading ? <Loading /> : !user ? (
         <div className={styles.content}>
           <section className={`panel ${styles.card}`}>

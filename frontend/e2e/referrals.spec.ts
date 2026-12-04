@@ -46,12 +46,12 @@ test("visitors can understand the free packages and Pro bonus before signing up"
   await page.setViewportSize({ width: 320, height: 844 });
   await setup(page, false);
   await page.goto("/referral");
-  await expect(page.getByRole("heading", { level: 1, name: "Undang teman" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Referral" })).toBeVisible();
   await expect(page.getByText("Gratis untuk semua peserta.", { exact: true })).toBeVisible();
   await expect(page.getByText(/Daftar lewat undangan dan selesaikan TO 1.*1 teman aktif/)).toBeVisible();
   await expect(page.getByText("Perlu total 2 teman aktif.")).toBeVisible();
   await expect(page.getByText(/55 soal terjawab dan 10 menit/)).toBeVisible();
-  await expect(page.getByText(/3 teman aktif menambah 30 hari Pro.*90 hari per tahun kalender/)).toBeVisible();
+  await expect(page.getByText(/30 hari tambahan untuk setiap 3 teman aktif.*90 hari per tahun kalender/)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await page.getByRole("link", { name: "Daftar gratis" }).click();
   await expect(page).toHaveURL(/\/register\?next=\/referral$/);

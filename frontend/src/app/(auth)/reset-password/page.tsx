@@ -23,7 +23,7 @@ function Form() {
         <h1>Reset password.</h1>
         {!token ? (
           <>
-            <ErrorPanel message="Link reset password tidak lengkap. Minta link baru untuk melanjutkan." />
+            <ErrorPanel message="Link reset password tidak lengkap. Minta link baru." />
             <Link className="button" href="/forgot-password">
               Minta link baru
             </Link>
@@ -42,7 +42,7 @@ function Form() {
               e.preventDefault();
               setError("");
               if (password !== confirm) {
-                setError("Kedua password belum sama.");
+                setError("Password dan konfirmasinya berbeda.");
                 return;
               }
               setBusy(true);
@@ -56,7 +56,7 @@ function Form() {
                 setError(
                   e instanceof Error
                     ? e.message
-                    : "Reset password belum berhasil.",
+                    : "Gagal mengganti password. Coba lagi.",
                 );
               } finally {
                 setBusy(false);

@@ -738,7 +738,7 @@ function QuestionsAdminContent() {
           data={questions}
           loading={loading}
           emptyIcon={<BookOpen className="h-6 w-6" />}
-          emptyText="Belum ada soal ditemukan"
+          emptyText="Tak ada soal yang cocok"
           emptyHint="Pilih paket lain, reset filter, atau tambah/import soal baru."
           selectedIds={selectedIds}
           onSelectToggle={toggleSelect}
@@ -1227,8 +1227,8 @@ function QuestionsAdminContent() {
       {isImportOpen && (
         <AdminDialog
           label="Import soal Excel atau CSV"
-          title="Import massal soal (Excel / CSV)"
-          subtitle="Validasi header dan baris dijalankan otomatis sebelum data disimpan ke paket draft."
+          title="Impor soal dari Excel atau CSV"
+          subtitle="Kami memeriksa judul kolom dan isi file sebelum menyimpan soal ke draft."
           size="md"
           onClose={() => !importLoading && setIsImportOpen(false)}
           footer={
@@ -1350,7 +1350,7 @@ function QuestionsAdminContent() {
               onChange={setImportReplace}
               tone="warning"
               label="Timpa seluruh soal draft di paket ini"
-              description="Mengganti soal dan opsi draft saat ini dengan isi file baru. Sesi ujian peserta yang sudah berjalan atau selesai tetap aman pada revisi sebelumnya."
+              description="Soal dan opsi di draft akan diganti dengan isi file. Ujian yang sudah dimulai atau selesai tetap memakai versi sebelumnya."
             />
 
             <div>
@@ -1484,7 +1484,7 @@ function QuestionsAdminContent() {
           setBulkDeleteOpen(false);
           await loadPackages();
         }}
-        title="Hapus massal soal?"
+        title="Hapus soal yang dipilih?"
         description={`Yakin ingin menghapus ${selectedIds.size} soal terpilih sekaligus dari draft paket?`}
         confirmText="Hapus semua"
         loading={deleteLoading}

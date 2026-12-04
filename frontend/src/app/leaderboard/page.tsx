@@ -41,7 +41,7 @@ function Ranking() {
   return (
     <AppShell
       title="Peringkat latihan"
-      description="Bandingkan percobaan terbaik pada versi paket yang sama."
+      description="Bandingkan skor terbaik peserta yang mengerjakan versi tryout yang sama."
       action={
         <div className="inline">
           <Link
@@ -99,7 +99,7 @@ function Ranking() {
                 </div>
               )}
               {!ranking.data?.rows.length ? (
-                <EmptyState title="Belum ada hasil pada versi ini." />
+                <EmptyState title="Belum ada skor untuk versi tryout ini." />
               ) : (
                 ranking.data.rows.map((row) => (
                   <div className="history-row" key={row.rank}>

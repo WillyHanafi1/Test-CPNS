@@ -38,7 +38,7 @@ async def begin_checkout(db, user, transaction_type, amount, callback_url=None, 
     if transaction_type == 'donation':
         require_donations_enabled()
     if not settings.doku_checkout_available:
-        raise HTTPException(503, "Pembayaran belum tersedia. Silakan coba kembali nanti.")
+        raise HTTPException(503, "Pembayaran sedang tidak tersedia. Coba lagi nanti.")
     try:
         callback_for_order('validation', callback_url)
     except ValueError:
@@ -93,7 +93,7 @@ async def begin_checkout(db, user, transaction_type, amount, callback_url=None, 
     except Exception as exc:
         await db.rollback()
         logger.warning('Checkout response uncertain order=%s error=%s', order_id, type(exc).__name__)
-        raise HTTPException(503, "Pembayaran belum dapat disiapkan. Coba lagi; pesanan yang sama akan digunakan.")
+        raise HTTPException(503, "Gagal membuka pembayaran. Coba lagi untuk melanjutkan pesanan yang sama.")
 
 
 async def fulfill_transaction(db, order_id, status, expected_amount=None, *, environment=None, client_id=None,

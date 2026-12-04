@@ -161,8 +161,8 @@ export function ResultView({ id }: { id: string }) {
                 className={`badge ${data.is_passed ? "badge-green" : "badge-amber"}`}
               >
                 {data.is_passed
-                  ? "Memenuhi Passing Grade"
-                  : "Belum memenuhi Passing Grade"}
+                  ? "Memenuhi passing grade"
+                  : "Belum memenuhi passing grade"}
               </span>
             </section>
             <div className={styles.scoreCards}>
@@ -513,7 +513,7 @@ export function ReviewView({
             </div>
           ) : (
             <section className="panel stack">
-              <h2>Tidak ada soal untuk filter ini</h2>
+              <h2>Tak ada soal yang cocok</h2>
               <button
                 type="button"
                 className="button button-secondary"

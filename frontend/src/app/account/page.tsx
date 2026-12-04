@@ -70,7 +70,7 @@ export default function Account() {
   return (
     <AppShell
       title="Akunmu"
-      description="Profil, status Pro, transaksi, dan bantuan dalam satu tempat."
+      description="Kelola profil, cek masa aktif Pro, dan lihat riwayat transaksi."
     >
       <div className="two-column">
         <div className="stack">
@@ -139,7 +139,7 @@ export default function Account() {
                     setProfileError(
                       e instanceof Error
                         ? e.message
-                        : "Profil belum berhasil disimpan.",
+                        : "Gagal menyimpan profil. Coba lagi.",
                     );
                   } finally {
                     setProfileBusy(false);
@@ -202,7 +202,7 @@ export default function Account() {
                 </p>
               </div>
               <Link className="button button-secondary" href="/catalog/upgrade">
-                {user.is_pro ? "Detail Pro" : "Upgrade Pro"}
+                {user.is_pro ? "Detail Pro" : "Lihat Paket Pro"}
               </Link>
             </div>
           </section>
@@ -441,9 +441,6 @@ export default function Account() {
                 : receipt.payment_status === "pending"
                   ? "Menunggu"
                   : "Tidak berhasil"}
-            </p>
-            <p className="muted">
-              Status ini berasal dari catatan transaksi akunmu di server.
             </p>
             <div className="inline">
               {receipt.payment_status === "pending" && receipt.payment_url && (

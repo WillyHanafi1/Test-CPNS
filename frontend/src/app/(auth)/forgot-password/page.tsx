@@ -35,7 +35,7 @@ export default function Forgot() {
                 setSent(true);
               } catch (e) {
                 setError(
-                  e instanceof Error ? e.message : "Permintaan belum berhasil.",
+                  e instanceof Error ? e.message : "Gagal mengirim link reset password. Coba lagi.",
                 );
               } finally {
                 setBusy(false);

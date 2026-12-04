@@ -137,14 +137,14 @@ function RegisterForm() {
                   setError(
                     e instanceof Error
                       ? e.message
-                      : "Belum berhasil mendaftar melalui Google.",
+                      : "Gagal daftar dengan Google. Coba lagi.",
                   );
                 } finally {
                   setBusy(false);
                 }
               }}
               onError={() =>
-                setError("Belum berhasil mendaftar melalui Google.")
+                setError("Gagal daftar dengan Google. Coba lagi.")
               }
             />
           </>
