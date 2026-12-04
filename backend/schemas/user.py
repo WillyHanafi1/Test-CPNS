@@ -1,4 +1,4 @@
-from pydantic import BaseModel, EmailStr, model_validator, field_validator, ConfigDict
+from pydantic import BaseModel, EmailStr, Field, model_validator, field_validator, ConfigDict
 from typing import Optional
 import uuid
 from datetime import datetime
@@ -13,7 +13,12 @@ class UserBase(BaseModel):
             return value.strip().lower()
         return value
 
-class UserCreate(UserBase):
+class ReferralSignup(BaseModel):
+    referral_code: Optional[str] = Field(default=None, max_length=16)
+    device_id: Optional[uuid.UUID] = None
+
+
+class UserCreate(UserBase, ReferralSignup):
     password: str
     full_name: str
 

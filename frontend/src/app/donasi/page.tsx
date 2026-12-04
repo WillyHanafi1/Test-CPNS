@@ -4,12 +4,17 @@ import DonationPage from "@/components/donations/DonationPage";
 import JsonLd from "@/components/JsonLd";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = buildPageMetadata({
+import { donationsEnabled } from "@/lib/donation-feature";
+
+export function generateMetadata(): Metadata {
+  if (!donationsEnabled()) return { robots: { index: false } };
+  return buildPageMetadata({
   title: "Donasi — Dukung Komunitas TOCPNS",
   description:
     "Dukungan sukarela untuk merawat ruang latihan CAT CPNS. Lihat dukungan komunitas, pilih nominalmu, dan berdonasi melalui DOKU.",
   path: "/donasi",
-});
+  });
+}
 
 export default function Donate() {
   return (

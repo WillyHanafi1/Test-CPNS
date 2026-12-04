@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { donationsEnabled } from "@/lib/donation-feature";
+
 import Link from "next/link";
 import AppShell from "@/components/AppShell";
 import JsonLd from "@/components/JsonLd";
@@ -9,14 +11,19 @@ import {
 } from "@/lib/contact";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = buildPageMetadata({
+export const dynamic = "force-dynamic";
+
+export function generateMetadata(): Metadata {
+  return buildPageMetadata({
   title: "Kebijakan Privasi",
   description:
-    "Penjelasan mengenai data yang dikumpulkan, penyimpanan sesi latihan, visibilitas peringkat dan donasi, serta perlindungan privasi di TOCPNS.",
+    donationsEnabled() ? "Penjelasan mengenai data yang dikumpulkan, penyimpanan sesi latihan, visibilitas peringkat dan donasi, serta perlindungan privasi di TOCPNS." : "Penjelasan mengenai data yang dikumpulkan, penyimpanan sesi latihan, visibilitas peringkat, serta perlindungan privasi di TOCPNS.",
   path: "/privacy",
-});
+  });
+}
 
 export default function PrivacyPage() {
+  const enabled = donationsEnabled();
   return (
     <AppShell
       title="Kebijakan privasi"
@@ -54,7 +61,7 @@ export default function PrivacyPage() {
             <li>
               <span>
                 • <strong>Data transaksi:</strong> ID pesanan (`order_id`),
-                nominal, jenis transaksi (Pro atau donasi), waktu dan status
+                nominal, jenis transaksi{enabled ? " (Pro atau donasi)" : ""}, waktu dan status
                 verifikasi pembayaran dari penyedia pembayaran resmi (DOKU).
                 Kami tidak menyimpan nomor kartu kredit/debit atau kredensial
                 perbankanmu di server kami.
@@ -75,7 +82,7 @@ export default function PrivacyPage() {
         </section>
 
         <section className="panel stack">
-          <h2>3. Visibilitas pada peringkat & papan donasi</h2>
+          <h2>3. Visibilitas pada peringkat{enabled ? " & papan donasi" : ""}</h2>
           <p className="muted">
             Kami menjaga agar alamat email dan nomor teleponmu tidak pernah
             ditampilkan ke publik:
@@ -87,7 +94,8 @@ export default function PrivacyPage() {
                 melihat nama samaran dan skor pada versi paket yang sama.
               </span>
             </li>
-            <li>
+            {enabled && (
+          <li>
               <span>
                 • <strong>Papan dukungan (`/donasi`):</strong> kamu bebas
                 memilih untuk menampilkan nama profil atau tampil sebagai{" "}
@@ -98,6 +106,7 @@ export default function PrivacyPage() {
                 pesan.
               </span>
             </li>
+        )}
           </ul>
         </section>
 

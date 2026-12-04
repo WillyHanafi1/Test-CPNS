@@ -22,6 +22,7 @@ export default defineConfig({
     },
   ],
   webServer: {
+    env: { DONATIONS_ENABLED: process.env.DONATIONS_ENABLED ?? "true" },
     command:
       process.env.PLAYWRIGHT_SERVER_COMMAND ||
       (process.env.CI ? "npm run start" : "npm run dev"),

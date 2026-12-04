@@ -68,10 +68,10 @@ const COMMANDS: CommandItem[] = [
     id: "transactions",
     label: "Transaksi",
     group: "Keuangan & Komunitas",
-    hint: "Riwayat Upgrade Pro, donasi, dan audit DOKU",
+    hint: "Riwayat transaksi dan audit DOKU",
     href: "/admin/transactions",
     icon: CreditCard,
-    keywords: "pembayaran order doku pro donasi revenue",
+    keywords: "pembayaran order doku pro revenue",
   },
   {
     id: "users",

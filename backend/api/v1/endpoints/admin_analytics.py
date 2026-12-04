@@ -17,6 +17,13 @@ from sqlalchemy.orm import selectinload
 router = APIRouter(prefix="/admin/analytics", tags=["admin-analytics"])
 
 
+@router.get("/referrals")
+async def referral_funnel(days: int = Query(30, ge=1, le=90), db: AsyncSession = Depends(get_async_session),
+                          admin: User = Depends(get_current_admin)):
+    from backend.services.referral_analytics import funnel
+    return await funnel(db, days)
+
+
 @router.get("/infrastructure")
 async def infrastructure_status(db: AsyncSession = Depends(get_async_session),
                                 admin: User = Depends(get_current_admin)):

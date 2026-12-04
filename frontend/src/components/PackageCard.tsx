@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, Clock3, FileText } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { PackageInfo } from "@/lib/api";
+import { packageAccessLabel } from "@/lib/referrals";
 export function PackageCard(p: PackageInfo) {
   const { user } = useAuth();
   const ongoing = p.user_status === "ongoing";
@@ -23,12 +24,8 @@ export function PackageCard(p: PackageInfo) {
         <span className="eyebrow" style={{ margin: 0 }}>
           {p.is_weekly ? "TRYOUT TERJADWAL" : "SIMULASI SKD"}
         </span>
-        <span className={`badge ${!p.is_premium ? "badge-green" : ""}`}>
-          {p.is_premium
-            ? user?.is_pro
-              ? "Termasuk Pro"
-              : "Paket Pro"
-            : "Gratis"}
+        <span className={`badge ${(!p.is_premium || p.access_source === "referral_unlock") ? "badge-green" : ""}`}>
+          {packageAccessLabel(p, user?.is_pro)}
         </span>
       </div>
       <h3>
@@ -63,6 +60,9 @@ export function PackageCard(p: PackageInfo) {
                       : "Sedang dipersiapkan"}
         </span>
         <div className="inline">
+          {p.referral_unlockable && !user?.is_pro && p.access_source !== "referral_unlock" && !ongoing && (
+            <Link className="button button-small button-secondary" href="/referral">Ajak teman</Link>
+          )}
           <Link className="button button-small button-secondary" href={href}>
             {ongoing
               ? "Lanjutkan"

@@ -17,6 +17,7 @@ from backend.core.rate_limiter import limiter, authenticated_limit_key
 from backend.schemas.exam import ExamSessionListItem, ExamSubmission
 from backend.core.tasks import calculate_exam_score, async_run_scoring
 from backend.services import exams as durable
+from backend.services.referrals import unlocked_package_ids
 from backend.models.models import PackageRevision, ExamResponse
 from pydantic import Field
 from sqlalchemy import func, case
@@ -352,7 +353,8 @@ async def get_exam_result(
     if (
         session.status == "finished" and not session.is_preview
         and package and not package.is_weekly
-        and durable.access_decision(package, current_user)["has_access"]
+        and durable.access_decision(package, current_user, unlocked_package_ids=
+            await unlocked_package_ids(db, current_user.id))["has_access"]
     ):
         published = revision
         if not revision or revision.id != package.published_revision_id:
@@ -389,6 +391,7 @@ async def get_exam_result(
         "status": session.status,
         "package_id": str(session.package_id),
         "package_title": package_title,
+        "referral_tier": package.referral_tier if package else None,
         "can_repeat": can_repeat,
         "total_score": getattr(session, 'total_score', 0) or 0,
         "score_twk": getattr(session, 'score_twk', 0) or 0,

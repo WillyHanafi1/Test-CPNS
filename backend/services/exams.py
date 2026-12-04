@@ -10,6 +10,7 @@ from sqlalchemy.orm import selectinload
 
 from backend.core.constants import PASSING_GRADE
 from backend.core.redis_service import redis_service
+from backend.services import referrals
 from backend.models.models import (
     ExamJob, ExamResponse, ExamSession, Package, PackageRevision, Question, User,
 )
@@ -18,7 +19,7 @@ def utc(value):
     return value.replace(tzinfo=timezone.utc) if value and value.tzinfo is None else value
 
 
-def access_decision(package, user=None, now=None):
+def access_decision(package, user=None, now=None, unlocked_package_ids=()):
     now = now or datetime.now(timezone.utc)
     reason = None
     if not package.is_published or not package.is_active:
@@ -29,7 +30,7 @@ def access_decision(package, user=None, now=None):
         reason = "expired"
     elif user is None:
         reason = "login_required"
-    elif package.is_premium and not user.is_pro_active:
+    elif package.is_premium and not user.is_pro_active and package.id not in unlocked_package_ids:
         reason = "pro_required"
     return {"has_access": reason is None, "reason": reason or "included"}
 
@@ -143,7 +144,8 @@ async def start(db, package_id, user, writer_id=None, protocol=2):
                               .with_for_update())
     if not package:
         raise HTTPException(404, "Paket tidak ditemukan.")
-    decision = access_decision(package, user, now)
+    unlocks = await referrals.unlocked_package_ids(db, user.id) if package.is_premium else ()
+    decision = access_decision(package, user, now, unlocks)
     if not decision["has_access"]:
         raise HTTPException(403, {"code": decision["reason"], "message": "Paket belum dapat diakses."})
     if package.is_weekly and await db.scalar(select(ExamSession.id).where(
@@ -279,14 +281,17 @@ async def score(db, session):
     rows = (await db.scalars(select(ExamResponse).where(ExamResponse.session_id == session.id))).all()
     answers = {str(r.question_id): str(r.option_id) for r in rows}
     totals = {"TWK": 0, "TIU": 0, "TKP": 0}
+    answered_count = 0
     for q in revision.payload["questions"]:
         option = next((o for o in q["options"] if o["id"] == answers.get(q["id"])), None)
         if option:
+            answered_count += 1
             totals[q["segment"]] += option["score"]
     session.score_twk, session.score_tiu, session.score_tkp = totals["TWK"], totals["TIU"], totals["TKP"]
     session.total_score = sum(totals.values())
     session.is_passed = all(totals[key] >= value for key, value in revision.payload["passing_grades"].items())
     session.status = "finished"
+    await referrals.evaluate_referral_on_exam_finish(db, session, answered_count=answered_count)
     job = await db.scalar(select(ExamJob).where(ExamJob.session_id == session.id))
     if job:
         job.status, job.completed_at = "completed", datetime.now(timezone.utc)

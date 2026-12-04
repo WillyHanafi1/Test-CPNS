@@ -55,13 +55,14 @@ export default function UpgradeClient({
               ))}
             </ul>
             <p className="muted">
-              Sekali bayar untuk 1 tahun ({data.duration_days} hari). Tidak ada
-              perpanjangan otomatis atau auto-debit; perpanjangan dilakukan
-              melalui pembelian baru.
+              Rp50.000 sekali bayar untuk {data.duration_days} hari. Peserta Pro juga mendapat
+              tambahan 30 hari untuk setiap tiga teman aktif dari undangan saat Pro,
+              hingga 90 hari per tahun.
             </p>
             <Link className="muted" href="/catalog">
               Lihat paket yang tersedia →
             </Link>
+            <Link className="muted" href="/referral">Pelajari bonus undangan</Link>
           </section>
           <aside className="panel stack">
             <h2 className="sr-only">Ringkasan harga Paket Pro</h2>

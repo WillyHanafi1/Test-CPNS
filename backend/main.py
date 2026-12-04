@@ -20,6 +20,7 @@ from backend.api.v1.endpoints.transactions_api import doku_webhook
 from backend.api.v1.endpoints.user_api import router as user_router
 from backend.api.v1.endpoints.analytics import router as analytics_router
 from backend.api.v1.endpoints.membership import router as membership_router
+from backend.api.v1.endpoints.referrals import router as referrals_router
 from backend.config import settings
 from backend.core.rate_limiter import limiter, rate_limit_exceeded_handler
 
@@ -46,7 +47,7 @@ app.add_middleware(
     allow_origins=settings.cors_origins_list,
     allow_credentials=True,
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allow_headers=["Content-Type", "Authorization", "X-Exam-Protocol", "X-Requested-With", "Accept"],
+    allow_headers=["Content-Type", "Authorization", "X-Exam-Protocol", "X-Requested-With", "X-Referral-Device", "Accept"],
 )
 
 # GZIP Compression for payload efficiency
@@ -123,6 +124,7 @@ app.include_router(public_stats_router, prefix="/api/v1")
 app.include_router(user_router, prefix="/api/v1")
 app.include_router(analytics_router, prefix="/api/v1")
 app.include_router(membership_router, prefix="/api/v1")
+app.include_router(referrals_router, prefix="/api/v1")
 
 @app.get("/")
 async def root():

@@ -1,4 +1,6 @@
 "use client";
+
+import { useDonationsEnabled } from "@/context/DonationFeatureContext";
 import { useState } from "react";
 import Link from "next/link";
 import { Heart, Mail, MessageCircle, ShieldCheck } from "lucide-react";
@@ -15,6 +17,7 @@ import {
 } from "@/lib/contact";
 
 export default function SupportClient() {
+  const donationsEnabled = useDonationsEnabled();
   const { user } = useAuth();
   const [category, setCategory] = useState<FeedbackCategory>("suggestion");
   const [message, setMessage] = useState("");
@@ -85,7 +88,7 @@ export default function SupportClient() {
               <div>
                 <strong>Tips agar kendala cepat ditangani</strong>
                 <p className="muted" style={{ marginTop: 4, fontSize: 13 }}>
-                  Untuk kendala pembayaran Pro atau donasi, sertakan{" "}
+                  Untuk kendala pembayaran {donationsEnabled ? "Pro atau donasi" : "Pro"}, sertakan{" "}
                   <strong>ID Transaksi (Order ID)</strong> atau alamat email
                   akunmu. Untuk koreksi soal tertentu, gunakan tombol{" "}
                   <strong>Laporkan masalah soal</strong> langsung di halaman
@@ -230,7 +233,7 @@ export default function SupportClient() {
             </div>
           </section>
 
-          <section className="panel stack">
+          {donationsEnabled && (<section className="panel stack">
             <div className="inline">
               <Heart size={19} color="var(--accent)" />
               <h2>Dukungan sukarela</h2>
@@ -243,7 +246,7 @@ export default function SupportClient() {
             <Link className="button button-secondary" href="/donasi">
               Buka halaman donasi
             </Link>
-          </section>
+          </section>)}
         </aside>
       </div>
     </AppShell>

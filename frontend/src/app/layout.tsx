@@ -3,9 +3,12 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 import { AuthProvider } from "@/context/AuthContext";
+import { DonationFeatureProvider } from "@/context/DonationFeatureContext";
 import { Toaster } from "react-hot-toast";
 import { ThemeProvider } from "@/context/ThemeContext";
 import VisitorTracker from "@/components/VisitorTracker";
+import { Suspense } from "react";
+import ReferralCapture from "@/components/ReferralCapture";
 import { themeBootstrap } from "@/lib/theme";
 import {
   DEFAULT_DESCRIPTION,
@@ -94,9 +97,11 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <DonationFeatureProvider>
         <ThemeProvider>
           <AuthProvider>
             <VisitorTracker />
+            <Suspense fallback={null}><ReferralCapture /></Suspense>
             {children}
 
             <Toaster
@@ -112,6 +117,7 @@ export default function RootLayout({
             />
           </AuthProvider>
         </ThemeProvider>
+        </DonationFeatureProvider>
       </body>
     </html>
   );

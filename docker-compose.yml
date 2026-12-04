@@ -22,6 +22,7 @@ x-dev-environment: &dev-environment
   MAIL_PASSWORD: ''
   DOKU_CLIENT_ID: ''
   DOKU_SECRET_KEY: ''
+  DONATIONS_ENABLED: ${DONATIONS_ENABLED:-false}
   DOKU_ENVIRONMENT: sandbox
 
 services:
@@ -84,6 +85,7 @@ services:
       target: studio
     environment:
       EXAM_STUDIO_ENABLED: 'true'
+      DONATIONS_ENABLED: ${DONATIONS_ENABLED:-false}
       NEXT_PUBLIC_API_URL: http://localhost:3110
       NEXT_PUBLIC_GOOGLE_CLIENT_ID: ''
     ports: ['127.0.0.1:3110:3000']

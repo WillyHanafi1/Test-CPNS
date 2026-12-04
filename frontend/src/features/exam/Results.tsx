@@ -11,6 +11,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { Loading, ErrorPanel } from "@/components/AppShell";
+import { ResultReferralOffer } from "@/components/ReferralOffers";
 import { useResource } from "@/lib/useResource";
 import { useAuth } from "@/context/AuthContext";
 import { api } from "@/lib/api";
@@ -205,6 +206,7 @@ export function ResultView({ id }: { id: string }) {
                 </Link>
               )}
             </div>
+            <ResultReferralOffer packageId={data.package_id} sessionId={id} />
             <nav className={styles.resultLinks} aria-label="Lanjutan latihan">
               {!data.can_repeat && (
                 <Link href={`/catalog/${data.package_id}`}>

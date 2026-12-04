@@ -1,4 +1,12 @@
-# TOCPNS
+import { donationsEnabled } from "@/lib/donation-feature";
+
+export const dynamic = "force-dynamic";
+
+export function GET() {
+  const donationLink = donationsEnabled()
+    ? "- [Donasi Komunitas](https://tocpns.my.id/donasi): Dukungan sukarela untuk pemeliharaan server.\n"
+    : "";
+  return new Response(`# TOCPNS
 
 > Ruang latihan simulasi CAT SKD CPNS 2026 independen (TWK, TIU, TKP) mengacu pada KepmenPANRB Nomor 674 Tahun 2026 dengan 110 soal penalaran (HOTS), durasi 100 menit, skor ambang batas, dan pembahasan lengkap per soal.
 
@@ -15,5 +23,6 @@
 ## Bantuan & Legal
 - [FAQ & Panduan](https://tocpns.my.id/faq): Pertanyaan umum penggunaan simulasi, verifikasi transaksi, dan akun.
 - [Kontak & Bantuan](https://tocpns.my.id/support): Kanal WhatsApp dan email resmi admin TOCPNS.
-- [Donasi Komunitas](https://tocpns.my.id/donasi): Dukungan sukarela untuk pemeliharaan server.
-- [Ketentuan Layanan](https://tocpns.my.id/terms) dan [Kebijakan Privasi](https://tocpns.my.id/privacy).
+${donationLink}- [Ketentuan Layanan](https://tocpns.my.id/terms) dan [Kebijakan Privasi](https://tocpns.my.id/privacy).
+`, { headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } });
+}

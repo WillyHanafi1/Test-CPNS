@@ -219,9 +219,12 @@ body {
   color: var(--accent);
   margin-left: -7px;
 }
+.mobile-header-links {
+  display: none;
+}
 .desktop-nav {
   display: flex;
-  gap: 28px;
+  gap: 18px;
   font-size: 14px;
   color: var(--muted);
 }
@@ -805,7 +808,35 @@ body {
     display: none;
   }
 }
+@media (min-width: 768px) and (max-width: 980px) {
+  .app-header-inner {
+    padding-inline: 12px;
+    gap: 10px;
+  }
+  .desktop-nav {
+    gap: 10px;
+  }
+}
 @media (max-width: 767px) {
+  .mobile-header-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    padding: 0 18px 8px;
+    border-top: 1px solid var(--line);
+  }
+  .mobile-header-links a {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+    min-height: 38px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .mobile-header-links a[aria-current] {
+    color: var(--accent);
+    font-weight: 600;
+  }
   .app-header-inner {
     height: 66px;
     padding: 0 18px;
@@ -1291,5 +1322,15 @@ input:-webkit-autofill {
 @media (max-width: 1023px) {
   .admin-toolbar > .inline {
     flex-wrap: nowrap;
+  }
+}
+
+@media (max-width: 360px) {
+  .app-header .app-header-inner {
+    padding: 0 12px;
+  }
+  .mobile-header-links {
+    padding-left: 12px;
+    padding-right: 12px;
   }
 }

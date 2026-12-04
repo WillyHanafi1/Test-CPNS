@@ -203,3 +203,28 @@ async def test_visibility_cannot_be_changed_by_another_user_or_for_a_pro_order(c
 async def test_donation_amount_rejects_ambiguous_or_out_of_range_input(client, test_user, amount):
     await login_and_get_cookies(client, test_user.email, 'TestPassword123')
     assert (await client.post('/api/v1/transactions/donate', json={'amount': amount})).status_code == 422
+
+
+async def test_donations_switch_hides_routes_but_preserves_existing_receipts(
+    client, db_session, test_user, monkeypatch,
+):
+    from fastapi import HTTPException
+    from backend.services.payments import begin_checkout
+
+    row = await donation(db_session, test_user)
+    monkeypatch.setattr(settings, "DONATIONS_ENABLED", False)
+    for endpoint in ("overview", "wall-of-fame", "top", "stats"):
+        assert (await client.get(f"/api/v1/transactions/donations/{endpoint}")).status_code == 410
+    await login_and_get_cookies(client, test_user.email, "TestPassword123")
+    assert (await client.post("/api/v1/transactions/donate", json={"amount": 5000})).status_code == 410
+    assert (await client.patch(
+        f"/api/v1/transactions/donations/{row.order_id}/visibility", json={"is_anonymous": True},
+    )).status_code == 410
+    with pytest.raises(HTTPException) as denied:
+        await begin_checkout(db_session, test_user, "donation", 5000)
+    assert denied.value.status_code == 410
+    receipts = await client.get("/api/v1/transactions/my-transactions")
+    assert receipts.status_code == 200
+    assert any(item["id"] == str(row.id) for item in receipts.json())
+    monkeypatch.setattr(settings, "DONATIONS_ENABLED", True)
+    assert (await client.get("/api/v1/transactions/donations/overview")).status_code == 200

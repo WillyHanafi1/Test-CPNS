@@ -1,4 +1,7 @@
 "use client";
+import { ReferralWidget } from "@/components/ReferralOffers";
+
+import { useDonationsEnabled } from "@/context/DonationFeatureContext";
 import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -9,6 +12,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useResource } from "@/lib/useResource";
 import { SessionInfo, dateLabel } from "@/lib/api";
 export default function Dashboard() {
+  const donationsEnabled = useDonationsEnabled();
   const { user, loading: authLoading } = useAuth();
   const router = useRouter();
   const { data, error, loading, reload } = useResource<SessionInfo[]>(
@@ -86,6 +90,7 @@ export default function Dashboard() {
               <ArrowRight size={16} />
             </Link>
           </section>
+          <ReferralWidget />
           <div className="two-column">
             <section className="panel">
               <div className="between">
@@ -175,7 +180,7 @@ export default function Dashboard() {
           </div>
         </div>
       )}
-      {user && <DonationSection />}
+      {user && donationsEnabled && <DonationSection />}
     </AppShell>
   );
 }

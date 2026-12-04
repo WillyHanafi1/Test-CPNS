@@ -1,5 +1,7 @@
 "use client";
 
+import { useDonationsEnabled } from "@/context/DonationFeatureContext";
+
 import React, { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "react-hot-toast";
@@ -42,6 +44,7 @@ import type {
 const PAGE_SIZE = 15;
 
 function TransactionsAdminContent() {
+  const donationsEnabled = useDonationsEnabled();
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -227,6 +230,7 @@ function TransactionsAdminContent() {
       className: "min-w-[190px]",
       render: (t) => {
         if (t.transaction_type === "donation") {
+          if (!donationsEnabled) return <span>Transaksi terdahulu</span>;
           return (
             <div className="space-y-0.5">
               <AdminBadge tone="accent">
@@ -311,7 +315,7 @@ function TransactionsAdminContent() {
       <AdminPageHeader
         eyebrow="Keuangan"
         title="Transaksi & audit pembayaran"
-        subtitle="Pantau transaksi Paket Pro, donasi komunitas, dan riwayat verifikasi webhook DOKU."
+        subtitle={donationsEnabled ? "Pantau transaksi Paket Pro, donasi komunitas, dan riwayat verifikasi webhook DOKU." : "Pantau transaksi dan riwayat verifikasi pembayaran DOKU."}
       />
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -323,7 +327,8 @@ function TransactionsAdminContent() {
           tone="success"
           loading={summaryLoading}
         />
-        <AdminStatCard
+        {donationsEnabled && (
+          <AdminStatCard
           label="Donasi komunitas"
           value={formatRupiah(summary?.donation_revenue)}
           hint={`${summary?.donation_count ?? 0} dukungan tercatat`}
@@ -331,6 +336,7 @@ function TransactionsAdminContent() {
           tone="accent"
           loading={summaryLoading}
         />
+        )}
         <AdminStatCard
           label="Transaksi sukses"
           value={summary?.success_count ?? 0}
@@ -375,7 +381,7 @@ function TransactionsAdminContent() {
         >
           <option value="">Semua tipe</option>
           <option value="pro_upgrade">Paket Pro</option>
-          <option value="donation">Donasi</option>
+          {donationsEnabled && <option value="donation">Donasi</option>}
         </select>
 
         <select
@@ -466,7 +472,7 @@ function TransactionsAdminContent() {
                 <dt className="text-xs text-muted">Tipe transaksi</dt>
                 <dd className="font-medium text-ink">
                   {selected.transaction_type === "donation"
-                    ? `Donasi${selected.is_anonymous ? " (Anonim)" : ""}`
+                    ? donationsEnabled ? `Donasi${selected.is_anonymous ? " (Anonim)" : ""}` : "Transaksi terdahulu"
                     : selected.transaction_type === "pro_upgrade"
                       ? "Paket Pro"
                       : selected.package?.title || selected.transaction_type}
@@ -512,7 +518,7 @@ function TransactionsAdminContent() {
                   </dd>
                 </div>
               )}
-              {selected.message && (
+              {selected.message && (donationsEnabled || selected.transaction_type !== "donation") && (
                 <div className="px-4 py-3 space-y-1">
                   <dt className="text-xs text-muted">Pesan dukungan</dt>
                   <dd className="text-sm text-ink italic">

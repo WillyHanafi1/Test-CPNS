@@ -7,6 +7,7 @@ import {
   buildPageMetadata,
 } from "@/lib/seo";
 import { fetchPublicPackage } from "@/lib/server-api";
+import { packageAccessLabel } from "@/lib/referrals";
 
 type Props = {
   params: Promise<{ id: string }>;
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     });
   }
 
-  const accessLabel = pack.is_premium ? "Paket Pro" : "Gratis";
+  const accessLabel = packageAccessLabel(pack);
   const description =
     pack.description?.trim() ||
     `Latihan ${pack.title} (${accessLabel}): ${pack.question_count} soal SKD TWK, TIU, TKP dalam ${pack.duration_minutes} menit dengan simulasi CAT dan pembahasan lengkap.`;

@@ -1,3 +1,5 @@
+import { referralDevice } from "./referrals";
+
 export const API_URL =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:8001";
 
@@ -34,6 +36,8 @@ export async function api<T>(
       headers: {
         "X-Exam-Protocol": "2",
         "X-Requested-With": "fetch",
+        ...((path === "/referrals/me" || path === "/referrals/share" || path === "/auth/login") && typeof window !== "undefined"
+          ? { "X-Referral-Device": referralDevice() } : {}),
         ...(typeof options.body === "string"
           ? { "Content-Type": "application/json" }
           : {}),
@@ -133,6 +137,9 @@ export interface PackageInfo {
   duration_minutes: number;
   is_ready: boolean;
   access_reason?: string;
+  access_source?: "free" | "pro" | "referral_unlock" | "locked";
+  referral_unlockable?: boolean;
+  referral_tier?: number | null;
   start_at?: string | null;
   end_at?: string | null;
   user_status?: string | null;

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { donationsEnabled } from "@/lib/donation-feature";
+
 import Link from "next/link";
 import AppShell from "@/components/AppShell";
 import JsonLd from "@/components/JsonLd";
@@ -9,14 +11,19 @@ import {
 } from "@/lib/contact";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = buildPageMetadata({
+export const dynamic = "force-dynamic";
+
+export function generateMetadata(): Metadata {
+  return buildPageMetadata({
   title: "Ketentuan Layanan",
   description:
-    "Syarat dan ketentuan penggunaan platform latihan simulasi CAT CPNS, keanggotaan Pro, donasi, dan kebijakan transaksi di TOCPNS.",
+    donationsEnabled() ? "Syarat dan ketentuan penggunaan platform latihan simulasi CAT CPNS, keanggotaan Pro, donasi, dan kebijakan transaksi di TOCPNS." : "Syarat dan ketentuan penggunaan platform latihan simulasi CAT CPNS, keanggotaan Pro, dan kebijakan transaksi di TOCPNS.",
   path: "/terms",
-});
+  });
+}
 
 export default function TermsPage() {
+  const enabled = donationsEnabled();
   return (
     <AppShell
       title="Ketentuan layanan"
@@ -88,7 +95,8 @@ export default function TermsPage() {
           </ul>
         </section>
 
-        <section className="panel stack">
+        {enabled && (
+          <section className="panel stack">
           <h2>4. Dukungan & donasi sukarela</h2>
           <p className="muted">
             Halaman Donasi disediakan bagi pengguna yang ingin membantu biaya
@@ -97,9 +105,10 @@ export default function TermsPage() {
             mengakses fitur yang sudah menjadi hak akunmu.
           </p>
         </section>
+        )}
 
         <section className="panel stack">
-          <h2>5. Kebijakan kendala transaksi & pengembalian dana</h2>
+          <h2>{enabled ? 5 : 4}. Kebijakan kendala transaksi & pengembalian dana</h2>
           <p className="muted">
             Apabila terjadi pembayaran ganda (*double payment*) atau dana telah
             terpotong tetapi status transaksi belum aktif setelah proses
@@ -113,7 +122,7 @@ export default function TermsPage() {
         </section>
 
         <section className="panel stack">
-          <h2>6. Kontak resmi</h2>
+          <h2>{enabled ? 6 : 5}. Kontak resmi</h2>
           <p className="muted">
             Jika kamu memiliki pertanyaan mengenai ketentuan ini atau mengalami
             kendala selama menggunakan TOCPNS, silakan hubungi kami melalui:

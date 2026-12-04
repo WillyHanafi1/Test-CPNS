@@ -1,5 +1,7 @@
 "use client";
 
+import { useDonationsEnabled } from "@/context/DonationFeatureContext";
+
 import React, { useState } from "react";
 import Link from "next/link";
 import {
@@ -36,6 +38,7 @@ import type {
 } from "@/types/admin";
 
 export default function AdminDashboard() {
+  const donationsEnabled = useDonationsEnabled();
   const [days, setDays] = useState<7 | 30>(7);
 
   const overview = useResource<AdminOverviewStats>("/admin/analytics/overview");
@@ -220,7 +223,7 @@ export default function AdminDashboard() {
           <AdminStatCard
             label="Total pendapatan"
             value={formatRupiah(ov?.total_revenue)}
-            hint={`Pro ${formatRupiah(ov?.pro_revenue)} · Donasi ${formatRupiah(ov?.donation_revenue)}`}
+            hint={donationsEnabled ? `Pro ${formatRupiah(ov?.pro_revenue)} · Donasi ${formatRupiah(ov?.donation_revenue)}` : undefined}
             icon={CreditCard}
             tone="success"
             href="/admin/transactions"
@@ -327,8 +330,7 @@ export default function AdminDashboard() {
                 Tren pendapatan Paket Pro ({days} hari)
               </h2>
               <p className="text-xs text-muted mt-0.5">
-                Berdasarkan tanggal konfirmasi pembayaran (WIB), tidak termasuk
-                donasi sukarela.
+                Berdasarkan tanggal konfirmasi pembayaran Paket Pro (WIB).
               </p>
             </div>
             <div className="inline-flex items-center rounded-xl border border-line bg-surface-subtle p-1 self-start">
@@ -421,7 +423,7 @@ export default function AdminDashboard() {
                   >
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        {isDonation ? (
+                        {donationsEnabled && isDonation ? (
                           <Heart className="h-3.5 w-3.5 shrink-0 text-accent" />
                         ) : (
                           <CreditCard className="h-3.5 w-3.5 shrink-0 text-warning" />
@@ -431,7 +433,7 @@ export default function AdminDashboard() {
                         </p>
                       </div>
                       <p className="mt-0.5 text-xs text-muted truncate">
-                        {isDonation ? "Donasi" : "Paket Pro"} ·{" "}
+                        {isDonation ? (donationsEnabled ? "Donasi" : "Transaksi terdahulu") : "Paket Pro"} ·{" "}
                         {formatDateTimeJakarta(tx.created_at)}
                       </p>
                     </div>

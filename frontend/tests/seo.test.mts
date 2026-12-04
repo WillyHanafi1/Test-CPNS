@@ -149,3 +149,20 @@ test("sitemap.ts includes evergreen panduan routes and uses stable ISO timestamp
   assert.equal(first[0].lastModified, second[0].lastModified);
   assert.match(String(first[0].lastModified), /\+07:00$/);
 });
+
+test("donation visibility follows the runtime switch in the public config, sitemap and text directory", async () => {
+  const { GET: getSettings } = await import("../src/app/site-features/route");
+  const { GET: getDirectory } = await import("../src/app/llms.txt/route");
+  const previous = process.env.DONATIONS_ENABLED;
+  try {
+    for (const enabled of [false, true]) {
+      process.env.DONATIONS_ENABLED = String(enabled);
+      assert.deepEqual(await getSettings().json(), { donations: enabled });
+      assert.equal((await getDirectory().text()).includes("/donasi"), enabled);
+      assert.equal((await sitemapModule.default()).some((route) => route.url.endsWith("/donasi")), enabled);
+    }
+  } finally {
+    if (previous === undefined) delete process.env.DONATIONS_ENABLED;
+    else process.env.DONATIONS_ENABLED = previous;
+  }
+});

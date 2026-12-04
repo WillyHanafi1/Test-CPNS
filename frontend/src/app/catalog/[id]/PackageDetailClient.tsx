@@ -17,6 +17,7 @@ import { useResource } from "@/lib/useResource";
 import { api, ApiError, dateLabel, type PackageInfo } from "@/lib/api";
 import { writerId } from "@/store/useExamStore";
 import styles from "@/features/exam/exam.module.css";
+import { packageAccessLabel } from "@/lib/referrals";
 
 export default function PackageDetailClient({
   initialPackage = null,
@@ -124,11 +125,14 @@ export default function PackageDetailClient({
           "Percobaan tryout ini sudah digunakan. Lihat hasilnya di riwayat latihan."}
       </p>
     );
-  } else if (user && pack.is_premium && !user.is_pro) {
+  } else if (pack.is_premium && !user?.is_pro && pack.access_source !== "referral_unlock" && (pack.referral_unlockable || user)) {
     primary = (
-      <Link className="button" href="/catalog/upgrade">
+      <>
+      {pack.referral_unlockable && <Link className="button" href="/referral">Buka dengan undangan</Link>}
+      <Link className={pack.referral_unlockable ? "button button-secondary" : "button"} href="/catalog/upgrade">
         Upgrade ke Pro <ArrowRight size={16} aria-hidden="true" />
       </Link>
+      </>
     );
   } else {
     primary = (
@@ -161,11 +165,7 @@ export default function PackageDetailClient({
             {pack.is_weekly ? "Tryout terjadwal" : "Simulasi SKD"}
           </span>
           <span className={`badge ${pack.is_premium ? "" : "badge-green"}`}>
-            {pack.is_premium
-              ? user?.is_pro
-                ? "Termasuk Pro"
-                : "Paket Pro"
-              : "Gratis"}
+            {packageAccessLabel(pack, user?.is_pro)}
           </span>
         </div>
         <h1>{pack.title}</h1>

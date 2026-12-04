@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { canonicalUrl, CONTENT_DATES } from "@/lib/seo";
+import { donationsEnabled } from "@/lib/donation-feature";
 import { fetchPublicPackages } from "@/lib/server-api";
 
 export const dynamic = "force-dynamic";
@@ -34,7 +35,7 @@ const STATIC_ROUTES: {
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((route) => ({
+  const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.filter((route) => route.path !== "/donasi" || donationsEnabled()).map((route) => ({
     url: canonicalUrl(route.path),
     lastModified: route.lastModified,
     changeFrequency: route.changeFrequency,

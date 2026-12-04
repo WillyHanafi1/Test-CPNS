@@ -9,6 +9,7 @@ import React, {
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { api, ApiError, loginDestination } from "@/lib/api";
+import { forgetInvitation, referralDevice, signupReferral } from "@/lib/referrals";
 interface User {
   id: string;
   email: string;
@@ -88,10 +89,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const data = new FormData();
     data.append("username", email);
     data.append("password", password);
+    data.append("device_id", referralDevice());
     const body = await api<{ role: string }>("/auth/login", {
       method: "POST",
       body: data,
     });
+    forgetInvitation();
     await refreshSession();
     notifyOtherTabs();
     router.replace(
@@ -157,8 +160,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   ) => {
     await api("/auth/register", {
       method: "POST",
-      body: JSON.stringify({ email, password, full_name }),
+      body: JSON.stringify({ email, password, full_name, ...signupReferral() }),
     });
+    forgetInvitation();
     try {
       await refreshSession();
       notifyOtherTabs();

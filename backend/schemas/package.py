@@ -2,6 +2,7 @@ from pydantic import BaseModel, ConfigDict
 from typing import List, Optional
 import uuid
 from datetime import datetime
+from typing import Literal
 
 # =====================================================================
 # INTERNAL schemas (admin only — contain score/discussion)
@@ -54,7 +55,13 @@ class PackageBase(BaseModel):
 class PackageCreate(PackageBase):
     pass
 
-class Package(PackageBase):
+class PackageAccess(BaseModel):
+    access_source: Literal["free", "pro", "referral_unlock", "locked"] = "locked"
+    referral_tier: Optional[int] = None
+    referral_unlockable: bool = False
+
+
+class Package(PackageBase, PackageAccess):
     id: uuid.UUID
     user_status: Optional[str] = None  # ongoing, finished, or None
     session_id: Optional[uuid.UUID] = None
@@ -91,7 +98,7 @@ class QuestionPublic(BaseModel):
 
     model_config = ConfigDict(from_attributes=True)
 
-class PackagePublic(BaseModel):
+class PackagePublic(PackageAccess):
     id: uuid.UUID
     title: str
     description: str

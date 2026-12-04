@@ -28,6 +28,14 @@ export const metadata: Metadata = buildPageMetadata({
 
 const FAQ_ITEMS = [
   {
+    question: "Berapa tryout yang bisa saya kerjakan gratis?",
+    answer: "TO 1 berisi 110 soal dan gratis untuk semua peserta. Undang satu teman aktif untuk membuka TO 2 dan total dua teman aktif untuk TO 3. Maksimal tiga paket atau 330 soal gratis. Jika kamu mendaftar lewat undangan, TO 2 juga terbuka saat kamu menyelesaikan TO 1 sesuai syarat.",
+  },
+  {
+    question: "Kapan teman dihitung aktif dan apa bonus untuk pengundang Pro?",
+    answer: "Teman baru perlu mendaftar lewat tautan atau kode undangan dan menyelesaikan TO 1 dengan sedikitnya 55 jawaban serta durasi pengerjaan minimal 10 menit. Pengundang yang berstatus Pro saat temannya mendaftar mendapat tambahan 30 hari untuk setiap tiga teman aktif, maksimal 90 hari per tahun.",
+  },
+  {
     question: "Apa yang dimaksud soal HOTS di TOCPNS?",
     answer:
       "Soal HOTS (Higher Order Thinking Skills) melatih penalaran, misalnya dengan meminta kamu membandingkan data atau menimbang pilihan. Latihan juga mencakup soal pengetahuan dan penerapan.",

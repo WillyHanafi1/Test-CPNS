@@ -12,6 +12,7 @@ from backend.services.payments import begin_checkout, receive_notification, reco
 from backend.services.payments import fulfill_transaction as fulfill_transaction
 from backend.config import settings
 from backend.services import donations
+from backend.services.payments import require_donations_enabled
 from backend.schemas.transaction import DonationRequest, DonationResponse, SupporterResponse, TopSupporter, DonationStats, DonationOverview, DonationVisibility
 from backend.core.rate_limiter import limiter
 
@@ -48,7 +49,7 @@ async def get_user_transactions(
              "payment_expires_at": t.payment_expires_at,
              "payment_url": resumable_payment_url(t)} for t in transactions]
 
-@router.post("/donate", response_model=DonationResponse)
+@router.post("/donate", response_model=DonationResponse, dependencies=[Depends(require_donations_enabled)])
 @limiter.limit("5/minute")
 async def create_donation_transaction(request: Request, response: Response, payload: DonationRequest,
     db: AsyncSession = Depends(get_async_session), current_user: User = Depends(get_current_user)):
@@ -59,30 +60,30 @@ async def create_donation_transaction(request: Request, response: Response, payl
     return await begin_checkout(db, current_user, "donation", payload.amount, payload.callback_url,
                                 message=payload.message, is_anonymous=payload.is_anonymous)
 
-@router.get("/donations/overview", response_model=DonationOverview)
+@router.get("/donations/overview", response_model=DonationOverview, dependencies=[Depends(require_donations_enabled)])
 async def donation_overview(period: Literal['month', 'all'] = 'month', limit: int = Query(10, ge=1, le=20),
                             db: AsyncSession = Depends(get_async_session)):
     return await donations.overview(db, period, limit)
 
 
-@router.get("/donations/wall-of-fame", response_model=List[SupporterResponse])
+@router.get("/donations/wall-of-fame", response_model=List[SupporterResponse], dependencies=[Depends(require_donations_enabled)])
 async def get_wall_of_fame(period: Literal['month', 'all'] = 'all', limit: int = Query(20, ge=1, le=20),
                            db: AsyncSession = Depends(get_async_session)):
     return await donations.recent_supporters(db, period, limit)
 
 
-@router.get("/donations/top", response_model=List[TopSupporter])
+@router.get("/donations/top", response_model=List[TopSupporter], dependencies=[Depends(require_donations_enabled)])
 async def get_top_supporters(period: Literal['month', 'all'] = 'all', limit: int = Query(10, ge=1, le=20),
                              db: AsyncSession = Depends(get_async_session)):
     return await donations.top_supporters(db, period, limit)
 
 
-@router.get("/donations/stats", response_model=DonationStats)
+@router.get("/donations/stats", response_model=DonationStats, dependencies=[Depends(require_donations_enabled)])
 async def get_donation_stats(db: AsyncSession = Depends(get_async_session)):
     return await donations.statistics(db)
 
 
-@router.patch("/donations/{order_id}/visibility")
+@router.patch("/donations/{order_id}/visibility", dependencies=[Depends(require_donations_enabled)])
 async def update_donation_visibility(order_id: str, payload: DonationVisibility,
                                      db: AsyncSession = Depends(get_async_session),
                                      current_user: User = Depends(get_current_user)):

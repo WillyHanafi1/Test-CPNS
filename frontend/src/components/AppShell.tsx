@@ -1,4 +1,6 @@
 "use client";
+
+import { useDonationsEnabled } from "@/context/DonationFeatureContext";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ReactNode, useEffect, useState } from "react";
@@ -10,6 +12,7 @@ import {
   ArrowUpRight,
   Loader2,
   Heart,
+  Gift,
   Lightbulb,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
@@ -34,6 +37,7 @@ export default function AppShell({
   description?: string;
   action?: ReactNode;
 }) {
+  const donationsEnabled = useDonationsEnabled();
   const path = usePathname();
   const { user } = useAuth();
   const [offline, setOffline] = useState(false);
@@ -51,15 +55,17 @@ export default function AppShell({
   const navigation = user
     ? [
         ...links,
+        ...(user.role === "participant" ? [{ href: "/referral", title: "Ajak teman", icon: Gift }] : []),
         { href: "/tips", title: "Tips CPNS", icon: Lightbulb },
-        { href: "/donasi", title: "Donasi", icon: Heart },
+        ...(donationsEnabled ? [{ href: "/donasi", title: "Donasi", icon: Heart }] : []),
       ]
     : [
         { href: "/catalog", title: "Paket Soal", icon: BookOpen },
         { href: "/catalog/upgrade", title: "Paket Pro", icon: UserRound },
+        { href: "/referral", title: "Ajak teman", icon: Gift },
         { href: "/tips", title: "Tips CPNS", icon: Lightbulb },
         { href: "/faq", title: "Bantuan", icon: Home },
-        { href: "/donasi", title: "Donasi", icon: Heart },
+        ...(donationsEnabled ? [{ href: "/donasi", title: "Donasi", icon: Heart }] : []),
       ];
   return (
     <div className="app-surface">
@@ -109,13 +115,14 @@ export default function AppShell({
           >
             Tips CPNS
           </Link>
-          <Link
+          {donationsEnabled && (<Link
             href="/donasi"
             aria-current={active("/donasi") ? "page" : undefined}
           >
             <Heart size={14} aria-hidden="true" />
             Donasi
-          </Link>
+          </Link>)}
+          {(!user || user.role === "participant") && <Link href="/referral" aria-current={active("/referral") ? "page" : undefined}>Ajak teman</Link>}
           <Link href="/faq" aria-current={active("/faq") ? "page" : undefined}>
             Bantuan
           </Link>
@@ -154,7 +161,7 @@ export default function AppShell({
           <Link href="/panduan/kisi-kisi-skd-twk-tiu-tkp">Kisi-Kisi SKD</Link>
           <Link href="/faq">Bantuan</Link>
           <Link href="/support">Kontak</Link>
-          <Link href="/donasi">Donasi</Link>
+          {donationsEnabled && <Link href="/donasi">Donasi</Link>}
           <Link href="/terms">Ketentuan</Link>
           <Link href="/privacy">Privasi</Link>
         </div>

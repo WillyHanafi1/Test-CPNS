@@ -6,6 +6,8 @@ import { GoogleLogin } from "@react-oauth/google";
 import AppShell, { Loading, ErrorPanel } from "@/components/AppShell";
 import { useAuth } from "@/context/AuthContext";
 import { api, loginDestination, safeReturn } from "@/lib/api";
+import InvitationField from "@/components/InvitationField";
+import { forgetInvitation, signupReferral } from "@/lib/referrals";
 function Form() {
   const { user, login, refreshSession } = useAuth();
   const router = useRouter();
@@ -37,6 +39,7 @@ function Form() {
           <p className="notice">Akun berhasil dibuat. Silakan masuk.</p>
         )}
         {error && <ErrorPanel message={error} />}
+        <InvitationField />
         <form
           className="stack"
           onSubmit={async (e) => {
@@ -106,8 +109,9 @@ function Form() {
                 try {
                   await api("/auth/google", {
                     method: "POST",
-                    body: JSON.stringify({ token: credential.credential }),
+                    body: JSON.stringify({ token: credential.credential, ...signupReferral() }),
                   });
+                  forgetInvitation();
                   await refreshSession();
                 } catch (e) {
                   setError(

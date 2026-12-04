@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, status, Response, Request, BackgroundTasks, Body
+from fastapi import APIRouter, Depends, HTTPException, status, Response, Request, BackgroundTasks, Body, Form
 from typing import Optional
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -18,7 +18,8 @@ from google.auth.exceptions import TransportError
 
 from backend.db.session import get_async_session
 from backend.models.models import User, UserProfile
-from backend.schemas.user import UserCreate, User as UserSchema, UserWithProfile
+from backend.schemas.user import ReferralSignup, UserCreate, User as UserSchema, UserWithProfile
+from backend.services import referrals
 from sqlalchemy.orm import selectinload
 from backend.core.redis_service import redis_service
 from backend.core.security import (
@@ -142,7 +143,7 @@ class ResetPasswordRequest(BaseModel):
             raise ValueError('Gunakan minimal 8 karakter dan maksimal 72 byte.')
         return value
 
-class GoogleLoginRequest(BaseModel):
+class GoogleLoginRequest(ReferralSignup):
     token: str
 
 async def get_current_user(
@@ -220,6 +221,7 @@ async def register(request: Request, response: Response, user_in: UserCreate, db
     # Create new user
     new_user = User(
         email=normalized_email,
+        referral_code=await referrals.generate_unique_referral_code(db),
         hashed_password=get_password_hash(user_in.password),
         auth_provider="local"
     )
@@ -232,6 +234,7 @@ async def register(request: Request, response: Response, user_in: UserCreate, db
         full_name=user_in.full_name
     )
     db.add(new_profile)
+    await referrals.attach_referral_on_signup(db, new_user, user_in.referral_code, request, user_in.device_id)
     
     await db.commit()
     await db.refresh(new_user)
@@ -250,7 +253,8 @@ async def register(request: Request, response: Response, user_in: UserCreate, db
 async def login(
     request: Request,
     response: Response,
-    form_data: OAuth2PasswordRequestForm = Depends(), 
+    form_data: OAuth2PasswordRequestForm = Depends(),
+    device_id: Optional[uuid.UUID] = Form(None),
     db: AsyncSession = Depends(get_async_session)
 ):
     normalized_email = _normalize_email(form_data.username)
@@ -275,6 +279,8 @@ async def login(
         raise HTTPException(status_code=403, detail="Account is inactive")
 
     await _clear_login_failures(normalized_email)
+    await referrals.record_referral_identity(db, user, request, device_id or request.headers.get("X-Referral-Device"))
+    await db.commit()
     expire_minutes = _session_expire_minutes(user)
     access_token = create_access_token(
         data={"sub": user.email, "version": user.auth_version},
@@ -427,6 +433,7 @@ async def google_login(
             random_pw = secrets.token_urlsafe(32)
             user = User(
                 email=email,
+                referral_code=await referrals.generate_unique_referral_code(db),
                 hashed_password=get_password_hash(random_pw),
                 is_active=True,
                 role="participant",
@@ -437,6 +444,7 @@ async def google_login(
             
             profile = UserProfile(user_id=user.id, full_name=full_name)
             db.add(profile)
+            await referrals.attach_referral_on_signup(db, user, payload.referral_code, request, payload.device_id)
             await db.commit()
             await db.refresh(user)
         else:
@@ -452,6 +460,8 @@ async def google_login(
             # Jika user mendaftar via Google, atau ingin update provider (opsional)
             if user.auth_provider != "google":
                 user.auth_provider = "google"
+            if user.is_active:
+                await referrals.record_referral_identity(db, user, request, payload.device_id)
                 await db.commit()
             
         if not user.is_active:

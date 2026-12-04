@@ -28,6 +28,12 @@ async function mockAdminApi(page: Page) {
         full_name: "Admin Utama",
         profile: { full_name: "Admin Utama" },
       };
+    } else if (target === "/admin/analytics/referrals") {
+      data = {
+        registered: 12, qualified: 6, finishers: 20, sharers: 7, activated_by_finishers: 4,
+        new_participants: 28, upgrades: 3, referred_upgrades: 1, unlocks: 10,
+        rejections: { same_device: 1 },
+      };
     } else if (target === "/admin/analytics/action-summary") {
       data = {
         pending_feedback: 2,

@@ -1,5 +1,7 @@
 "use client";
 
+import { useDonationsEnabled } from "@/context/DonationFeatureContext";
+
 import React, { useState } from "react";
 import Link from "next/link";
 import {
@@ -30,6 +32,7 @@ import {
 } from "@/components/admin";
 import RevenueChart from "@/components/admin/charts/RevenueChart";
 import ScoreDistributionChart from "@/components/admin/charts/ScoreDistributionChart";
+import ReferralMetrics from "@/components/admin/ReferralMetrics";
 import VisitorTrendChart from "@/components/admin/charts/VisitorTrendChart";
 import { formatRupiah } from "@/lib/admin-format";
 import type {
@@ -73,6 +76,7 @@ const SUBTEST_BENCHMARKS = [
 ];
 
 export default function AnalyticsAdmin() {
+  const donationsEnabled = useDonationsEnabled();
   const [days, setDays] = useState<7 | 30 | 90>(30);
 
   const overview = useResource<AdminOverviewStats>("/admin/analytics/overview");
@@ -94,7 +98,7 @@ export default function AnalyticsAdmin() {
   const revenueMix = rev?.revenue_by_type ?? [];
   const topAttempted = rev?.top_attempted_packages ?? [];
   const maxAttempts = topAttempted[0]?.attempts || 1;
-  const topPages = vis?.top_pages ?? [];
+  const topPages = (vis?.top_pages ?? []).filter((page) => donationsEnabled || !page.path.startsWith("/donasi"));
   const maxPageviews = topPages[0]?.pageviews || 1;
 
   return (
@@ -102,7 +106,7 @@ export default function AnalyticsAdmin() {
       <AdminPageHeader
         eyebrow="Analitik"
         title="Performa & keuangan platform"
-        subtitle="Pantau tren pendapatan Paket Pro vs donasi, rata-rata skor TWK/TIU/TKP, dan paket yang paling aktif dikerjakan."
+        subtitle={donationsEnabled ? "Pantau tren pendapatan Paket Pro vs donasi, rata-rata skor TWK/TIU/TKP, dan paket yang paling aktif dikerjakan." : "Pantau pendapatan Paket Pro, skor SKD, dan aktivitas latihan peserta."}
         actions={
           <div
             className="inline-flex items-center rounded-xl border border-line bg-surface p-1"
@@ -143,12 +147,13 @@ export default function AnalyticsAdmin() {
         />
       )}
 
+      <ReferralMetrics days={days} />
       {/* Top KPI Row */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <AdminStatCard
           label="Total pendapatan"
           value={formatRupiah(ov?.total_revenue)}
-          hint={`Pro ${formatRupiah(ov?.pro_revenue)} · Donasi ${formatRupiah(ov?.donation_revenue)}`}
+          hint={donationsEnabled ? `Pro ${formatRupiah(ov?.pro_revenue)} · Donasi ${formatRupiah(ov?.donation_revenue)}` : undefined}
           icon={CreditCard}
           tone="success"
           loading={overview.loading}
@@ -489,7 +494,8 @@ export default function AnalyticsAdmin() {
           )}
         </section>
 
-        <section className="rounded-2xl border border-line bg-surface p-5 flex flex-col">
+        {donationsEnabled && (
+          <section className="rounded-2xl border border-line bg-surface p-5 flex flex-col">
           <div className="mb-3">
             <h2 className="text-base font-semibold text-ink">
               Komposisi pendapatan
@@ -565,6 +571,7 @@ export default function AnalyticsAdmin() {
             </>
           )}
         </section>
+        )}
       </div>
     </div>
   );

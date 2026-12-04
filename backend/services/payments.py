@@ -17,6 +17,11 @@ from backend.services.exams import utc
 logger = logging.getLogger(__name__)
 
 
+def require_donations_enabled():
+    if not settings.DONATIONS_ENABLED:
+        raise HTTPException(410, "Fitur donasi sedang dinonaktifkan.")
+
+
 def resumable_payment_url(transaction):
     if (transaction.payment_status != 'pending' or not transaction.payment_url
             or transaction.payment_environment != settings.DOKU_ENVIRONMENT
@@ -30,6 +35,8 @@ def resumable_payment_url(transaction):
 
 
 async def begin_checkout(db, user, transaction_type, amount, callback_url=None, *, message=None, is_anonymous=False):
+    if transaction_type == 'donation':
+        require_donations_enabled()
     if not settings.doku_checkout_available:
         raise HTTPException(503, "Pembayaran belum tersedia. Silakan coba kembali nanti.")
     try:

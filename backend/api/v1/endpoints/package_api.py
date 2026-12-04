@@ -11,10 +11,12 @@ from sqlalchemy.orm import selectinload
 
 from backend.api.v1.endpoints.auth import get_current_user, get_optional_user
 from backend.core.redis_service import redis_service
+from backend.config import settings
 from backend.db.session import get_async_session
 from backend.models.models import ExamSession, Package, PackageRevision, Question, User
 from backend.schemas.package import Package as PackageSchema, PackagePublic
 from backend.services.exams import access_decision, snapshot, validation_errors
+from backend.services.referrals import unlocked_package_ids
 
 router = APIRouter(prefix="/packages", tags=["packages"])
 
@@ -129,11 +131,19 @@ def _build_package_metadata(
     summary: dict,
     user: Optional[User] = None,
     session: Optional[ExamSession] = None,
+    unlocks: frozenset | set = frozenset(),
 ) -> PackageSchema:
     result = PackageSchema.model_validate(package)
     result.question_count = summary["question_count"]
     result.is_ready = summary["is_ready"]
-    result.access_reason = access_decision(package, user)["reason"]
+    result.access_reason = access_decision(package, user, unlocked_package_ids=unlocks)["reason"]
+    result.referral_unlockable = settings.REFERRALS_ENABLED and package.referral_tier in (2, 3)
+    if not package.is_premium:
+        result.access_source = "free"
+    elif user and user.is_pro_active:
+        result.access_source = "pro"
+    elif package.id in unlocks:
+        result.access_source = "referral_unlock"
     if not result.is_ready:
         result.access_reason = "package_not_ready"
     if user and session:
@@ -146,11 +156,7 @@ def _build_package_metadata(
 
 
 async def metadata(db: AsyncSession, package: Package, user: Optional[User] = None) -> PackageSchema:
-    summaries = await _resolve_content_summaries(db, [package])
-    sessions = await _user_sessions_by_package(db, [package.id], user)
-    return _build_package_metadata(
-        package, summaries[package.id], user=user, session=sessions.get(package.id)
-    )
+    return (await metadata_many(db, [package], user))[0]
 
 
 async def metadata_many(
@@ -160,8 +166,9 @@ async def metadata_many(
         return []
     summaries = await _resolve_content_summaries(db, packages)
     sessions = await _user_sessions_by_package(db, [p.id for p in packages], user)
+    unlocks = await unlocked_package_ids(db, user.id) if user else set()
     return [
-        _build_package_metadata(pkg, summaries[pkg.id], user=user, session=sessions.get(pkg.id))
+        _build_package_metadata(pkg, summaries[pkg.id], user=user, session=sessions.get(pkg.id), unlocks=unlocks)
         for pkg in packages
     ]
 
@@ -249,4 +256,5 @@ async def access(
         raise HTTPException(404, "Paket tidak ditemukan.")
     info = await metadata(db, package, current_user)
     decision = {"has_access": info.access_reason in ("included", "resume"), "reason": info.access_reason}
-    return {**decision, "session_id": info.session_id, "user_status": info.user_status}
+    return {**decision, "session_id": info.session_id, "user_status": info.user_status,
+            "access_source": info.access_source, "referral_unlockable": info.referral_unlockable}

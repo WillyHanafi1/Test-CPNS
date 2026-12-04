@@ -1,4 +1,6 @@
 "use client";
+
+import { useDonationsEnabled } from "@/context/DonationFeatureContext";
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
@@ -8,6 +10,7 @@ import { useAuth } from "@/context/AuthContext";
 import { dateLabel, recalledPayment } from "@/lib/api";
 import { whatsappHref } from "@/lib/contact";
 function Status() {
+  const donationsEnabled = useDonationsEnabled();
   const params = useSearchParams();
   const router = useRouter();
   const { user, loading: authLoading, refreshSession } = useAuth();
@@ -93,7 +96,7 @@ function Status() {
           </span>
           <h2>
             {data?.status === "success"
-              ? data.transaction_type === "donation"
+              ? donationsEnabled && data.transaction_type === "donation"
                 ? "Terima kasih atas dukunganmu."
                 : "Pembayaran berhasil diverifikasi."
               : data?.status === "pending"
@@ -102,9 +105,9 @@ function Status() {
           </h2>
           <p className="muted">
             {data?.status === "success"
-              ? data.transaction_type === "donation"
+              ? donationsEnabled && data.transaction_type === "donation"
                 ? "Dukunganmu sudah tercatat. Terima kasih telah membantu ruang latihan ini tetap berjalan."
-                : data.is_pro
+                : data.transaction_type === "pro_upgrade" && data.is_pro
                   ? `Pro aktif ${data.expires_at ? "sampai " + dateLabel(data.expires_at) : "tanpa batas waktu"}.`
                   : "Transaksi tercatat berhasil. Periksa detail akses melalui akun."
               : "Kembali dari halaman penyedia pembayaran tidak otomatis berarti pembayaran berhasil. Periksa kembali atau lanjutkan melalui riwayat transaksi."}
@@ -113,7 +116,7 @@ function Status() {
             <p>
               <strong>Rp {data.amount.toLocaleString("id-ID")}</strong> ·{" "}
               {data.transaction_type === "donation"
-                ? "Dukungan komunitas"
+                ? donationsEnabled ? "Dukungan komunitas" : "Transaksi terdahulu"
                 : "Paket Pro"}
             </p>
           )}
@@ -138,12 +141,12 @@ function Status() {
                 <Link
                   className="button"
                   href={
-                    data.transaction_type === "donation"
+                    donationsEnabled && data.transaction_type === "donation"
                       ? "/donasi"
                       : "/catalog"
                   }
                 >
-                  {data.transaction_type === "donation"
+                  {donationsEnabled && data.transaction_type === "donation"
                     ? "Lihat dukungan komunitas"
                     : "Buka paket soal"}
                 </Link>

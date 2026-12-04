@@ -1,6 +1,10 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo";
 
+import { donationsEnabled } from "@/lib/donation-feature";
+
+export const dynamic = "force-dynamic";
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
@@ -22,7 +26,7 @@ export default function robots(): MetadataRoute.Robots {
           "/forgot-password",
           "/reset-password",
           "/beranda/desain",
-          "/donasi/desain",
+          ...(donationsEnabled() ? ["/donasi/desain"] : []),
           "/ujian/desain",
         ],
       },

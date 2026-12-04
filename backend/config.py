@@ -110,6 +110,7 @@ class Settings(BaseSettings):
     LOG_LEVEL: str = os.getenv("LOG_LEVEL", "INFO")
 
     # Donation Settings
+    DONATIONS_ENABLED: bool = False
     DONATION_MONTHLY_GOAL: int = int(os.getenv("DONATION_MONTHLY_GOAL", "2000000"))
     
     # Business Logic Constants (Normal Rp50.000; optional Early Bird if PRO_PRICE < PRO_NORMAL_PRICE)
@@ -117,6 +118,8 @@ class Settings(BaseSettings):
     PRO_NORMAL_PRICE: int = Field(default=50000, ge=1000)
     PRO_PRICE_LABEL: str = "Early Bird"
     PRO_DURATION_DAYS: int = Field(default=365, ge=1)
+    REFERRALS_ENABLED: bool = True
+    REFERRAL_SECOND_MILESTONE: int = Field(default=2, ge=2)
     PRO_TARGET_PACKAGES: int = Field(default=60, ge=1)
 
     @property

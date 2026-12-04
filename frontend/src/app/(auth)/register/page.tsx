@@ -6,6 +6,8 @@ import { GoogleLogin } from "@react-oauth/google";
 import AppShell, { Loading, ErrorPanel } from "@/components/AppShell";
 import { useAuth } from "@/context/AuthContext";
 import { api, loginDestination, safeReturn } from "@/lib/api";
+import InvitationField from "@/components/InvitationField";
+import { forgetInvitation, signupReferral } from "@/lib/referrals";
 
 function RegisterForm() {
   const { user, register, refreshSession } = useAuth();
@@ -38,6 +40,7 @@ function RegisterForm() {
           </p>
         </div>
         {error && <ErrorPanel message={error} />}
+        <InvitationField manual />
         <form
           className="stack"
           onSubmit={async (e) => {
@@ -126,8 +129,9 @@ function RegisterForm() {
                 try {
                   await api("/auth/google", {
                     method: "POST",
-                    body: JSON.stringify({ token: credential.credential }),
+                    body: JSON.stringify({ token: credential.credential, ...signupReferral() }),
                   });
+                  forgetInvitation();
                   await refreshSession();
                 } catch (e) {
                   setError(

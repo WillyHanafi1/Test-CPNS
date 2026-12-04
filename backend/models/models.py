@@ -1,9 +1,14 @@
+import secrets
 import uuid
 from datetime import date, datetime, timezone
 from typing import Optional
 from sqlalchemy import String, Boolean, Date, DateTime, ForeignKey, Integer, Text, JSON, Index, UniqueConstraint, CheckConstraint, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from backend.db.session import Base
+
+
+def new_referral_code() -> str:
+    return "".join(secrets.choice("23456789ABCDEFGHJKMNPQRSTVWXYZ") for _ in range(8))
 
 
 class User(Base):
@@ -13,6 +18,9 @@ class User(Base):
     email: Mapped[str] = mapped_column(String(255), unique=True, index=True)
     hashed_password: Mapped[str] = mapped_column(String(255))
     auth_version: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    referral_code: Mapped[str] = mapped_column(String(16), unique=True, index=True, default=new_referral_code)
+    referred_by_id: Mapped[Optional[uuid.UUID]] = mapped_column(ForeignKey("users.id"), index=True)
+    canonical_email_hash: Mapped[Optional[str]] = mapped_column(String(64), index=True)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
     role: Mapped[str] = mapped_column(String(20), default="participant")  # admin, participant
     auth_provider: Mapped[str] = mapped_column(String(20), default="local")  # local, google
@@ -63,6 +71,9 @@ class Package(Base):
     description: Mapped[str] = mapped_column(Text)
     price: Mapped[int] = mapped_column(Integer, default=0)
     is_premium: Mapped[bool] = mapped_column(Boolean, default=False)
+    referral_tier: Mapped[Optional[int]] = mapped_column(Integer, unique=True)
+    # Exact pre-migration flag for restoring the catalog on a schema downgrade.
+    pre_referral_premium: Mapped[Optional[bool]] = mapped_column(Boolean)
     category: Mapped[str] = mapped_column(String(50))  # TWK, TIU, TKP, Mix
     is_published: Mapped[bool] = mapped_column(Boolean, default=False)
     is_weekly: Mapped[bool] = mapped_column(Boolean, default=False)
@@ -190,6 +201,55 @@ class ExamResponse(Base):
     mutation_id: Mapped[str] = mapped_column(String(100))
     saved_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
     __table_args__ = (UniqueConstraint("session_id", "question_id", name="uq_response_session_question"),)
+
+
+class ReferralIdentity(Base):
+    """Recent server-observed login/signup fingerprints, distinct per browser and network."""
+    __tablename__ = "referral_identities"
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    fingerprint: Mapped[str] = mapped_column(String(64), primary_key=True)
+    device_hash: Mapped[Optional[str]] = mapped_column(String(64))
+    ip_agent_hash: Mapped[Optional[str]] = mapped_column(String(64))
+    last_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class Referral(Base):
+    __tablename__ = "referrals"
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    referrer_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"), index=True)
+    referee_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"), unique=True)
+    referral_code_used: Mapped[str] = mapped_column(String(16))
+    status: Mapped[str] = mapped_column(String(20), index=True, default="pending")
+    reject_reason: Mapped[Optional[str]] = mapped_column(String(60))
+    signup_ip_hash: Mapped[Optional[str]] = mapped_column(String(64))
+    ip_agent_hash: Mapped[Optional[str]] = mapped_column(String(64))
+    device_hash: Mapped[Optional[str]] = mapped_column(String(64))
+    referrer_was_pro: Mapped[bool] = mapped_column(Boolean)
+    qualified_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
+    qualification_session_id: Mapped[Optional[uuid.UUID]] = mapped_column(ForeignKey("exam_sessions.id"), unique=True)
+    pro_reward_days: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
+    __table_args__ = (
+        CheckConstraint("status IN ('pending','qualified','rejected')", name="check_referral_status"),
+        CheckConstraint("pro_reward_days IN (0,30)", name="check_referral_pro_days"),
+        Index("ix_referrals_ip_created", "signup_ip_hash", "created_at"),
+        Index("ix_referrals_inviter_qualified", "referrer_id", "qualified_at"),
+    )
+
+
+class UserPackageUnlock(Base):
+    __tablename__ = "user_package_unlocks"
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"), index=True)
+    package_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("packages.id"), index=True)
+    source: Mapped[str] = mapped_column(String(24))
+    referral_id: Mapped[Optional[uuid.UUID]] = mapped_column(ForeignKey("referrals.id"))
+    granted_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
+    expires_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True))
+    __table_args__ = (
+        UniqueConstraint("user_id", "package_id", name="uq_user_package_unlock"),
+        CheckConstraint("source IN ('referral_referrer','referral_referee','admin_grant')", name="check_unlock_source"),
+    )
 
 
 class ExamJob(Base):

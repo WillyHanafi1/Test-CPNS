@@ -1,4 +1,7 @@
 "use client";
+import { ReferralWidget } from "@/components/ReferralOffers";
+
+import { useDonationsEnabled } from "@/context/DonationFeatureContext";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -28,6 +31,7 @@ type Transaction = {
 };
 
 export default function Account() {
+  const donationsEnabled = useDonationsEnabled();
   const { user, loading, logout, refreshSession } = useAuth();
   const { preference, setPreference } = useTheme();
   const router = useRouter();
@@ -203,6 +207,7 @@ export default function Account() {
             </div>
           </section>
 
+          <ReferralWidget />
           <section className="panel stack">
             <div className="between">
               <h2>Riwayat transaksi</h2>
@@ -236,7 +241,7 @@ export default function Account() {
                     <strong>
                       {t.transaction_type === "pro_upgrade"
                         ? "Paket Pro"
-                        : "Donasi"}
+                        : donationsEnabled ? "Donasi" : "Transaksi terdahulu"}
                     </strong>
                     <p className="muted" style={{ fontSize: 13 }}>
                       {dateLabel(t.created_at)} · Rp{" "}
@@ -259,7 +264,7 @@ export default function Account() {
                     >
                       Detail
                     </button>
-                    {t.transaction_type === "donation" && t.order_id && (
+                    {donationsEnabled && t.transaction_type === "donation" && t.order_id && (
                       <DonationVisibility
                         key={`${t.order_id}:${t.is_anonymous}`}
                         orderId={t.order_id}
