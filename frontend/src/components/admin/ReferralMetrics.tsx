@@ -20,8 +20,8 @@ export default function ReferralMetrics({ days }: { days: number }) {
     ["Faktor viral", data.finishers ? (data.activated_by_finishers / data.finishers).toLocaleString("id-ID", { maximumFractionDigits: 2 }) : "—", "Teman aktif per peserta setelah pertama menyelesaikan TO 1"],
     ["Konversi ke Pro", rate(data.upgrades, data.new_participants), `${data.upgrades} pembeli dari ${data.new_participants} pendaftar baru`],
   ];
-  return <section className="rounded-2xl border border-line bg-surface p-5" aria-label="Program ajak teman">
-    <h2 className="text-lg font-semibold text-ink">Program ajak teman</h2>
+  return <section className="rounded-2xl border border-line bg-surface p-5" aria-labelledby="referral-metrics-title">
+    <h2 className="text-lg font-semibold text-ink" id="referral-metrics-title">Statistik undangan</h2>
     {error ? <button type="button" onClick={reload}>Muat ulang statistik undangan</button> : !data || !metrics ? <p>Memuat statistik…</p> : <>
       <dl className="my-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{metrics.map(([label, value, detail]) =>
         <div key={label}><dt className="text-sm text-muted">{label}</dt><dd className="text-xl font-semibold">{value}</dd><dd className="text-xs text-muted">{detail}</dd></div>

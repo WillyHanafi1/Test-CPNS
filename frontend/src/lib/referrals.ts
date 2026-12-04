@@ -5,6 +5,10 @@ const deviceKey = "tocpns_ref_device";
 const updatedEvent = "tocpns-invitation";
 const day = 86_400;
 
+export const invitationTitle = "Undang teman";
+export const tryoutBonusRequirement = "Syaratnya minimal 55 soal terjawab dan 10 menit pengerjaan.";
+export const proInvitationReward = "Setiap 3 teman aktif menambah 30 hari Pro. Mereka harus daftar saat kamu masih Pro. Maksimal 90 hari per tahun kalender (WIB).";
+
 export function normalizeInvitation(value: string | null) {
   const code = (value ?? "").trim().toUpperCase();
   return /^[23456789ABCDEFGHJKMNPQRSTVWXYZ]{8}$/.test(code) ? code : "";
@@ -90,5 +94,5 @@ export function packageAccessLabel(pack: PackageInfo, isPro = false) {
   if (pack.access_source === "referral_unlock") return "Terbuka lewat undangan";
   if (!pack.is_premium) return "Gratis";
   if (pack.access_source === "pro" || isPro) return "Termasuk Pro";
-  return pack.referral_unlockable ? "Undangan atau Pro" : "Paket Pro";
+  return pack.referral_unlockable ? "Lewat undangan atau Pro" : "Paket Pro";
 }

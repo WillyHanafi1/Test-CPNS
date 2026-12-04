@@ -2,7 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { api } from "@/lib/api";
-import { captureInvitation, currentInvitation, normalizeInvitation, subscribeInvitation } from "@/lib/referrals";
+import { captureInvitation, currentInvitation, normalizeInvitation, subscribeInvitation, tryoutBonusRequirement } from "@/lib/referrals";
 import { useResource } from "@/lib/useResource";
 
 export default function InvitationField({ manual = false }: { manual?: boolean }) {
@@ -17,21 +17,21 @@ export default function InvitationField({ manual = false }: { manual?: boolean }
     return (
       <aside className="notice" aria-live="polite">
         <strong>{data.first_name ? `Undangan dari ${data.first_name}` : "Undangan teman"}</strong>
-        <p>Akun baru dapat membuka TO 2 gratis setelah menyelesaikan TO 1 dengan sedikitnya 55 jawaban dan waktu pengerjaan minimal 10 menit.</p>
+        <p>Daftar lewat undangan ini dan selesaikan TO 1 untuk buka TO 2 gratis. {tryoutBonusRequirement}</p>
       </aside>
     );
   }
   if (!manual) return null;
   async function applyCode() {
     const code = normalizeInvitation(input);
-    if (!code) { setNotice("Masukkan delapan karakter kode undangan."); return; }
+    if (!code) { setNotice("Cek lagi, kode undangan terdiri dari 8 karakter."); return; }
     setBusy(true);
     try {
       const result = await api<{ valid: boolean }>(`/referrals/validate?code=${encodeURIComponent(code)}`);
       if (result.valid) { captureInvitation(code); setNotice(""); }
-      else setNotice("Kode belum dikenali. Periksa kembali kode dari temanmu.");
+      else setNotice("Kode tidak ditemukan. Cek lagi kode dari temanmu.");
     } catch {
-      setNotice("Kode belum bisa diperiksa. Silakan coba lagi.");
+      setNotice("Gagal memeriksa kode. Coba lagi.");
     } finally { setBusy(false); }
   }
   return (

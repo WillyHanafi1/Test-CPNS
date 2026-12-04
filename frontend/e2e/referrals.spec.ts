@@ -42,12 +42,28 @@ async function setup(page: Page, initialAccount: boolean, isPro = false, enabled
   return { registration, shares };
 }
 
+test("visitors can understand the free packages and Pro bonus before signing up", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await setup(page, false);
+  await page.goto("/referral");
+  await expect(page.getByRole("heading", { level: 1, name: "Undang teman" })).toBeVisible();
+  await expect(page.getByText("Gratis untuk semua peserta.", { exact: true })).toBeVisible();
+  await expect(page.getByText(/Daftar lewat undangan dan selesaikan TO 1.*1 teman aktif/)).toBeVisible();
+  await expect(page.getByText("Perlu total 2 teman aktif.")).toBeVisible();
+  await expect(page.getByText(/55 soal terjawab dan 10 menit/)).toBeVisible();
+  await expect(page.getByText(/3 teman aktif menambah 30 hari Pro.*90 hari per tahun kalender/)).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  await page.getByRole("link", { name: "Daftar gratis" }).click();
+  await expect(page).toHaveURL(/\/register\?next=\/referral$/);
+});
+
 test("a first invitation survives navigation and is attached to a new account", async ({ page }) => {
   const { registration } = await setup(page, false);
   await page.goto(`/faq?ref=${code}&origin=study`);
   await expect(page).toHaveURL(/\/faq\?origin=study$/);
   await page.goto("/register?ref=Q8W3Y7AR");
   await expect(page.getByText("Undangan dari Rina")).toBeVisible();
+  await expect(page.getByText(/buka TO 2 gratis.*55 soal terjawab/)).toBeVisible();
   await page.getByLabel("Nama lengkap").fill("Nina Contoh");
   await page.getByLabel("Email", { exact: true }).fill("nina@example.test");
   await page.getByLabel("Password", { exact: true }).fill("Sample12345");
@@ -63,9 +79,10 @@ test("referral access works on a phone across account, results and catalogue", a
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   const { shares } = await setup(page, true);
   await page.goto("/referral");
-  await expect(page.getByRole("progressbar")).toHaveAttribute("value", "1");
-  await page.getByRole("button", { name: "Salin tautan" }).click();
-  await expect(page.getByRole("status")).toHaveText("Tautan disalin.");
+  await expect(page.getByText("1 teman aktif", { exact: true })).toBeVisible();
+  await expect(page.getByText("Terbuka", { exact: true })).toBeInViewport();
+  await page.getByRole("button", { name: "Salin link" }).click();
+  await expect(page.getByRole("status")).toHaveText("Link disalin.");
   await expect.poll(() => shares).toContain("copy");
   await expect(page.getByRole("link", { name: "Bagikan ke WhatsApp" })).toHaveAttribute("href", /wa\.me.*K7M9P2XR/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -74,10 +91,10 @@ test("referral access works on a phone across account, results and catalogue", a
   await expect(page).toHaveURL(new RegExp(second));
   await expect(page.getByRole("button", { name: "Mulai ujian" })).toBeVisible();
   await page.goto(`/catalog/${third}`);
-  await expect(page.getByRole("link", { name: "Buka dengan undangan" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Cara buka gratis" })).toBeVisible();
   await page.goto(`/catalog/${fourth}`);
-  await expect(page.getByRole("link", { name: "Upgrade ke Pro" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Buka dengan undangan" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Lihat Paket Pro" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Cara buka gratis" })).toHaveCount(0);
 });
 
 test("a Pro participant sees earned extension days and the annual cap", async ({ page }) => {
@@ -86,14 +103,14 @@ test("a Pro participant sees earned extension days and the annual cap", async ({
   await expect(page.getByRole("heading", { name: "Bonus masa aktif Pro" })).toBeVisible();
   await expect(page.getByRole("progressbar")).toHaveAttribute("value", "30");
   await expect(page.getByRole("progressbar")).toHaveAttribute("max", "90");
-  await expect(page.getByText("2 dari 3 teman aktif menuju tambahan 30 hari berikutnya.")).toBeVisible();
+  await expect(page.getByText("2 dari 3 teman aktif untuk bonus 30 hari berikutnya.")).toBeVisible();
 });
 
 test("paused invitations keep prior unlocks and do not offer a new share", async ({ page }) => {
   await setup(page, true, false, false);
   await page.goto("/referral");
   await expect(page.getByRole("heading", { name: "Undangan baru sedang dijeda" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Salin tautan" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Salin link" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Bagikan ke WhatsApp" })).toHaveCount(0);
   await expect(page.getByText("Terbuka", { exact: true })).toBeVisible();
 });

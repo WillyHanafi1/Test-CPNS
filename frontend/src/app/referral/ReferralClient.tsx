@@ -7,36 +7,106 @@ import AppShell, { ErrorPanel, Loading } from "@/components/AppShell";
 import { useAuth } from "@/context/AuthContext";
 import { useResource } from "@/lib/useResource";
 import { api } from "@/lib/api";
-import type { ReferralSummary } from "@/lib/referrals";
+import { invitationTitle, proInvitationReward, tryoutBonusRequirement, type ReferralSummary } from "@/lib/referrals";
 import styles from "./referral.module.css";
 
-const statusLabels = { qualified: "Aktif", pending: "Menunggu TO 1 selesai", rejected: "Tidak memenuhi syarat" };
+const statusLabels = {
+  qualified: "Aktif",
+  pending: "Belum memenuhi syarat TO 1",
+  rejected: "Undangan tidak memenuhi syarat",
+};
+
+function PackageRewards({ summary }: { summary?: ReferralSummary }) {
+  const [first, second] = summary?.thresholds ?? [1, 2];
+  const unlocked = summary?.unlocked_package_ids ?? [];
+  const rewards = [
+    { title: "TO 1", description: "Gratis untuk semua peserta." },
+    {
+      title: "TO 2",
+      description: `Daftar lewat undangan dan selesaikan TO 1 sesuai syarat. Kamu juga bisa buka TO 2 dengan ${first} teman aktif.`,
+      open: summary?.bonus_package_id && unlocked.includes(summary.bonus_package_id),
+    },
+    {
+      title: "TO 3",
+      description: `Perlu total ${second} teman aktif.`,
+      open: summary?.third_package_id && unlocked.includes(summary.third_package_id),
+    },
+  ];
+  return (
+    <ul className={styles.packages}>
+      {rewards.map(({ title, description, open }) => (
+        <li key={title}>
+          <strong className={styles.packageName}>{title}</strong>
+          <span>{summary?.enabled === false && title !== "TO 1" ? (open ? "Bisa dikerjakan" : "Belum terbuka") : description}</span>
+          {open && <span className="badge badge-green"><Check size={14} aria-hidden="true" /> Terbuka</span>}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function BonusExplainer({ wide = false }: { wide?: boolean }) {
+  return (
+    <section className={`panel ${styles.card}${wide ? ` ${styles.fullWidth}` : ""}`}>
+      <h2>Kapan teman dihitung aktif?</h2>
+      <p>Temanmu daftar lewat link atau kodemu, lalu menyelesaikan TO 1. {tryoutBonusRequirement}</p>
+      <p className="muted">Teman yang memenuhi syarat juga dapat TO 2 gratis.</p>
+    </section>
+  );
+}
 
 function ShareInvitation({ summary }: { summary: ReferralSummary }) {
   const [message, setMessage] = useState("");
   const track = (channel: "copy" | "whatsapp") =>
     void api("/referrals/share", { method: "POST", body: JSON.stringify({ channel }) }).catch(() => {});
   const whatsapp = new URL("https://wa.me/");
-  whatsapp.searchParams.set("text", `Yuk latihan SKD bareng di TOCPNS. Daftar lewat tautanku, lalu selesaikan TO 1 untuk membuka TO 2 gratis. ${summary.share_url}`);
+  whatsapp.searchParams.set("text", `Yuk latihan SKD bareng di TOCPNS! Daftar lewat link ini dan buka TO 2 gratis setelah memenuhi syarat di TO 1. ${summary.share_url}`);
   return (
-    <section className="panel stack">
-      <h2>Undanganmu</h2>
-      <label className="field">Tautan pribadi
-        <input className="input" readOnly value={summary.share_url} onFocus={(e) => e.target.select()} />
+    <section className={`panel ${styles.card}`}>
+      <h2>Link undanganmu</h2>
+      <label className="field">
+        <span className="sr-only">Link undanganmu</span>
+        <input className="input" type="url" name="invite-url" autoComplete="off" translate="no"
+          readOnly value={summary.share_url} onFocus={(event) => event.target.select()} />
       </label>
       <div className="inline">
         <button type="button" className="button" onClick={async () => {
           try {
             await navigator.clipboard.writeText(summary.share_url);
-            setMessage("Tautan disalin."); track("copy");
-          } catch { setMessage("Pilih tautan di atas, lalu salin dari perangkatmu."); }
-        }}><Copy size={16} aria-hidden="true" /> Salin tautan</button>
+            setMessage("Link disalin.");
+            track("copy");
+          } catch {
+            setMessage("Pilih link di atas, lalu salin secara manual.");
+          }
+        }}><Copy size={16} aria-hidden="true" /> Salin link</button>
         <a className="button button-secondary" href={whatsapp.toString()} target="_blank" rel="noopener noreferrer" onClick={() => track("whatsapp")}>
           <MessageCircle size={16} aria-hidden="true" /> Bagikan ke WhatsApp
         </a>
       </div>
-      {message && <p role="status">{message}</p>}
-      <p className="muted">Untuk pendaftaran di perangkat lain, gunakan kode <strong>{summary.code}</strong>.</p>
+      <div role="status" className={styles.feedback}>{message}</div>
+      <p className="muted">Temanmu juga bisa daftar dengan kode <strong translate="no">{summary.code}</strong>.</p>
+    </section>
+  );
+}
+
+function BonusProgress({ summary }: { summary: ReferralSummary }) {
+  const bonusDays = summary.pro_bonus_days_this_year;
+  const towardNextBonus = summary.qualified_pro_count_total % 3;
+  return (
+    <section className={`panel ${styles.card}`}>
+      <h2>{summary.is_pro ? "Bonus masa aktif Pro" : "Paket gratis"}</h2>
+      {summary.is_pro ? <>
+        <p><strong>{bonusDays} dari 90 hari</strong> bonus tahun ini</p>
+        <progress className={styles.progress} max={90} value={bonusDays} aria-label="Hari bonus Pro tahun ini" />
+        <p>{bonusDays >= 90
+          ? "Bonus tahun ini sudah mencapai batas 90 hari."
+          : `${towardNextBonus} dari 3 teman aktif untuk bonus 30 hari berikutnya.`}
+        </p>
+        {summary.enabled && <p className="muted">{proInvitationReward}</p>}
+      </> : <>
+        <PackageRewards summary={summary} />
+        <p className="muted"><strong>{summary.qualified_count} teman aktif</strong> · {summary.pending_count} menunggu</p>
+      </>}
     </section>
   );
 }
@@ -44,59 +114,51 @@ function ShareInvitation({ summary }: { summary: ReferralSummary }) {
 export default function ReferralClient() {
   const { user, loading } = useAuth();
   const { data, error, reload } = useResource<ReferralSummary>("/referrals/me", user?.role === "participant");
-  const eligibility = "Teman baru mendaftar lewat tautanmu, lalu menyelesaikan TO 1 dengan minimal 55 jawaban dan waktu pengerjaan sedikitnya 10 menit.";
   return (
-    <AppShell title="Ajak teman" description={data?.enabled ? eligibility : undefined}>
+    <AppShell title={invitationTitle}>
       {loading ? <Loading /> : !user ? (
-        <section className="panel stack">
-          <h2>Latihan gratis bersama teman</h2>
-          <p>TO 1 gratis untuk semua peserta. Masuk untuk memeriksa ketersediaan undangan dan bonus di akunmu.</p>
-          <div className="inline"><Link className="button" href="/register?next=/referral">Daftar gratis</Link>
-            <Link className="button button-secondary" href="/login?next=/referral">Masuk</Link></div>
-        </section>
-      ) : user.role !== "participant" ? <p className="notice">Program undangan tersedia untuk akun peserta.</p>
+        <div className={styles.content}>
+          <section className={`panel ${styles.card}`}>
+            <h2>Cara buka paket gratis</h2>
+            <PackageRewards />
+            <div className="inline">
+              <Link className="button" href="/register?next=/referral">Daftar gratis</Link>
+              <Link className="button button-secondary" href="/login?next=/referral">Masuk</Link>
+            </div>
+          </section>
+          <div className={styles.side}>
+            <BonusExplainer />
+            <section className={`panel ${styles.card}`}>
+              <h2>Bonus masa aktif Pro</h2>
+              <p>{proInvitationReward}</p>
+            </section>
+          </div>
+        </div>
+      ) : user.role !== "participant" ? <p className="notice">Masuk dengan akun peserta untuk membuat undangan.</p>
       : error ? <ErrorPanel message={error} retry={reload} /> : !data ? <Loading label="Memuat undangan…" /> : (
         <div className={styles.content}>
-          {data.enabled ? <ShareInvitation summary={data} /> : (
-            <section className="panel stack">
+          <BonusProgress summary={data} />
+          {data.enabled ? <>
+            <ShareInvitation summary={data} />
+            <BonusExplainer wide />
+          </> : (
+            <section className={`panel ${styles.card}`}>
               <h2>Undangan baru sedang dijeda</h2>
-              <p>Kamu tetap bisa melihat progres dan mengerjakan paket yang sudah terbuka.</p>
-              <Link className="button button-secondary" href="/catalog">Lihat paket saya</Link>
+              <p>Paket yang sudah terbuka masih bisa kamu kerjakan.</p>
+              <div><Link className="button button-secondary" href="/catalog">Lihat paket soal</Link></div>
             </section>
           )}
-          <section className="panel stack">
-            <h2>{data.is_pro ? "Bonus masa aktif Pro" : "Paket bonusmu"}</h2>
-            {data.is_pro ? <>
-              <p><strong>{data.pro_bonus_days_this_year} dari 90 hari</strong> bonus diperoleh tahun ini.</p>
-              <progress className={styles.progress} max={90} value={data.pro_bonus_days_this_year} aria-label="Hari bonus Pro tahun ini" />
-              <p className="muted">
-                {data.pro_bonus_days_this_year >= 90
-                  ? "Batas tambahan masa aktif tahun ini sudah tercapai."
-                  : `${(data.qualified_pro_count_total ?? 0) % 3} dari 3 teman aktif menuju tambahan 30 hari berikutnya.`}
-              </p>
-              <p className="muted">{data.qualified_pro_count_this_year} teman dari undangan saat kamu Pro sudah aktif tahun ini. Batas bonus adalah 90 hari per tahun kalender WIB.</p>
-            </> : <>
-              <p><strong>{data.qualified_count}</strong> teman aktif · {data.pending_count} menunggu</p>
-              <progress className={styles.progress} max={data.thresholds[1]} value={Math.min(data.qualified_count, data.thresholds[1])} aria-label="Teman aktif menuju TO 3" />
-              <ul className={styles.rewards}>
-                <li><span>TO 1</span><span className="badge badge-green">Gratis</span></li>
-                {data.thresholds.map((count, index) => {
-                  const packageId = index === 0 ? data.bonus_package_id : data.third_package_id;
-                  const open = packageId && data.unlocked_package_ids.includes(packageId);
-                  return <li key={count}><span>TO {index + 2}</span>
-                    {open ? <span className="badge badge-green"><Check size={14} /> Terbuka</span> : <span className="muted">{count} teman aktif</span>}</li>;
-                })}
-              </ul>
-            </>}
-          </section>
-          <section className={`panel stack ${styles.history}`}>
-            <div className="between"><h2>Status undangan</h2><button type="button" className="button button-small button-secondary" onClick={reload}>Perbarui</button></div>
-            {data.friends.length ? <ul className={styles.rewards}>
+          <section className={`panel ${styles.card} ${styles.fullWidth}`}>
+            <div className="between">
+              <h2>Status undangan</h2>
+              <button type="button" className="button button-small button-secondary" onClick={reload}>Muat ulang</button>
+            </div>
+            {data.friends.length ? <ul className={styles.friends}>
               {data.friends.map((friend, index) => <li key={index}>
                 <span>{friend.name || "Peserta"}</span>
                 <span className={friend.status === "qualified" ? "badge badge-green" : "muted"}>{statusLabels[friend.status]}</span>
               </li>)}
-            </ul> : <p className="muted">Belum ada teman yang mendaftar melalui undanganmu.</p>}
+            </ul> : <p className="muted">Belum ada teman yang daftar lewat undanganmu.</p>}
           </section>
         </div>
       )}

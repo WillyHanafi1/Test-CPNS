@@ -40,7 +40,7 @@ const HOME_FAQS = [
   {
     question: "Apakah saya bisa mencoba latihan gratis?",
     answer:
-      "TO 1 gratis untuk semua peserta. Satu teman aktif membuka TO 2, dan total dua teman aktif membuka TO 3. Teman baru yang memakai undangan juga memperoleh TO 2 setelah menyelesaikan TO 1 sesuai syarat.",
+      "Semua peserta bisa mengerjakan TO 1 gratis. Kalau kamu daftar lewat undangan, kamu juga bisa buka TO 2 setelah menyelesaikan TO 1 sesuai syarat. Kamu bisa buka TO 2 dengan 1 teman aktif dan TO 3 dengan total 2 teman aktif.",
   },
   {
     question: "Apakah Paket Pro diperpanjang otomatis?",
@@ -155,7 +155,7 @@ export default async function Home() {
             <ul className="check-list muted">
               <li>
                 <Check size={18} />
-                <span>Mulai dengan 110 soal TO 1 gratis. Buka TO 2 dan TO 3 dengan <Link href="/referral">mengajak teman</Link>.</span>
+                <span>Mulai dengan 110 soal TO 1 gratis. <Link href="/referral">Undang teman</Link> untuk buka TO 2 dan TO 3.</span>
               </li>
               <li>
                 <Check size={18} />

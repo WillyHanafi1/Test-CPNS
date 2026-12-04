@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { invitationTitle } from "@/lib/referrals";
 import ReferralClient from "./ReferralClient";
 
 export const metadata: Metadata = {
-  title: "Ajak Teman",
-  description: "Bagikan tautan undangan TOCPNS dan lihat progres bonus latihanmu.",
+  title: invitationTitle,
+  description: "Undang teman ke TOCPNS untuk membuka tryout tambahan atau menambah masa aktif Pro.",
   robots: { index: false, follow: true },
 };
 

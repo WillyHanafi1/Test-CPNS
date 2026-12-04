@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import AppShell from "@/components/AppShell";
 import JsonLd from "@/components/JsonLd";
+import { proInvitationReward, tryoutBonusRequirement } from "@/lib/referrals";
 import {
   SUPPORT_EMAIL,
   SUPPORT_WHATSAPP_DISPLAY,
@@ -26,14 +27,21 @@ export const metadata: Metadata = buildPageMetadata({
   ],
 });
 
-const FAQ_ITEMS = [
+const FAQ_ITEMS: ReadonlyArray<{ question: string; answer: string; invitation?: boolean }> = [
   {
     question: "Berapa tryout yang bisa saya kerjakan gratis?",
-    answer: "TO 1 berisi 110 soal dan gratis untuk semua peserta. Undang satu teman aktif untuk membuka TO 2 dan total dua teman aktif untuk TO 3. Maksimal tiga paket atau 330 soal gratis. Jika kamu mendaftar lewat undangan, TO 2 juga terbuka saat kamu menyelesaikan TO 1 sesuai syarat.",
+    answer: "TO 1 gratis untuk semua peserta. Kalau kamu daftar lewat undangan, kamu juga bisa buka TO 2 setelah menyelesaikan TO 1 sesuai syarat. Kamu bisa buka TO 2 dengan 1 teman aktif dan TO 3 dengan total 2 teman aktif. Totalnya sampai 330 soal gratis.",
+    invitation: true,
   },
   {
-    question: "Kapan teman dihitung aktif dan apa bonus untuk pengundang Pro?",
-    answer: "Teman baru perlu mendaftar lewat tautan atau kode undangan dan menyelesaikan TO 1 dengan sedikitnya 55 jawaban serta durasi pengerjaan minimal 10 menit. Pengundang yang berstatus Pro saat temannya mendaftar mendapat tambahan 30 hari untuk setiap tiga teman aktif, maksimal 90 hari per tahun.",
+    question: "Kapan teman dihitung aktif?",
+    answer: `Temanmu harus daftar lewat link atau kodemu, lalu menyelesaikan TO 1. ${tryoutBonusRequirement}`,
+    invitation: true,
+  },
+  {
+    question: "Apa bonus undangan untuk peserta Pro?",
+    answer: proInvitationReward,
+    invitation: true,
   },
   {
     question: "Apa yang dimaksud soal HOTS di TOCPNS?",
@@ -75,7 +83,7 @@ const FAQ_ITEMS = [
     answer:
       "Gunakan link Lupa password pada halaman Masuk untuk menerima link reset password melalui email, atau masuk menggunakan akun Google yang terdaftar. Jika masih terkendala, hubungi WhatsApp atau Email admin kami tanpa perlu masuk akun.",
   },
-] as const;
+];
 
 export default function Help() {
   return (
@@ -91,13 +99,14 @@ export default function Help() {
       />
       <JsonLd data={buildFaqJsonLd(FAQ_ITEMS)} />
       <div className="stack" style={{ maxWidth: 780 }}>
-        {FAQ_ITEMS.map(({ question, answer }) => (
+        {FAQ_ITEMS.map(({ question, answer, invitation }) => (
           <details className="panel" key={question}>
             <summary style={{ cursor: "pointer", fontWeight: 650 }}>
               {question}
             </summary>
             <p className="muted" style={{ marginTop: 14 }}>
               {answer}
+              {invitation && <> <Link className="text-accent underline" href="/referral">Lihat cara dapat bonus.</Link></>}
             </p>
           </details>
         ))}

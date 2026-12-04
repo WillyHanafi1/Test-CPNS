@@ -18,6 +18,7 @@ import {
 import { useAuth } from "@/context/AuthContext";
 import ThemeToggle from "@/components/ThemeToggle";
 import FooterVisitorStats from "@/components/FooterVisitorStats";
+import { invitationTitle } from "@/lib/referrals";
 
 const links = [
   { href: "/dashboard", title: "Beranda", icon: Home },
@@ -55,14 +56,14 @@ export default function AppShell({
   const navigation = user
     ? [
         ...links,
-        ...(user.role === "participant" ? [{ href: "/referral", title: "Ajak teman", icon: Gift }] : []),
+        ...(user.role === "participant" ? [{ href: "/referral", title: invitationTitle, icon: Gift }] : []),
         { href: "/tips", title: "Tips CPNS", icon: Lightbulb },
         ...(donationsEnabled ? [{ href: "/donasi", title: "Donasi", icon: Heart }] : []),
       ]
     : [
         { href: "/catalog", title: "Paket Soal", icon: BookOpen },
         { href: "/catalog/upgrade", title: "Paket Pro", icon: UserRound },
-        { href: "/referral", title: "Ajak teman", icon: Gift },
+        { href: "/referral", title: invitationTitle, icon: Gift },
         { href: "/tips", title: "Tips CPNS", icon: Lightbulb },
         { href: "/faq", title: "Bantuan", icon: Home },
         ...(donationsEnabled ? [{ href: "/donasi", title: "Donasi", icon: Heart }] : []),
@@ -122,7 +123,7 @@ export default function AppShell({
             <Heart size={14} aria-hidden="true" />
             Donasi
           </Link>)}
-          {(!user || user.role === "participant") && <Link href="/referral" aria-current={active("/referral") ? "page" : undefined}>Ajak teman</Link>}
+          {(!user || user.role === "participant") && <Link href="/referral" aria-current={active("/referral") ? "page" : undefined}>{invitationTitle}</Link>}
           <Link href="/faq" aria-current={active("/faq") ? "page" : undefined}>
             Bantuan
           </Link>

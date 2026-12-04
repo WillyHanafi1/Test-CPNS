@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, Clock3, FileText } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { PackageInfo } from "@/lib/api";
-import { packageAccessLabel } from "@/lib/referrals";
+import { invitationTitle, packageAccessLabel } from "@/lib/referrals";
 export function PackageCard(p: PackageInfo) {
   const { user } = useAuth();
   const ongoing = p.user_status === "ongoing";
@@ -61,7 +61,7 @@ export function PackageCard(p: PackageInfo) {
         </span>
         <div className="inline">
           {p.referral_unlockable && !user?.is_pro && p.access_source !== "referral_unlock" && !ongoing && (
-            <Link className="button button-small button-secondary" href="/referral">Ajak teman</Link>
+            <Link className="button button-small button-secondary" href="/referral">{invitationTitle}</Link>
           )}
           <Link className="button button-small button-secondary" href={href}>
             {ongoing

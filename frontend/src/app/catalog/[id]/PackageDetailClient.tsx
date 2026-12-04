@@ -122,15 +122,15 @@ export default function PackageDetailClient({
     primary = (
       <p className="notice">
         {availability ??
-          "Percobaan tryout ini sudah digunakan. Lihat hasilnya di riwayat latihan."}
+          "Kamu sudah mengerjakan tryout ini. Lihat hasilnya di riwayat latihan."}
       </p>
     );
   } else if (pack.is_premium && !user?.is_pro && pack.access_source !== "referral_unlock" && (pack.referral_unlockable || user)) {
     primary = (
       <>
-      {pack.referral_unlockable && <Link className="button" href="/referral">Buka dengan undangan</Link>}
+      {pack.referral_unlockable && <Link className="button" href="/referral">Cara buka gratis</Link>}
       <Link className={pack.referral_unlockable ? "button button-secondary" : "button"} href="/catalog/upgrade">
-        Upgrade ke Pro <ArrowRight size={16} aria-hidden="true" />
+        Lihat Paket Pro <ArrowRight size={16} aria-hidden="true" />
       </Link>
       </>
     );
@@ -147,7 +147,7 @@ export default function PackageDetailClient({
           : !user
             ? "Masuk untuk mulai"
             : finished
-              ? "Mulai ujian ulang"
+              ? "Ulangi tryout"
               : "Mulai ujian"}
         <ArrowRight size={16} aria-hidden="true" />
       </button>

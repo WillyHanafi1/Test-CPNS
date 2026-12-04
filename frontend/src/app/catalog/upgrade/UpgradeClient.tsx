@@ -6,6 +6,7 @@ import AppShell, { Loading, ErrorPanel } from "@/components/AppShell";
 import { useAuth } from "@/context/AuthContext";
 import { useResource } from "@/lib/useResource";
 import { api, dateLabel, rememberPayment } from "@/lib/api";
+import { proInvitationReward } from "@/lib/referrals";
 import type { MembershipOffer } from "@/components/HomeProPrice";
 
 export default function UpgradeClient({
@@ -55,14 +56,13 @@ export default function UpgradeClient({
               ))}
             </ul>
             <p className="muted">
-              Rp50.000 sekali bayar untuk {data.duration_days} hari. Peserta Pro juga mendapat
-              tambahan 30 hari untuk setiap tiga teman aktif dari undangan saat Pro,
-              hingga 90 hari per tahun.
+              Rp50.000 sekali bayar untuk {data.duration_days} hari.
             </p>
+            <p className="muted">{proInvitationReward}</p>
             <Link className="muted" href="/catalog">
               Lihat paket yang tersedia →
             </Link>
-            <Link className="muted" href="/referral">Pelajari bonus undangan</Link>
+            <Link className="muted" href="/referral">Lihat bonus undangan</Link>
           </section>
           <aside className="panel stack">
             <h2 className="sr-only">Ringkasan harga Paket Pro</h2>
