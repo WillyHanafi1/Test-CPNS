@@ -25,7 +25,7 @@ import { invitationTitle } from "@/lib/referrals";
 const mobileLinks = [
   { href: "/dashboard", title: "Beranda", icon: Home },
   { href: "/catalog", title: "Paket", icon: BookOpen },
-  { href: "/leaderboard", title: "Leaderboard", icon: Trophy },
+  { href: "/leaderboard", title: "Ranking", icon: Trophy },
   { href: "/history", title: "Riwayat", icon: History },
   { href: "/account", title: "Akun", icon: UserRound },
 ];

@@ -55,7 +55,7 @@ function Ranking() {
           <div className="inline" style={{ alignItems: "flex-end" }}>
             <label
               className="field"
-              style={{ flex: "1 1 280px", maxWidth: 520 }}
+              style={{ flex: "1 1 220px", minWidth: 0, maxWidth: 520 }}
             >
               Paket latihan
               <select

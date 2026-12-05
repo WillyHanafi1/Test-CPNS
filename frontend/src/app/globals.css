@@ -228,6 +228,12 @@ body {
   font-size: 14px;
   color: var(--muted);
   white-space: nowrap;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.desktop-nav::-webkit-scrollbar {
+  display: none;
 }
 .desktop-nav a {
   padding: 24px 0;
@@ -862,23 +868,14 @@ body {
   .exam-navigator {
     display: none;
   }
-}
-@media (min-width: 768px) and (max-width: 1040px) {
-  .app-header-inner {
-    padding-inline: 16px;
-    gap: 12px;
-  }
   .desktop-nav {
-    gap: 11px;
-    font-size: 13px;
+    display: none;
   }
-}
-@media (max-width: 767px) {
   .mobile-header-links {
     display: flex;
     flex-wrap: wrap;
     gap: 4px 18px;
-    padding: 0 18px 8px;
+    padding: 0 28px 8px;
     border-top: 1px solid var(--line);
   }
   .mobile-header-links a {
@@ -893,21 +890,56 @@ body {
     color: var(--accent);
     font-weight: 600;
   }
+  .app-footer {
+    padding-bottom: 100px;
+  }
+  .app-main-has-mobile-nav {
+    padding-bottom: 92px;
+  }
+  .mobile-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 45;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    justify-content: space-around;
+  }
+  .mobile-nav a {
+    min-height: 44px;
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 2px 2px;
+    font-size: 10.5px;
+    white-space: nowrap;
+    color: var(--muted);
+  }
+  .mobile-nav a[aria-current] {
+    color: var(--accent);
+    font-weight: 650;
+  }
+}
+@media (max-width: 767px) {
+  .mobile-header-links {
+    padding: 0 18px 8px;
+  }
   .app-header-inner {
     height: 66px;
     padding: 0 18px;
-  }
-  .desktop-nav {
-    display: none;
   }
   .app-main {
     padding: 24px 18px 45px;
   }
   .app-main-compact {
     padding: 16px 14px 40px;
-  }
-  .app-main-has-mobile-nav {
-    padding-bottom: 92px;
   }
   .page-heading {
     align-items: start;
@@ -944,36 +976,6 @@ body {
   }
   .app-footer > span {
     flex-basis: 100%;
-  }
-  .mobile-nav {
-    display: flex;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 45;
-    background: var(--surface);
-    border-top: 1px solid var(--line);
-    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
-    justify-content: space-around;
-  }
-  .mobile-nav a {
-    min-height: 44px;
-    flex: 1 1 0;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 2px;
-    padding: 2px 2px;
-    font-size: 10.5px;
-    white-space: nowrap;
-    color: var(--muted);
-  }
-  .mobile-nav a[aria-current] {
-    color: var(--accent);
-    font-weight: 650;
   }
   .score-grid {
     gap: 9px;
@@ -1394,14 +1396,41 @@ input:-webkit-autofill {
 @media (max-width: 360px) {
   .app-header .app-header-inner {
     padding: 0 12px;
+    gap: 6px;
+  }
+  .app-main {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .brand {
+    font-size: 17px;
+    gap: 6px;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+  }
+  .header-actions {
+    gap: 6px;
+  }
+  .header-actions .theme-toggle {
+    width: 38px;
+    height: 38px;
+  }
+  .header-actions .button-small {
+    min-height: 38px;
+    padding: 6px 10px;
+    font-size: 13px;
+    gap: 5px;
   }
   .mobile-header-links {
     padding-left: 12px;
     padding-right: 12px;
+    gap: 2px 14px;
   }
   .mobile-nav a {
-    font-size: 9.5px;
-    letter-spacing: -0.02em;
+    font-size: 10px;
     overflow: hidden;
   }
 }
