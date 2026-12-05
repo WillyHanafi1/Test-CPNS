@@ -24,7 +24,10 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function TiuGuidePage() {
-  const workerExample = guide.chapters.find((chapter) => chapter.id === "orang-hari")!.examples[0];
+  const workerChapter = guide.chapters.find((chapter) => chapter.id === "orang-hari")!;
+  const workerExample = workerChapter.examples[0];
+  const pageById = new Map(guide.chapters.map((chapter, index) => [chapter.id, index + 2]));
+
   return (
     <AppShell
       title={guide.title}
@@ -50,14 +53,52 @@ export default function TiuGuidePage() {
             ))}
           </div>
         </section>
+
         <section className={`panel ${styles.example}`} aria-labelledby="tiu-pekerja">
           <h2 id="tiu-pekerja">Contoh cara cepat menghitung hari kerja</h2>
-          <p>{workerExample.question}</p>
+          {workerChapter.formula && (
+            <div className={styles.formula}>
+              <strong>Pola cepat:</strong> {workerChapter.formula[0]}
+            </div>
+          )}
+          <p>
+            <strong>Soal:</strong> {workerExample.question}
+          </p>
           <ol>
             {workerExample.solution.map((step) => <li key={step}>{step}</li>)}
           </ol>
+          {workerExample.answer && (
+            <p className={styles.answer}>
+              <strong>Jawaban:</strong> {workerExample.answer}
+            </p>
+          )}
           <p className="muted">Gunakan orang-hari jika produktivitas dan jam kerja per orang sama.</p>
         </section>
+
+        <section aria-labelledby="peta-cara-cepat" className={styles.outline}>
+          <h2 id="peta-cara-cepat">Peta cara cepat (15 bab di dalam PDF)</h2>
+          <div className={styles.cheatList}>
+            {guide.sections.map((section) => (
+              <div className={`panel ${styles.cheatGroup}`} key={section.name}>
+                <h3>{section.name}</h3>
+                <ul className={styles.cueList}>
+                  {guide.chapters
+                    .filter((chapter) => chapter.section === section.name)
+                    .map((chapter) => (
+                      <li key={chapter.id} className={styles.cueItem}>
+                        <div className={styles.cueHead}>
+                          <strong>{chapter.title}</strong>
+                          <span className="muted">Hal. {pageById.get(chapter.id)}</span>
+                        </div>
+                        <p className="muted">{chapter.cue}</p>
+                      </li>
+                    ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <div className="inline">
           <Link className="button button-secondary" href="/catalog">
             Latihan di paket tryout <ArrowRight size={16} aria-hidden="true" />

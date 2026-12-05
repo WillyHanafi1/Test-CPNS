@@ -38,3 +38,61 @@
 .example ol {
   margin: 0;
 }
+
+.formula {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-subtle, rgba(64, 51, 160, 0.06));
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.answer {
+  color: var(--accent);
+}
+
+.cheatList {
+  display: grid;
+  gap: 14px;
+}
+
+.cheatGroup {
+  display: grid;
+  gap: 10px;
+}
+
+.cueList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.cueItem {
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: grid;
+  gap: 4px;
+}
+
+.cueItem:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.cueHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cueItem p {
+  margin: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
