@@ -20,13 +20,13 @@
       "lead": "Cari kesimpulan yang pasti benar di setiap keadaan yang memenuhi premis.",
       "cue": "Semua, sebagian, jika → petakan himpunan atau balik dan negasikan implikasi.",
       "formula": [
-        "Rantai himpunan: Semua A adalah B, semua B adalah C  →  semua A adalah C",
-        "Kontraposisi: Jika A maka B (A → B)  ≡  jika tidak B maka tidak A (~B → ~A)"
+        "Rantai himpunan: Semua A adalah B, semua B adalah C  →  semua A adalah C  ·  “Tidak semua A = B”  ≡  sebagian A bukan B",
+        "Kontraposisi: A → B  ≡  ~B → ~A   ·   Jika (A atau B) → C, maka ~C → (~A dan ~B)"
       ],
       "methods": [
-        ["Semua", "Baca “semua A adalah B” sebagai A berada di dalam B. Kamu boleh menelusuri A → B → C bila semua B juga termasuk C."],
+        ["Semua dan tidak semua", "Baca “semua A adalah B” sebagai A di dalam B (boleh ditelusuri A → B → C). “Tidak semua A adalah B” berarti minimal ada satu A yang bukan B (sebagian A bukan B)."],
         ["Tidak ada dan sebagian", "“Tidak ada A yang B” berarti keduanya terpisah. “Sebagian A adalah B” memberi minimal satu anggota irisan — ikuti anggota itu lewat premis lain."],
-        ["Jika ... maka ...", "Dari A → B, adanya A memastikan B. Jika B tidak terjadi, A juga tidak terjadi. Dari B saja, A belum tentu terjadi."]
+        ["Jika ... maka ... dan atau", "Dari A → B, adanya A memastikan B dan ~B memastikan ~A. Jika syaratnya “A atau B → C”, maka ~C menggagalkan keduanya (~A dan ~B)."]
       ],
       "diagram": "venn",
       "examples": [{
@@ -53,10 +53,10 @@
       "lead": "Pilih dugaan yang paling didukung oleh pola, sampel, dan kondisi yang diamati.",
       "cue": "Pola dari beberapa pengamatan → cek kondisi dan pengecualiannya.",
       "formula": [
-        "Aturan bukti: Bandingkan kondisi setara  ·  Pakai proporsi bila ukuran sampel beda  ·  Jelaskan pengecualian"
+        "Aturan bukti: Cek kelompok pembanding/kontrol  ·  Pakai proporsi bila sampel beda  ·  Jelaskan pengecualian"
       ],
       "methods": [
-        ["Bandingkan kondisi setara", "Pisahkan kelompok atau periode yang kondisinya berbeda. Bandingkan proporsi (persen) bila ukuran kelompok tidak sama."],
+        ["Bandingkan kondisi & kontrol", "Pisahkan kelompok yang kondisinya berbeda dan cek kelompok pembanding/kontrol. Jika kelompok tanpa program ikut naik hampir sama, program belum tentu penyebab tunggal. Bandingkan proporsi (%) bila ukuran sampel tak sama."],
         ["Uji penyimpangan", "Amati kapan pola melemah, hilang, atau muncul kembali. Cari faktor lain yang berubah pada saat yang sama."],
         ["Batasi kekuatan dugaan", "Untuk prediksi, pertahankan kondisi yang sama. Untuk penjelasan, pilih dugaan yang juga bisa menerangkan pengecualiannya."]
       ],
@@ -149,11 +149,11 @@
       "cue": "Pecahan, persen, dan kuadrat → sederhanakan sebelum menghitung.",
       "formula": [
         "Hafalan cepat: 12,5% = 1/8 · 20% = 1/5 · 25% = 1/4 · 33,3% ≈ 1/3 · 37,5% = 3/8 · 62,5% = 5/8 · 75% = 3/4 · 87,5% = 7/8",
-        "Identitas: a² − b² = (a − b)(a + b)   ·   Bagi pecahan: a/b ÷ c/d = a/b × d/c"
+        "Identitas: a² − b² = (a − b)(a + b)  ·  a×b + a×c = a(b + c)  ·  Akar desimal: √2,25 = √(225/100) = 1,5"
       ],
       "methods": [
-        ["Pecahan dan desimal", "Ubah pecahan campuran dulu. Balik pembagi saat membagi pecahan, lalu coret faktor perkalian. Untuk desimal, kalikan keduanya dengan pangkat 10 yang sama."],
-        ["Persen dan identitas", "Ganti persen akrab ke pecahan sederhana (misal 37,5% = 3/8). Gunakan selisih kuadrat a² − b² = (a − b)(a + b) agar tak perlu menguadratkan."],
+        ["Pecahan, desimal, dan akar", "Ubah pecahan campuran dulu; balik pembagi lalu coret faktor perkalian. Untuk pembagian desimal, geser koma sama banyak. Untuk akar desimal, ubah ke pecahan pangkat 10 (misal √2,25 = 15/10 = 1,5)."],
+        ["Persen dan identitas aljabar", "Ganti persen akrab ke pecahan sederhana (misal 37,5% = 3/8). Keluarkan faktor sama lewat distributif a×b + a×c = a(b + c), dan pakai selisih kuadrat a² − b² = (a − b)(a + b)."],
         ["Produk dan estimasi", "Gandakan satu faktor dan bagi dua faktor lain untuk menyederhanakan perkalian. Gunakan estimasi bila jarak opsi lebar; hitung persis bila opsi rapat."]
       ],
       "examples": [
@@ -190,11 +190,11 @@
       "lead": "Bandingkan suku berdekatan. Kalau satu aturan tidak cocok, periksa pola dua langkah.",
       "cue": "Suku campuran → cek selisih, rasio, lalu pisahkan ganjil dan genap.",
       "formula": [
-        "Urutan cek: 1) selisih (+/−)  →  2) rasio (×/÷)  →  3) selisih tingkat 2  →  4) dua jalur ganjil & genap"
+        "Urutan cek: 1) selisih (+/−) · 2) rasio (×/÷) · 3) tingkat 2 / Fibonacci · 4) dua jalur · 5) pecahan: pisah pembilang & penyebut"
       ],
       "methods": [
-        ["Selisih atau rasio", "Uji selisih pertama, lalu selisih kedua bila masih berubah. Jika angka melonjak tajam, cek perkalian atau pembagian antar suku berdekatan."],
-        ["Posisi ganjil dan genap", "Pisahkan menjadi dua jalur saat angka kecil dan besar berselang-seling. Bedakan pola dua jalur dari satu deret yang bergantian operasi."],
+        ["Selisih, rasio, dan Fibonacci", "Uji selisih pertama lalu selisih kedua. Bila lonjakan tajam, cek ×/÷. Jika tiap suku adalah jumlah 2 suku sebelumnya (misal 2, 3, 5, 8, 13), itu pola Fibonacci."],
+        ["Dua jalur dan deret pecahan", "Pisahkan posisi ganjil–genap saat angka kecil & besar berselang-seling. Pada deret pecahan (misal 2/3, 3/7, 5/13, 8/21), cari pola pembilang dan penyebut secara terpisah."],
         ["Suku awal atau tengah", "Tulis operasi di atas panah. Untuk mencari suku awal, balik arah panah dan operasinya (+ ↔ −, × ↔ ÷). Uji hasil pada seluruh suku."]
       ],
       "diagram": "deret",
@@ -392,7 +392,7 @@
         "Diskon d%: × (1 − d/100)  ·  Naik k%: × (1 + k/100)  ·  % Untung = (Jual − Modal total) ÷ Modal total × 100%"
       ],
       "methods": [
-        ["Rasio berubah", "Tulis a : b sebagai ak dan bk. Terapkan perubahan (+/−) pada tiap bagian, lalu samakan dengan rasio baru. Jika barang hanya dipindah, totalnya tetap."],
+        ["Rasio berubah dan luas", "Tulis a : b sebagai ak dan bk, lalu terapkan perubahan (+/−) pada tiap bagian (bila barang dipindah, total tetap). Untuk cat, pupuk, atau ubin, kebutuhan sebanding dengan luas (panjang × lebar), bukan panjang saja."],
         ["Diskon dan kenaikan bertingkat", "Ubah jadi faktor pengali: diskon 20% = × 0,8; naik 10% = × 1,1. Kalikan berurutan jika persen kedua dihitung dari harga terakhir."],
         ["Modal, bonus, dan bunga", "Masukkan biaya kirim/perbaikan ke modal total bila disebut soal. Untuk promo beli X gratis Y, hitung jumlah paket utuh. Bunga tunggal memakai pokok awal."]
       ],
