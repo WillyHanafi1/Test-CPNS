@@ -2,7 +2,7 @@ from datetime import datetime, timezone
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 from backend.core.security import create_reset_token, create_access_token, verify_password
-from backend.models.models import ExamSession, Package, Question
+from backend.models.models import ExamSession, Package, Question, User
 from backend.tests.conftest import login_and_get_cookies
 import os
 import asyncio
@@ -71,6 +71,49 @@ async def test_legacy_leaderboard_requires_auth_and_uses_same_private_revision_r
     assert new.json()['current_user']['rank'] == mine.json()['rank'] == 1
     assert test_user.email not in old.text + new.text + mine.text
     assert str(test_user.id) not in old.text + new.text + mine.text
+
+
+async def test_result_ranking_shares_ties_and_keeps_own_best_outside_the_shortlist(
+    client, test_user, test_package_with_questions, db_session
+):
+    from backend.services.exams import publish_revision
+
+    await login_and_get_cookies(client, test_user.email, 'TestPassword123')
+    package = await db_session.scalar(select(Package).where(Package.id == test_package_with_questions.id)
+        .options(selectinload(Package.questions).selectinload(Question.options)))
+    original = await publish_revision(db_session, package)
+    package.title += ' (versi baru)'
+    latest = await publish_revision(db_session, package)
+    peers = [User(email=f'peer{i}@example.test', hashed_password='unused') for i in range(2)]
+    db_session.add_all(peers)
+    await db_session.flush()
+
+    def attempt(user, score, revision_id=original.id, status='finished', preview=False):
+        session = ExamSession(user_id=user.id, package_id=package.id, revision_id=revision_id,
+                              status=status, is_preview=preview, total_score=score, score_tiu=score)
+        db_session.add(session)
+        return session
+
+    lower = attempt(test_user, 0)
+    attempt(test_user, 5)
+    for peer in peers:
+        attempt(peer, 10)
+    preview = attempt(test_user, 15, preview=True)
+    processing = attempt(test_user, 15, status='processing')
+    legacy = attempt(test_user, 15, revision_id=None)
+    attempt(test_user, 15, revision_id=latest.id)
+    await db_session.commit()
+
+    path = f'/api/v1/exam/ranking/{package.id}?revision_id={original.id}'
+    full = (await client.get(path)).json()
+    assert [row['rank'] for row in full['rows']] == [1, 1, 3]
+    short = (await client.get(path + '&limit=1')).json()
+    assert short['total_participants'] == 3 and len(short['rows']) == 1
+    assert short['current_user']['rank'] == 3 and short['current_user']['score'] == 5
+    for session, eligible in [(lower, True), (preview, False), (processing, False), (legacy, False)]:
+        result = await client.get(f'/api/v1/exam/result/{session.id}')
+        assert result.status_code == 200
+        assert result.json()['ranking_available'] is eligible
 
 
 @pytest.mark.skipif(not os.getenv('TEST_DATABASE_URL', '').startswith('postgresql'), reason='Worker recovery requires a shared database')

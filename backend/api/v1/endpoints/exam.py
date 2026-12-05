@@ -394,6 +394,8 @@ async def get_exam_result(
         "package_title": package_title,
         "referral_tier": package.referral_tier if package else None,
         "can_repeat": can_repeat,
+        "ranking_available": bool(session.status == "finished" and not session.is_preview and revision
+                                  and package and package.is_active and package.is_published),
         "total_score": getattr(session, 'total_score', 0) or 0,
         "score_twk": getattr(session, 'score_twk', 0) or 0,
         "score_tiu": getattr(session, 'score_tiu', 0) or 0,
@@ -584,7 +586,8 @@ async def claim_session(session_id: uuid.UUID, writer_id: str = Body(..., embed=
 
 @router.get("/ranking/{package_id}")
 async def revision_ranking(package_id: uuid.UUID, revision_id: Optional[uuid.UUID] = None,
+                           limit: int = Query(50, ge=1, le=50),
                            db: AsyncSession = Depends(get_async_session),
                            user: User = Depends(get_current_user)):
     from backend.services.rankings import ranking
-    return await ranking(db, package_id, user.id, revision_id)
+    return await ranking(db, package_id, user.id, revision_id, limit=limit)

@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { Loading, ErrorPanel } from "@/components/AppShell";
 import { ResultReferralOffer } from "@/components/ReferralOffers";
+import { ResultRanking } from "./ResultRanking";
 import { useResource } from "@/lib/useResource";
 import { useAuth } from "@/context/AuthContext";
 import { api } from "@/lib/api";
@@ -40,6 +41,7 @@ type Result = {
   package_title?: string | null;
   can_repeat?: boolean;
   revision_id?: string | null;
+  ranking_available?: boolean;
   total_score: number;
   score_twk: number;
   score_tiu: number;
@@ -164,6 +166,9 @@ export function ResultView({ id }: { id: string }) {
                   ? "Memenuhi passing grade"
                   : "Belum memenuhi passing grade"}
               </span>
+              {data.ranking_available && data.revision_id && (
+                <ResultRanking packageId={data.package_id} revisionId={data.revision_id} score={data.total_score} />
+              )}
             </section>
             <div className={styles.scoreCards}>
               {segments.map((segment) => {
@@ -235,11 +240,6 @@ export function ResultView({ id }: { id: string }) {
                   Kembali ke paket
                 </Link>
               )}
-              <Link
-                href={`/leaderboard?package_id=${encodeURIComponent(data.package_id)}${data.revision_id ? `&revision_id=${encodeURIComponent(data.revision_id)}` : ""}`}
-              >
-                Peringkat paket
-              </Link>
               <Link href="/analytics">Statistik & Topik</Link>
               <Link href="/history">Semua riwayat</Link>
             </nav>

@@ -88,21 +88,23 @@ function Ranking() {
             <ErrorPanel message={ranking.error} retry={ranking.reload} />
           ) : (
             <section className="panel stack">
-              <p className="muted">{ranking.data?.notice}</p>
+              <p className="muted">
+                Peringkat dihitung dari skor total terbaik. Jika seri, urutannya mengikuti skor TKP, TIU, lalu TWK.
+                Peserta dengan seluruh skor yang sama berbagi peringkat.
+              </p>
               {ranking.data?.current_user && (
                 <div className="notice">
                   <strong>Peringkatmu #{ranking.data.current_user.rank}</strong>
                   <p>
-                    {ranking.data.current_user.score} poin dari{" "}
-                    {ranking.data.total_participants} peserta pada versi ini.
+                    Skor terbaikmu {ranking.data.current_user.score} · {ranking.data.total_participants.toLocaleString("id-ID")} peserta
                   </p>
                 </div>
               )}
               {!ranking.data?.rows.length ? (
                 <EmptyState title="Belum ada skor untuk versi tryout ini." />
               ) : (
-                ranking.data.rows.map((row) => (
-                  <div className="history-row" key={row.rank}>
+                ranking.data.rows.map((row, index) => (
+                  <div className="history-row" key={`${index}-${row.name}`}>
                     <div className="inline">
                       <span className="badge badge-neutral">{row.rank}</span>
                       <strong>{row.name}</strong>
