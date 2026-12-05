@@ -11,7 +11,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import Flowable, KeepTogether, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import Flowable, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -49,6 +49,7 @@ TITLE = ParagraphStyle("Title", parent=DISPLAY, fontSize=23, leading=28, spaceAf
 SUBTITLE = ParagraphStyle("Subtitle", parent=BODY, fontName="GuideBold", fontSize=13, leading=17, spaceBefore=7)
 LEAD = ParagraphStyle("Lead", parent=BODY, fontSize=12, leading=17, textColor=MUTED, spaceAfter=12)
 PAGE_REF = ParagraphStyle("Page ref", parent=SMALL, alignment=TA_RIGHT)
+ANSWER = ParagraphStyle("Answer", parent=BODY, fontSize=10.5, leading=15, spaceAfter=9)
 
 
 def plain(value, style=BODY):
@@ -80,15 +81,17 @@ class Diagram(Flowable):
     def __init__(self, kind):
         super().__init__()
         self.kind = kind
-        self.width = WIDTH
-        self.height = 85
+        self.width = WIDTH - 26
+        self.height = 143 if kind == "matriks" else 85
 
     def draw(self):
+        if self.kind == "matriks":
+            self.draw_matrix()
+            return
         canvas = self.canv
         style = {
-            "serial": ("Atas", "Kanan", "Bawah", "Kiri", "?"),
+            "serial": ("1", "2", "3", "4", "?"),
             "analogi": ("A", "B", "C", "?"),
-            "matriks": ("Panel A", "Panel B", "Hasil"),
         }
         labels = style[self.kind]
         step = min(84, self.width / len(labels))
@@ -101,13 +104,7 @@ class Diagram(Flowable):
             canvas.setFillColor(INK)
             canvas.setFont("Guide", 9)
             canvas.drawCentredString(x, 5, title)
-            if self.kind == "matriks":
-                active = ((0, 1), (1, 2), (0, 2))[index]
-                for cell in range(3):
-                    canvas.setStrokeColor(ACCENT)
-                    canvas.setFillColor(ACCENT if cell in active else colors.white)
-                    canvas.rect(x - 20 + cell * 14, 40, 12, 12, stroke=1, fill=1)
-            elif title == "?":
+            if title == "?":
                 canvas.setFont("GuideBold", 18)
                 canvas.drawCentredString(x, 40, "?")
             elif self.kind == "serial":
@@ -125,11 +122,42 @@ class Diagram(Flowable):
                 canvas.setFillColor(ACCENT)
                 canvas.setStrokeColor(ACCENT)
                 direction = 1 if index == 0 else -1
-                tip = x - 13 * direction
+                middle = x + (18 if index == 1 else -18)
+                tip = middle + 4 * direction
                 canvas.line(tip - 9 * direction, 47, tip, 47)
                 canvas.line(tip, 47, tip - 4 * direction, 51)
                 canvas.line(tip, 47, tip - 4 * direction, 43)
                 self.triangle(x, 47, index != 0)
+
+    def draw_matrix(self):
+        canvas = self.canv
+        panels = (
+            ((0, 1), "triangle"), ((1, 2), "square"), ((0, 2), "circle"),
+            ((0, 2), "square"), ((0, 1, 2), "circle"), ((1,), "triangle"),
+            ((1, 2), "circle"), ((0,), "triangle"), ((), "?"),
+        )
+        for index, (active, shape) in enumerate(panels):
+            row, col = divmod(index, 3)
+            x = self.width / 2 + (col - 1) * 72
+            y = 117 - row * 43
+            canvas.setStrokeColor(LINE)
+            canvas.setFillColor(PAPER)
+            canvas.roundRect(x - 32, y - 18, 64, 36, 6, stroke=1, fill=1)
+            canvas.setStrokeColor(ACCENT)
+            canvas.setFillColor(ACCENT)
+            if shape == "?":
+                canvas.setFont("GuideBold", 16)
+                canvas.drawCentredString(x, y - 6, "?")
+                continue
+            for cell in range(3):
+                canvas.setFillColor(ACCENT if cell in active else colors.white)
+                canvas.rect(x + (cell - 1) * 10 - 3, y + 6, 6, 6, stroke=1, fill=1)
+            if shape == "triangle":
+                self.triangle(x, y - 8, False)
+            elif shape == "square":
+                canvas.rect(x - 5, y - 13, 10, 10)
+            else:
+                canvas.circle(x, y - 8, 5)
 
     def triangle(self, x, y, filled):
         path = self.canv.beginPath()
@@ -157,71 +185,61 @@ class GuideDocument(SimpleDocTemplate):
 def cover(data):
     chapters = data["chapters"]
     page_by_id = {chapter["id"]: index for index, chapter in enumerate(chapters, start=2)}
-    toc = [[plain("Materi", SECTION), plain("Halaman", PAGE_REF)]]
+    toc = [[plain("Materi", SECTION), plain("Mulai dari sini", SECTION), plain("Hal.", PAGE_REF)]]
     for section in data["sections"]:
-        count = sum(topic["count"] for topic in section["topics"])
-        toc.append([plain(f'{section["name"]}  /  {count} soal di bank', SECTION), ""])
+        toc.append([plain(section["name"], SECTION), "", ""])
         for chapter in chapters:
             if chapter["section"] == section["name"]:
                 key = chapter["id"]
-                toc.append([Paragraph(local_link(chapter["title"], key), SMALL), plain(str(page_by_id[key]), PAGE_REF)])
-    toc.append([Paragraph(local_link("Kunci latihan", "kunci"), SMALL), plain(str(len(chapters) + 2), PAGE_REF)])
-    table = Table(toc, colWidths=[WIDTH - 65, 65])
+                toc.append([
+                    Paragraph(local_link(chapter["title"], key), SMALL),
+                    plain(chapter["cue"], SMALL),
+                    plain(str(page_by_id[key]), PAGE_REF),
+                ])
+    toc.append([Paragraph(local_link("Kunci latihan", "kunci"), SMALL), "", plain(str(len(chapters) + 2), PAGE_REF)])
+    table = Table(toc, colWidths=[169, WIDTH - 205, 36])
     table.setStyle(TableStyle([
         ("LINEBELOW", (0, 0), (-1, 0), 0.7, LINE),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
-        ("TOPPADDING", (0, 0), (-1, -1), 1),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+        ("TOPPADDING", (0, 0), (-1, -1), 3),
     ]))
     return [
-        heading("Cara Cepat TIU CPNS", "daftar-isi", DISPLAY),
-        plain("Strategi verbal, numerik, dan figural untuk latihan SKD 2026", LEAD),
-        box([
-            plain(f'{data["questions"]} soal TIU ditelaah dari {data["packages"]} paket TOCPNS.', SUBTITLE),
-            plain("Soal dikelompokkan berdasarkan cara menyelesaikannya. Contoh dan latihan di panduan ini ditulis baru dengan pola yang sejenis.", SMALL),
-        ], PALE),
-        Spacer(1, 10),
-        plain("Cara memakai panduan", SUBTITLE),
-        plain("Baca contoh sampai paham alasan tiap langkah. Tutup contoh, kerjakan latihan tanpa melihat kunci, lalu catat bagian yang membuatmu ragu. Ulangi beberapa hari kemudian dengan tipe soal campuran.", SMALL),
-        plain("Saat berlatih dengan timer, kerjakan dulu tipe soal yang langkah awalnya sudah jelas. Tandai soal yang belum bisa kamu lanjutkan dan kerjakan lagi pada putaran berikutnya.", SMALL),
-        Spacer(1, 5),
+        heading(data["title"], "daftar-isi", DISPLAY),
         table,
     ]
 
 
 def chapter_page(chapter):
-    key_page = "sumber" if chapter["section"] == "Figural" else "kunci"
     page = [
         plain(chapter["section"], SECTION),
         heading(chapter["title"], chapter["id"]),
         plain(chapter["lead"], LEAD),
-        plain("Cara cepat", SUBTITLE),
         *(label(name, method) for name, method in chapter["methods"]),
     ]
-    if chapter.get("diagram"):
-        page.extend([Spacer(1, 3), Diagram(chapter["diagram"]), Spacer(1, 5)])
     for example in chapter["examples"]:
-        page.extend([Spacer(1, 6), box([
+        contents = [
             plain(example["title"], SUBTITLE),
             plain(example["question"]),
-            *(plain(step) for step in example["solution"]),
-        ])])
+        ]
+        if chapter.get("diagram"):
+            contents.append(Diagram(chapter["diagram"]))
+        contents.extend(plain(step) for step in example["solution"])
+        page.extend([Spacer(1, 6), box(contents)])
     page.extend([
         Spacer(1, 8),
         label("Jebakan", chapter["pitfall"], SMALL),
         Spacer(1, 4),
         box([plain("Coba sendiri", SUBTITLE), plain(chapter["practice"][0]),
-             Paragraph(local_link("Cek kunci setelah mencoba", key_page), SMALL)], PALE),
+             Paragraph(local_link("Lihat kunci latihan", "kunci"), SMALL)], PALE),
     ])
     return page
 
 
 def keys(chapters):
     for chapter in chapters:
-        yield KeepTogether([
-            Paragraph(local_link(chapter["title"], chapter["id"]), SECTION),
-            plain(chapter["practice"][1]),
-        ])
+        link = local_link(chapter["title"], chapter["id"])
+        yield Paragraph(f"<b>{link}.</b> {escape(chapter['practice'][1])}", ANSWER)
 
 
 def footer(canvas, doc):
@@ -234,7 +252,6 @@ def footer(canvas, doc):
     canvas.setFillColor(MUTED)
     canvas.setFont("Guide", 9)
     canvas.drawRightString(A4[0] - MARGIN, A4[1] - 29, "PANDUAN TIU 2026")
-    canvas.drawString(MARGIN, 23, "tocpns.my.id/panduan/cara-cepat-tiu")
     canvas.drawRightString(A4[0] - MARGIN, 23, str(doc.page))
 
 
@@ -248,27 +265,20 @@ def main():
     doc = GuideDocument(
         str(args.output), pagesize=A4, leftMargin=MARGIN - 6, rightMargin=MARGIN - 6,
         topMargin=48, bottomMargin=48, title=data["title"], author="TOCPNS",
-        subject="Panduan belajar berdasarkan analisis soal TIU dalam 21 paket TOCPNS",
+        subject="Rangkuman verbal, numerik, dan figural untuk TIU CPNS",
         lang="id-ID", invariant=True,
     )
     chapters = data["chapters"]
     story = cover(data)
     for chapter in chapters:
         story.extend([PageBreak(), *chapter_page(chapter)])
-    story.extend([
-        PageBreak(), heading("Kunci latihan", "kunci"),
-        plain("Verbal dan numerik", LEAD),
-        *keys(chapter for chapter in chapters if chapter["section"] != "Figural"),
-        PageBreak(), heading("Kunci figural dan sumber", "sumber"),
-        *keys(chapter for chapter in chapters if chapter["section"] == "Figural"),
-        Spacer(1, 10), plain("Dasar panduan", SUBTITLE),
-        plain("Pemetaan mencakup 735 butir TIU dari 21 paket TOCPNS. Tiap butir masuk satu submateri utama. Teknik ditulis berdasarkan variasi yang muncul pada soal dan pembahasan, lalu diuji dengan contoh baru."),
-        *(label(section["name"], " · ".join(f'{topic["name"]} ({topic["count"]})' for topic in section["topics"]), SMALL)
-          for section in data["sections"]),
-        Spacer(1, 8), plain("Acuan materi dan cara belajar", SUBTITLE),
-    ])
+    story.extend([PageBreak(), heading("Kunci latihan", "kunci")])
+    for section in data["sections"]:
+        story.append(plain(section["name"], SUBTITLE))
+        story.extend(keys(chapter for chapter in chapters if chapter["section"] == section["name"]))
+    story.append(plain("Acuan", SECTION))
     for title, url in data["sources"]:
-        story.append(Paragraph(f'<link href="{escape(url)}" color="#4033A0">{escape(title)}</link>', BODY))
+        story.append(Paragraph(f'<link href="{escape(url)}" color="#4033A0">{escape(title)}</link>', SMALL))
     doc.build(story, onFirstPage=footer, onLaterPages=footer)
 
 

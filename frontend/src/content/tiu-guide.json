@@ -1,29 +1,21 @@
 {
   "title": "Cara Cepat TIU CPNS",
   "published": "2026-12-05",
-  "packages": 21,
-  "questions": 735,
   "sections": [
     { "name": "Verbal", "topics": [
-      { "name": "Silogisme", "count": 75 },
-      { "name": "Penalaran induktif", "count": 79 },
-      { "name": "Analitis", "count": 79 }
+      "Silogisme", "Penalaran induktif", "Analitis"
     ] },
     { "name": "Numerik", "topics": [
-      { "name": "Berhitung", "count": 76 },
-      { "name": "Deret angka", "count": 56 },
-      { "name": "Perbandingan kuantitatif", "count": 72 },
-      { "name": "Soal cerita", "count": 139 }
+      "Berhitung", "Deret angka", "Perbandingan kuantitatif", "Soal cerita"
     ] },
     { "name": "Figural", "topics": [
-      { "name": "Serial gambar", "count": 54 },
-      { "name": "Analogi gambar", "count": 54 },
-      { "name": "Penalaran matriks", "count": 51 }
+      "Serial gambar", "Analogi gambar", "Penalaran matriks"
     ] }
   ],
   "chapters": [
     {
       "id": "silogisme", "section": "Verbal", "title": "Silogisme", "lead": "Cari kesimpulan yang pasti benar di setiap keadaan yang memenuhi premis.",
+      "cue": "Semua, sebagian, jika → petakan himpunan atau balik dan negasikan implikasi.",
       "methods": [
         ["Semua", "Baca “semua A adalah B” sebagai A berada di dalam B. Kamu boleh menelusuri A ke B, lalu ke C jika semua B termasuk C."],
         ["Tidak ada dan sebagian", "“Tidak ada A yang B” berarti keduanya tidak beririsan. “Sebagian A adalah B” memberi setidaknya satu anggota yang sama. Ikuti anggota itu melalui premis lain."],
@@ -34,28 +26,30 @@
         "question": "Semua relawan malam punya kartu akses. Tidak ada pemegang kartu akses yang berstatus tamu. Sebagian anggota tim arsip adalah relawan malam. Apa yang pasti benar?",
         "solution": ["Ambil anggota tim arsip yang juga relawan malam. Ia punya kartu akses, sehingga ia bukan tamu.", "Kesimpulannya, sebagian anggota tim arsip bukan tamu."]
       }],
-      "pitfall": "Dua premis “sebagian” dapat merujuk pada orang yang berbeda. “Semua A adalah B” juga tidak membuktikan bahwa A berisi anggota. Jika ragu, coba buat satu contoh yang memenuhi premis dan menggagalkan opsi.",
+      "pitfall": "Dua premis “sebagian” bisa menunjuk anggota berbeda. Jika opsi menambah fakta yang tak disebut, coba buat satu keadaan yang memenuhi premis tetapi menggagalkan opsi.",
       "practice": ["Jika alarm aktif, lampu indikator menyala. Lampu indikator tidak menyala. Apa kesimpulannya?", "Alarm tidak aktif. Ini kontraposisi dari “jika alarm aktif, lampu menyala”."]
     },
     {
       "id": "induktif", "section": "Verbal", "title": "Penalaran induktif", "lead": "Pilih dugaan yang paling didukung oleh pola, sampel, dan kondisi yang diamati.",
+      "cue": "Pola dari beberapa pengamatan → cek kondisi dan pengecualiannya.",
       "methods": [
-        ["Bandingkan kondisi setara", "Pisahkan kelompok atau periode yang kondisinya berbeda. Bandingkan persen ketika ukuran kelompok berbeda."],
+        ["Bandingkan kondisi setara", "Pisahkan kelompok atau periode yang kondisinya berbeda. Bandingkan proporsi jika yang dicari adalah tingkat kejadian dan ukuran kelompoknya berbeda."],
         ["Uji penyimpangan", "Lihat kapan pola melemah, hilang, atau muncul lagi. Cari faktor lain yang berubah pada waktu yang sama."],
-        ["Tulis dugaan yang sempit", "Untuk prediksi, gunakan kondisi paling mirip dengan data. Untuk penjelasan, cari opsi yang juga cocok dengan hasil yang menyimpang."]
+        ["Batasi dugaan", "Untuk prediksi, pertahankan kondisi yang sama. Untuk penjelasan, pilih dugaan yang juga bisa menjelaskan pengecualian."]
       ],
       "examples": [{
         "title": "Pola bisa bergantung pada kondisi",
         "question": "Rak dengan label besar ditemukan lebih cepat dari rak berlabel kecil saat lorong terang. Saat satu lampu padam, selisihnya hampir hilang. Selisih muncul lagi setelah lampu diperbaiki. Apa dugaan terbaik?",
         "solution": ["Keunggulan label besar muncul dua kali pada lorong terang dan melemah saat redup.", "Dugaan yang didukung adalah manfaat ukuran label di lokasi itu bergantung pada pencahayaan."]
       }],
-      "pitfall": "Sampel terbatas tidak mewakili semua tempat. Pola yang muncul bersamaan belum membuktikan sebab-akibat. Perhatikan selisih poin persentase dibanding perubahan relatif.",
+      "pitfall": "Waspadai opsi yang mengganti “cenderung” menjadi “selalu” atau menyebut satu faktor sebagai penyebab pasti. Kesimpulan harus sekuat datanya.",
       "practice": ["Tingkat keterlambatan turun dari 14% ke 11% lalu ke 8%. Jika pola itu berlanjut pada kondisi serupa, berapa perkiraan berikutnya?", "5%. Polanya turun 3 poin persentase tiap periode. Ini perkiraan, hasil nyata bisa berbeda."]
     },
     {
       "id": "analitis", "section": "Verbal", "title": "Urutan, posisi, dan jadwal", "lead": "Gambar tempatnya, isi posisi pasti, lalu periksa syarat yang paling membatasi.",
+      "cue": "Tepat sebelum, di antara, berhadapan → gambar slot dan pasang posisi pasti.",
       "methods": [
-        ["Urutan atau rak", "Buat slot 1, 2, 3, dan seterusnya. Satukan dua nama menjadi satu blok jika harus berurutan. Jika tepat dua orang di antara A dan B, beda posisinya 3."],
+        ["Urutan atau rak", "Buat slot sesuai arah yang diminta. Satukan dua nama yang harus berdampingan. Jika tepat dua orang di antara A dan B, beda posisinya 3."],
         ["Meja bundar atau baris", "Tetapkan satu orang sebagai patokan bila kursi tidak bernomor. Tulis searah jarum jam. Untuk orang yang menghadap tengah, kiri mengikuti arah jarum jam dan kanan sebaliknya. Jika menghadap keluar, arahnya terbalik."],
         ["Jadwal, tim, dan seleksi", "Coret kotak yang mustahil, lalu isi calon yang tinggal satu. Untuk peringkat dari tabel, saring syarat wajib, urutkan kriteria utama, dan pakai pemecah seri hanya saat skornya sama."]
       ],
@@ -69,6 +63,7 @@
     },
     {
       "id": "rute", "section": "Verbal", "title": "Rute dan graf", "lead": "Lihat arah ruas dan baca targetnya. Menghitung rute, mencari jarak minimum, dan membatasi jumlah singgah adalah tugas berbeda.",
+      "cue": "Banyak cara atau rute terpendek → pisahkan hitungan jalur dari jarak.",
       "methods": [
         ["Hitung rute satu arah tanpa siklus", "Tulis 1 di titik awal. Dalam urutan yang mengikuti panah, jumlahkan cara dari semua titik yang menuju titik tersebut."],
         ["Bandingkan rute terpendek", "Jumlahkan bobot setiap ruas. Untuk jaringan yang lebih besar, simpan jarak terbaik yang diketahui dan selesaikan dulu titik dengan jarak terkecil."],
@@ -84,6 +79,7 @@
     },
     {
       "id": "berhitung", "section": "Numerik", "title": "Berhitung tanpa angka besar", "lead": "Ubah bentuk angka agar bisa dicoret atau dihitung di kepala. Pertahankan urutan operasinya.",
+      "cue": "Pecahan, persen, dan kuadrat → sederhanakan sebelum menghitung.",
       "methods": [
         ["Pecahan dan desimal", "Ubah pecahan campuran dulu. Saat membagi pecahan, balik pembaginya. Coret faktor setelah perkalian terbentuk. Untuk desimal, kamu bisa mengalikan bilangan yang dibagi dan pembaginya dengan pangkat 10 yang sama."],
         ["Persen dan identitas", "Ingat 12,5% = 1/8, 25% = 1/4, dan 75% = 3/4. Untuk selisih kuadrat, pakai a² − b² = (a − b) × (a + b)."],
@@ -98,6 +94,7 @@
     },
     {
       "id": "deret", "section": "Numerik", "title": "Deret angka", "lead": "Bandingkan suku berdekatan. Kalau satu aturan tidak cocok, periksa pola dua langkah.",
+      "cue": "Suku campuran → cek selisih, rasio, lalu pisahkan ganjil dan genap.",
       "methods": [
         ["Selisih atau rasio", "Uji selisih pertama, lalu selisih kedua jika diperlukan. Untuk lonjakan besar, cek kali atau bagi pada suku berdekatan."],
         ["Posisi ganjil dan genap", "Pisahkan dua jalur jika angka kecil dan besar muncul selang-seling. Bedakan dua jalur dari satu deret yang bergantian operasi."],
@@ -108,10 +105,11 @@
         { "title": "Mundur lewat operasi kebalikan", "question": "Isi suku awal: ..., 17, 14, 29, 26, 53.", "solution": ["Pola bergantian × 2 + 1 lalu − 3. Mundur dari 17: (17 − 1) ÷ 2 = 8."] }
       ],
       "pitfall": "Jangan memilih aturan hanya karena cocok di dua angka. Cek seluruh transisi yang tersedia. Untuk rasio, pembagian dengan nol tidak berlaku.",
-      "practice": ["Isi suku berikutnya: 1, 5, 11, 19, 29, ....", "41. Selisihnya 4, 6, 8, 10, lalu 12."]
+      "practice": ["Isi suku berikutnya dalam barisan 1, 5, 11, 19, 29, …", "41. Selisihnya 4, 6, 8, 10, lalu 12."]
     },
     {
       "id": "kuantitatif", "section": "Numerik", "title": "Perbandingan kuantitatif", "lead": "Samakan satuan dan baca hubungan yang diminta. Opsi bisa membandingkan kelipatan, rasio, atau tiga besaran.",
+      "cue": "P dan Q → ambil selisih. Jika nilainya bebas, uji dua kasus yang sah.",
       "methods": [
         ["Selisih dan kali silang", "Sederhanakan P − Q jika keduanya punya suku sama. Untuk a/b dan c/d dengan b dan d positif, bandingkan a × d dan c × b."],
         ["Koefisien dan satuan", "Jika opsi membandingkan 2P dan 3Q, hitung dua besaran itu. Samakan menit dengan jam, atau cm³ dengan liter, sebelum membandingkan."],
@@ -126,22 +124,24 @@
     },
     {
       "id": "orang-hari", "section": "Numerik", "title": "Pekerja dan hari", "lead": "Gunakan orang-hari jika pekerja setara, jam kerja harian sama, dan beban proyek tetap.",
+      "cue": "Jumlah pekerja berubah → bagi sisa beban dengan jumlah pekerja setelah perubahan.",
       "methods": [
-        ["Hitung sisa beban", "Beban awal = orang awal × hari rencana. Kurangi kerja yang sudah selesai pada setiap tahap. Hari saat proyek berhenti menyumbang nol orang-hari."],
-        ["Jumlah orang berubah", "Sisa hari kerja = sisa beban ÷ orang yang kini bekerja. Jika ditanya waktu total, tambah hari kerja yang sudah lewat dan hari berhenti sesuai soal."],
+        ["Hitung sisa beban", "Beban awal = orang awal × hari rencana. Kurangi jumlah orang × hari kerja dari setiap tahap yang sudah selesai. Saat proyek berhenti, hasil kerja nol."],
+        ["Jumlah orang berubah", "Setelah perubahan terakhir, sisa hari kerja = sisa beban ÷ jumlah pekerja yang masih bekerja. Jika ditanya waktu total sejak proyek dimulai, hitung juga hari yang sudah lewat, termasuk jeda."],
         ["Mengejar tenggat", "Orang yang diperlukan = sisa beban ÷ sisa hari efektif. Jika hasil pecahan dan yang diminta jumlah orang penuh minimal, bulatkan ke atas. Kurangi orang yang masih ada untuk mencari tambahan."]
       ],
       "examples": [
         { "title": "Tambah pekerja setelah proyek berjalan", "question": "Sebuah proyek direncanakan selesai dalam 20 hari dengan 12 pekerja. Setelah 8 hari kerja, 4 orang bergabung. Berapa hari lagi? Berapa hari total?", "solution": ["Beban awal 12 × 20 = 240 orang-hari. Sudah dikerjakan 12 × 8 = 96. Sisa 144.", "Jumlah pekerja menjadi 12 + 4 = 16. Sisa waktu 144 ÷ 16 = 9 hari. Total 8 + 9 = 17 hari."] },
         { "title": "Pekerja berkurang dan proyek berhenti", "question": "Sebuah proyek direncanakan selesai dalam 14 hari dengan 15 pekerja. Setelah bekerja 6 hari, proyek berhenti 2 hari dan 3 orang keluar. Berapa sisa hari kerja dan total hari sejak mulai?", "solution": ["Sisa beban 15 × (14 − 6) = 120 orang-hari. Selama jeda, beban tidak berkurang.", "Sisa 12 orang, jadi perlu 120 ÷ 12 = 10 hari kerja. Total sejak mulai 6 + 2 + 10 = 18 hari."] }
       ],
-      "pitfall": "Jika perubahan berlaku sejak awal, pekerjaan yang selesai masih nol. Jika terjadi mulai hari ke-7, enam hari penuh sudah berlalu dalam soal yang menghitung perubahan pada awal hari.",
+      "pitfall": "Mulai hari ke-7 berarti enam hari penuh sudah selesai jika perubahan terjadi di awal hari. Setelah bekerja tujuh hari berarti tujuh hari sudah selesai.",
       "practice": ["10 orang menargetkan 12 hari. Sudah bekerja 4 hari, lalu berhenti 2 hari. Berapa tambahan orang penuh minimal agar tenggat tetap tercapai?", "4 orang. Sisa 80 orang-hari dan 6 hari efektif. Perlu 80 ÷ 6 = 13⅓, dibulatkan ke 14 orang, jadi tambah 4."]
     },
     {
       "id": "laju", "section": "Numerik", "title": "Laju kerja dan produksi", "lead": "Saat produktivitas berbeda, catat bagian pekerjaan atau jumlah produk per satuan waktu.",
+      "cue": "Kemampuan tiap orang berbeda → ubah waktu selesai menjadi laju per jam atau hari.",
       "methods": [
-        ["Kerja bersamaan", "Jika seseorang selesai sendiri dalam a hari, lajunya 1/a pekerjaan per hari. Tambahkan laju yang aktif bersamaan. Saluran yang menguras diberi tanda minus."],
+        ["Kerja bersamaan", "Jika seseorang selesai sendiri dalam a hari, lajunya 1/a pekerjaan per hari. Jumlahkan laju yang aktif bersamaan dan kurangi laju yang melawan, misalnya katup pembuangan."],
         ["Kerja bertahap", "Kerja selesai pada satu tahap = laju aktif × waktu. Kurangi dari target. Ganti laju ketika pekerja, mesin, atau kapasitas berubah."],
         ["Produksi identik", "Laju per alat-jam = hasil ÷ (jumlah alat × jam efektif). Kalikan dengan kapasitas total yang baru. Jika jam kerja berubah dan laju per jam tetap, gunakan orang-jam."]
       ],
@@ -149,14 +149,15 @@
         { "title": "Kecepatan berbeda", "question": "Dua printer bisa menyelesaikan pesanan yang sama masing-masing dalam 8 jam dan 12 jam. Berapa lama jika menyala bersamaan?", "solution": ["Laju gabungan 1/8 + 1/12 = 5/24 pesanan per jam. Waktu = 24/5 jam = 4 jam 48 menit."] },
         { "title": "Produksi per alat-jam", "question": "Tiga mesin identik membuat 96 bungkus dalam 4 jam efektif. Berapa hasil lima mesin selama 3 jam efektif?", "solution": ["Laju satu mesin 96 ÷ (3 × 4) = 8 bungkus per jam. Hasil baru = 8 × 5 × 3 = 120 bungkus."] }
       ],
-      "pitfall": "Jangan merata-ratakan waktu selesai masing-masing. Tambahkan laju untuk pekerjaan paralel. Tambahkan waktu untuk pekerjaan berbeda yang dilakukan berurutan.",
+      "pitfall": "Untuk kerja bersamaan, jumlahkan laju. Untuk tahapan berurutan, jumlahkan waktu tiap tahap. Jika laju bersih pengisian nol atau negatif, bak tidak akan penuh dari kondisi kosong.",
       "practice": ["Pompa A mengisi bak dalam 9 menit dan B dalam 18 menit. Katup membuang satu bak dalam 18 menit. Jika semuanya aktif sejak bak kosong, berapa lama sampai penuh?", "9 menit. Laju B dan katup saling meniadakan, menyisakan 1/9 bak per menit."]
     },
     {
       "id": "jarak", "section": "Numerik", "title": "Jarak, kecepatan, dan waktu", "lead": "Mulai dari saat keduanya bergerak. Tentukan jarak awal dan seberapa cepat jarak itu menyusut.",
+      "cue": "Susul atau papasan → hitung jarak awal saat kendaraan kedua mulai.",
       "methods": [
         ["Berangkat beda waktu", "Hitung jarak yang ditempuh kendaraan pertama sebelum kendaraan kedua mulai. Samakan satuan waktu, misalnya 45 menit = 0,75 jam."],
-        ["Berpapasan atau menyusul", "Berpapasan di jalur yang sama: laju mendekat = jumlah kecepatan. Menyusul searah: laju mendekat = kecepatan pengejar dikurangi kecepatan yang dikejar."],
+        ["Berpapasan atau menyusul", "Jika berpapasan, jumlahkan kecepatan. Jika menyusul searah, kurangi kecepatan pengejar dengan kecepatan kendaraan di depan. Bagi jarak awal dengan laju mendekat."],
         ["Kecepatan rata-rata", "Total jarak ÷ total waktu. Rata-rata biasa dari dua kecepatan hanya cocok jika kedua durasinya sama. Sertakan waktu berhenti jika diminta rata-rata perjalanan termasuk jeda."]
       ],
       "examples": [{
@@ -169,9 +170,10 @@
     },
     {
       "id": "rasio", "section": "Numerik", "title": "Rasio dan transaksi", "lead": "Tentukan dasar setiap persen atau perbandingan sebelum memilih rumus.",
+      "cue": "Persen bertingkat → kalikan faktor. Rasio berubah → tulis bagian dengan satu variabel.",
       "methods": [
         ["Rasio berubah", "Untuk perbandingan a : b, tulis ak dan bk. Terapkan perubahan pada tiap bagian, lalu samakan dengan rasio baru. Jika barang dipindah, totalnya tetap."],
-        ["Diskon dan kenaikan bertingkat", "Gunakan faktor harga. Diskon 20% berarti × 0,8 dan kenaikan 10% berarti × 1,1. Kalikan faktor sesuai urutan."],
+        ["Diskon dan kenaikan bertingkat", "Gunakan faktor harga. Diskon 20% berarti × 0,8 dan kenaikan 10% berarti × 1,1. Kalikan faktor jika setiap perubahan berlaku atas harga terakhir."],
         ["Modal, bonus, dan bunga", "Persen untung = (harga jual − modal total) ÷ modal total × 100%. Sertakan ongkos yang soal masukkan dalam modal. Untuk promo beli sekian bonus, hitung jumlah paket utuh. Bunga tunggal pakai pokok awal dan satuan waktu yang sesuai."]
       ],
       "examples": [
@@ -183,6 +185,7 @@
     },
     {
       "id": "data", "section": "Numerik", "title": "Tabel dan statistik", "lead": "Baca judul, satuan, dan yang diminta sebelum menjumlah atau membagi.",
+      "cue": "Persen dari kelompok berbeda → hitung jumlah orang atau barangnya dulu.",
       "methods": [
         ["Ubah persentase ke jumlah", "Kalikan persen per kelompok dengan ukuran kelompoknya. Untuk persen gabungan, bagi jumlah yang memenuhi syarat dengan seluruh jumlah orang."],
         ["Baca target dengan tepat", "Kenaikan relatif = (baru − lama) ÷ lama × 100%. Jika dua tingkat 18% dan 24%, bedanya 6 poin persentase."],
@@ -193,11 +196,12 @@
         "question": "Kelas X punya 40 peserta, 75% lulus. Kelas Y punya 60 peserta, 90% lulus. Berapa persen lulus gabungan?",
         "solution": ["Yang lulus 30 + 54 = 84 peserta dari total 100. Jadi 84%.", "Cara cek: hasil lebih dekat ke 90% karena kelas Y lebih besar."]
       }],
-      "pitfall": "Jika aturan mengharuskan belanja di satu toko, jumlahkan semua barang per toko dan bandingkan totalnya. Memilih harga termurah dari toko berbeda melanggar syarat.",
+      "pitfall": "Untuk persen gabungan, pembaginya total anggota, bukan jumlah kelompok. Untuk kenaikan relatif, pembaginya nilai awal.",
       "practice": ["Penjualan naik dari 180 ke 225 unit. Berapa kenaikan relatifnya?", "25%. Naik 45 unit dan nilai awalnya 180, jadi 45 ÷ 180 × 100%."]
     },
     {
       "id": "serial", "section": "Figural", "title": "Serial gambar", "lead": "Lacak satu ciri dulu, lalu periksa ciri kedua. Gunakan pola pada semua perpindahan panel.",
+      "cue": "Gambar berurutan → pisahkan pola posisi dan pola isi.",
       "methods": [
         ["Posisi atau arah", "Catat posisi dengan arah jam atau indeks 0 sampai 7. Periksa apakah langkahnya putar, geser, pantul, atau bergantian."],
         ["Isi dan jumlah", "Pisahkan bentuk tengah, jumlah unsur, dan arsiran dari posisi tepi. Periksa siklus pendek atau batas yang disebut pada soal."],
@@ -210,10 +214,11 @@
         "solution": ["Titik maju 90° searah jarum jam setiap langkah dan kembali ke atas.", "Isi tengah mengulang tiga bentuk. Setelah lingkaran muncul segitiga."]
       }],
       "pitfall": "Rotasi menjaga susunan relatif bentuk. Cermin membalik sisi terhadap sumbunya. Pada gambar simetris, pakai penanda yang bentuknya tidak simetris untuk membedakannya.",
-      "practice": ["Dalam serial lain, tanda bergantian dari kiri ke kanan dan jumlah titiknya 2, 4, 6, 8. Bagaimana panel ke-5?", "Tanda di kiri dan ada 10 titik jika posisi pertama di kiri dan penambahan 2 terus berlaku."]
+      "practice": ["Empat panel memuat tanda di kiri, kanan, kiri, dan kanan, dengan 2, 4, 6, dan 8 titik. Jika kedua pola berlanjut, bagaimana panel ke-5?", "Tanda di kiri dan ada 10 titik. Posisi bergantian, jumlah titik bertambah 2."]
     },
     {
       "id": "analogi-gambar", "section": "Figural", "title": "Analogi gambar", "lead": "Cari operasi dari A ke B, lalu terapkan operasi yang sama pada C.",
+      "cue": "A ke B seperti C ke ? → pakai perubahan yang sama pada C.",
       "methods": [
         ["Tuliskan perubahan", "Pisahkan bentuk, arah, posisi, jumlah, dan isi. Catat operasi: putar 90°, cermin pada sumbu vertikal, tukar dua posisi, atau balik isi."],
         ["Terapkan, jangan salin", "Mulai dari gambar C. Gunakan besar perubahan yang sama: jika dua garis menjadi tiga, cek apakah aturannya tambah satu atau berubah menjadi tiga."],
@@ -222,14 +227,15 @@
       "diagram": "analogi",
       "examples": [{
         "title": "Cermin dan balik arsiran",
-        "question": "Pada A→B, panah berpindah dari kiri ke kanan dan berbalik arah. Segitiga di tengah berubah dari kosong menjadi penuh. C punya panah di kanan mengarah ke kiri dan segitiga penuh. Seperti apa D?",
-        "solution": ["Cerminkan pada sumbu vertikal: panah pindah ke kiri dan menunjuk ke kanan.", "Balik arsiran: segitiga penuh berubah menjadi segitiga kosong."]
+        "question": "A ke B memperlihatkan dua perubahan. Terapkan perubahan yang sama pada C.",
+        "solution": ["Cerminkan posisi dan arah panah pada sumbu vertikal. Di D, panah berada di kanan dan menunjuk ke kanan.", "Balik arsiran segitiga. Segitiga C yang penuh menjadi kosong di D."]
       }],
       "pitfall": "Bedakan “isi semua” dari “balik isi”: titik penuh menjadi kosong jika dibalik. Periksa juga urutan jika ada dua operasi pada ciri yang sama.",
       "practice": ["Pada A→B, tanda di posisi jam 12 bergeser satu langkah 45° searah jarum jam, dan jumlah garis bertambah satu. C bertanda di jam 6 dan punya tiga garis. Apa hasilnya?", "Tanda di arah bawah-kiri pada kisi delapan arah, di antara jam 6 dan jam 9, dan empat garis."]
     },
     {
       "id": "matriks", "section": "Figural", "title": "Penalaran matriks", "lead": "Cari aturan yang menghasilkan kotak ketiga, lalu uji aturan pada baris atau kolom utuh.",
+      "cue": "Kisi 3 × 3 → uji aturan pada baris dan kolom yang lengkap.",
       "methods": [
         ["Bandingkan posisi yang sama", "Untuk tiap sel, gabungan mempertahankan isi yang muncul minimal sekali. Irisan mempertahankan isi pada kedua panel. Tepat satu mempertahankan isi dari satu panel saja."],
         ["Cari unsur yang belum muncul", "Jika setiap baris dan kolom harus berisi tiga variasi berbeda, isi yang hilang dari baris dan pastikan kolom juga cocok."],
@@ -237,17 +243,16 @@
       ],
       "diagram": "matriks",
       "examples": [{
-        "title": "Gabungan, irisan, atau tepat satu?",
-        "question": "Gunakan sel kiri, tengah, dan kanan. Panel A mengisi kiri dan tengah. Panel B mengisi tengah dan kanan. Aturannya: sel yang terisi tepat sekali dipertahankan. Apa isi panel hasil?",
-        "solution": ["Tengah muncul pada dua panel, sehingga hilang. Kiri dan kanan muncul sekali, sehingga tetap terisi.", "Untuk membedakan: gabungan memberi ketiga sel, sedangkan irisan memberi sel tengah saja."]
+        "title": "Dua aturan dalam satu matriks",
+        "question": "Lengkapi panel kanan bawah. Perhatikan petak atas dan bentuk di bawahnya.",
+        "solution": ["Di baris pertama, petak tengah muncul pada dua panel awal lalu hilang. Petak kiri dan kanan muncul tepat sekali dan tetap terisi. Pola ini juga cocok di baris kedua dan kolom utuh.", "Di baris terakhir, panel kiri mengisi tengah dan kanan, sedangkan panel tengah mengisi kiri. Ketiga petak muncul tepat sekali, jadi ketiganya terisi.", "Tiap baris dan kolom memuat tiga bentuk berbeda. Bentuk yang belum muncul di baris dan kolom terakhir adalah persegi."]
       }],
       "pitfall": "Jangan menggeser panel untuk memaksakan pola. Sel yang sejajar harus dibandingkan sebagaimana digambar, kecuali soal menunjukkan aturan pergeseran atau rotasi.",
-      "practice": ["Satu baris matriks harus memuat segitiga, persegi, dan lingkaran masing-masing sekali. Dua kotak awal berisi persegi dan segitiga. Apa isi kotak ketiga?", "Lingkaran. Dalam soal matriks utuh, cek juga apakah kolomnya masih membutuhkan lingkaran."]
+      "practice": ["Di satu baris, panel pertama mengisi petak kiri dan tengah dengan bentuk lingkaran di bawahnya. Panel kedua mengisi petak kiri dan kanan dengan bentuk persegi. Jika petak yang muncul tepat sekali bertahan dan tiap bentuk hanya muncul sekali, bagaimana panel ketiga?", "Petak tengah dan kanan terisi. Petak kiri muncul dua kali, sehingga kosong. Bentuk yang kurang adalah segitiga."]
     }
   ],
   "sources": [
     ["KepmenPANRB 674/2026, Lampiran I, bagian F.1.b", "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=16"],
-    ["IES What Works Clearinghouse, Organizing Instruction and Study to Improve Student Learning", "https://ies.ed.gov/ncee/WWC/PracticeGuide/1"],
-    ["OpenStax, Intermediate Algebra 2e, §7.5 Solve Applications with Rational Equations", "https://openstax.org/books/intermediate-algebra-2e/pages/7-5-solve-applications-with-rational-equations"]
+    ["OpenStax, laju kerja dan persamaan rasional", "https://openstax.org/books/intermediate-algebra-2e/pages/7-5-solve-applications-with-rational-equations"]
   ]
 }

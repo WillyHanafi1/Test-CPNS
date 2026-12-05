@@ -10,7 +10,7 @@ import styles from "./tiu.module.css";
 
 const path = "/panduan/cara-cepat-tiu";
 const pdfPath = "/panduan/cara-cepat-tiu-cpns.pdf";
-const description = "Cara cepat TIU CPNS 2026 berdasarkan 735 soal dari 21 paket TOCPNS. Pelajari strategi, contoh berlangkah, dan latihan verbal, numerik, serta figural.";
+const description = "Unduh rangkuman TIU CPNS 2026. Temukan cara cepat, contoh, dan latihan untuk materi verbal, numerik, dan figural.";
 const trail = [{ name: "Beranda", path: "/" }, { name: "Tips CPNS", path: "/tips" }, { name: guide.title, path }];
 
 export const metadata: Metadata = buildPageMetadata({
@@ -26,27 +26,25 @@ export const metadata: Metadata = buildPageMetadata({
 export default function TiuGuidePage() {
   const workerExample = guide.chapters.find((chapter) => chapter.id === "orang-hari")!.examples[0];
   return (
-    <AppShell title={guide.title} description="Strategi untuk 10 submateri TIU, dengan contoh berlangkah dan latihan yang bisa kamu kerjakan sendiri.">
+    <AppShell
+      title={guide.title}
+      action={
+        <a className="button shrink-0" href={pdfPath} download>
+          <Download size={18} aria-hidden="true" /> Unduh PDF gratis
+        </a>
+      }
+    >
       <JsonLd data={buildBreadcrumbJsonLd(trail)} />
       <div className={styles.content}>
         <Breadcrumbs items={trail} />
-        <section className={`feature-card ${styles.download}`} aria-labelledby="tiu-download">
-          <div>
-            <h2 id="tiu-download">Panduan TIU untuk belajar offline</h2>
-            <p className="muted">Disusun dari telaah {guide.questions} soal TIU dalam {guide.packages} paket TOCPNS. Pelajari polanya, coba latihan, lalu cek kuncinya.</p>
-          </div>
-          <a className="button" href={pdfPath} download>
-            <Download size={18} aria-hidden="true" /> Unduh PDF gratis
-          </a>
-        </section>
         <section aria-labelledby="tiu-materi" className={styles.outline}>
-          <h2 id="tiu-materi">Materi dalam panduan</h2>
+          <h2 id="tiu-materi">Materi dalam PDF</h2>
           <div className={styles.groups}>
             {guide.sections.map((section) => (
               <div className="panel" key={section.name}>
                 <h3>{section.name}</h3>
                 <ul>
-                  {section.topics.map((topic) => <li key={topic.name}>{topic.name}</li>)}
+                  {section.topics.map((topic) => <li key={topic}>{topic}</li>)}
                 </ul>
               </div>
             ))}
@@ -58,7 +56,7 @@ export default function TiuGuidePage() {
           <ol>
             {workerExample.solution.map((step) => <li key={step}>{step}</li>)}
           </ol>
-          <p className="muted">Gunakan orang-hari jika produktivitas dan jam kerja per orang sama. Di PDF ada contoh saat pekerja berkurang, proyek berhenti, atau laju tiap pekerja berbeda.</p>
+          <p className="muted">Gunakan orang-hari jika produktivitas dan jam kerja per orang sama.</p>
         </section>
         <div className="inline">
           <Link className="button button-secondary" href="/catalog">

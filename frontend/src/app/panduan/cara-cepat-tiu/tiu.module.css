@@ -3,19 +3,6 @@
   gap: 26px;
 }
 
-.download {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px 26px;
-}
-
-.download p {
-  max-width: 60ch;
-  margin: 7px 0 0;
-}
-
 .outline,
 .example {
   display: grid;
