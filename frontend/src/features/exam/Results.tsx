@@ -166,9 +166,6 @@ export function ResultView({ id }: { id: string }) {
                   ? "Memenuhi passing grade"
                   : "Belum memenuhi passing grade"}
               </span>
-              {data.ranking_available && data.revision_id && (
-                <ResultRanking packageId={data.package_id} revisionId={data.revision_id} score={data.total_score} />
-              )}
             </section>
             <div className={styles.scoreCards}>
               {segments.map((segment) => {
@@ -233,6 +230,13 @@ export function ResultView({ id }: { id: string }) {
                 </Link>
               )}
             </div>
+            {data.ranking_available && data.revision_id && (
+              <ResultRanking
+                packageId={data.package_id}
+                revisionId={data.revision_id}
+                score={data.total_score}
+              />
+            )}
             <ResultReferralOffer packageId={data.package_id} sessionId={id} />
             <nav className={styles.resultLinks} aria-label="Lanjutan latihan">
               {!data.can_repeat && (

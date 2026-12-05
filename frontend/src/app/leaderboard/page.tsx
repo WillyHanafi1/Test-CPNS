@@ -7,9 +7,13 @@ import AppShell, {
   ErrorPanel,
   EmptyState,
 } from "@/components/AppShell";
+import SplitRankBoard, {
+  type RankBoardEntry,
+} from "@/components/leaderboard/SplitRankBoard";
 import { useResource } from "@/lib/useResource";
 import { PackageInfo } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
+
 function Ranking() {
   const params = useSearchParams();
   const router = useRouter();
@@ -21,16 +25,9 @@ function Ranking() {
     chosen === params.get("package_id") ? params.get("revision_id") : null;
   const ranking = useResource<{
     notice: string;
-    current_user: { rank: number; score: number } | null;
+    current_user: RankBoardEntry | null;
     total_participants: number;
-    rows: {
-      rank: number;
-      name: string;
-      score: number;
-      twk: number;
-      tiu: number;
-      tkp: number;
-    }[];
+    rows: RankBoardEntry[];
   }>(
     `/exam/ranking/${id}${revision ? "?revision_id=" + encodeURIComponent(revision) : ""}`,
     !!id && !!user,
@@ -38,6 +35,7 @@ function Ranking() {
   useEffect(() => {
     if (!authLoading && !user) router.replace("/login?next=/leaderboard");
   }, [user, authLoading, router]);
+
   return (
     <AppShell
       title="Peringkat latihan"
@@ -86,43 +84,32 @@ function Ranking() {
             <Loading />
           ) : ranking.error ? (
             <ErrorPanel message={ranking.error} retry={ranking.reload} />
-          ) : (
-            <section className="panel stack">
-              <p className="muted">
-                Peringkat dihitung dari skor total terbaik. Jika seri, urutannya mengikuti skor TKP, TIU, lalu TWK.
-                Peserta dengan seluruh skor yang sama berbagi peringkat.
-              </p>
-              {ranking.data?.current_user && (
-                <div className="notice">
-                  <strong>Peringkatmu #{ranking.data.current_user.rank}</strong>
-                  <p>
-                    Skor terbaikmu {ranking.data.current_user.score} · {ranking.data.total_participants.toLocaleString("id-ID")} peserta
-                  </p>
-                </div>
-              )}
-              {!ranking.data?.rows.length ? (
-                <EmptyState title="Belum ada skor untuk versi tryout ini." />
-              ) : (
-                ranking.data.rows.map((row, index) => (
-                  <div className="history-row" key={`${index}-${row.name}`}>
-                    <div className="inline">
-                      <span className="badge badge-neutral">{row.rank}</span>
-                      <strong>{row.name}</strong>
-                    </div>
-                    <p className="muted">
-                      TWK {row.twk} · TIU {row.tiu} · TKP {row.tkp}
-                    </p>
-                    <strong>{row.score}</strong>
-                  </div>
-                ))
-              )}
+          ) : !ranking.data?.rows.length ? (
+            <section className="panel">
+              <EmptyState title="Belum ada skor untuk versi tryout ini." />
             </section>
+          ) : (
+            <div className="stack">
+              <p className="muted" style={{ margin: 0, fontSize: 13.5 }}>
+                Peringkat dihitung dari skor total terbaik. Jika seri, urutannya
+                mengikuti skor TKP, TIU, lalu TWK. Peserta dengan seluruh skor
+                yang sama berbagi peringkat.
+              </p>
+              <SplitRankBoard
+                rows={ranking.data.rows}
+                currentUser={ranking.data.current_user}
+                totalParticipants={ranking.data.total_participants}
+                initialVisibleCount={10}
+                showProNudge={!user?.is_pro}
+              />
+            </div>
           )}
         </div>
       )}
     </AppShell>
   );
 }
+
 export default function Leaderboard() {
   return (
     <Suspense
