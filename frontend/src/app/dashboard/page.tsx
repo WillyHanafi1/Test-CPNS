@@ -85,8 +85,8 @@ export default function Dashboard() {
               {active
                 ? "Lanjutkan"
                 : latest
-                  ? "Buka pembahasan"
-                  : "Pilih paket"}
+                  ? "Lihat Pembahasan"
+                  : "Pilih Paket"}
               <ArrowRight size={16} />
             </Link>
           </section>
@@ -110,14 +110,16 @@ export default function Dashboard() {
                       className="button button-secondary"
                       href={`/session/${latest.id}/result`}
                     >
-                      Lihat hasil lengkap
+                      Lihat Hasil Lengkap
                     </Link>
-                    <Link
-                      className="button button-secondary"
-                      href={`/session/${latest.id}/review`}
-                    >
-                      Pembahasan
-                    </Link>
+                    {active && (
+                      <Link
+                        className="button button-secondary"
+                        href={`/session/${latest.id}/review`}
+                      >
+                        Pembahasan
+                      </Link>
+                    )}
                   </div>
                 </>
               ) : (
@@ -151,17 +153,17 @@ export default function Dashboard() {
               </div>
               <p className="muted">
                 Lihat perkembangan nilai, sub-topik yang perlu diperkuat, atau
-                bandingkan hasil pada peringkat latihan.
+                bandingkan skor pada leaderboard.
               </p>
               <div className="inline">
                 <Link className="button button-small" href="/analytics">
-                  Statistik & Topik
+                  Statistik &amp; Topik
                 </Link>
                 <Link
                   className="button button-small button-secondary"
                   href="/leaderboard"
                 >
-                  Peringkat
+                  Leaderboard
                 </Link>
               </div>
               <Link className="muted" href="/catalog">

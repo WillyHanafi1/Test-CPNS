@@ -219,7 +219,7 @@ export default function SplitRankBoard({
             <div className={styles.railFooter}>
               {fullLeaderboardHref && (
                 <Link className={styles.railLink} href={fullLeaderboardHref}>
-                  Lihat peringkat paket{" "}
+                  Lihat Leaderboard Lengkap{" "}
                   <ArrowRight size={14} aria-hidden="true" />
                 </Link>
               )}
@@ -322,6 +322,12 @@ export default function SplitRankBoard({
                   </>
                 )}
               </button>
+            )}
+            {!currentUser && fullLeaderboardHref && (
+              <Link className={styles.railLink} href={fullLeaderboardHref}>
+                Lihat Leaderboard Lengkap{" "}
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
             )}
           </div>
         )}

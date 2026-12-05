@@ -53,7 +53,17 @@ export function ResultRanking({
   })}`;
 
   return (
-    <section aria-label="Peringkat tryout">
+    <section
+      id="result-leaderboard"
+      className={styles.rankSection}
+      aria-labelledby="result-leaderboard-heading"
+    >
+      <div className={styles.rankSectionHeader}>
+        <h2 id="result-leaderboard-heading">Leaderboard Paket Ini</h2>
+        <p className="muted">
+          Posisimu dibandingkan peserta lain pada versi paket yang sama.
+        </p>
+      </div>
       <SplitRankBoard
         rows={data.rows}
         currentUser={mine}

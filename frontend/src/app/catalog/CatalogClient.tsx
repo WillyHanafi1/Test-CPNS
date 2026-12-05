@@ -56,30 +56,33 @@ export default function CatalogClient({
           <strong>(HOTS)</strong>.
         </span>
       </div>
-      <label className="field" style={{ maxWidth: 510 }}>
-        Cari paket
-        <input
-          className="input"
-          placeholder="Nama paket latihan…"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-      </label>
-      <div className="filters" aria-label="Status latihan">
-        {(user ? ["Semua", "Belum dikerjakan", "Selesai"] : ["Semua"]).map(
-          (f) => (
-            <button
-              className="filter"
-              aria-pressed={filter === f}
-              onClick={() => {
-                setFilter(f);
-                setPage(0);
-              }}
-              key={f}
-            >
-              {f}
-            </button>
-          ),
+      <div className="catalog-toolbar">
+        <label className="field">
+          Cari paket
+          <input
+            className="input"
+            placeholder="Nama paket latihan…"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </label>
+        {user && (
+          <div className="filters" aria-label="Status latihan">
+            {["Semua", "Belum dikerjakan", "Selesai"].map((f) => (
+              <button
+                type="button"
+                className="filter"
+                aria-pressed={filter === f}
+                onClick={() => {
+                  setFilter(f);
+                  setPage(0);
+                }}
+                key={f}
+              >
+                {f}
+              </button>
+            ))}
+          </div>
         )}
       </div>
       <h2 className="sr-only">Daftar paket simulasi SKD CPNS</h2>
@@ -98,26 +101,30 @@ export default function CatalogClient({
           <p>Coba kata kunci lain atau pilih filter Semua.</p>
         </EmptyState>
       )}
-      <div
-        className="inline"
-        style={{ justifyContent: "center", marginTop: 30 }}
-      >
-        <button
-          className="button button-secondary"
-          disabled={page === 0 || loading}
-          onClick={() => setPage((n) => n - 1)}
+      {(page > 0 || items.length === 12) && (
+        <div
+          className="inline"
+          style={{ justifyContent: "center", marginTop: 30 }}
         >
-          Sebelumnya
-        </button>
-        <span className="muted">Halaman {page + 1}</span>
-        <button
-          className="button button-secondary"
-          disabled={loading || items.length < 12}
-          onClick={() => setPage((n) => n + 1)}
-        >
-          Berikutnya
-        </button>
-      </div>
+          <button
+            type="button"
+            className="button button-secondary"
+            disabled={page === 0 || loading}
+            onClick={() => setPage((n) => n - 1)}
+          >
+            Sebelumnya
+          </button>
+          <span className="muted">Halaman {page + 1}</span>
+          <button
+            type="button"
+            className="button button-secondary"
+            disabled={loading || items.length < 12}
+            onClick={() => setPage((n) => n + 1)}
+          >
+            Berikutnya
+          </button>
+        </div>
+      )}
     </AppShell>
   );
 }

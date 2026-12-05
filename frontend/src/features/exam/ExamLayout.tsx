@@ -164,6 +164,7 @@ export function QuestionNavigator({
                       key={item.id}
                       ref={active === item.id ? activeTile : undefined}
                       data-status={item.status}
+                      data-flagged={item.flagged ? "true" : undefined}
                       aria-current={active === item.id ? "step" : undefined}
                       aria-label={`Soal ${item.number}, ${label.toLowerCase()}${item.flagged ? ", ditandai ragu" : ""}`}
                       onClick={() => onSelect(item.id)}
@@ -433,14 +434,18 @@ export function QuestionActions({
   next,
   openMap,
   finish,
+  stickyOnMobile = false,
 }: {
   previous?: () => void;
   next?: () => void;
   openMap: () => void;
   finish?: () => void;
+  stickyOnMobile?: boolean;
 }) {
   return (
-    <footer className={styles.actions}>
+    <footer
+      className={`${styles.actions}${stickyOnMobile ? ` ${styles.actionsSticky}` : ""}`}
+    >
       <button
         type="button"
         className="button button-secondary"

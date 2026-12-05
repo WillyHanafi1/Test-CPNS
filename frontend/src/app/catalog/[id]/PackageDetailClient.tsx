@@ -4,14 +4,16 @@ import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { useState } from "react";
 import {
-  ArrowLeft,
   ArrowRight,
   BookOpen,
   Clock3,
   FileText,
+  Flag,
   Sparkles,
+  Trophy,
 } from "lucide-react";
 import AppShell, { ErrorPanel, Loading } from "@/components/AppShell";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import { useAuth } from "@/context/AuthContext";
 import { useResource } from "@/lib/useResource";
 import { api, ApiError, dateLabel, type PackageInfo } from "@/lib/api";
@@ -104,17 +106,20 @@ export default function PackageDetailClient({
             ? "Paket sedang dipersiapkan. Silakan pilih paket lain."
             : null;
 
+  const showLeaderboard = pack.is_ready && pack.access_reason !== "upcoming";
+  const leaderboardHref = `/leaderboard?package_id=${encodeURIComponent(pack.id)}`;
+
   let primary;
   if (continuing) {
     primary = (
       <Link className="button" href={session}>
-        Lanjutkan ujian <ArrowRight size={16} aria-hidden="true" />
+        Lanjutkan Ujian <ArrowRight size={16} aria-hidden="true" />
       </Link>
     );
   } else if (processing || (used && session)) {
     primary = (
       <Link className="button" href={`${session}/result`}>
-        {processing ? "Periksa hasil" : "Lihat hasil latihan"}{" "}
+        {processing ? "Periksa Hasil" : "Lihat Hasil"}{" "}
         <ArrowRight size={16} aria-hidden="true" />
       </Link>
     );
@@ -125,13 +130,34 @@ export default function PackageDetailClient({
           "Kamu sudah mengerjakan tryout ini. Lihat hasilnya di riwayat latihan."}
       </p>
     );
-  } else if (pack.is_premium && !user?.is_pro && pack.access_source !== "referral_unlock" && (pack.referral_unlockable || user)) {
+  } else if (
+    pack.is_premium &&
+    !user?.is_pro &&
+    pack.access_source !== "referral_unlock"
+  ) {
     primary = (
       <>
-      {pack.referral_unlockable && <Link className="button" href="/referral">Cara buka gratis</Link>}
-      <Link className={pack.referral_unlockable ? "button button-secondary" : "button"} href="/catalog/upgrade">
-        Lihat Paket Pro <ArrowRight size={16} aria-hidden="true" />
-      </Link>
+        {pack.referral_unlockable && (
+          <Link className="button" href="/referral">
+            Cara buka gratis
+          </Link>
+        )}
+        <Link
+          className={
+            pack.referral_unlockable ? "button button-secondary" : "button"
+          }
+          href="/catalog/upgrade"
+        >
+          Lihat Paket Pro <ArrowRight size={16} aria-hidden="true" />
+        </Link>
+        {!user && (
+          <Link
+            className="button button-secondary"
+            href={`/login?next=${encodeURIComponent(`/catalog/${id}`)}`}
+          >
+            Masuk
+          </Link>
+        )}
       </>
     );
   } else {
@@ -145,10 +171,10 @@ export default function PackageDetailClient({
         {starting
           ? "Menyiapkan sesi…"
           : !user
-            ? "Masuk untuk mulai"
+            ? "Masuk untuk Mulai"
             : finished
-              ? "Ulangi tryout"
-              : "Mulai ujian"}
+              ? "Ulangi Ujian"
+              : "Mulai Ujian"}
         <ArrowRight size={16} aria-hidden="true" />
       </button>
     );
@@ -156,15 +182,20 @@ export default function PackageDetailClient({
 
   return (
     <AppShell>
-      <Link className="inline muted" href="/catalog">
-        <ArrowLeft size={16} aria-hidden="true" /> Semua paket
-      </Link>
+      <Breadcrumbs
+        items={[
+          { name: "Paket Soal", path: "/catalog" },
+          { name: pack.title, path: `/catalog/${pack.id}` },
+        ]}
+      />
       <div className={`stack ${styles.prepareCard}`}>
         <div className="inline">
           <span className="badge">
             {pack.is_weekly ? "Tryout terjadwal" : "Simulasi SKD"}
           </span>
-          <span className={`badge ${pack.is_premium ? "" : "badge-green"}`}>
+          <span
+            className={`badge ${!pack.is_premium || pack.access_source === "referral_unlock" ? "badge-green" : ""}`}
+          >
             {packageAccessLabel(pack, user?.is_pro)}
           </span>
         </div>
@@ -181,11 +212,10 @@ export default function PackageDetailClient({
           <span>
             <BookOpen size={17} aria-hidden="true" /> TWK, TIU, TKP
           </span>
+          <span>
+            <Sparkles size={17} aria-hidden="true" /> Soal HOTS &amp; Pembahasan
+          </span>
         </div>
-        <p className="muted">
-          <Sparkles size={17} aria-hidden="true" className="inline-block" />{" "}
-          Latihan SKD dengan soal penalaran (HOTS) dan pembahasan.
-        </p>
         {pack.is_weekly && (
           <p className="muted">
             Satu percobaan per peserta.{" "}
@@ -196,7 +226,7 @@ export default function PackageDetailClient({
         {continuing ? (
           <p className="muted">
             Lanjutkan dari sesi yang sudah dimulai. Waktu tetap mengikuti
-            tenggat sesi itu.
+            tenggat sesi tersebut.
           </p>
         ) : processing ? (
           <p className="muted">
@@ -206,17 +236,31 @@ export default function PackageDetailClient({
         ) : (
           !used &&
           !availability && (
-            <div className="stack">
+            <div className={styles.prepareChecklist}>
               <h2>Sebelum mulai</h2>
-              <p className="muted">
-                Timer dimulai saat ujian dibuka dan tetap berjalan jika halaman
-                ditutup atau koneksi terputus. Hanya jawaban yang diterima
-                server sebelum tenggat yang dinilai.
-              </p>
-              <p className="muted">
-                Kamu bisa lompat nomor dan menandai soal yang masih ragu. Hasil
-                dan pembahasan tersedia setelah ujian selesai.
-              </p>
+              <ul>
+                <li>
+                  <Clock3 size={16} aria-hidden="true" />
+                  <span>
+                    Timer berjalan di server sejak ujian dibuka dan tetap
+                    berjalan meski halaman ditutup.
+                  </span>
+                </li>
+                <li>
+                  <Flag size={16} aria-hidden="true" />
+                  <span>
+                    Bebas lompat nomor soal dan tandai soal yang masih
+                    ragu-ragu.
+                  </span>
+                </li>
+                <li>
+                  <BookOpen size={16} aria-hidden="true" />
+                  <span>
+                    Skor TWK/TIU/TKP, pembahasan lengkap, dan leaderboard
+                    langsung tersedia setelah selesai.
+                  </span>
+                </li>
+              </ul>
             </div>
           )
         )}
@@ -229,25 +273,25 @@ export default function PackageDetailClient({
             Lanjutkan ujian yang aktif
           </Link>
         )}
-        <div className="inline">
+        <div className={styles.prepareActions}>
           {primary}
           {finished && !used && (
             <Link
               className="button button-secondary"
               href={`${session}/result`}
             >
-              Lihat hasil sebelumnya
+              Lihat Hasil Terakhir
+            </Link>
+          )}
+          {showLeaderboard && (
+            <Link
+              className="button button-secondary"
+              href={leaderboardHref}
+            >
+              <Trophy size={16} aria-hidden="true" /> Leaderboard
             </Link>
           )}
         </div>
-      </div>
-      <div className="inline">
-        <Link
-          className="muted"
-          href={`/leaderboard?package_id=${encodeURIComponent(pack.id)}`}
-        >
-          Lihat peringkat paket ini
-        </Link>
       </div>
       <p className="muted mt-3 text-sm">
         Acuan simulasi kebutuhan umum adalah KepmenPANRB Nomor 674 Tahun 2026.

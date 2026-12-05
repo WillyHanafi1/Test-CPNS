@@ -7,10 +7,14 @@ import {
   ArrowLeft,
   ArrowRight,
   BookOpen,
+  Check,
   LayoutGrid,
   RotateCcw,
+  Trophy,
+  X,
 } from "lucide-react";
-import { Loading, ErrorPanel } from "@/components/AppShell";
+import AppShell, { Loading, ErrorPanel } from "@/components/AppShell";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import { ResultReferralOffer } from "@/components/ReferralOffers";
 import { ResultRanking } from "./ResultRanking";
 import { useResource } from "@/lib/useResource";
@@ -19,7 +23,6 @@ import { api } from "@/lib/api";
 import Modal from "@/components/Modal";
 import { useExamStore } from "@/store/useExamStore";
 import {
-  ExamFrame,
   ExamText,
   ImageDialog,
   QuestionActions,
@@ -59,12 +62,14 @@ type Review = {
 
 const filters = [
   ["all", "Semua"],
-  ["needs-review", "Perlu ditinjau"],
+  ["needs-review", "Perlu Ditinjau"],
   ["wrong", "Salah"],
   ["blank", "Kosong"],
-  ["partial", "TKP belum maksimal"],
+  ["partial", "TKP < 5"],
 ] as const;
 type ReviewFilter = (typeof filters)[number][0];
+type SegmentFilter = "ALL" | (typeof segments)[number];
+const segmentOptions: readonly SegmentFilter[] = ["ALL", ...segments];
 
 function matchFilter(question: ReviewQuestion, filter: ReviewFilter) {
   const { status } = reviewOutcome(question);
@@ -125,20 +130,27 @@ export function ResultView({ id }: { id: string }) {
     data?.status === "finished" || data?.status === "already finished";
   const reviewUrl = `/session/${id}/review`;
   const title = data?.package_title || attemptTitle;
+  const leaderboardUrl =
+    data?.ranking_available && data.revision_id
+      ? `/leaderboard?${new URLSearchParams({
+          package_id: data.package_id,
+          revision_id: data.revision_id,
+        })}`
+      : null;
+  const breadcrumbItems = [
+    { name: "Paket Soal", path: "/catalog" },
+    ...(data?.package_id
+      ? [{ name: title || "Detail Paket", path: `/catalog/${data.package_id}` }]
+      : []),
+    { name: "Hasil", path: `/session/${id}/result` },
+  ];
+  const segmentMax = { TWK: 150, TIU: 175, TKP: 225 } as const;
+
   return (
-    <ExamFrame
-      stage="Hasil"
-      action={
-        <Link
-          className={`button button-small ${styles.headerAction}`}
-          href="/history"
-        >
-          Riwayat
-        </Link>
-      }
-    >
+    <AppShell>
+      <Breadcrumbs items={breadcrumbItems} />
       <header className={styles.resultHeading}>
-        <h1>Hasil latihan</h1>
+        <h1>Hasil Latihan</h1>
         {title && <p>{title}</p>}
       </header>
       <div className="stack">
@@ -157,14 +169,17 @@ export function ResultView({ id }: { id: string }) {
             <section className={styles.resultHero} aria-label="Ringkasan nilai">
               <div>
                 <p>Skor total</p>
-                <strong>{data.total_score}</strong>
+                <div className={styles.resultTotalRow}>
+                  <strong>{data.total_score}</strong>
+                  <span className={styles.resultTotalMax}>/ 550</span>
+                </div>
               </div>
               <span
                 className={`badge ${data.is_passed ? "badge-green" : "badge-amber"}`}
               >
                 {data.is_passed
-                  ? "Memenuhi passing grade"
-                  : "Belum memenuhi passing grade"}
+                  ? "Lulus Passing Grade"
+                  : "Belum Lulus Passing Grade"}
               </span>
             </section>
             <div className={styles.scoreCards}>
@@ -177,6 +192,11 @@ export function ResultView({ id }: { id: string }) {
                 const target =
                   data.passing_grades?.[segment] ??
                   { TWK: 65, TIU: 80, TKP: 166 }[segment];
+                const max = segmentMax[segment];
+                const met = value >= target;
+                const diff = value - target;
+                const fillPct = Math.min(100, Math.max(0, (value / max) * 100));
+                const pgPct = Math.min(100, Math.max(0, (target / max) * 100));
                 const guidePath = {
                   TWK: "/panduan/cara-cepat-twk",
                   TIU: "/panduan/cara-cepat-tiu",
@@ -184,49 +204,85 @@ export function ResultView({ id }: { id: string }) {
                 }[segment];
                 return (
                   <section className={styles.scoreCard} key={segment}>
-                    <h2>
-                      {segment} · {segmentNames[segment]}
-                    </h2>
-                    <strong>{value}</strong>
-                    <p data-met={value >= target}>Passing Grade {target}</p>
-                    {value < target && (
-                      <Link
-                        href={guidePath}
-                        style={{
-                          fontSize: 13,
-                          fontWeight: 600,
-                          color: "var(--accent)",
-                          display: "inline-flex",
-                          alignItems: "center",
-                          gap: 4,
-                          marginTop: 6,
-                        }}
-                      >
-                        Pelajari cara cepat {segment}{" "}
-                        <ArrowRight size={13} aria-hidden="true" />
-                      </Link>
+                    <div className={styles.scoreCardTop}>
+                      <h2>
+                        {segment} · {segmentNames[segment]}
+                      </h2>
+                      <div className={styles.scoreValueRow}>
+                        <strong>{value}</strong>
+                        <span className={styles.scoreMax}>/ {max}</span>
+                      </div>
+                    </div>
+                    <div
+                      className={styles.scoreBar}
+                      role="img"
+                      aria-label={`Skor ${segment} ${value} dari ${max}, passing grade ${target}`}
+                    >
+                      <span
+                        className={styles.scoreBarFill}
+                        data-met={met}
+                        style={{ width: `${fillPct}%` }}
+                      />
+                      <span
+                        className={styles.scoreBarPg}
+                        style={{ left: `${pgPct}%` }}
+                        title={`Passing Grade ${target}`}
+                      />
+                    </div>
+                    <p className={styles.scoreMeta} data-met={met}>
+                      {met ? (
+                        <>
+                          <Check size={14} aria-hidden="true" />
+                          {diff > 0
+                            ? `Lulus PG (+${diff} poin)`
+                            : `Lulus PG (${target})`}
+                        </>
+                      ) : (
+                        <>
+                          <X size={14} aria-hidden="true" />
+                          Kurang {Math.abs(diff)} poin (PG {target})
+                        </>
+                      )}
+                    </p>
+                    {!met && (
+                      <div className={styles.scoreCardLinks}>
+                        <Link
+                          className={styles.scoreReviewLink}
+                          href={`${reviewUrl}?segment=${segment}&filter=needs-review`}
+                        >
+                          Review {segment}{" "}
+                          <ArrowRight size={13} aria-hidden="true" />
+                        </Link>
+                        <Link
+                          className={styles.scoreGuideLink}
+                          href={guidePath}
+                        >
+                          Panduan cepat
+                        </Link>
+                      </div>
                     )}
                   </section>
                 );
               })}
             </div>
-            <div className="inline">
+            <div className={styles.resultActions}>
               <Link className="button" href={reviewUrl}>
-                <BookOpen size={17} aria-hidden="true" /> Buka pembahasan
-              </Link>
-              <Link
-                className="button button-secondary"
-                href={`${reviewUrl}?filter=needs-review`}
-              >
-                Bahas yang perlu ditinjau{" "}
-                <ArrowRight size={16} aria-hidden="true" />
+                <BookOpen size={17} aria-hidden="true" /> Lihat Pembahasan
               </Link>
               {data.can_repeat && (
                 <Link
                   className="button button-secondary"
                   href={`/catalog/${data.package_id}`}
                 >
-                  <RotateCcw size={16} aria-hidden="true" /> Ulangi ujian
+                  <RotateCcw size={16} aria-hidden="true" /> Ulangi Ujian
+                </Link>
+              )}
+              {leaderboardUrl && (
+                <Link
+                  className="button button-secondary"
+                  href={leaderboardUrl}
+                >
+                  <Trophy size={16} aria-hidden="true" /> Leaderboard
                 </Link>
               )}
             </div>
@@ -238,16 +294,7 @@ export function ResultView({ id }: { id: string }) {
               />
             )}
             <ResultReferralOffer packageId={data.package_id} sessionId={id} />
-            <nav className={styles.resultLinks} aria-label="Lanjutan latihan">
-              {!data.can_repeat && (
-                <Link href={`/catalog/${data.package_id}`}>
-                  Kembali ke paket
-                </Link>
-              )}
-              <Link href="/analytics">Statistik & Topik</Link>
-              <Link href="/history">Semua riwayat</Link>
-            </nav>
-            <p className="muted">
+            <p className="muted" style={{ fontSize: 13 }}>
               Passing Grade ini berlaku untuk simulasi. Untuk seleksi resmi,
               ikuti aturan tahun dan formasi yang kamu lamar.
             </p>
@@ -269,7 +316,7 @@ export function ResultView({ id }: { id: string }) {
             <div className="inline">
               {data?.status === "ongoing" ? (
                 <Link className="button" href={`/session/${id}`}>
-                  Kembali ke ujian
+                  Kembali ke Ujian
                 </Link>
               ) : (
                 <button
@@ -280,27 +327,29 @@ export function ResultView({ id }: { id: string }) {
                     reload();
                   }}
                 >
-                  Periksa hasil
+                  Periksa Hasil
                 </button>
               )}
               <Link className="button button-secondary" href="/history">
-                Riwayat latihan
+                Riwayat
               </Link>
             </div>
           </section>
         )}
       </div>
-    </ExamFrame>
+    </AppShell>
   );
 }
 
 export function ReviewView({
   id,
   initialFilter,
+  initialSegment,
   initialQuestion,
 }: {
   id: string;
   initialFilter?: string;
+  initialSegment?: string;
   initialQuestion?: string;
 }) {
   const { user, loading: authLoading } = useAuth();
@@ -312,6 +361,10 @@ export function ReviewView({
   const [filter, setFilter] = useState<ReviewFilter>(
     () => filters.find(([key]) => key === initialFilter)?.[0] ?? "all",
   );
+  const [segmentFilter, setSegmentFilter] = useState<SegmentFilter>(() => {
+    const normalized = initialSegment?.toUpperCase();
+    return segmentOptions.find((seg) => seg === normalized) ?? "ALL";
+  });
   const [active, setActive] = useState(initialQuestion);
   const [mapOpen, setMapOpen] = useState(false);
   const [reportQuestion, setReportQuestion] = useState<ReviewQuestion | null>(
@@ -331,29 +384,49 @@ export function ReviewView({
   }, [user, authLoading, id, router]);
 
   const questions = data?.questions ?? [];
+  const segmentScoped =
+    segmentFilter === "ALL"
+      ? questions
+      : questions.filter((question) => question.segment === segmentFilter);
   const counts: Record<ReviewFilter, number> = {
-    all: questions.length,
+    all: segmentScoped.length,
     "needs-review": 0,
     wrong: 0,
     blank: 0,
     partial: 0,
   };
-  for (const question of questions) {
+  for (const question of segmentScoped) {
     const { status: outcome } = reviewOutcome(question);
     if (outcome !== "best") counts["needs-review"] += 1;
     if (outcome === "wrong") counts.wrong += 1;
     else if (outcome === "blank") counts.blank += 1;
     else if (outcome === "partial") counts.partial += 1;
   }
-  const items = questions.filter((question) => matchFilter(question, filter));
+  const items = segmentScoped.filter((question) => matchFilter(question, filter));
   const q = items.find((question) => question.id === active) ?? items[0];
   const index = items.findIndex((question) => question.id === q?.id);
   const status = q && reviewOutcome(q);
 
+  useEffect(() => {
+    if (typeof window === "undefined" || loading || !data) return;
+    const params = new URLSearchParams();
+    if (filter !== "all") params.set("filter", filter);
+    if (segmentFilter !== "ALL") params.set("segment", segmentFilter);
+    if (q?.id) params.set("question", q.id);
+    const qs = params.toString();
+    const targetUrl = `${window.location.pathname}${qs ? `?${qs}` : ""}`;
+    if (targetUrl !== `${window.location.pathname}${window.location.search}`) {
+      window.history.replaceState(null, "", targetUrl);
+    }
+  }, [filter, segmentFilter, q?.id, loading, data]);
+
   const goTo = useCallback((questionId: string) => {
     setActive(questionId);
     setMapOpen(false);
-    requestAnimationFrame(() => heading.current?.focus());
+    requestAnimationFrame(() => {
+      heading.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      heading.current?.focus({ preventScroll: true });
+    });
   }, []);
 
   useEffect(() => {
@@ -400,27 +473,32 @@ export function ReviewView({
         status: reviewOutcome(question).status,
       }))}
       active={q.id}
-      current={`${items.length} dari ${questions.length} soal`}
+      current={`${items.length} dari ${questions.length} soal ditampilkan`}
       onSelect={goTo}
       review
     />
   );
 
   return (
-    <ExamFrame
-      stage="Pembahasan"
-      action={
+    <AppShell hideFooter compact>
+      <Breadcrumbs
+        items={[
+          { name: "Riwayat", path: "/history" },
+          { name: "Hasil", path: `/session/${id}/result` },
+          { name: "Pembahasan", path: `/session/${id}/review` },
+        ]}
+      />
+      <header className={styles.reviewHeader}>
+        <div className={styles.context} style={{ marginBlockEnd: 0 }}>
+          <h1>Pembahasan</h1>
+          {data?.package_title && <p>{data.package_title}</p>}
+        </div>
         <Link
-          className={`button button-small ${styles.headerAction}`}
+          className="button button-small button-secondary"
           href={`/session/${id}/result`}
         >
-          <ArrowLeft size={15} aria-hidden="true" /> Kembali ke hasil
+          <ArrowLeft size={15} aria-hidden="true" /> Kembali ke Hasil
         </Link>
-      }
-    >
-      <header className={styles.context}>
-        <h1>Pembahasan</h1>
-        {data?.package_title && <p>{data.package_title}</p>}
       </header>
       {authLoading || !user || loading ? (
         <Loading label="Memuat pembahasan…" />
@@ -432,22 +510,44 @@ export function ReviewView({
             <div
               className="filters"
               role="group"
-              aria-label="Filter pembahasan"
+              aria-label="Filter status pembahasan"
             >
-              {filters.map(([key, name]) => (
+              {filters.map(([key, name]) => {
+                const count = counts[key];
+                const isDisabled =
+                  key !== "all" && count === 0 && filter !== key;
+                return (
+                  <button
+                    type="button"
+                    className="filter"
+                    key={key}
+                    disabled={isDisabled}
+                    aria-pressed={filter === key}
+                    onClick={() => setFilter(key)}
+                  >
+                    {name}
+                    <span className={styles.filterCount}>{count}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <div
+              className={`filters ${styles.segmentFilters}`}
+              role="group"
+              aria-label="Filter segmen soal"
+            >
+              {segmentOptions.map((seg) => (
                 <button
                   type="button"
                   className="filter"
-                  key={key}
-                  aria-pressed={filter === key}
-                  onClick={() => setFilter(key)}
+                  key={seg}
+                  aria-pressed={segmentFilter === seg}
+                  onClick={() => setSegmentFilter(seg)}
                 >
-                  {name}
-                  <span className={styles.filterCount}>{counts[key]}</span>
+                  {seg === "ALL" ? "Semua Segmen" : seg}
                 </button>
               ))}
             </div>
-            <p className="muted">{items.length} soal</p>
           </div>
           {q && status ? (
             <div className={styles.workspace}>
@@ -528,6 +628,9 @@ export function ReviewView({
                   }
                   openMap={() => setMapOpen(true)}
                 />
+                <p className={styles.shortcutHint}>
+                  Pintasan keyboard: <kbd>←</kbd>/<kbd>→</kbd> pindah soal
+                </p>
               </article>
               <aside className={styles.navigator}>
                 <div className={styles.navHeading}>
@@ -540,13 +643,21 @@ export function ReviewView({
           ) : (
             <section className="panel stack">
               <h2>Tak ada soal yang cocok</h2>
-              <button
-                type="button"
-                className="button button-secondary"
-                onClick={() => setFilter("all")}
-              >
-                Tampilkan semua soal
-              </button>
+              <p className="muted">
+                Coba ubah filter status atau tampilkan semua segmen.
+              </p>
+              <div className="inline">
+                <button
+                  type="button"
+                  className="button button-secondary"
+                  onClick={() => {
+                    setFilter("all");
+                    setSegmentFilter("ALL");
+                  }}
+                >
+                  Tampilkan semua soal
+                </button>
+              </div>
             </section>
           )}
         </>
@@ -617,6 +728,6 @@ export function ReviewView({
         )}
       </Modal>
       <ImageDialog image={zoom} close={() => setZoom(null)} />
-    </ExamFrame>
+    </AppShell>
   );
 }

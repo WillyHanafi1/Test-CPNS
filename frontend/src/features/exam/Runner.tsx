@@ -3,6 +3,7 @@ import { useEffect, useState, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
+  ArrowRight,
   Flag,
   LayoutGrid,
   CheckCircle2,
@@ -341,6 +342,12 @@ export default function Runner({ id }: { id: string }) {
   );
 
   const unanswered = Math.max(0, total - answered);
+  const firstUnansweredIndex = state.questions.findIndex(
+    (item) => !state.answers[item.id],
+  );
+  const firstDoubtIndex = state.questions.findIndex(
+    (item) => !!state.doubtStatus[item.id],
+  );
   const finishMapButton = (
     <div className={styles.mapFinishWrap}>
       <button
@@ -351,7 +358,7 @@ export default function Runner({ id }: { id: string }) {
       >
         <span className={styles.finishLabel}>
           <CheckCircle2 size={16} aria-hidden="true" />
-          {state.timeLeft === 0 ? "Periksa pengumpulan" : "Selesai ujian"}
+          {state.timeLeft === 0 ? "Periksa pengumpulan" : "Selesai Ujian"}
         </span>
         <span className={styles.finishCount}>
           {answered}/{total}
@@ -375,7 +382,9 @@ export default function Runner({ id }: { id: string }) {
         </div>
       }
       action={
-        <span className={styles.headerActionGroup}>
+        <span
+          className={`${styles.headerActionGroup} ${styles.headerFinishMobileOnly}`}
+        >
           <button
             type="button"
             className={`button button-small ${styles.headerFinish}`}
@@ -384,7 +393,7 @@ export default function Runner({ id }: { id: string }) {
           >
             <CheckCircle2 size={15} aria-hidden="true" />
             <span className={styles.headerFinishFull}>
-              {state.timeLeft === 0 ? "Periksa pengumpulan" : "Selesai ujian"}
+              {state.timeLeft === 0 ? "Periksa pengumpulan" : "Selesai Ujian"}
             </span>
             <span className={styles.headerFinishShort}>
               {state.timeLeft === 0 ? "Periksa" : "Selesai"}
@@ -393,7 +402,7 @@ export default function Runner({ id }: { id: string }) {
         </span>
       }
     >
-      <header className={styles.context}>
+      <header className={styles.examContext}>
         <h1>{state.title}</h1>
       </header>
       <div className={styles.workspace}>
@@ -543,6 +552,7 @@ export default function Runner({ id }: { id: string }) {
                   : undefined
               }
               openMap={() => setNav(true)}
+              stickyOnMobile
               finish={
                 state.currentIndex === total - 1 && canFinish
                   ? requestFinish
@@ -593,13 +603,43 @@ export default function Runner({ id }: { id: string }) {
           </div>
         </div>
         {(unanswered > 0 || doubts > 0) && state.timeLeft > 0 && (
-          <p className="notice notice-warning">
-            Masih ada{" "}
-            {unanswered > 0 ? `${unanswered} soal kosong` : ""}
-            {unanswered > 0 && doubts > 0 ? " dan " : ""}
-            {doubts > 0 ? `${doubts} soal ragu-ragu` : ""} dengan sisa waktu{" "}
-            {clock}.
-          </p>
+          <div className="stack" style={{ gap: 10 }}>
+            <p className="notice notice-warning">
+              Masih ada{" "}
+              {unanswered > 0 ? `${unanswered} soal kosong` : ""}
+              {unanswered > 0 && doubts > 0 ? " dan " : ""}
+              {doubts > 0 ? `${doubts} soal ragu-ragu` : ""} dengan sisa waktu{" "}
+              {clock}.
+            </p>
+            <div className={styles.confirmQuickJumps}>
+              {firstUnansweredIndex >= 0 && (
+                <button
+                  type="button"
+                  className="button button-small button-secondary"
+                  onClick={() => {
+                    setConfirm(false);
+                    goTo(firstUnansweredIndex);
+                  }}
+                >
+                  Cek soal kosong (#{state.questions[firstUnansweredIndex].number})
+                  <ArrowRight size={14} aria-hidden="true" />
+                </button>
+              )}
+              {firstDoubtIndex >= 0 && (
+                <button
+                  type="button"
+                  className="button button-small button-secondary"
+                  onClick={() => {
+                    setConfirm(false);
+                    goTo(firstDoubtIndex);
+                  }}
+                >
+                  Cek soal ragu (#{state.questions[firstDoubtIndex].number})
+                  <ArrowRight size={14} aria-hidden="true" />
+                </button>
+              )}
+            </div>
+          </div>
         )}
         {pending > 0 && (
           <p className="notice notice-warning">

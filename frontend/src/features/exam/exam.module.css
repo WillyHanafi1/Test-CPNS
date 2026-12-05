@@ -67,6 +67,9 @@
   margin-left: 0.1rem;
   border-left: 1px solid rgba(255, 255, 255, 0.18);
 }
+.headerFinishMobileOnly {
+  display: none;
+}
 .headerFinish,
 .finishButton {
   background: #0f766e;
@@ -116,6 +119,25 @@
 .context {
   margin-block-end: 0.9rem;
 }
+.examContext {
+  margin-block-end: 0.65rem;
+}
+.examContext h1 {
+  font-size: clamp(1.05rem, 1.8vw, 1.28rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.reviewHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+}
 .context h1,
 .resultHeading h1 {
   font-size: clamp(1.42rem, 3vw, 2.15rem);
@@ -151,7 +173,7 @@
 }
 .navigator {
   position: sticky;
-  inset-block-start: 5rem;
+  inset-block-start: 5.5rem;
   padding: 1rem;
 }
 .navHeading {
@@ -232,17 +254,23 @@
   outline-offset: 1px;
 }
 .tiles button[data-status="saved"] {
-  color: var(--accent);
-  background: var(--accent-soft);
-  border-color: var(--accent);
+  color: var(--success);
+  background: var(--success-soft);
+  border-color: var(--success);
 }
 .tiles button[data-status="best"] {
   color: var(--success);
   background: var(--success-soft);
   border-color: var(--success);
 }
-.tiles button[data-status="pending"],
-.tiles button[data-status="partial"] {
+.tiles button[data-status="pending"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  border-style: dashed;
+}
+.tiles button[data-status="partial"],
+.tiles button[data-flagged="true"] {
   color: var(--warning);
   background: var(--warning-soft);
   border-color: var(--warning);
@@ -358,6 +386,11 @@
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 0.65rem;
+}
+.confirmQuickJumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 .questionMeta,
 .reviewBar {
@@ -581,10 +614,17 @@ label.optionHit {
   display: none;
 }
 .reviewBar {
-  margin-block: 0.9rem;
+  margin-block: 0.65rem 0.9rem;
 }
 .reviewBar :global(.filters) {
   margin: 0;
+}
+.reviewBar :global(.filter:disabled) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.segmentFilters {
+  gap: 0.35rem;
 }
 .reviewPoints {
   color: var(--muted);
@@ -659,6 +699,37 @@ label.optionHit {
   font-size: clamp(2.6rem, 7vw, 4.6rem);
   line-height: 1.12;
   letter-spacing: -0.065em;
+  font-variant-numeric: tabular-nums;
+}
+.resultTotalRow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.resultTotalMax {
+  color: var(--muted);
+  font-size: clamp(1rem, 2.2vw, 1.35rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.resultActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+}
+.rankSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.rankSectionHeader h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.rankSectionHeader p {
+  font-size: 0.88rem;
+  margin-top: 0.2rem;
 }
 .rankStrip {
   flex: 1 0 100%;
@@ -706,26 +777,103 @@ label.optionHit {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
-  margin-block: 0.85rem 1rem;
+  margin-block: 0.25rem;
 }
 .scoreCard {
-  padding: 0.8rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1rem 1.1rem;
+}
+.scoreCardTop {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
 }
 .scoreCard h2 {
-  font-size: 0.87rem;
+  font-size: 0.85rem;
   font-weight: 680;
+  color: var(--muted);
+}
+.scoreValueRow {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
 }
 .scoreCard strong {
   display: block;
-  font-size: 1.9rem;
+  font-size: 2rem;
+  line-height: 1.1;
   letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
 }
-.scoreCard p {
+.scoreMax {
+  font-size: 0.85rem;
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.scoreBar {
+  position: relative;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  overflow: visible;
+}
+.scoreBarFill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--warning);
+}
+.scoreBarFill[data-met="true"] {
+  background: var(--success);
+}
+.scoreBarPg {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--ink);
+  opacity: 0.55;
+  transform: translateX(-50%);
+}
+.scoreMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--danger);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.scoreMeta[data-met="true"] {
+  color: var(--success);
+}
+.scoreCardLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.85rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--line);
   font-size: 0.8rem;
 }
-.scoreCard p[data-met="true"] {
-  color: var(--success);
+.scoreReviewLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 650;
+  color: var(--accent);
+}
+.scoreReviewLink:hover {
+  text-decoration: underline;
+}
+.scoreGuideLink {
+  color: var(--muted);
+}
+.scoreGuideLink:hover {
+  color: var(--ink);
+  text-decoration: underline;
 }
 .resultLinks {
   margin-top: 0.9rem;
@@ -771,6 +919,42 @@ label.optionHit {
 .prepareStats svg {
   color: var(--accent);
 }
+.prepareChecklist {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1rem 1.15rem;
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+}
+.prepareChecklist ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.prepareChecklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.prepareChecklist li svg {
+  flex: 0 0 auto;
+  margin-top: 0.2rem;
+  color: var(--accent);
+}
+.prepareActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.25rem;
+}
 .filterCount {
   display: inline-block;
   margin-left: 0.42rem;
@@ -810,6 +994,9 @@ label.optionHit {
 }
 
 @media (max-width: 56rem) {
+  .headerFinishMobileOnly {
+    display: inline-flex;
+  }
   .workspace {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -818,6 +1005,15 @@ label.optionHit {
   }
   .openMap {
     display: inline-flex;
+  }
+  .actionsSticky {
+    position: sticky;
+    bottom: 0;
+    z-index: 15;
+    background: var(--surface);
+    padding-bottom: calc(0.65rem + env(safe-area-inset-bottom));
+    margin-bottom: calc(clamp(0.9rem, 2.2vw, 2rem) * -1);
+    box-shadow: 0 -6px 16px -12px rgba(15, 23, 42, 0.22);
   }
   .map {
     max-height: min(53dvh, 34rem);
@@ -890,18 +1086,12 @@ label.optionHit {
   .scoreCards {
     grid-template-columns: 1fr;
   }
-  .scoreCard {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 0.18rem 0.7rem;
-  }
-  .scoreCard strong {
-    grid-column: 2;
-    grid-row: 1 / 3;
-  }
-  .scoreCard p {
-    grid-column: 1;
+  .scoreCardTop {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 0.5rem;
   }
 }
 

@@ -76,19 +76,6 @@ export default function Progress() {
     <AppShell
       title="Statistik & Topik"
       description="Lihat perkembangan skor dan topik yang masih perlu kamu latih."
-      action={
-        <div className="inline">
-          <Link className="button button-small button-secondary" href="/history">
-            Semua riwayat
-          </Link>
-          <Link
-            className="button button-small button-secondary"
-            href="/leaderboard"
-          >
-            Peringkat
-          </Link>
-        </div>
-      }
     >
       {authLoading || sessions.loading ? (
         <Loading />

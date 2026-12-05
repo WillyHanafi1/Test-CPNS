@@ -54,7 +54,7 @@ test("result shows split left-rail rank board with 3-color subtest bars without 
 
   await page.setViewportSize({ width: 320, height: 760 });
   await page.goto("/session/session/result");
-  await expect(page.getByRole("link", { name: "Buka pembahasan" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Lihat Pembahasan" })).toBeVisible();
   const retry = page.getByRole("button", { name: "Coba lagi" });
   await expect(retry).toBeVisible();
 
@@ -73,7 +73,7 @@ test("result shows split left-rail rank board with 3-color subtest bars without 
   await expect(board.getByText("Peserta 1", { exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 
-  await page.getByRole("link", { name: "Lihat peringkat paket" }).click();
+  await page.getByRole("link", { name: "Lihat Leaderboard Lengkap" }).click();
   await expect(page).toHaveURL(/\/leaderboard\?package_id=to1&revision_id=v1/);
   await expect(page.getByLabel("Ringkasan peringkatmu")).toContainText("#67");
 
@@ -87,7 +87,7 @@ test("result shows split left-rail rank board with 3-color subtest bars without 
   state = "preview";
   const count = rankingRequests;
   await page.reload();
-  await expect(page.getByRole("link", { name: "Buka pembahasan" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Lihat Pembahasan" })).toBeVisible();
   await expect(page.getByLabel("Ringkasan peringkatmu")).toHaveCount(0);
   expect(rankingRequests).toBe(count);
 });

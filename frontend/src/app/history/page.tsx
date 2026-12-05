@@ -23,24 +23,8 @@ export default function History() {
   }, [authLoading, user, router]);
   return (
     <AppShell
-      title="Riwayat latihan"
+      title="Riwayat Latihan"
       description="Buka hasil dan pembahasan tryout yang sudah kamu kerjakan."
-      action={
-        <div className="inline">
-          <Link
-            className="button button-small button-secondary"
-            href="/analytics"
-          >
-            Statistik & Topik
-          </Link>
-          <Link
-            className="button button-small button-secondary"
-            href="/leaderboard"
-          >
-            Peringkat
-          </Link>
-        </div>
-      }
     >
       {authLoading || loading ? (
         <Loading />
@@ -56,7 +40,7 @@ export default function History() {
         >
           <p>Belum ada latihan. Pilih satu paket untuk memulai.</p>
           <Link className="button" href="/catalog">
-            Lihat paket soal
+            Lihat Paket Soal
           </Link>
         </EmptyState>
       ) : (
@@ -68,12 +52,25 @@ export default function History() {
                   {dateLabel(s.start_time)}
                 </p>
                 <h3>{s.package_title}</h3>
+                {s.status === "finished" && (
+                  <p className="muted" style={{ fontSize: 13, marginTop: 6 }}>
+                    TWK {s.score_twk} · TIU {s.score_tiu} · TKP {s.score_tkp}
+                  </p>
+                )}
                 <span
-                  className={`badge ${s.status === "finished" ? "badge-green" : "badge-amber"}`}
+                  className={`badge ${
+                    s.status === "finished"
+                      ? s.is_passed
+                        ? "badge-green"
+                        : "badge-amber"
+                      : "badge-amber"
+                  }`}
                   style={{ marginTop: 10 }}
                 >
                   {s.status === "finished"
-                    ? "Selesai"
+                    ? s.is_passed
+                      ? "Lulus PG"
+                      : "Belum Lulus PG"
                     : s.status === "ongoing"
                       ? "Sedang dikerjakan"
                       : s.status === "processing"
@@ -108,33 +105,37 @@ export default function History() {
                       : `/session/${s.id}/result`
                   }
                 >
-                  {s.status === "ongoing" ? "Lanjutkan" : "Lihat hasil"}
+                  {s.status === "ongoing" ? "Lanjutkan" : "Lihat Hasil"}
                 </Link>
               </div>
             </article>
           ))}
         </div>
       )}
-      <div
-        className="inline"
-        style={{ justifyContent: "center", marginTop: 24 }}
-      >
-        <button
-          className="button button-secondary"
-          disabled={page === 0 || loading}
-          onClick={() => setPage((n) => n - 1)}
+      {(page > 0 || (!!data && data.length === 20)) && (
+        <div
+          className="inline"
+          style={{ justifyContent: "center", marginTop: 24 }}
         >
-          Sebelumnya
-        </button>
-        <span className="muted">Halaman {page + 1}</span>
-        <button
-          className="button button-secondary"
-          disabled={loading || !data || data.length < 20}
-          onClick={() => setPage((n) => n + 1)}
-        >
-          Berikutnya
-        </button>
-      </div>
+          <button
+            type="button"
+            className="button button-secondary"
+            disabled={page === 0 || loading}
+            onClick={() => setPage((n) => n - 1)}
+          >
+            Sebelumnya
+          </button>
+          <span className="muted">Halaman {page + 1}</span>
+          <button
+            type="button"
+            className="button button-secondary"
+            disabled={loading || !data || data.length < 20}
+            onClick={() => setPage((n) => n + 1)}
+          >
+            Berikutnya
+          </button>
+        </div>
+      )}
     </AppShell>
   );
 }

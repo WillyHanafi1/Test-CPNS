@@ -227,13 +227,13 @@ $11,\ 48,\ 16,\ 42,\ 23,\ 36,\ 32,\ 30,\ \dots,\ \dots$`
   await expect.poll(() => series.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
   await expect(page.getByRole("group", { name: "Pilih satu jawaban untuk soal 1" })).toBeVisible();
 
-  // 2. Verify high-visibility Exam Finish CTA + structured confirmation modal
+  // 2. Verify single high-visibility Exam Finish CTA (sidebar on desktop) + structured confirmation modal
   await page.setViewportSize({ width: 1280, height: 860 });
-  const headerFinish = page
-    .locator("header")
-    .getByRole("button", { name: /Selesai ujian/i });
-  await expect(headerFinish).toBeVisible();
-  await headerFinish.click();
+  const sidebarFinish = page
+    .locator("aside")
+    .getByRole("button", { name: /Selesai Ujian/i });
+  await expect(sidebarFinish).toBeVisible();
+  await sidebarFinish.click();
 
   await expect(
     page.getByRole("heading", { name: "Selesaikan dan kumpulkan ujian?" }),

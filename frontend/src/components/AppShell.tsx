@@ -14,15 +14,18 @@ import {
   Heart,
   Gift,
   Lightbulb,
+  Trophy,
+  BarChart3,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import ThemeToggle from "@/components/ThemeToggle";
 import FooterVisitorStats from "@/components/FooterVisitorStats";
 import { invitationTitle } from "@/lib/referrals";
 
-const links = [
+const mobileLinks = [
   { href: "/dashboard", title: "Beranda", icon: Home },
-  { href: "/catalog", title: "Paket Soal", icon: BookOpen },
+  { href: "/catalog", title: "Paket", icon: BookOpen },
+  { href: "/leaderboard", title: "Leaderboard", icon: Trophy },
   { href: "/history", title: "Riwayat", icon: History },
   { href: "/account", title: "Akun", icon: UserRound },
 ];
@@ -32,11 +35,15 @@ export default function AppShell({
   title,
   description,
   action,
+  hideFooter = false,
+  compact = false,
 }: {
   children: ReactNode;
   title?: string;
   description?: string;
   action?: ReactNode;
+  hideFooter?: boolean;
+  compact?: boolean;
 }) {
   const donationsEnabled = useDonationsEnabled();
   const path = usePathname();
@@ -55,10 +62,18 @@ export default function AppShell({
   const active = (href: string) => path === href || path.startsWith(href + "/");
   const navigation = user
     ? [
-        ...links,
-        ...(user.role === "participant" ? [{ href: "/referral", title: invitationTitle, icon: Gift }] : []),
-        { href: "/tips", title: "Tips CPNS", icon: Lightbulb },
-        ...(donationsEnabled ? [{ href: "/donasi", title: "Donasi", icon: Heart }] : []),
+        { href: "/dashboard", title: "Beranda", icon: Home },
+        { href: "/catalog", title: "Paket Soal", icon: BookOpen },
+        { href: "/leaderboard", title: "Leaderboard", icon: Trophy },
+        { href: "/history", title: "Riwayat", icon: History },
+        { href: "/analytics", title: "Statistik", icon: BarChart3 },
+        ...(user.role === "participant"
+          ? [{ href: "/referral", title: invitationTitle, icon: Gift }]
+          : []),
+        { href: "/tips", title: "Tips", icon: Lightbulb },
+        ...(donationsEnabled
+          ? [{ href: "/donasi", title: "Donasi", icon: Heart }]
+          : []),
       ]
     : [
         { href: "/catalog", title: "Paket Soal", icon: BookOpen },
@@ -66,7 +81,9 @@ export default function AppShell({
         { href: "/referral", title: invitationTitle, icon: Gift },
         { href: "/tips", title: "Tips CPNS", icon: Lightbulb },
         { href: "/faq", title: "Bantuan", icon: Home },
-        ...(donationsEnabled ? [{ href: "/donasi", title: "Donasi", icon: Heart }] : []),
+        ...(donationsEnabled
+          ? [{ href: "/donasi", title: "Donasi", icon: Heart }]
+          : []),
       ];
   return (
     <div className="app-surface">
@@ -97,39 +114,101 @@ export default function AppShell({
             <Link
               className="button button-small button-secondary"
               href={user ? "/account" : "/login"}
+              aria-current={user && active("/account") ? "page" : undefined}
             >
               {user ? (user.is_pro ? "Pro aktif" : "Akun saya") : "Masuk"}
-              <ArrowUpRight size={14} />
+              <ArrowUpRight size={14} aria-hidden="true" />
             </Link>
           </div>
         </div>
         <nav className="mobile-header-links" aria-label="Navigasi singkat">
-          <Link
-            href="/catalog"
-            aria-current={active("/catalog") ? "page" : undefined}
-          >
-            Paket soal
-          </Link>
-          <Link
-            href="/tips"
-            aria-current={active("/tips") ? "page" : undefined}
-          >
-            Tips CPNS
-          </Link>
-          {donationsEnabled && (<Link
-            href="/donasi"
-            aria-current={active("/donasi") ? "page" : undefined}
-          >
-            <Heart size={14} aria-hidden="true" />
-            Donasi
-          </Link>)}
-          {(!user || user.role === "participant") && <Link href="/referral" aria-current={active("/referral") ? "page" : undefined}>{invitationTitle}</Link>}
-          <Link href="/faq" aria-current={active("/faq") ? "page" : undefined}>
-            Bantuan
-          </Link>
+          {user ? (
+            <>
+              <Link
+                href="/analytics"
+                aria-current={active("/analytics") ? "page" : undefined}
+              >
+                Statistik
+              </Link>
+              {user.role === "participant" && (
+                <Link
+                  href="/referral"
+                  aria-current={active("/referral") ? "page" : undefined}
+                >
+                  {invitationTitle}
+                </Link>
+              )}
+              <Link
+                href="/tips"
+                aria-current={active("/tips") ? "page" : undefined}
+              >
+                Tips CPNS
+              </Link>
+              {donationsEnabled && (
+                <Link
+                  href="/donasi"
+                  aria-current={active("/donasi") ? "page" : undefined}
+                >
+                  <Heart size={14} aria-hidden="true" />
+                  Donasi
+                </Link>
+              )}
+              <Link
+                href="/faq"
+                aria-current={active("/faq") ? "page" : undefined}
+              >
+                Bantuan
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link
+                href="/catalog"
+                aria-current={active("/catalog") ? "page" : undefined}
+              >
+                Paket soal
+              </Link>
+              <Link
+                href="/catalog/upgrade"
+                aria-current={active("/catalog/upgrade") ? "page" : undefined}
+              >
+                Paket Pro
+              </Link>
+              <Link
+                href="/tips"
+                aria-current={active("/tips") ? "page" : undefined}
+              >
+                Tips CPNS
+              </Link>
+              {donationsEnabled && (
+                <Link
+                  href="/donasi"
+                  aria-current={active("/donasi") ? "page" : undefined}
+                >
+                  <Heart size={14} aria-hidden="true" />
+                  Donasi
+                </Link>
+              )}
+              <Link
+                href="/referral"
+                aria-current={active("/referral") ? "page" : undefined}
+              >
+                {invitationTitle}
+              </Link>
+              <Link
+                href="/faq"
+                aria-current={active("/faq") ? "page" : undefined}
+              >
+                Bantuan
+              </Link>
+            </>
+          )}
         </nav>
       </header>
-      <main id="main-content" className="app-main">
+      <main
+        id="main-content"
+        className={`app-main${compact ? " app-main-compact" : ""}${hideFooter && user ? " app-main-has-mobile-nav" : ""}`}
+      >
         {offline && (
           <p className="notice notice-warning" role="status">
             Kamu sedang offline. Periksa koneksi sebelum mengirim atau
@@ -149,30 +228,32 @@ export default function AppShell({
         )}
         {children}
       </main>
-      <footer className="app-footer">
-        <div className="app-footer-brand">
-          <span>TOCPNS · Latihan dengan lebih tenang.</span>
-          <FooterVisitorStats />
-        </div>
-        <div className="app-footer-links">
-          <Link href="/catalog">Paket Soal</Link>
-          <Link href="/catalog/upgrade">Paket Pro</Link>
-          <Link href="/tips">Tips CPNS</Link>
-          <Link href="/panduan/passing-grade-cpns-2026">Passing Grade 2026</Link>
-          <Link href="/panduan/kisi-kisi-skd-twk-tiu-tkp">Kisi-Kisi SKD</Link>
-          <Link href="/panduan/cara-cepat-twk">Panduan TWK</Link>
-          <Link href="/panduan/cara-cepat-tiu">Panduan TIU</Link>
-          <Link href="/panduan/cara-cepat-tkp">Panduan TKP</Link>
-          <Link href="/faq">Bantuan</Link>
-          <Link href="/support">Kontak</Link>
-          {donationsEnabled && <Link href="/donasi">Donasi</Link>}
-          <Link href="/terms">Ketentuan</Link>
-          <Link href="/privacy">Privasi</Link>
-        </div>
-      </footer>
+      {!hideFooter && (
+        <footer className="app-footer">
+          <div className="app-footer-brand">
+            <span>TOCPNS · Latihan dengan lebih tenang.</span>
+            <FooterVisitorStats />
+          </div>
+          <div className="app-footer-links">
+            <Link href="/catalog">Paket Soal</Link>
+            <Link href="/catalog/upgrade">Paket Pro</Link>
+            <Link href="/tips">Tips CPNS</Link>
+            <Link href="/panduan/passing-grade-cpns-2026">Passing Grade 2026</Link>
+            <Link href="/panduan/kisi-kisi-skd-twk-tiu-tkp">Kisi-Kisi SKD</Link>
+            <Link href="/panduan/cara-cepat-twk">Panduan TWK</Link>
+            <Link href="/panduan/cara-cepat-tiu">Panduan TIU</Link>
+            <Link href="/panduan/cara-cepat-tkp">Panduan TKP</Link>
+            <Link href="/faq">Bantuan</Link>
+            <Link href="/support">Kontak</Link>
+            {donationsEnabled && <Link href="/donasi">Donasi</Link>}
+            <Link href="/terms">Ketentuan</Link>
+            <Link href="/privacy">Privasi</Link>
+          </div>
+        </footer>
+      )}
       {user && (
         <nav className="mobile-nav" aria-label="Navigasi ponsel">
-          {links.map(({ href, title, icon: Icon }) => (
+          {mobileLinks.map(({ href, title, icon: Icon }) => (
             <Link
               key={href}
               href={href}

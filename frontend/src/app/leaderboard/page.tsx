@@ -2,6 +2,7 @@
 import { Suspense, useState, useEffect } from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
+import { ArrowRight } from "lucide-react";
 import AppShell, {
   Loading,
   ErrorPanel,
@@ -33,29 +34,17 @@ function Ranking() {
     !!id && !!user,
   );
   useEffect(() => {
-    if (!authLoading && !user) router.replace("/login?next=/leaderboard");
-  }, [user, authLoading, router]);
+    if (!authLoading && !user) {
+      const qs = params.toString();
+      const next = `/leaderboard${qs ? `?${qs}` : ""}`;
+      router.replace(`/login?next=${encodeURIComponent(next)}`);
+    }
+  }, [user, authLoading, router, params]);
 
   return (
     <AppShell
-      title="Peringkat latihan"
-      description="Bandingkan skor terbaik peserta yang mengerjakan versi tryout yang sama."
-      action={
-        <div className="inline">
-          <Link
-            className="button button-small button-secondary"
-            href="/analytics"
-          >
-            Statistik & Topik
-          </Link>
-          <Link
-            className="button button-small button-secondary"
-            href="/history"
-          >
-            Semua riwayat
-          </Link>
-        </div>
-      }
+      title="Leaderboard"
+      description="Bandingkan skor terbaik peserta pada versi paket yang sama."
     >
       {packages.loading || authLoading ? (
         <Loading />
@@ -63,23 +52,36 @@ function Ranking() {
         <ErrorPanel message={packages.error} retry={packages.reload} />
       ) : (
         <div className="stack">
-          <label className="field" style={{ maxWidth: 600 }}>
-            Paket latihan
-            <select
-              className="input"
-              value={id || ""}
-              onChange={(e) => setChosen(e.target.value)}
+          <div className="inline" style={{ alignItems: "flex-end" }}>
+            <label
+              className="field"
+              style={{ flex: "1 1 280px", maxWidth: 520 }}
             >
-              {chosen && !packages.data?.some((p) => p.id === chosen) && (
-                <option value={chosen}>Paket dari hasil latihan</option>
-              )}
-              {packages.data?.map((p) => (
-                <option value={p.id} key={p.id}>
-                  {p.title}
-                </option>
-              ))}
-            </select>
-          </label>
+              Paket latihan
+              <select
+                className="input"
+                value={id || ""}
+                onChange={(e) => setChosen(e.target.value)}
+              >
+                {chosen && !packages.data?.some((p) => p.id === chosen) && (
+                  <option value={chosen}>Paket dari hasil latihan</option>
+                )}
+                {packages.data?.map((p) => (
+                  <option value={p.id} key={p.id}>
+                    {p.title}
+                  </option>
+                ))}
+              </select>
+            </label>
+            {id && (
+              <Link
+                className="button button-secondary"
+                href={`/catalog/${encodeURIComponent(id)}`}
+              >
+                Lihat Paket <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            )}
+          </div>
           {ranking.loading ? (
             <Loading />
           ) : ranking.error ? (
