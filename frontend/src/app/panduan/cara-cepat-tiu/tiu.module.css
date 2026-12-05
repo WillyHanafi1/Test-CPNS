@@ -1,12 +1,14 @@
 .content {
   display: grid;
   gap: 26px;
+  min-width: 0;
 }
 
 .outline,
 .example {
   display: grid;
   gap: 14px;
+  min-width: 0;
 }
 
 .groups {
@@ -45,7 +47,10 @@
   border-left: 3px solid var(--accent);
   background: var(--surface-subtle, rgba(64, 51, 160, 0.06));
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.75;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
   overflow-wrap: anywhere;
 }
 
@@ -56,11 +61,24 @@
 }
 
 .formula li + li {
-  margin-top: 4px;
+  margin-top: 8px;
+}
+
+.mathBlock,
+.steps {
+  min-width: 0;
+  max-width: 100%;
+  line-height: 1.65;
+}
+
+.steps li + li {
+  margin-top: 10px;
 }
 
 .answer {
   color: var(--accent);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .cheatList {

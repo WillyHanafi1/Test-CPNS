@@ -20,14 +20,14 @@
       "lead": "Cari kesimpulan yang pasti benar di setiap keadaan yang memenuhi premis.",
       "cue": "Semua, sebagian, jika → petakan himpunan atau balik dan negasikan implikasi.",
       "formula": [
-        "Rantai himpunan: Semua A = B dan semua B = C → semua A = C",
-        "Negasi kuantor: “Tidak semua A = B” berarti sebagian A bukan B",
-        "Kontraposisi: A → B setara ~B → ~A  |  (A atau B) → C, maka ~C → ~A dan ~B"
+        "Rantai himpunan: Semua $A = B$ dan semua $B = C \\Rightarrow$ semua $A = C$",
+        "Negasi kuantor: “Tidak semua $A$ adalah $B$” $\\equiv$ sebagian $A$ bukan $B$",
+        "Kontraposisi: $A \\to B \\equiv \\neg B \\to \\neg A$  ·  $(A \\lor B) \\to C \\Rightarrow \\neg C \\to (\\neg A \\land \\neg B)$"
       ],
       "methods": [
-        ["Semua dan tidak semua", "Baca “semua A adalah B” sebagai A di dalam B (boleh ditelusuri A → B → C). “Tidak semua A adalah B” berarti minimal ada satu A yang bukan B (sebagian A bukan B)."],
-        ["Tidak ada dan sebagian", "“Tidak ada A yang B” berarti keduanya terpisah. “Sebagian A adalah B” memberi minimal satu anggota irisan — ikuti anggota itu lewat premis lain."],
-        ["Jika ... maka ... dan atau", "Dari A → B, adanya A memastikan B dan ~B memastikan ~A. Jika syaratnya “A atau B → C”, maka ~C menggagalkan keduanya (~A dan ~B)."]
+        ["Semua dan tidak semua", "Baca “semua $A$ adalah $B$” sebagai $A$ di dalam $B$ (boleh ditelusuri $A \\to B \\to C$). “Tidak semua $A$ adalah $B$” berarti minimal ada satu $A$ yang bukan $B$ (sebagian $A$ bukan $B$)."],
+        ["Tidak ada dan sebagian", "“Tidak ada $A$ yang $B$” berarti keduanya terpisah. “Sebagian $A$ adalah $B$” memberi minimal satu anggota irisan — ikuti anggota itu lewat premis lain."],
+        ["Jika ... maka ... dan atau", "Dari $A \\to B$, adanya $A$ memastikan $B$ dan $\\neg B$ memastikan $\\neg A$. Jika syaratnya “$A$ atau $B \\to C$”, maka $\\neg C$ menggagalkan keduanya ($\\neg A$ dan $\\neg B$)."]
       ],
       "diagram": "venn",
       "examples": [{
@@ -43,8 +43,8 @@
       "pitfall": "Dua premis “sebagian” bisa menunjuk anggota berbeda. Jika opsi menambah fakta yang tak disebut, uji dengan satu keadaan tandingan yang memenuhi premis tetapi menggagalkan opsi.",
       "practice": [
         "Jika alarm aktif, lampu indikator menyala. Lampu indikator tidak menyala. Apa kesimpulannya?",
-        "Alarm tidak aktif.",
-        "Kontraposisi dari A → B: karena lampu tidak menyala (~B), maka alarm tidak aktif (~A)."
+        "Alarm tidak aktif",
+        "Kontraposisi dari $A \\to B$: karena lampu tidak menyala ($\\neg B$), maka alarm tidak aktif ($\\neg A$)."
       ]
     },
     {
@@ -54,11 +54,11 @@
       "lead": "Pilih dugaan yang paling didukung oleh pola, sampel, dan kondisi yang diamati.",
       "cue": "Pola dari beberapa pengamatan → cek kondisi dan pengecualiannya.",
       "formula": [
-        "Bandingkan kondisi setara dan cek kelompok pembanding/kontrol",
-        "Pakai proporsi (%) bila ukuran sampel berbeda; jelaskan pengecualiannya"
+        "Bandingkan kondisi setara dan periksa kelompok pembanding (kontrol)",
+        "Gunakan proporsi ($\\%$) bila ukuran sampel berbeda, lalu jelaskan pengecualiannya"
       ],
       "methods": [
-        ["Bandingkan kondisi & kontrol", "Pisahkan kelompok yang kondisinya berbeda dan cek kelompok pembanding/kontrol. Jika kelompok tanpa program ikut naik hampir sama, program belum tentu penyebab tunggal. Bandingkan proporsi (%) bila ukuran sampel tak sama."],
+        ["Bandingkan kondisi & kontrol", "Pisahkan kelompok yang kondisinya berbeda dan cek kelompok pembanding/kontrol. Jika kelompok tanpa program ikut naik hampir sama, program belum tentu penyebab tunggal. Bandingkan proporsi ($\\%$) bila ukuran sampel tak sama."],
         ["Uji penyimpangan", "Amati kapan pola melemah, hilang, atau muncul kembali. Cari faktor lain yang berubah pada saat yang sama."],
         ["Batasi kekuatan dugaan", "Untuk prediksi, pertahankan kondisi yang sama. Untuk penjelasan, pilih dugaan yang juga bisa menerangkan pengecualiannya."]
       ],
@@ -74,9 +74,9 @@
       }],
       "pitfall": "Waspadai opsi yang mengganti “cenderung” menjadi “selalu” atau menyebut satu faktor sebagai penyebab tunggal pasti. Kesimpulan harus sekuat datanya.",
       "practice": [
-        "Tingkat keterlambatan turun dari 14% ke 11% lalu ke 8%. Jika pola itu berlanjut pada kondisi serupa, berapa perkiraan berikutnya?",
-        "5%.",
-        "Polanya turun 3 poin persentase tiap periode (14 → 11 → 8 → 5). Ini perkiraan, hasil nyata bisa berbeda."
+        "Tingkat keterlambatan turun dari $14\\%$ ke $11\\%$ lalu ke $8\\%$. Jika pola itu berlanjut pada kondisi serupa, berapa perkiraan berikutnya?",
+        "$5\\%$",
+        "Polanya turun $3$ poin persentase tiap periode ($14\\% \\to 11\\% \\to 8\\% \\to 5\\%$). Ini perkiraan, hasil nyata bisa berbeda."
       ]
     },
     {
@@ -86,8 +86,8 @@
       "lead": "Gambar tempatnya, isi posisi pasti, lalu periksa syarat yang paling membatasi.",
       "cue": "Tepat sebelum, di antara, berhadapan → gambar slot dan pasang posisi pasti.",
       "formula": [
-        "Tepat n orang di antara A dan B → selisih nomor posisi = n + 1",
-        "Meja bundar (menghadap tengah): kiri = searah jarum jam, kanan = berlawanan"
+        "Tepat $n$ orang di antara $A$ dan $B$ $\\Rightarrow$ selisih nomor posisi $= n + 1$",
+        "Meja bundar (hadap tengah): kiri $=$ searah jarum jam, kanan $=$ berlawanan jarum jam"
       ],
       "methods": [
         ["Urutan atau rak", "Buat slot bernomor sesuai arah yang diminta. Satukan dua nama yang harus berdampingan menjadi satu blok."],
@@ -97,19 +97,19 @@
       "diagram": "slots",
       "examples": [{
         "title": "Jadikan pasangan berurutan satu blok",
-        "question": "Empat pembicara mengisi slot 1 sampai 4. Nara tampil di slot 4. Dara tepat setelah Beni. Ema sebelum Beni. Siapa di slot 3?",
+        "question": "Empat pembicara mengisi slot $1$ sampai $4$. Nara tampil di slot $4$. Dara tepat setelah Beni. Ema sebelum Beni. Siapa di slot $3$?",
         "solution": [
-          "Pasang posisi pasti: slot 4 = Nara, tersisa slot 1, 2, dan 3.",
-          "Gabungkan syarat “Dara tepat setelah Beni” menjadi blok [Beni–Dara].",
-          "Karena Ema harus sebelum Beni, Ema wajib di slot 1 → blok [Beni–Dara] mengisi slot 2 dan 3."
+          "Pasang posisi pasti: slot $4$ = Nara, sehingga tersisa slot $1$, $2$, dan $3$.",
+          "Gabungkan syarat “Dara tepat setelah Beni” menjadi satu blok $[\\text{Beni} - \\text{Dara}]$.",
+          "Karena Ema harus sebelum Beni, Ema wajib di slot $1$, lalu blok $[\\text{Beni} - \\text{Dara}]$ mengisi slot $2$ dan $3$."
         ],
-        "answer": "Dara berada di slot 3 (urutan: Ema, Beni, Dara, Nara)."
+        "answer": "Dara berada di slot $3$ (urutan: Ema, Beni, Dara, Nara)."
       }],
       "pitfall": "“Sebelum” boleh berjarak; “tepat sebelum” harus berdampingan. Jika ditanya yang mungkin, satu susunan sah cukup; yang pasti berlaku harus bertahan di semua susunan sah.",
       "practice": [
-        "Enam orang menghadap pusat meja. Kursi dinomori 1 sampai 6 searah jarum jam. Raka di 1, Sita tepat di kanan Raka, dan Nisa berhadapan dengan Sita. Nisa di kursi berapa?",
-        "Kursi 3.",
-        "Menghadap tengah: kanan dari 1 (berlawanan jarum jam) adalah 6. Berhadapan pada 6 kursi terpaut 3 posisi → kursi 3."
+        "Enam orang menghadap pusat meja. Kursi dinomori $1$ sampai $6$ searah jarum jam. Raka di $1$, Sita tepat di kanan Raka, dan Nisa berhadapan dengan Sita. Nisa di kursi berapa?",
+        "Kursi $3$",
+        "Menghadap tengah: kanan dari $1$ (berlawanan jarum jam) adalah $6$. Berhadapan pada $6$ kursi terpaut $3$ posisi $\\to$ kursi $3$."
       ]
     },
     {
@@ -119,30 +119,30 @@
       "lead": "Lihat arah ruas dan baca targetnya. Menghitung rute, mencari jarak minimum, dan membatasi singgah adalah tugas berbeda.",
       "cue": "Banyak cara atau rute terpendek → pisahkan hitungan jalur dari jarak.",
       "formula": [
-        "Hitung rute (satu arah tanpa siklus): tulis 1 di awal, jumlahkan panah masuk",
-        "Rute terpendek: bandingkan total jarak ruas; bedakan dari jumlah rute"
+        "Banyak rute (satu arah tanpa siklus): tulis $1$ di awal, lalu jumlahkan nilai semua panah masuk",
+        "Rute terpendek: bandingkan total jarak ruas; bedakan dari hitungan banyak jalur"
       ],
       "methods": [
-        ["Hitung rute satu arah", "Tulis 1 di titik awal. Ikuti arah panah dari kiri ke kanan, lalu jumlahkan angka dari semua titik yang mengarah ke titik tersebut."],
+        ["Hitung rute satu arah", "Tulis $1$ di titik awal. Ikuti arah panah dari kiri ke kanan, lalu jumlahkan angka dari semua titik yang mengarah ke titik tersebut."],
         ["Bandingkan rute terpendek", "Jumlahkan jarak tiap ruas. Untuk jaringan besar, simpan jarak terkecil ke tiap titik dan selesaikan dulu titik dengan jarak paling kecil."],
         ["Rute dengan batas tambahan", "Jika ruas dua arah dan titik tak boleh diulang, catat lintasan yang sudah dilalui serta hitung batas jumlah singgah atau batas jarak."]
       ],
       "diagram": "graf",
       "examples": [{
         "title": "Hitung rute dari kiri ke kanan",
-        "question": "Jalur satu arah yang tersedia S→A, S→B, A→B, A→T, dan B→T. Berapa banyak rute berbeda dari S ke T?",
+        "question": "Jalur satu arah yang tersedia $S\\to A$, $S\\to B$, $A\\to B$, $A\\to T$, dan $B\\to T$. Berapa banyak rute berbeda dari $S$ ke $T$?",
         "solution": [
-          "Tulis 1 di titik awal S.",
-          "Titik A hanya menerima panah dari S → 1 cara. Titik B menerima dari S (1) dan A (1) → 1 + 1 = 2 cara.",
-          "Titik T menerima dari A (1) dan B (2) → 1 + 2 = 3 rute."
+          "Tulis $1$ di titik awal $S$.",
+          "Titik $A$ hanya menerima dari $S \\implies 1$ cara.\nTitik $B$ menerima dari $S$ ($1$) dan $A$ ($1$) $\\implies 1 + 1 = 2$ cara.",
+          "Titik $T$ menerima dari $A$ ($1$) dan $B$ ($2$) $\\implies 1 + 2 = 3$ rute."
         ],
-        "answer": "3 rute berbeda (S→A→T, S→A→B→T, dan S→B→T)."
+        "answer": "$3$ rute berbeda ($S\\to A\\to T$, $S\\to A\\to B\\to T$, dan $S\\to B\\to T$)."
       }],
       "pitfall": "Jika ada siklus atau larangan mengulang titik, angka tunggal di simpul belum menyimpan riwayat jalur. Pada graf pendek, daftar cabang legal satu per satu lalu coret jalan buntu.",
       "practice": [
-        "Pada jaringan contoh, jarak S→A = 2 km, S→B = 6 km, A→B = 1 km, A→T = 7 km, dan B→T = 4 km. Mana rute terpendek?",
-        "S→A→B→T (7 km).",
-        "Bandingkan semua rute: S→A→B→T = 2+1+4 = 7 km; S→A→T = 9 km; S→B→T = 10 km."
+        "Pada jaringan contoh, jarak $S\\to A = 2$ km, $S\\to B = 6$ km, $A\\to B = 1$ km, $A\\to T = 7$ km, dan $B\\to T = 4$ km. Mana rute terpendek?",
+        "$S\\to A\\to B\\to T$ ($7$ km)",
+        "Bandingkan semua rute: $S\\to A\\to B\\to T = 2+1+4 = 7$ km; $S\\to A\\to T = 9$ km; $S\\to B\\to T = 10$ km."
       ]
     },
     {
@@ -152,44 +152,43 @@
       "lead": "Ubah bentuk angka agar bisa dicoret atau dihitung di kepala. Pertahankan urutan operasinya.",
       "cue": "Pecahan, persen, dan kuadrat → sederhanakan sebelum menghitung.",
       "formula_grid": [
-        ["12,5% = 1/8", "20% = 1/5", "25% = 1/4", "33,3% ≈ 1/3"],
-        ["37,5% = 3/8", "62,5% = 5/8", "75% = 3/4", "87,5% = 7/8"]
+        ["$12{,}5\\% = \\dfrac{1}{8}$", "$20\\% = \\dfrac{1}{5}$", "$25\\% = \\dfrac{1}{4}$", "$33{,}3\\% \\approx \\dfrac{1}{3}$"],
+        ["$37{,}5\\% = \\dfrac{3}{8}$", "$62{,}5\\% = \\dfrac{5}{8}$", "$75\\% = \\dfrac{3}{4}$", "$87{,}5\\% = \\dfrac{7}{8}$"]
       ],
       "formula": [
-        "Selisih kuadrat: a² − b² = (a − b)(a + b)",
-        "Faktor sama (distributif): a × b + a × c = a × (b + c)",
-        "Akar desimal: √2,25 = √(225/100) = 15/10 = 1,5"
+        "Selisih kuadrat: $a^2 - b^2 = (a - b)(a + b)$  ·  Distributif: $ab + ac = a(b + c)$",
+        "Akar desimal: $\\sqrt{2{,}25} = \\sqrt{\\dfrac{225}{100}} = \\dfrac{15}{10} = 1{,}5$  ·  Bagi pecahan: $\\dfrac{a}{b} \\div \\dfrac{c}{d} = \\dfrac{a}{b} \\times \\dfrac{d}{c}$"
       ],
       "methods": [
-        ["Pecahan, desimal, dan akar", "Ubah pecahan campuran dulu; balik pembagi lalu coret faktor perkalian. Untuk pembagian desimal, geser koma sama banyak. Untuk akar desimal, ubah ke pecahan pangkat 10 (misal √2,25 = 15/10 = 1,5)."],
-        ["Persen dan identitas aljabar", "Ganti persen akrab ke pecahan sederhana (misal 37,5% = 3/8). Keluarkan faktor sama lewat distributif a×b + a×c = a(b + c), dan pakai selisih kuadrat a² − b² = (a − b)(a + b)."],
+        ["Pecahan, desimal, dan akar", "Ubah pecahan campuran dulu; balik pembagi lalu coret faktor perkalian. Untuk pembagian desimal, geser koma sama banyak. Untuk akar desimal, ubah ke pecahan pangkat $10$ (misal $\\sqrt{2{,}25} = \\frac{15}{10} = 1{,}5$)."],
+        ["Persen dan identitas aljabar", "Ganti persen akrab ke pecahan sederhana (misal $37{,}5\\% = \\frac{3}{8}$). Keluarkan faktor sama lewat distributif $ab + ac = a(b + c)$, dan pakai selisih kuadrat $a^2 - b^2 = (a - b)(a + b)$."],
         ["Produk dan estimasi", "Gandakan satu faktor dan bagi dua faktor lain untuk menyederhanakan perkalian. Gunakan estimasi bila jarak opsi lebar; hitung persis bila opsi rapat."]
       ],
       "examples": [
         {
           "title": "Geser koma pada pembagian desimal",
-          "question": "Berapakah 0,672 ÷ 0,024?",
+          "question": "Berapakah $0{,}672 \\div 0{,}024$?",
           "solution": [
-            "Geser koma 3 langkah (kalikan keduanya dengan 1.000) → 672 ÷ 24.",
-            "Sederhanakan dengan dibagi 12 → 56 ÷ 2 = 28."
+            "Geser koma $3$ langkah (kalikan keduanya dengan $1.000$):\n$0{,}672 \\div 0{,}024 = 672 \\div 24$",
+            "Sederhanakan dengan dibagi $12$:\n$\\dfrac{672}{24} = \\dfrac{56}{2} = 28$"
           ],
-          "answer": "28"
+          "answer": "$28$"
         },
         {
           "title": "Selisih kuadrat tanpa hitung besar",
-          "question": "Berapakah 53² − 47²?",
+          "question": "Berapakah $53^2 - 47^2$?",
           "solution": [
-            "Gunakan a² − b² = (a − b)(a + b) → (53 − 47) × (53 + 47).",
-            "Hitung langsung: 6 × 100 = 600."
+            "Terapkan identitas $a^2 - b^2 = (a - b)(a + b)$:\n$53^2 - 47^2 = (53 - 47) \\times (53 + 47)$",
+            "Hitung langsung di kepala:\n$= 6 \\times 100 = 600$"
           ],
-          "answer": "600"
+          "answer": "$600$"
         }
       ],
       "pitfall": "Coret hanya faktor perkalian, bukan suku yang dipisahkan tambah atau kurang. Pada bilangan negatif, cek tanda dan tanda kurung sebelum menghitung.",
       "practice": [
-        "Hitung 3/4 ÷ 9/10 + 1/6.",
-        "1",
-        "Balik pembagi: 3/4 × 10/9 = 30/36 = 5/6, lalu tambahkan 1/6 → 5/6 + 1/6 = 1."
+        "Hitung $\\dfrac{3}{4} \\div \\dfrac{9}{10} + \\dfrac{1}{6}$.",
+        "$1$",
+        "Balik pembagi: $\\frac{3}{4} \\times \\frac{10}{9} = \\frac{30}{36} = \\frac{5}{6}$, lalu tambahkan $\\frac{1}{6} \\to \\frac{5}{6} + \\frac{1}{6} = 1$."
       ]
     },
     {
@@ -199,40 +198,40 @@
       "lead": "Bandingkan suku berdekatan. Kalau satu aturan tidak cocok, periksa pola dua langkah.",
       "cue": "Suku campuran → cek selisih, rasio, lalu pisahkan ganjil dan genap.",
       "formula": [
-        "Urutan cek: 1) selisih (+/−) → 2) rasio (×/÷) → 3) tingkat 2 / Fibonacci",
-        "Pola khusus: pisah ganjil–genap (dua jalur) atau pisah pembilang & penyebut"
+        "Urutan cek: 1) selisih ($+/-$) $\\to$ 2) rasio ($\\times/\\div$) $\\to$ 3) tingkat $2$ / Fibonacci",
+        "Pola khusus: pisah ganjil–genap (dua jalur) atau pisah pembilang dan penyebut pada pecahan"
       ],
       "methods": [
-        ["Selisih, rasio, dan Fibonacci", "Uji selisih pertama lalu selisih kedua. Bila lonjakan tajam, cek ×/÷. Jika tiap suku adalah jumlah 2 suku sebelumnya (misal 2, 3, 5, 8, 13), itu pola Fibonacci."],
-        ["Dua jalur dan deret pecahan", "Pisahkan posisi ganjil–genap saat angka kecil & besar berselang-seling. Pada deret pecahan (misal 2/3, 3/7, 5/13, 8/21), cari pola pembilang dan penyebut secara terpisah."],
-        ["Suku awal atau tengah", "Tulis operasi di atas panah. Untuk mencari suku awal, balik arah panah dan operasinya (+ ↔ −, × ↔ ÷). Uji hasil pada seluruh suku."]
+        ["Selisih, rasio, dan Fibonacci", "Uji selisih pertama lalu selisih kedua. Bila lonjakan tajam, cek $\\times/\\div$. Jika tiap suku adalah jumlah $2$ suku sebelumnya (misal $2, 3, 5, 8, 13$), itu pola Fibonacci."],
+        ["Dua jalur dan deret pecahan", "Pisahkan posisi ganjil–genap saat angka kecil & besar berselang-seling. Pada deret pecahan (misal $\\frac{2}{3}, \\frac{3}{7}, \\frac{5}{13}, \\frac{8}{21}$), cari pola pembilang dan penyebut secara terpisah."],
+        ["Suku awal atau tengah", "Tulis operasi di atas panah. Untuk mencari suku awal, balik arah panah dan operasinya ($+ \\leftrightarrow -$, $\\times \\leftrightarrow \\div$). Uji hasil pada seluruh suku."]
       ],
       "diagram": "deret",
       "examples": [
         {
           "title": "Dua jalur (ganjil dan genap)",
-          "question": "Lengkapi 5, 96, 8, 48, 11, 24, ..., ....",
+          "question": "Lengkapi $5, 96, 8, 48, 11, 24, \\dots, \\dots$",
           "solution": [
-            "Jalur ganjil (5, 8, 11, ...): selalu +3 → suku berikutnya 11 + 3 = 14.",
-            "Jalur genap (96, 48, 24, ...): selalu ÷2 → suku berikutnya 24 ÷ 2 = 12."
+            "Jalur ganjil ($5, 8, 11, \\dots$) selalu $+3$:\n$11 + 3 = 14$",
+            "Jalur genap ($96, 48, 24, \\dots$) selalu $\\div 2$:\n$24 \\div 2 = 12$"
           ],
-          "answer": "14 dan 12."
+          "answer": "$14$ dan $12$"
         },
         {
           "title": "Mundur lewat operasi kebalikan",
-          "question": "Isi suku awal: ..., 17, 14, 29, 26, 53.",
+          "question": "Isi suku awal: $\\dots, 17, 14, 29, 26, 53$.",
           "solution": [
-            "Lacak panah maju: 17 (−3)→ 14 (×2+1)→ 29 (−3)→ 26 (×2+1)→ 53.",
-            "Artinya dari suku awal ke 17 memakai ×2 + 1. Balik operasinya: (17 − 1) ÷ 2 = 8."
+            "Lacak panah maju dari kiri ke kanan:\n$17 \\xrightarrow{-3} 14 \\xrightarrow{\\times 2 + 1} 29 \\xrightarrow{-3} 26 \\xrightarrow{\\times 2 + 1} 53$",
+            "Dari suku awal ke $17$ memakai $\\times 2 + 1$. Balik operasinya:\n$(17 - 1) \\div 2 = \\dfrac{16}{2} = 8$"
           ],
-          "answer": "8"
+          "answer": "$8$"
         }
       ],
       "pitfall": "Jangan berhenti di dua angka pertama — uji aturan pada seluruh transisi yang ada. Untuk pola rasio, pastikan tidak ada pembagian dengan nol.",
       "practice": [
-        "Isi suku berikutnya dalam barisan 1, 5, 11, 19, 29, …",
-        "41",
-        "Selisihnya bertingkat: +4, +6, +8, +10, maka berikutnya +12 → 29 + 12 = 41."
+        "Isi suku berikutnya dalam barisan $1, 5, 11, 19, 29, \\dots$",
+        "$41$",
+        "Selisih bertingkat: $+4, +6, +8, +10$, maka berikutnya $+12 \\to 29 + 12 = 41$."
       ]
     },
     {
@@ -242,39 +241,39 @@
       "lead": "Samakan satuan dan baca hubungan yang diminta. Opsi bisa membandingkan kelipatan, rasio, atau tiga besaran.",
       "cue": "P dan Q → ambil selisih. Jika nilainya bebas, uji dua kasus yang sah.",
       "formula": [
-        "Uji selisih: jika P − Q > 0 untuk semua kasus, maka P > Q",
-        "Kali silang pecahan (b, d > 0): bandingkan a/b vs c/d lewat a × d vs c × b"
+        "Uji selisih: jika $P - Q > 0$ untuk semua nilai sah, maka $P > Q$",
+        "Kali silang pecahan ($b, d > 0$): bandingkan $\\dfrac{a}{b}$ vs $\\dfrac{c}{d}$ lewat $a \\times d$ vs $c \\times b$"
       ],
       "methods": [
-        ["Selisih dan kali silang", "Hitung P − Q bila keduanya punya suku sama agar variabel langsung habis. Untuk pecahan berpenyebut positif, cukup bandingkan hasil kali silangnya."],
-        ["Koefisien dan satuan", "Jika opsi membandingkan 2P dan 3Q, hitung tepat besaran yang ditanya. Samakan satuan (menit–jam, cm³–liter) sebelum membandingkan."],
-        ["Informasi tidak cukup", "Cukup temukan dua nilai variabel yang sama-sama memenuhi syarat soal tetapi memberi arah hubungan berbeda (misal < lalu >)."]
+        ["Selisih dan kali silang", "Hitung $P - Q$ bila keduanya punya suku sama agar variabel langsung habis. Untuk pecahan berpenyebut positif, cukup bandingkan hasil kali silangnya."],
+        ["Koefisien dan satuan", "Jika opsi membandingkan $2P$ dan $3Q$, hitung tepat besaran yang ditanya. Samakan satuan (menit–jam, $\\text{cm}^3$–liter) sebelum membandingkan."],
+        ["Informasi tidak cukup", "Cukup temukan dua nilai variabel yang sama-sama memenuhi syarat soal tetapi memberi arah hubungan berbeda (misal $<$ lalu $>$)."]
       ],
       "examples": [
         {
           "title": "Satu variabel habis saat dikurangkan",
-          "question": "Diketahui P = 3x + 7 dan Q = 3x + 2. Bagaimana hubungan P dan Q?",
+          "question": "Diketahui $P = 3x + 7$ dan $Q = 3x + 2$. Bagaimana hubungan $P$ dan $Q$?",
           "solution": [
-            "Hitung selisihnya: P − Q = (3x + 7) − (3x + 2) = 5.",
-            "Karena hasil selisih selalu positif (+5) untuk semua nilai x, maka P selalu lebih besar."
+            "Hitung selisihnya agar suku $3x$ langsung habis:\n$P - Q = (3x + 7) - (3x + 2) = 5$",
+            "Karena selisih selalu positif ($+5 > 0$) untuk semua nilai $x$, maka $P$ selalu lebih besar."
           ],
-          "answer": "P > Q."
+          "answer": "$P > Q$"
         },
         {
           "title": "Dua nilai sah memberi hasil berbeda",
-          "question": "x bilangan bulat positif, P = x² dan Q = 2x. Apakah P pasti lebih besar?",
+          "question": "Diketahui $x$ bilangan bulat positif, $P = x^2$, dan $Q = 2x$. Apakah $P$ pasti lebih besar?",
           "solution": [
-            "Uji x = 1 → P = 1 dan Q = 2 (di sini P < Q).",
-            "Uji x = 3 → P = 9 dan Q = 6 (di sini P > Q). Karena arah berubah, hubungan tak tunggal."
+            "Uji $x = 1$:\n$P = 1^2 = 1$ dan $Q = 2(1) = 2 \\implies P < Q$",
+            "Uji $x = 3$:\n$P = 3^2 = 9$ dan $Q = 2(3) = 6 \\implies P > Q$ (arah berubah, tidak tunggal)."
           ],
-          "answer": "Hubungan P dan Q tidak dapat ditentukan."
+          "answer": "Hubungan $P$ dan $Q$ tidak dapat ditentukan."
         }
       ],
       "pitfall": "Mengali atau membagi pertidaksamaan dengan bilangan negatif membalik tanda. Jangan membagi dengan variabel sebelum yakin nilainya bukan nol dan tandanya jelas.",
       "practice": [
-        "P = 7/12 dan Q = 5/9. Mana yang lebih besar?",
-        "P > Q.",
-        "Penyebut positif → kali silang: 7 × 9 = 63 lebih besar daripada 5 × 12 = 60."
+        "Diketahui $P = \\dfrac{7}{12}$ dan $Q = \\dfrac{5}{9}$. Mana yang lebih besar?",
+        "$P > Q$",
+        "Penyebut positif $\\to$ kali silang: $7 \\times 9 = 63$ lebih besar daripada $5 \\times 12 = 60$."
       ]
     },
     {
@@ -284,42 +283,41 @@
       "lead": "Gunakan orang-hari jika pekerja setara, jam kerja harian sama, dan beban proyek tetap.",
       "cue": "Jumlah pekerja berubah → bagi sisa beban dengan jumlah pekerja setelah perubahan.",
       "formula": [
-        "Beban proyek = orang × hari  |  Sisa hari = sisa beban ÷ pekerja aktif",
-        "Tambahan pekerja = (sisa beban ÷ sisa hari, bulatkan ke atas) − pekerja lama"
+        "Beban $= \\text{orang} \\times \\text{hari}$  ·  Sisa hari $= \\dfrac{\\text{sisa beban}}{\\text{pekerja aktif}}$",
+        "Tambahan pekerja $= \\left\\lceil \\dfrac{\\text{sisa beban}}{\\text{sisa hari efektif}} \\right\\rceil - \\text{pekerja lama}$"
       ],
       "methods": [
-        ["Hitung sisa beban", "Beban awal = orang × hari rencana. Kurangi (orang × hari kerja) dari tiap tahap yang selesai. Saat proyek libur/berhenti, hasil kerja = 0."],
-        ["Jumlah orang berubah", "Sisa hari kerja = sisa beban ÷ jumlah pekerja aktif. Jika ditanya waktu total sejak mulai, tambahkan hari yang sudah berjalan termasuk jeda."],
-        ["Mengejar tenggat", "Pekerja butuh = sisa beban ÷ sisa hari efektif. Bila pecahan dan diminta pekerja penuh minimal, bulatkan ke atas lalu kurangi pekerja yang ada."]
+        ["Hitung sisa beban", "Beban awal $= \\text{orang} \\times \\text{hari rencana}$. Kurangi $(\\text{orang} \\times \\text{hari kerja})$ dari tiap tahap yang selesai. Saat proyek libur/berhenti, hasil kerja $= 0$."],
+        ["Jumlah orang berubah", "Sisa hari kerja $= \\text{sisa beban} \\div \\text{pekerja aktif}$. Jika ditanya waktu total sejak mulai, tambahkan hari yang sudah berjalan termasuk jeda."],
+        ["Mengejar tenggat", "Pekerja butuh $= \\text{sisa beban} \\div \\text{sisa hari efektif}$. Bila pecahan dan diminta pekerja penuh minimal, bulatkan ke atas ($\\lceil\\cdot\\rceil$) lalu kurangi pekerja yang ada."]
       ],
       "examples": [
         {
           "title": "Tambah pekerja setelah proyek berjalan",
-          "question": "Proyek direncanakan selesai 20 hari oleh 12 pekerja. Setelah 8 hari kerja, 4 orang bergabung. Berapa hari lagi dan berapa hari total?",
+          "question": "Proyek direncanakan selesai $20$ hari oleh $12$ pekerja. Setelah $8$ hari kerja, $4$ orang bergabung. Berapa hari lagi dan berapa hari total?",
           "solution": [
-            "Beban awal = 12 × 20 = 240 orang-hari.",
-            "Sudah dikerjakan 8 hari = 12 × 8 = 96 → sisa beban = 240 − 96 = 144 orang-hari.",
-            "Pekerja baru = 12 + 4 = 16 orang → sisa waktu = 144 ÷ 16 = 9 hari.",
-            "Total waktu sejak mulai = 8 + 9 = 17 hari."
+            "Beban awal: $12 \\times 20 = 240$ orang-hari.\nSudah kerja $8$ hari: $12 \\times 8 = 96$ orang-hari.",
+            "Sisa beban: $240 - 96 = 144$ orang-hari.\nPekerja baru: $12 + 4 = 16$ orang.",
+            "Sisa waktu kerja: $\\dfrac{144}{16} = 9$ hari.\nTotal sejak mulai: $8 + 9 = 17$ hari."
           ],
-          "answer": "Sisa 9 hari kerja; total 17 hari."
+          "answer": "Sisa $9$ hari kerja; total $17$ hari."
         },
         {
           "title": "Pekerja berkurang dan proyek berhenti",
-          "question": "Proyek direncanakan 14 hari oleh 15 pekerja. Setelah bekerja 6 hari, proyek berhenti 2 hari dan 3 orang keluar. Berapa sisa hari kerja dan total hari?",
+          "question": "Proyek direncanakan $14$ hari oleh $15$ pekerja. Setelah bekerja $6$ hari, proyek berhenti $2$ hari dan $3$ orang keluar. Berapa sisa hari kerja dan total hari?",
           "solution": [
-            "Sisa beban = 15 × (14 − 6) = 15 × 8 = 120 orang-hari (jeda 2 hari tidak mengurangi beban).",
-            "Pekerja tersisa = 15 − 3 = 12 orang → sisa hari kerja = 120 ÷ 12 = 10 hari.",
-            "Total hari sejak mulai = 6 (kerja) + 2 (jeda) + 10 (sisa) = 18 hari."
+            "Sisa beban (jeda $2$ hari tidak mengurangi beban):\n$15 \\times (14 - 6) = 15 \\times 8 = 120$ orang-hari.",
+            "Pekerja tersisa: $15 - 3 = 12$ orang.\nSisa waktu kerja: $\\dfrac{120}{12} = 10$ hari.",
+            "Total hari sejak mulai: $6\\text{ (kerja)} + 2\\text{ (jeda)} + 10\\text{ (sisa)} = 18$ hari."
           ],
-          "answer": "Sisa 10 hari kerja; total 18 hari."
+          "answer": "Sisa $10$ hari kerja; total $18$ hari."
         }
       ],
-      "pitfall": "“Memasuki hari ke-7” berarti 6 hari penuh sudah selesai. “Setelah bekerja 7 hari” berarti 7 hari sudah selesai. Cek juga apakah yang ditanya total pekerja atau tambahan pekerja.",
+      "pitfall": "“Memasuki hari ke-7” berarti $6$ hari penuh sudah selesai. “Setelah bekerja $7$ hari” berarti $7$ hari sudah selesai. Cek juga apakah yang ditanya total pekerja atau tambahan pekerja.",
       "practice": [
-        "10 orang menargetkan 12 hari. Sudah bekerja 4 hari, lalu berhenti 2 hari. Berapa tambahan orang penuh minimal agar tenggat tetap tercapai?",
-        "4 orang.",
-        "Sisa beban = 10 × 8 = 80 orang-hari; sisa hari efektif = 12 − 4 − 2 = 6 hari. Butuh 80 ÷ 6 = 13,33 → dibulatkan ke atas jadi 14 orang → tambah 14 − 10 = 4 orang."
+        "$10$ orang menargetkan $12$ hari. Sudah bekerja $4$ hari, lalu berhenti $2$ hari. Berapa tambahan orang penuh minimal agar tenggat tetap tercapai?",
+        "$4$ orang",
+        "Sisa beban $= 10 \\times 8 = 80$ orang-hari; sisa hari efektif $= 12 - 4 - 2 = 6$ hari. Butuh $\\frac{80}{6} = 13{,}33 \\to \\lceil 13{,}33 \\rceil = 14$ orang $\\to$ tambah $14 - 10 = 4$ orang."
       ]
     },
     {
@@ -329,40 +327,40 @@
       "lead": "Saat produktivitas berbeda, catat bagian pekerjaan atau jumlah produk per satuan waktu.",
       "cue": "Kemampuan tiap orang berbeda → ubah waktu selesai menjadi laju per jam atau hari.",
       "formula": [
-        "Kerja bersama: 1/t = 1/a + 1/b (kurangi 1/c bila ada katup/hambatan)",
-        "Produksi identik: laju 1 alat per jam = hasil ÷ (jumlah alat × jam efektif)"
+        "Kerja bersama: $\\dfrac{1}{t_{\\text{gab}}} = \\dfrac{1}{a} + \\dfrac{1}{b}$  (kurangi $\\dfrac{1}{c}$ bila ada katup/hambatan)",
+        "Produksi identik: $\\text{laju } 1 \\text{ alat/jam} = \\dfrac{\\text{hasil}}{\\text{jumlah alat} \\times \\text{jam efektif}}$"
       ],
       "methods": [
-        ["Kerja bersamaan", "Jika selesai sendiri dalam a jam, lajunya 1/a per jam. Jumlahkan semua laju yang bekerja bersama, dan kurangi laju yang melawan (misal katup buang)."],
-        ["Kerja bertahap", "Bagian selesai pada satu tahap = laju aktif × durasi. Kurangi dari 1 pekerjaan utuh, lalu ganti laju ketika jumlah pekerja/mesin berubah."],
-        ["Produksi identik", "Cari laju 1 alat per jam = hasil ÷ (jumlah alat × jam efektif), lalu kalikan dengan kapasitas baru (jumlah alat baru × jam baru)."]
+        ["Kerja bersamaan", "Jika selesai sendiri dalam $a$ jam, lajunya $\\frac{1}{a}$ per jam. Jumlahkan semua laju yang bekerja bersama, dan kurangi laju yang melawan (misal katup buang)."],
+        ["Kerja bertahap", "Bagian selesai pada satu tahap $= \\text{laju aktif} \\times \\text{durasi}$. Kurangi dari $1$ pekerjaan utuh, lalu ganti laju ketika jumlah pekerja/mesin berubah."],
+        ["Produksi identik", "Cari laju $1$ alat per jam, lalu kalikan dengan kapasitas baru ($\\text{jumlah alat baru} \\times \\text{jam baru}$)."]
       ],
       "examples": [
         {
           "title": "Dua mesin dengan kecepatan berbeda",
-          "question": "Dua printer menyelesaikan pesanan yang sama masing-masing dalam 8 jam dan 12 jam. Berapa lama jika menyala bersamaan?",
+          "question": "Dua printer menyelesaikan pesanan yang sama masing-masing dalam $8$ jam dan $12$ jam. Berapa lama jika menyala bersamaan?",
           "solution": [
-            "Ubah ke laju per jam lalu samakan penyebut (KPK 24): 1/8 + 1/12 = 3/24 + 2/24 = 5/24 pesanan/jam.",
-            "Balik untuk dapat waktu: 24/5 jam = 4 sisa 4/5 jam.",
-            "Ubah pecahan jam ke menit: 4/5 × 60 = 48 menit."
+            "Ubah ke laju per jam, lalu samakan penyebut (KPK $24$):\n$\\dfrac{1}{8} + \\dfrac{1}{12} = \\dfrac{3}{24} + \\dfrac{2}{24} = \\dfrac{5}{24}$ pesanan/jam",
+            "Balik pecahan untuk memperoleh waktu selesai:\n$t = \\dfrac{24}{5}\\text{ jam} = 4\\dfrac{4}{5}\\text{ jam}$",
+            "Ubah pecahan jam ke menit:\n$\\dfrac{4}{5} \\times 60\\text{ menit} = 48\\text{ menit}$"
           ],
-          "answer": "4 jam 48 menit."
+          "answer": "$4$ jam $48$ menit"
         },
         {
           "title": "Produksi per alat-jam",
-          "question": "Tiga mesin identik membuat 96 bungkus dalam 4 jam efektif. Berapa hasil lima mesin selama 3 jam efektif?",
+          "question": "Tiga mesin identik membuat $96$ bungkus dalam $4$ jam efektif. Berapa hasil lima mesin selama $3$ jam efektif?",
           "solution": [
-            "Laju 1 mesin per jam = 96 ÷ (3 × 4) = 96 ÷ 12 = 8 bungkus/jam.",
-            "Hasil 5 mesin selama 3 jam = 8 × 5 × 3 = 120 bungkus."
+            "Laju $1$ mesin per jam:\n$\\dfrac{96}{3 \\times 4} = \\dfrac{96}{12} = 8$ bungkus/jam",
+            "Hasil $5$ mesin selama $3$ jam:\n$8 \\times 5 \\times 3 = 120$ bungkus"
           ],
-          "answer": "120 bungkus."
+          "answer": "$120$ bungkus"
         }
       ],
-      "pitfall": "Untuk kerja bersamaan, jumlahkan lajunya (1/a + 1/b). Untuk tahapan berurutan, jumlahkan waktunya. Jika laju bersih ≤ 0, bak tidak akan pernah penuh dari kosong.",
+      "pitfall": "Untuk kerja bersamaan, jumlahkan lajunya ($\\frac{1}{a} + \\frac{1}{b}$). Untuk tahapan berurutan, jumlahkan waktunya. Jika laju bersih $\\le 0$, bak tidak akan pernah penuh dari kosong.",
       "practice": [
-        "Pompa A mengisi bak dalam 9 menit dan B dalam 18 menit. Katup membuang satu bak dalam 18 menit. Jika semuanya aktif sejak bak kosong, berapa lama sampai penuh?",
-        "9 menit.",
-        "Laju bersih = 1/9 + 1/18 − 1/18 = 1/9 bak/menit → waktu penuh = 9 menit."
+        "Pompa A mengisi bak dalam $9$ menit dan B dalam $18$ menit. Katup membuang satu bak dalam $18$ menit. Jika semuanya aktif sejak bak kosong, berapa lama sampai penuh?",
+        "$9$ menit",
+        "Laju bersih $= \\frac{1}{9} + \\frac{1}{18} - \\frac{1}{18} = \\frac{1}{9}$ bak/menit $\\to$ waktu penuh $= 9$ menit."
       ]
     },
     {
@@ -372,31 +370,29 @@
       "lead": "Mulai dari saat keduanya bergerak. Tentukan jarak awal dan seberapa cepat jarak itu menyusut.",
       "cue": "Susul atau papasan → hitung jarak awal saat kendaraan kedua mulai.",
       "formula": [
-        "Berpapasan: waktu = jarak sisa ÷ (v₁ + v₂)",
-        "Menyusul: waktu = jarak awal ÷ (v cepat − v lambat)",
-        "Kecepatan rata-rata = total jarak ÷ total waktu"
+        "Berpapasan: $t = \\dfrac{s_{\\text{sisa}}}{v_1 + v_2}$  ·  Menyusul: $t = \\dfrac{s_{\\text{unggul}}}{v_{\\text{cepat}} - v_{\\text{lambat}}}$",
+        "Kecepatan rata-rata: $v_{\\text{rata}} = \\dfrac{s_{\\text{total}}}{t_{\\text{total}}}$"
       ],
       "methods": [
-        ["Berangkat beda waktu", "Hitung jarak yang sudah ditempuh kendaraan pertama sampai saat kendaraan kedua mulai. Samakan satuan waktu (30 menit = 0,5 jam; 45 menit = 0,75 jam)."],
-        ["Berpapasan atau menyusul", "Saling mendekat (berpapasan) → jumlahkan kecepatan. Searah (menyusul) → kurangkan kecepatan pengejar dengan yang dikejar. Lalu bagi jarak dengan laju relatif."],
-        ["Kecepatan rata-rata", "Selalu pakai total jarak ÷ total waktu. Rata-rata biasa (v₁ + v₂)/2 hanya benar bila durasi keduanya sama. Sertakan waktu berhenti jika diminta soal."]
+        ["Berangkat beda waktu", "Hitung jarak yang sudah ditempuh kendaraan pertama sampai saat kendaraan kedua mulai. Samakan satuan waktu ($30\\text{ menit} = 0{,}5\\text{ jam}$; $45\\text{ menit} = 0{,}75\\text{ jam}$)."],
+        ["Berpapasan atau menyusul", "Saling mendekat (berpapasan) $\\to$ jumlahkan kecepatan. Searah (menyusul) $\\to$ kurangkan kecepatan pengejar dengan yang dikejar. Lalu bagi jarak dengan laju relatif."],
+        ["Kecepatan rata-rata", "Selalu pakai total jarak $\\div$ total waktu. Rata-rata biasa $\\frac{v_1 + v_2}{2}$ hanya benar bila durasi keduanya sama. Sertakan waktu berhenti jika diminta soal."]
       ],
       "examples": [{
         "title": "Menyusul setelah berangkat belakangan",
-        "question": "Bus berangkat pukul 08.00 dengan laju 48 km/jam. Mobil berangkat dari titik sama pukul 08.30 dengan laju 72 km/jam. Pukul berapa mobil menyusul?",
+        "question": "Bus berangkat pukul $08.00$ dengan laju $48$ km/jam. Mobil berangkat dari titik sama pukul $08.30$ dengan laju $72$ km/jam. Pukul berapa mobil menyusul?",
         "solution": [
-          "Selisih berangkat = 30 menit (0,5 jam) → saat mobil berangkat, bus sudah unggul 48 × 0,5 = 24 km.",
-          "Kecepatan relatif menyusul = 72 − 48 = 24 km/jam.",
-          "Waktu susul dihitung dari pukul 08.30 = 24 ÷ 24 = 1 jam.",
-          "Pukul menyusul = 08.30 + 1 jam = 09.30."
+          "Selisih berangkat $= 30$ menit $= 0{,}5$ jam.\nJarak unggul bus saat mobil mulai: $s_{\\text{unggul}} = 48 \\times 0{,}5 = 24$ km.",
+          "Kecepatan relatif menyusul:\n$v_{\\text{rel}} = 72 - 48 = 24$ km/jam.",
+          "Waktu susul dihitung dari pukul $08.30$:\n$t = \\dfrac{24}{24} = 1$ jam $\\implies 08.30 + 1\\text{ jam} = 09.30$."
         ],
-        "answer": "Pukul 09.30."
+        "answer": "Pukul $09.30$"
       }],
       "pitfall": "Waktu susul/papasan selalu dihitung dari jam berangkat kendaraan yang lebih belakangan. Pada soal searah, pengejar wajib lebih cepat dari kendaraan di depan.",
       "practice": [
-        "Dua kendaraan berangkat bersamaan dari ujung jalan terpisah 195 km. Keduanya saling mendekat dengan laju 60 dan 70 km/jam. Berapa lama sampai bertemu?",
-        "1 jam 30 menit.",
-        "Kecepatan gabung = 60 + 70 = 130 km/jam → t = 195 ÷ 130 = 1,5 jam = 1 jam 30 menit."
+        "Dua kendaraan berangkat bersamaan dari ujung jalan terpisah $195$ km. Keduanya saling mendekat dengan laju $60$ dan $70$ km/jam. Berapa lama sampai bertemu?",
+        "$1$ jam $30$ menit",
+        "$t = \\frac{195}{60 + 70} = \\frac{195}{130} = 1{,}5$ jam $= 1$ jam $30$ menit."
       ]
     },
     {
@@ -406,40 +402,40 @@
       "lead": "Tentukan dasar setiap persen atau perbandingan sebelum memilih rumus.",
       "cue": "Persen bertingkat → kalikan faktor. Rasio berubah → tulis bagian dengan satu variabel.",
       "formula": [
-        "Diskon d%: kalikan (1 − d/100)  |  Kenaikan k%: kalikan (1 + k/100)",
-        "Persen untung = (harga jual − modal total) ÷ modal total × 100%"
+        "Diskon $d\\%$: kalikan $\\left(1 - \\dfrac{d}{100}\\right)$  ·  Kenaikan $k\\%$: kalikan $\\left(1 + \\dfrac{k}{100}\\right)$",
+        "Persen untung $= \\dfrac{\\text{harga jual} - \\text{modal total}}{\\text{modal total}} \\times 100\\%$"
       ],
       "methods": [
-        ["Rasio berubah dan luas", "Tulis a : b sebagai ak dan bk, lalu terapkan perubahan (+/−) pada tiap bagian (bila barang dipindah, total tetap). Untuk cat, pupuk, atau ubin, kebutuhan sebanding dengan luas (panjang × lebar), bukan panjang saja."],
-        ["Diskon dan kenaikan bertingkat", "Ubah jadi faktor pengali: diskon 20% = × 0,8; naik 10% = × 1,1. Kalikan berurutan jika persen kedua dihitung dari harga terakhir."],
-        ["Modal, bonus, dan bunga", "Masukkan biaya kirim/perbaikan ke modal total bila disebut soal. Untuk promo beli X gratis Y, hitung jumlah paket utuh. Bunga tunggal memakai pokok awal."]
+        ["Rasio berubah dan luas", "Tulis $a : b$ sebagai $ak$ dan $bk$, lalu terapkan perubahan ($+/-$) pada tiap bagian (bila barang dipindah, total tetap). Untuk cat, pupuk, atau ubin, kebutuhan sebanding dengan luas ($p \\times l$), bukan panjang saja."],
+        ["Diskon dan kenaikan bertingkat", "Ubah jadi faktor pengali: diskon $20\\% \\to \\times 0{,}8$; naik $10\\% \\to \\times 1{,}1$. Kalikan berurutan jika persen kedua dihitung dari harga terakhir."],
+        ["Modal, bonus, dan bunga", "Masukkan biaya kirim/perbaikan ke modal total bila disebut soal. Untuk promo beli $X$ gratis $Y$, hitung jumlah paket utuh. Bunga tunggal memakai pokok awal."]
       ],
       "examples": [
         {
           "title": "Barang dipindah antar kelompok",
-          "question": "Rasio buku di rak A dan B adalah 5 : 2. Setelah 9 buku dipindah dari A ke B, keduanya sama banyak. Berapa jumlah seluruh buku?",
+          "question": "Rasio buku di rak A dan B adalah $5 : 2$. Setelah $9$ buku dipindah dari A ke B, keduanya sama banyak. Berapa jumlah seluruh buku?",
           "solution": [
-            "Misalkan awal A = 5k dan B = 2k (total = 7k).",
-            "Setelah pindah 9 buku: 5k − 9 = 2k + 9 → 3k = 18 → k = 6.",
-            "Total seluruh buku = 7 × 6 = 42 buku."
+            "Misalkan awal $A = 5k$ dan $B = 2k$ (total $= 7k$).",
+            "Setelah pindah $9$ buku, keduanya sama banyak:\n$5k - 9 = 2k + 9$\n$3k = 18 \\implies k = 6$",
+            "Total seluruh buku:\n$7 \\times 6 = 42$ buku"
           ],
-          "answer": "42 buku."
+          "answer": "$42$ buku"
         },
         {
           "title": "Diskon bertahap (jangan dijumlah langsung)",
-          "question": "Harga Rp250.000 mendapat diskon 20%, lalu diskon lagi 10% dari harga setelah diskon pertama. Berapa harga akhir?",
+          "question": "Harga $\\text{Rp}250.000$ mendapat diskon $20\\%$, lalu diskon lagi $10\\%$ dari harga setelah diskon pertama. Berapa harga akhir?",
           "solution": [
-            "Ubah ke faktor pengali: diskon 20% → × 0,8; diskon 10% → × 0,9.",
-            "Kalikan berurutan: 250.000 × 0,8 × 0,9 = 200.000 × 0,9 = Rp180.000 (diskon efektif 28%, bukan 30%)."
+            "Ubah persen diskon ke faktor pengali:\nDiskon $20\\% \\to 0{,}8$  ·  Diskon $10\\% \\to 0{,}9$",
+            "Kalikan berurutan (diskon efektif $28\\%$, bukan $30\\%$):\n$\\text{Rp}250.000 \\times 0{,}8 = \\text{Rp}200.000$\n$\\text{Rp}200.000 \\times 0{,}9 = \\text{Rp}180.000$"
           ],
-          "answer": "Rp180.000."
+          "answer": "$\\text{Rp}180.000$"
         }
       ],
-      "pitfall": "Diskon 20% lalu 10% tidak sama dengan diskon 30%. Jika belanja “1/4 dari sisa uang”, dasarnya adalah sisa terbaru, bukan uang awal.",
+      "pitfall": "Diskon $20\\%$ lalu $10\\%$ tidak sama dengan diskon $30\\%$. Jika belanja “$\\frac{1}{4}$ dari sisa uang”, dasarnya adalah sisa terbaru, bukan uang awal.",
       "practice": [
-        "Beli alat Rp320.000, perbaikan Rp80.000, jual Rp460.000. Berapa persen untung dari modal total?",
-        "15%.",
-        "Modal total = 320.000 + 80.000 = Rp400.000; untung = Rp60.000 → 60.000 ÷ 400.000 × 100% = 15%."
+        "Beli alat $\\text{Rp}320.000$, perbaikan $\\text{Rp}80.000$, jual $\\text{Rp}460.000$. Berapa persen untung dari modal total?",
+        "$15\\%$",
+        "Modal total $= \\text{Rp}400.000$; untung $= \\text{Rp}60.000 \\to \\frac{60.000}{400.000} \\times 100\\% = 15\\%$."
       ]
     },
     {
@@ -449,30 +445,29 @@
       "lead": "Baca judul, satuan, dan yang diminta sebelum menjumlah atau membagi.",
       "cue": "Persen dari kelompok berbeda → hitung jumlah orang atau barangnya dulu.",
       "formula": [
-        "Persen gabungan = total yang memenuhi ÷ total seluruh anggota × 100%",
-        "Kenaikan relatif = (nilai baru − nilai lama) ÷ nilai lama × 100%"
+        "Persen gabungan $= \\dfrac{\\text{total memenuhi}}{\\text{total seluruh anggota}} \\times 100\\%$",
+        "Kenaikan relatif $= \\dfrac{\\text{nilai baru} - \\text{nilai lama}}{\\text{nilai lama}} \\times 100\\%$"
       ],
       "methods": [
         ["Ubah persentase ke jumlah", "Kalikan persen tiap kelompok dengan ukuran kelompoknya. Untuk persen gabungan, bagi total yang memenuhi syarat dengan total seluruh anggota."],
-        ["Baca target dengan tepat", "Bedakan kenaikan relatif ((baru − lama) ÷ lama × 100%) dari selisih poin persentase (misal 18% ke 24% naik 6 poin persentase, tapi kenaikan relatifnya 33,3%)."],
-        ["Rata-rata dan median", "Untuk tabel frekuensi, rata-rata = total (nilai × frekuensi) ÷ total frekuensi. Untuk median, urutkan data dulu; jika genap, rata-ratakan dua nilai tengah."]
+        ["Baca target dengan tepat", "Bedakan kenaikan relatif dari selisih poin persentase (misal $18\\%$ ke $24\\%$ naik $6$ poin persentase, tetapi kenaikan relatifnya $\\frac{6}{18} = 33{,}3\\%$)."],
+        ["Rata-rata dan median", "Untuk tabel frekuensi, $\\bar{x} = \\frac{\\sum (\\text{nilai} \\times f)}{\\sum f}$. Untuk median, urutkan data dulu; jika genap, rata-ratakan dua nilai tengah."]
       ],
       "examples": [{
-        "title": "Persen gabungan ≠ rata-rata persen",
-        "question": "Kelas X punya 40 peserta (75% lulus). Kelas Y punya 60 peserta (90% lulus). Berapa persen kelulusan gabungan?",
+        "title": "Persen gabungan $\\ne$ rata-rata persen",
+        "question": "Kelas X punya $40$ peserta ($75\\%$ lulus). Kelas Y punya $60$ peserta ($90\\%$ lulus). Berapa persen kelulusan gabungan?",
         "solution": [
-          "Jumlah lulus Kelas X = 75% × 40 = 30 orang.",
-          "Jumlah lulus Kelas Y = 90% × 60 = 54 orang.",
-          "Total lulus = 30 + 54 = 84 orang dari total 40 + 60 = 100 peserta.",
-          "Persen gabungan = 84 ÷ 100 × 100% = 84% (lebih dekat ke 90% karena Kelas Y lebih besar)."
+          "Hitung jumlah lulus tiap kelas:\nKelas X $= 75\\% \\times 40 = 30$ orang\nKelas Y $= 90\\% \\times 60 = 54$ orang",
+          "Jumlahkan total lulus dan total peserta:\nTotal lulus $= 30 + 54 = 84$ orang\nTotal peserta $= 40 + 60 = 100$ orang",
+          "Hitung persen gabungan:\n$\\dfrac{84}{100} \\times 100\\% = 84\\%$  (lebih dekat ke $90\\%$ karena Kelas Y lebih besar)"
         ],
-        "answer": "84%."
+        "answer": "$84\\%$"
       }],
       "pitfall": "Pembagi persen gabungan adalah total seluruh anggota, bukan jumlah kelompok. Pembagi kenaikan relatif selalu nilai awal, bukan nilai akhir.",
       "practice": [
-        "Penjualan naik dari 180 ke 225 unit. Berapa kenaikan relatifnya?",
-        "25%.",
-        "Kenaikan = 225 − 180 = 45 unit; bagi dengan nilai awal 180 → 45 ÷ 180 × 100% = 25%."
+        "Penjualan naik dari $180$ ke $225$ unit. Berapa kenaikan relatifnya?",
+        "$25\\%$",
+        "Kenaikan $= 225 - 180 = 45$ unit; bagi nilai awal $180 \\to \\frac{45}{180} \\times 100\\% = 25\\%$."
       ]
     },
     {
@@ -486,8 +481,8 @@
         "Tahap 2: kunci jawaban lewat bentuk tengah, jumlah unsur, atau arsiran"
       ],
       "methods": [
-        ["Posisi atau arah", "Catat posisi dengan arah jam atau indeks 0 sampai 7. Cek apakah langkahnya putar (45°/90°), geser, pantul, atau bolak-balik."],
-        ["Isi dan jumlah", "Pisahkan bentuk tengah, jumlah titik/garis, dan arsiran dari penanda tepi. Cari siklus pendek (misal berulang tiap 3 panel)."],
+        ["Posisi atau arah", "Catat posisi dengan arah jam atau indeks $0$ sampai $7$. Cek apakah langkahnya putar ($45^\\circ / 90^\\circ$), geser, pantul, atau bolak-balik."],
+        ["Isi dan jumlah", "Pisahkan bentuk tengah, jumlah titik/garis, dan arsiran dari penanda tepi. Cari siklus pendek (misal berulang tiap $3$ panel)."],
         ["Eliminasi dua kali", "Coret opsi yang salah posisi lebih dulu. Dari sisa kandidat, cocokkan bentuk atau arsiran hingga tersisa satu opsi."]
       ],
       "diagram": "serial",
@@ -495,16 +490,16 @@
         "title": "Dua pola berjalan bersamaan",
         "question": "Lanjutkan empat panel berikut. Amati perubahan posisi titik biru dan bentuk di tengah.",
         "solution": [
-          "Pola 1 (posisi titik): atas → kanan → bawah → kiri (putar 90° searah jarum jam) → panel ke-5 kembali ke atas.",
-          "Pola 2 (bentuk tengah): siklus 3 bentuk (lingkaran → segitiga → persegi → lingkaran) → setelah lingkaran muncul segitiga."
+          "Pola 1 (posisi titik): atas $\\to$ kanan $\\to$ bawah $\\to$ kiri (putar $90^\\circ$ searah jarum jam) $\\implies$ panel ke-5 kembali ke atas.",
+          "Pola 2 (bentuk tengah): siklus $3$ bentuk (lingkaran $\\to$ segitiga $\\to$ persegi $\\to$ lingkaran) $\\implies$ setelah lingkaran muncul segitiga."
         ],
         "answer": "Titik di atas dengan segitiga di tengah."
       }],
       "pitfall": "Rotasi mempertahankan susunan relatif elemen, sedangkan cermin membalik kiri–kanan atau atas–bawah. Gunakan elemen asimetris untuk membedakan keduanya.",
       "practice": [
-        "Empat panel memuat tanda di kiri, kanan, kiri, dan kanan, dengan 2, 4, 6, dan 8 titik. Jika kedua pola berlanjut, bagaimana panel ke-5?",
-        "Tanda di kiri dengan 10 titik.",
-        "Posisi bergantian (kiri–kanan → panel 5 di kiri) dan jumlah titik selalu +2 (8 + 2 = 10)."
+        "Empat panel memuat tanda di kiri, kanan, kiri, dan kanan, dengan $2, 4, 6,$ dan $8$ titik. Jika kedua pola berlanjut, bagaimana panel ke-5?",
+        "Tanda di kiri dengan $10$ titik",
+        "Posisi bergantian (kiri–kanan $\\to$ panel $5$ di kiri) dan jumlah titik selalu $+2$ ($8 + 2 = 10$)."
       ]
     },
     {
@@ -514,29 +509,29 @@
       "lead": "Cari operasi dari A ke B, lalu terapkan operasi yang sama pada C.",
       "cue": "A ke B seperti C ke ? → pakai perubahan yang sama pada C.",
       "formula": [
-        "Catat semua operasi A → B (putar, cermin, geser, balik arsiran)",
-        "Terapkan operasi yang persis sama pada C untuk membentuk D (?)"
+        "Catat semua operasi $A \\to B$ (putar, cermin, geser, balik arsiran)",
+        "Terapkan operasi yang persis sama pada $C$ untuk membentuk $D\\ (?)$"
       ],
       "methods": [
-        ["Tuliskan perubahan", "Pisahkan bentuk, arah, posisi, jumlah, dan arsiran. Catat operasi pastinya: putar 90°, cermin vertikal/horizontal, tukar posisi, atau balik isi."],
-        ["Terapkan, jangan salin", "Mulai dari gambar C. Cek apakah aturannya relatif (misal +1 garis) atau tetap, lalu terapkan ke kondisi awal C."],
+        ["Tuliskan perubahan", "Pisahkan bentuk, arah, posisi, jumlah, dan arsiran. Catat operasi pastinya: putar $90^\\circ$, cermin vertikal/horizontal, tukar posisi, atau balik isi."],
+        ["Terapkan, jangan salin", "Mulai dari gambar $C$. Cek apakah aturannya relatif (misal $+1$ garis) atau tetap, lalu terapkan ke kondisi awal $C$."],
         ["Pakai contoh tambahan", "Jika soal memberi dua pasangan contoh, uji aturan pada keduanya; pertahankan hanya aturan yang lolos di dua pasangan."]
       ],
       "diagram": "analogi",
       "examples": [{
         "title": "Cermin vertikal dan balik arsiran",
-        "question": "A ke B memperlihatkan dua perubahan sekaligus. Terapkan perubahan yang sama pada C untuk mengisi kotak D (?).",
+        "question": "$A$ ke $B$ memperlihatkan dua perubahan sekaligus. Terapkan perubahan yang sama pada $C$ untuk mengisi kotak $D\\ (?)$.",
         "solution": [
-          "Perubahan 1 (panah): dari kiri menghadap kanan (A) dicerminkan vertikal menjadi kanan menghadap kiri (B). Pada C (kiri menghadap kiri), hasil cerminnya di kanan menghadap kanan.",
-          "Perubahan 2 (segitiga): kosong di A menjadi penuh di B (balik arsiran). Maka segitiga C yang penuh menjadi kosong di D (?)."
+          "Perubahan 1 (panah): dari kiri menghadap kanan ($A$) dicerminkan vertikal menjadi kanan menghadap kiri ($B$). Pada $C$ (kiri menghadap kiri), hasil cerminnya di kanan menghadap kanan.",
+          "Perubahan 2 (segitiga): kosong di $A$ menjadi penuh di $B$ (balik arsiran). Maka segitiga $C$ yang penuh menjadi kosong di $D\\ (?)$."
         ],
         "answer": "Segitiga kosong di tengah dengan panah di sisi kanan menunjuk ke kanan."
       }],
       "pitfall": "Bedakan “isi semua” dari “balik arsiran”: bentuk penuh akan berubah kosong bila dibalik. Cek juga urutan operasi jika dua perubahan bekerja pada ciri yang sama.",
       "practice": [
-        "Pada A→B, tanda di jam 12 bergeser 45° searah jarum jam dan jumlah garis +1. Jika C bertanda di jam 6 dan punya 3 garis, bagaimana hasilnya?",
-        "Tanda di arah bawah-kiri (7.30) dengan 4 garis.",
-        "Dari jam 6 bergeser 45° searah jarum jam ke arah bawah-kiri (di antara jam 6 dan jam 9), dan jumlah garis 3 + 1 = 4."
+        "Pada $A\\to B$, tanda di jam $12$ bergeser $45^\\circ$ searah jarum jam dan jumlah garis $+1$. Jika $C$ bertanda di jam $6$ dan punya $3$ garis, bagaimana hasilnya?",
+        "Tanda di arah bawah-kiri (7.30) dengan $4$ garis",
+        "Dari jam $6$ bergeser $45^\\circ$ searah jarum jam ke arah bawah-kiri (di antara jam $6$ dan jam $9$), dan jumlah garis $3 + 1 = 4$."
       ]
     },
     {
@@ -546,30 +541,30 @@
       "lead": "Cari aturan yang menghasilkan kotak ketiga, lalu uji aturan pada baris atau kolom utuh.",
       "cue": "Kisi 3 × 3 → uji aturan pada baris dan kolom yang lengkap.",
       "formula": [
-        "Operasi sel sejajar: OR (minimal 1), AND (keduanya), XOR (tepat 1 kali)",
-        "Distribusi 3 unsur: pastikan tiap baris dan kolom memuat 3 variasi berbeda"
+        "Operasi sel sejajar: OR (minimal $1$), AND (keduanya), XOR (muncul tepat $1$ kali)",
+        "Distribusi $3$ unsur: pastikan tiap baris dan kolom memuat $3$ variasi berbeda"
       ],
       "methods": [
         ["Bandingkan posisi yang sama", "Untuk tiap sel sejajar: gabungan (OR) mempertahankan isi yang muncul minimal sekali; irisan (AND) hanya isi yang muncul di keduanya; tepat satu (XOR) menghapus yang muncul dua kali."],
         ["Cari unsur yang belum muncul", "Jika setiap baris dan kolom wajib berisi tiga variasi berbeda (segitiga, persegi, lingkaran), langsung isi bentuk yang hilang lalu cek kolomnya."],
-        ["Pisahkan lapisan visual", "Lapisan atas/luar bisa memakai operasi XOR/OR, sementara lapisan bawah/tengah memakai distribusi 3 bentuk berbeda."]
+        ["Pisahkan lapisan visual", "Lapisan atas/luar bisa memakai operasi XOR/OR, sementara lapisan bawah/tengah memakai distribusi $3$ bentuk berbeda."]
       ],
       "diagram": "matriks",
       "examples": [{
-        "title": "Dua aturan dalam satu matriks 3 × 3",
-        "question": "Lengkapi kotak kanan bawah (?). Perhatikan 3 petak di atas dan bentuk di bawahnya.",
+        "title": "Dua aturan dalam satu matriks $3 \\times 3$",
+        "question": "Lengkapi kotak kanan bawah ($?$). Perhatikan $3$ petak di atas dan bentuk di bawahnya.",
         "solution": [
-          "Lapisan atas (uji baris 1 & 2): petak yang muncul 2 kali hilang, petak yang muncul tepat 1 kali tetap terisi (aturan XOR).",
-          "Terapkan ke baris 3: panel kiri mengisi [tengah, kanan] dan panel tengah mengisi [kiri] → ketiganya muncul tepat sekali → semua 3 petak terisi.",
-          "Lapisan bawah: tiap baris & kolom memuat 3 bentuk berbeda (segitiga, persegi, lingkaran). Di baris 3 sudah ada lingkaran & segitiga → kurang persegi."
+          "Lapisan atas (uji baris $1$ & $2$): petak yang muncul $2$ kali hilang, petak yang muncul tepat $1$ kali tetap terisi (aturan XOR).",
+          "Terapkan ke baris $3$: panel kiri mengisi [tengah, kanan] dan panel tengah mengisi [kiri] $\\implies$ ketiganya muncul tepat sekali $\\implies$ semua $3$ petak terisi.",
+          "Lapisan bawah: tiap baris & kolom memuat $3$ bentuk berbeda (segitiga, persegi, lingkaran). Di baris $3$ sudah ada lingkaran & segitiga $\\implies$ kurang persegi."
         ],
         "answer": "Tiga petak atas terisi semua, dengan persegi di bawahnya."
       }],
       "pitfall": "Jangan menggeser posisi petak untuk memaksakan pola. Sel sejajar dibandingkan tepat di koordinatnya, kecuali soal memang memperlihatkan aturan rotasi/geser.",
       "practice": [
-        "Di satu baris, panel 1 mengisi petak kiri & tengah (bawah: lingkaran); panel 2 mengisi petak kiri & kanan (bawah: persegi). Dengan aturan tepat satu (XOR) dan 3 bentuk berbeda, bagaimana panel 3?",
-        "Petak tengah & kanan terisi, bentuk bawah segitiga.",
-        "Petak kiri muncul 2 kali sehingga kosong; tengah & kanan muncul 1 kali sehingga terisi; bentuk ketiga yang belum muncul adalah segitiga."
+        "Di satu baris, panel $1$ mengisi petak kiri & tengah (bawah: lingkaran); panel $2$ mengisi petak kiri & kanan (bawah: persegi). Dengan aturan tepat satu (XOR) dan $3$ bentuk berbeda, bagaimana panel $3$?",
+        "Petak tengah & kanan terisi, bentuk bawah segitiga",
+        "Petak kiri muncul $2$ kali sehingga kosong; tengah & kanan muncul $1$ kali sehingga terisi; bentuk ketiga yang belum muncul adalah segitiga."
       ]
     }
   ],

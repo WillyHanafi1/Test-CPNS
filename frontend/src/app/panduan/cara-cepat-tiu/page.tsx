@@ -4,6 +4,7 @@ import { ArrowRight, Download } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
+import MarkdownRenderer from "@/components/ui/MarkdownRenderer";
 import guide from "@/content/tiu-guide.json";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 import styles from "./tiu.module.css";
@@ -22,6 +23,10 @@ export const metadata: Metadata = buildPageMetadata({
   modifiedTime: guide.published,
   keywords: ["cara cepat TIU CPNS", "rumus TIU", "soal pekerja dan hari", "panduan TIU PDF"],
 });
+
+function preserveBreaks(text: string): string {
+  return text.replace(/\n/g, "  \n");
+}
 
 export default function TiuGuidePage() {
   const workerChapter = guide.chapters.find((chapter) => chapter.id === "orang-hari")!;
@@ -61,21 +66,27 @@ export default function TiuGuidePage() {
               <strong>Pola cepat:</strong>
               <ul>
                 {workerChapter.formula.map((line) => (
-                  <li key={line}>{line}</li>
+                  <li key={line}>
+                    <MarkdownRenderer>{line}</MarkdownRenderer>
+                  </li>
                 ))}
               </ul>
             </div>
           )}
-          <p>
-            <strong>Soal:</strong> {workerExample.question}
-          </p>
-          <ol>
-            {workerExample.solution.map((step) => <li key={step}>{step}</li>)}
+          <div className={styles.mathBlock}>
+            <MarkdownRenderer>{`**Soal:** ${workerExample.question}`}</MarkdownRenderer>
+          </div>
+          <ol className={styles.steps}>
+            {workerExample.solution.map((step) => (
+              <li key={step}>
+                <MarkdownRenderer>{preserveBreaks(step)}</MarkdownRenderer>
+              </li>
+            ))}
           </ol>
           {workerExample.answer && (
-            <p className={styles.answer}>
-              <strong>Jawaban:</strong> {workerExample.answer}
-            </p>
+            <div className={styles.answer}>
+              <MarkdownRenderer>{`**Jawaban:** ${workerExample.answer}`}</MarkdownRenderer>
+            </div>
           )}
           <p className="muted">Gunakan orang-hari jika produktivitas dan jam kerja per orang sama.</p>
         </section>
