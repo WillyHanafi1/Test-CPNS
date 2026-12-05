@@ -98,7 +98,7 @@ DUMMY_PERSONAS: tuple[DummyPersona, ...] = (
     DummyPersona("22", "Wahyu Setiawan", "Pemkab Sleman", "developing"),
     # Beginner tier (4) - low scores to show full realistic range
     DummyPersona("23", "Yuni Astuti", "Pemkot Makassar", "beginner"),
-    DummyPersona("24", "Zaki Firmansyah", "Pemprov Sumatera Utara", "beginner"),
+    DummyPersona("24", "Ilham Firmansyah", "Pemprov Sumatera Utara", "beginner"),
     DummyPersona("25", "Arif Budiman", "Pemkab Bogor", "beginner"),
     DummyPersona("26", "Bella Oktaviani", "Pemkot Semarang", "beginner"),
 )

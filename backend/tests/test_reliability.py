@@ -73,6 +73,20 @@ async def test_legacy_leaderboard_requires_auth_and_uses_same_private_revision_r
     assert str(test_user.id) not in old.text + new.text + mine.text
 
 
+def test_public_display_name_formats_profile_and_hides_emails():
+    from backend.services.rankings import public_display_name
+
+    assert public_display_name('Ilham Firmansyah', 'pkg-1', 'u-1') == 'Ilham F.'
+    assert public_display_name('M. Rizky Pratama', 'pkg-1', 'u-2') == 'Rizky P.'
+    assert public_display_name('nabila', 'pkg-1', 'u-3') == 'Nabila'
+    # Never expose email addresses, generic labels, or collide with 'Kamu'
+    for unsafe in ('secret@example.com', 'Kamu', 'Google User', '', None):
+        label = public_display_name(unsafe, 'pkg-1', 'u-4')
+        assert label != 'Kamu'
+        assert '@' not in label
+        assert not label.startswith('Peserta ')
+
+
 async def test_result_ranking_shares_ties_and_keeps_own_best_outside_the_shortlist(
     client, test_user, test_package_with_questions, db_session
 ):
