@@ -17,7 +17,7 @@ from backend.core.rate_limiter import limiter, authenticated_limit_key
 from backend.schemas.exam import ExamSessionListItem, ExamSubmission
 from backend.core.tasks import calculate_exam_score, async_run_scoring
 from backend.services import exams as durable
-from backend.services.referrals import unlocked_package_ids
+from backend.services.referrals import record_referral_identity, unlocked_package_ids
 from backend.models.models import PackageRevision, ExamResponse
 from pydantic import Field
 from sqlalchemy import func, case
@@ -107,6 +107,7 @@ async def start_exam(
     current_user: User = Depends(get_current_user),
     writer_id: Optional[str] = Query(None, max_length=100),
 ):
+    await record_referral_identity(db, current_user, request, request.headers.get("X-Referral-Device"))
     response = await durable.start(db, package_id, current_user, writer_id,
         protocol=2 if request.headers.get("X-Exam-Protocol") == "2" else 1)
     if response is not None:

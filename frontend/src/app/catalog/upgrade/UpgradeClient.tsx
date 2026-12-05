@@ -56,7 +56,7 @@ export default function UpgradeClient({
               ))}
             </ul>
             <p className="muted">
-              Rp50.000 sekali bayar untuk {data.duration_days} hari.
+              Rp{data.price.toLocaleString("id-ID")} sekali bayar untuk {data.duration_days} hari.
             </p>
             <p className="muted">{proInvitationReward}</p>
             <Link className="muted" href="/catalog">

@@ -9,7 +9,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import async_sessionmaker
 from starlette.requests import Request
 
-from backend.models.models import AuditEvent, ExamResponse, ExamSession, Package, Referral, User, UserPackageUnlock
+from backend.models.models import AuditEvent, ExamResponse, ExamSession, Package, User, UserPackageUnlock
 from backend.services import referrals as program
 
 
@@ -157,6 +157,57 @@ async def test_velocity_limit_and_immutable_attribution(db_session):
             assert row.reject_reason == "ip_velocity_limit"
         assert (await program.attach_referral_on_signup(db, learner, b.referral_code, request("192.0.2.10"), uuid4())).id == row.id
         assert learner.referred_by_id == a.id
+
+
+async def test_invalid_or_inactive_referral_code_never_blocks_signup(db_session):
+    db = db_session
+    inactive_inviter = await account(db, is_active=False)
+    learner_a = await account(db)
+    learner_b = await account(db)
+    assert await program.attach_referral_on_signup(db, learner_a, "NOPE1234", request("192.0.2.20", "Agent A"), uuid4()) is None
+    assert await program.attach_referral_on_signup(db, learner_b, inactive_inviter.referral_code, request("192.0.2.21", "Agent B"), uuid4()) is None
+    assert learner_a.referred_by_id is None and learner_b.referred_by_id is None
+    assert await db.scalar(select(func.count(AuditEvent.id)).where(AuditEvent.action == "referral.invalid_code")) == 2
+
+
+async def test_misconfigured_referral_tiers_never_breaks_exam_scoring(db_session):
+    db = db_session
+    one = Package(title="TO 1 Only", description="SKD", category="Mix", referral_tier=1, is_premium=False)
+    db.add(one)
+    await db.flush()
+    inviter = await account(db)
+    learner, row = await invite(db, inviter, 50)
+    exam = await attempt(db, learner, one, 15)
+    # Must not raise RuntimeError even when tier 2/3 packages are absent.
+    await program.evaluate_referral_on_exam_finish(db, exam, 60)
+    assert row.status == "pending"
+    assert await db.scalar(select(func.count(AuditEvent.id)).where(AuditEvent.action == "referral.misconfigured")) == 1
+
+
+async def test_device_cookie_fallback_and_cross_session_exam_device_rejection(db_session):
+    db = db_session
+    one, _, _, _ = await packages(db)
+    inviter = await account(db)
+    shared_device = uuid4()
+    inviter_req = Request({
+        "type": "http",
+        "client": ("192.0.2.30", 4000),
+        "headers": [
+            (b"user-agent", b"Inviter Laptop"),
+            (b"cookie", f"tocpns_ref_device={shared_device}".encode()),
+        ],
+    })
+    await program.record_referral_identity(db, inviter, inviter_req)
+    # Referee signs up from a completely distinct mobile IP and device (passes signup check).
+    learner, row = await invite(db, inviter, 31)
+    assert row.status == "pending"
+    # Referee then starts/takes the exam on the inviter's browser/device via cookie fallback.
+    await program.record_referral_identity(db, learner, inviter_req)
+    exam = await attempt(db, learner, one, 15)
+    await program.evaluate_referral_on_exam_finish(db, exam, 60)
+    assert row.status == "rejected" and row.reject_reason == "same_device"
+    assert await program.unlocked_package_ids(db, learner.id) == set()
+    assert await program.unlocked_package_ids(db, inviter.id) == set()
 
 
 @pytest.mark.skipif(not os.getenv("TEST_DATABASE_URL", "").startswith("postgresql"), reason="Tests real PostgreSQL row locks")

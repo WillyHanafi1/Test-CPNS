@@ -35,6 +35,7 @@ async def test_signup_scoring_and_catalog_agree_on_referral_access(
     assert invitation["base_package_id"] == str(first.id)
     assert (await client.get("/api/v1/referrals/validate", params={"code": code})).json()["valid"]
     assert (await client.post("/api/v1/referrals/share", json={"channel": "copy"})).status_code == 204
+    assert (await client.post("/api/v1/referrals/share", json={"channel": "telegram"})).status_code == 204
 
     client.cookies.clear()
     client.headers["user-agent"] = "Browser teman"

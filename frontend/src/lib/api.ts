@@ -36,7 +36,7 @@ export async function api<T>(
       headers: {
         "X-Exam-Protocol": "2",
         "X-Requested-With": "fetch",
-        ...((path === "/referrals/me" || path === "/referrals/share" || path === "/auth/login") && typeof window !== "undefined"
+        ...((path === "/referrals/me" || path === "/referrals/share" || path === "/auth/login" || path.startsWith("/exam/start/")) && typeof window !== "undefined"
           ? { "X-Referral-Device": referralDevice() } : {}),
         ...(typeof options.body === "string"
           ? { "Content-Type": "application/json" }

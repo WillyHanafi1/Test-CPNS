@@ -37,4 +37,4 @@ class ReferralValidation(BaseModel):
 
 
 class ReferralShare(BaseModel):
-    channel: Literal["copy", "whatsapp"]
+    channel: Literal["copy", "whatsapp", "telegram"]

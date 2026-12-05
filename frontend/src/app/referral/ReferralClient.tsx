@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Check, Copy, MessageCircle } from "lucide-react";
+import { Check, Copy, MessageCircle, Send } from "lucide-react";
 import AppShell, { ErrorPanel, Loading } from "@/components/AppShell";
 import { useAuth } from "@/context/AuthContext";
 import { useResource } from "@/lib/useResource";
-import { api } from "@/lib/api";
+import { api, dateLabel } from "@/lib/api";
 import { invitationTitle, proInvitationReward, tryoutBonusRequirement, type ReferralSummary } from "@/lib/referrals";
 import styles from "./referral.module.css";
 
@@ -57,10 +57,14 @@ function BonusExplainer({ wide = false }: { wide?: boolean }) {
 
 function ShareInvitation({ summary }: { summary: ReferralSummary }) {
   const [message, setMessage] = useState("");
-  const track = (channel: "copy" | "whatsapp") =>
+  const track = (channel: "copy" | "whatsapp" | "telegram") =>
     void api("/referrals/share", { method: "POST", body: JSON.stringify({ channel }) }).catch(() => {});
+  const shareText = `Yuk latihan SKD bareng di TOCPNS! Daftar lewat link ini dan buka TO 2 gratis setelah memenuhi syarat di TO 1.`;
   const whatsapp = new URL("https://wa.me/");
-  whatsapp.searchParams.set("text", `Yuk latihan SKD bareng di TOCPNS! Daftar lewat link ini dan buka TO 2 gratis setelah memenuhi syarat di TO 1. ${summary.share_url}`);
+  whatsapp.searchParams.set("text", `${shareText} ${summary.share_url}`);
+  const telegram = new URL("https://t.me/share/url");
+  telegram.searchParams.set("url", summary.share_url);
+  telegram.searchParams.set("text", shareText);
   return (
     <section className={`panel ${styles.card}`}>
       <h2>Link undanganmu</h2>
@@ -81,6 +85,9 @@ function ShareInvitation({ summary }: { summary: ReferralSummary }) {
         }}><Copy size={16} aria-hidden="true" /> Salin link</button>
         <a className="button button-secondary" href={whatsapp.toString()} target="_blank" rel="noopener noreferrer" onClick={() => track("whatsapp")}>
           <MessageCircle size={16} aria-hidden="true" /> Bagikan ke WhatsApp
+        </a>
+        <a className="button button-secondary" href={telegram.toString()} target="_blank" rel="noopener noreferrer" onClick={() => track("telegram")}>
+          <Send size={16} aria-hidden="true" /> Bagikan ke Telegram
         </a>
       </div>
       <div role="status" className={styles.feedback}>{message}</div>
@@ -155,7 +162,10 @@ export default function ReferralClient() {
             </div>
             {data.friends.length ? <ul className={styles.friends}>
               {data.friends.map((friend, index) => <li key={index}>
-                <span>{friend.name || "Peserta"}</span>
+                <span>
+                  {friend.name || "Peserta"}
+                  {friend.created_at && <span className="muted"> · {dateLabel(friend.created_at)}</span>}
+                </span>
                 <span className={friend.status === "qualified" ? "badge badge-green" : "muted"}>{statusLabels[friend.status]}</span>
               </li>)}
             </ul> : <p className="muted">Belum ada teman yang daftar lewat undanganmu.</p>}

@@ -27,10 +27,11 @@ async function setup(page: Page, initialAccount: boolean, isPro = false, enabled
     if (path === "/referrals/validate") data = { valid: true, first_name: "Rina" };
     if (path === "/referrals/me") data = {
       enabled, code, share_url: `https://tocpns.my.id/?ref=${code}`, qualified_count: 1, pending_count: 1, is_pro: isPro,
-      friends: [{ name: "Peserta 1", status: "qualified" }], thresholds: [1, 2], qualified_pro_count_this_year: 3,
+      friends: [{ name: "Peserta 1", status: "qualified", created_at: "2026-12-04T05:00:00Z" }], thresholds: [1, 2], qualified_pro_count_this_year: 3,
       pro_bonus_days_this_year: 30, unlocked_package_ids: [second], base_package_id: first, bonus_package_id: second,
       qualification_session_id: session, third_package_id: third, qualified_pro_count_total: 5,
     };
+    if (path === "/membership/offer") data = { price: 50000, normal_price: 50000, duration_days: 365, target_packages: 60, checkout_available: true };
     if (path === "/referrals/share") { shares.push(request.postDataJSON().channel); }
     if (path === "/packages") data = packages;
     if (path.startsWith("/packages/")) data = packages.find((p) => p.id === path.split("/").at(-1));
@@ -85,6 +86,7 @@ test("referral access works on a phone across account, results and catalogue", a
   await expect(page.getByRole("status")).toHaveText("Link disalin.");
   await expect.poll(() => shares).toContain("copy");
   await expect(page.getByRole("link", { name: "Bagikan ke WhatsApp" })).toHaveAttribute("href", /wa\.me.*K7M9P2XR/);
+  await expect(page.getByRole("link", { name: "Bagikan ke Telegram" })).toHaveAttribute("href", /t\.me\/share\/url.*K7M9P2XR/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.goto(`/session/${session}/result`);
   await page.getByRole("link", { name: "Kerjakan TO 2" }).click();
@@ -112,5 +114,6 @@ test("paused invitations keep prior unlocks and do not offer a new share", async
   await expect(page.getByRole("heading", { name: "Undangan baru sedang dijeda" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Salin link" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Bagikan ke WhatsApp" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Bagikan ke Telegram" })).toHaveCount(0);
   await expect(page.getByText("Terbuka", { exact: true })).toBeVisible();
 });

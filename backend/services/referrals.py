@@ -2,10 +2,10 @@
 from datetime import datetime, timedelta, timezone
 import hashlib
 import hmac
+import logging
 from uuid import UUID
 
-from fastapi import HTTPException
-from sqlalchemy import and_, func, or_, select, text
+from sqlalchemy import func, or_, select, text
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 
@@ -16,13 +16,20 @@ from backend.models.models import (
     UserPackageUnlock, new_referral_code,
 )
 
+logger = logging.getLogger(__name__)
+
 
 WIB = timezone(timedelta(hours=7))
 DISPOSABLE_DOMAINS = {
     "mailinator.com", "10minutemail.com", "10minutemail.net", "guerrillamail.com",
-    "guerrillamail.net", "guerrillamail.org", "guerrillamailblock.com", "sharklasers.com",
-    "grr.la", "yopmail.com", "tempmail.com", "temp-mail.org", "tempmail.org",
-    "getnada.com", "dispostable.com", "trashmail.com", "maildrop.cc",
+    "guerrillamail.net", "guerrillamail.org", "guerrillamail.de", "guerrillamail.info",
+    "guerrillamailblock.com", "sharklasers.com", "grr.la", "spam4.me",
+    "yopmail.com", "yopmail.fr", "yopmail.net",
+    "tempmail.com", "temp-mail.org", "temp-mail.io", "tempmail.org", "tempmailo.com",
+    "tmpmail.org", "tmpmail.net", "1secmail.com", "1secmail.org", "1secmail.net",
+    "getnada.com", "nada.email", "dispostable.com", "trashmail.com", "maildrop.cc",
+    "mohmal.com", "emailondeck.com", "mailnesia.com", "mintemail.com", "dropmail.me",
+    "burnermail.io",
 }
 
 
@@ -46,8 +53,14 @@ def _identity(request, device_id):
     ip_hash = _digest("ip", ip) if ip and ip != "unknown" else None
     agent = request.headers.get("user-agent", "").strip()[:512]
     pair = _digest("ip-ua", f"{ip_hash}:{agent}") if ip_hash and agent else None
+    raw_device = (
+        device_id
+        or request.headers.get("x-referral-device")
+        or request.cookies.get("tocpns_ref_device")
+        or request.cookies.get("tocpns_device")
+    )
     try:
-        device = str(UUID(str(device_id or request.headers.get("x-referral-device") or request.cookies.get("tocpns_device"))))
+        device = str(UUID(str(raw_device)))
     except (ValueError, TypeError):
         device = None
     return ip_hash, pair, _digest("device", device) if device else None
@@ -97,29 +110,42 @@ async def record_referral_identity(db, user, request, device_id=None):
         where=ReferralIdentity.last_seen_at < now - timedelta(minutes=5)))
 
 
-async def _share_device_or_network(db, inviter_id, device, pair, now):
-    if device and await db.scalar(select(ReferralIdentity.user_id).where(
-            ReferralIdentity.user_id == inviter_id, ReferralIdentity.device_hash == device).limit(1)):
+async def _share_device_or_network(db, inviter_id, device, pair, now, referee_id=None):
+    device_hashes = {device} if device else set()
+    pair_hashes = {pair} if pair else set()
+    if referee_id is not None:
+        observed = (await db.execute(select(ReferralIdentity.device_hash, ReferralIdentity.ip_agent_hash).where(
+            ReferralIdentity.user_id == referee_id))).all()
+        for dev_h, pair_h in observed:
+            if dev_h:
+                device_hashes.add(dev_h)
+            if pair_h:
+                pair_hashes.add(pair_h)
+    if device_hashes and await db.scalar(select(ReferralIdentity.user_id).where(
+            ReferralIdentity.user_id == inviter_id, ReferralIdentity.device_hash.in_(device_hashes)).limit(1)):
         return "same_device"
-    if pair and await db.scalar(select(ReferralIdentity.user_id).where(
-            ReferralIdentity.user_id == inviter_id, ReferralIdentity.ip_agent_hash == pair,
-            ReferralIdentity.last_seen_at >= now - timedelta(days=1)).limit(1)):
+    if pair_hashes and await db.scalar(select(ReferralIdentity.user_id).where(
+            ReferralIdentity.user_id == inviter_id, ReferralIdentity.ip_agent_hash.in_(pair_hashes),
+            ReferralIdentity.last_seen_at >= now - timedelta(days=7)).limit(1)):
         return "same_network_agent"
     return None
 
 
 async def attach_referral_on_signup(db, user, code, request, device_id=None):
-    """Called only during creation of a participant. A rejection affects the bonus only."""
+    """Called only during creation of a participant. Invalid or stale codes never block signup."""
     await record_referral_identity(db, user, request, device_id)
     if not code or not settings.REFERRALS_ENABLED or user.role != "participant":
         return None
     existing = await db.scalar(select(Referral).where(Referral.referee_id == user.id))
     if existing:
         return existing
+    normalized_code = code.strip().upper()
     inviter = await db.scalar(select(User).where(
-        User.referral_code == code.strip().upper(), User.role == "participant", User.is_active.is_(True)))
+        User.referral_code == normalized_code, User.role == "participant", User.is_active.is_(True)))
     if inviter is None:
-        raise HTTPException(400, "Kode undangan tidak ditemukan atau sudah tidak aktif.")
+        logger.warning("Ignoring invalid or inactive referral code during signup for user %s", user.id)
+        _audit(db, "invalid_code", user.id, user.id, code=normalized_code[:16])
+        return None
     now = datetime.now(timezone.utc)
     ip, pair, device = _identity(request, device_id)
     if ip:
@@ -211,7 +237,7 @@ async def evaluate_referral_on_exam_finish(db, session, answered_count=None):
                               .execution_options(populate_existing=True))
     now = datetime.now(timezone.utc)
     reason = "inactive_inviter" if not inviter.is_active else await _share_device_or_network(
-        db, inviter.id, row.device_hash, row.ip_agent_hash, now)
+        db, inviter.id, row.device_hash, row.ip_agent_hash, now, referee_id=row.referee_id)
     if reason:
         row.status, row.reject_reason = "rejected", reason
         _audit(db, "rejected", row.referee_id, row.id, reason=reason)
@@ -219,7 +245,9 @@ async def evaluate_referral_on_exam_finish(db, session, answered_count=None):
     tiers = dict((await db.execute(select(Package.referral_tier, Package.id).where(
         Package.referral_tier.in_((2, 3))))).all())
     if len(tiers) != 2:
-        raise RuntimeError("Paket tujuan referral TO 2 dan TO 3 belum dikonfigurasi.")
+        logger.error("Referral reward skipped for session %s: TO 2 / TO 3 referral_tier packages not configured", session.id)
+        _audit(db, "misconfigured", row.referee_id, row.id, configured_tiers=sorted(tiers.keys()))
+        return
     row.status, row.qualified_at, row.qualification_session_id = "qualified", now, session.id
     await db.flush()
     count = await db.scalar(select(func.count(Referral.id)).where(

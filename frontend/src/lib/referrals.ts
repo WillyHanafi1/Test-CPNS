@@ -76,7 +76,7 @@ export interface ReferralSummary {
   share_url: string;
   qualified_count: number;
   pending_count: number;
-  friends: { name: string; status: "pending" | "qualified" | "rejected" }[];
+  friends: { name: string; status: "pending" | "qualified" | "rejected"; created_at?: string }[];
   unlocked_package_ids: string[];
   base_package_id: string | null;
   bonus_package_id: string | null;
