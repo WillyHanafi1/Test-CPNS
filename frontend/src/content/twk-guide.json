@@ -1,0 +1,542 @@
+{
+  "title": "Cara Cepat TWK CPNS",
+  "published": "2026-12-05",
+  "sections": [
+    {
+      "name": "Kebangsaan & Integritas",
+      "topics": [
+        "Peta pembeda 4 dimensi TWK",
+        "Nasionalisme & sejarah pergerakan",
+        "Integritas, gratifikasi & netralitas ASN",
+        "Bela negara & ancaman nonmiliter"
+      ]
+    },
+    {
+      "name": "Empat Konsensus Kebangsaan",
+      "topics": [
+        "Pancasila & pembeda Sila 1–5",
+        "UUD NRI 1945 & lembaga negara",
+        "NKRI, otonomi & Wawasan Nusantara",
+        "Bhinneka Tunggal Ika"
+      ]
+    },
+    {
+      "name": "Bahasa Indonesia",
+      "topics": [
+        "Ide pokok, simpulan & inti kalimat",
+        "Kalimat efektif, EYD V & kata baku KBBI VI"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "peta-4-dimensi",
+      "section": "Kebangsaan & Integritas",
+      "title": "Baca terbalik & peta 4 dimensi TWK",
+      "lead": "Soal TWK 2026 didominasi studi kasus HOTS. Kenali dulu dimensi yang ditanya sebelum membaca seluruh paragraf.",
+      "cue": "Studi kasus panjang → baca kalimat tanya akhir, kunci dimensi soal, lalu coret pengecoh ekstrem.",
+      "formula_label": "ATURAN CEPAT BEDAH KASUS",
+      "formula": [
+        "Langkah 1: baca **kalimat tanya di akhir** untuk mengunci dimensi (Nasionalisme / Integritas / Bela Negara / 4 Konsensus)",
+        "Langkah 2: pindai **objek masalah** (identitas = Nasionalisme; godaan/aturan = Integritas; ancaman/profesi = Bela Negara; sila/pasal/NKRI = 4 Konsensus)",
+        "Langkah 3: coret opsi ekstrem (*blokir total*), seremonial (*hafalan/upacara saja*), atau *loyalitas buta* yang melanggar hukum"
+      ],
+      "methods": [
+        ["Pisahkan zona abu-abu", "Kerja sama riset luar negeri demi manfaat strategis RI = **Nasionalisme** (tidak ada ancaman atau godaan). Mencatat kapal *illegal fishing* lalu melapor aparat = **Bela Negara** (tujuannya melindungi kedaulatan dari ancaman nonmiliter, bukan semata integritas)."],
+        ["Waspadai opsi 'terdengar mulia'", "Opsi yang tampak sopan—seperti membagi anggaran sama rata tanpa urgensi, menyumbangkan hadiah rekanan ke panti, atau menuruti suara mayoritas—sering menjadi pengecoh utama di TWK HOTS."],
+        ["Alokasi waktu ideal", "Targetkan 30 soal TWK selesai dalam **15–20 menit** (~35–40 detik/soal) agar cadangan waktu terbesar tetap aman untuk hitungan TIU."]
+      ],
+      "diagram": "twk-matrix-4dim",
+      "diagram_position": "above_examples",
+      "dense": true,
+      "examples": [
+        {
+          "title": "Bedah cepat kasus adu-dimensi",
+          "questionLabel": "Kasus",
+          "question": "Seorang pranata humas instansi daerah menemukan situs tiruan yang mencatut nama pemda untuk memungut biaya pendaftaran bantuan usaha. Ia segera memverifikasi ke tim TI, menyiarkan klarifikasi lewat kanal resmi, dan meneruskan bukti tautan ke CSIRT. Dimensi TWK mana yang paling tepat tergambar?",
+          "tiers": [
+            {
+              "badge": "Benar (+5)",
+              "tone": "best",
+              "option": "Bela Negara — pengabdian profesi menghadapi ancaman nonmiliter (kejahatan siber dan penipuan publik).",
+              "why": "Objek utamanya adalah ancaman siber yang merugikan masyarakat dan kedaulatan layanan negara, ditangani sesuai keahlian profesi."
+            },
+            {
+              "badge": "Pengecoh",
+              "tone": "low",
+              "option": "Integritas — karena petugas bekerja jujur dan melaporkan temuan sesuai prosedur.",
+              "why": "Gugur: tidak ada dilema godaan pribadi, suap, atau konflik kepentingan; fokus aksi adalah menangkal ancaman nonmiliter."
+            }
+          ],
+          "answer": "Bela Negara (pengabdian sesuai profesi pada ancaman nonmiliter)."
+        }
+      ],
+      "pitfall": "Jangan menjawab berdasarkan kata yang paling sering muncul di narasi. Fokus pada **tujuan utama tindakan** dan **akar dilema** yang diminta di kalimat terakhir soal.",
+      "practice": [
+        "Tim peneliti Indonesia berkolaborasi mengembangkan sensor gempa bersama universitas asing agar teknologi peringatan dini nasional makin mandiri. Dimensi TWK mana yang paling dominan: Nasionalisme, Bela Negara, atau Integritas?",
+        "Nasionalisme",
+        "Tidak ada godaan kecurangan (Integritas) maupun ancaman langsung (Bela Negara); fokusnya keterbukaan global yang diarahkan untuk kemajuan dan kemandirian bangsa."
+      ]
+    },
+    {
+      "id": "nasionalisme",
+      "section": "Kebangsaan & Integritas",
+      "title": "Nasionalisme & sejarah pergerakan",
+      "lead": "Nasionalisme Indonesia bersifat inklusif (civic nationalism): terbuka pada dunia, tetap berakar pada jati diri dan kepentingan bangsa.",
+      "cue": "Globalisasi, budaya, diaspora, atau tonggak 1908–1957 → pilih jembatan seimbang, bukan menutup diri.",
+      "formula_label": "DNA TONGGAK SEJARAH & POLA KUNCI",
+      "formula_grid_headers": ["Tonggak / Organisasi", "DNA Kunci (Aktualisasi Masa Kini)"],
+      "formula_grid_align": "left",
+      "formula_grid": [
+        ["**Budi Utomo (20 Mei 1908)** · **Taman Siswa (1922)**", "Organisasi modern & pendidikan inklusif yang memerdekakan cara berpikir dan karakter"],
+        ["**Indische Partij (25 Des 1912)** · **Sumpah Pemuda (1928)**", "Persatuan inklusif lintas suku/ras & melebur ego kedaerahan tanpa menyeragamkan budaya"],
+        ["**Perhimpunan Indonesia (1922/25)** · **KAA (1955)**", "Identitas politik Indonesia, kemandirian (*self-help*), & politik luar negeri bebas aktif"],
+        ["**PDRI (1948)** · **Deklarasi Djuanda (13 Des 1957)**", "Menjaga eksistensi kedaulatan saat krisis & laut sebagai penghubung (*Archipelagic State*)"]
+      ],
+      "methods": [
+        ["Jembatan seimbang di era global", "Hadapi budaya pop, AI, atau produk luar dengan **adaptif + jaga jati diri/atribusi lokal + beri nilai tambah nasional**. Untuk UMKM, dukung produk bermutu dan beri masukan perbaikan, bukan boikot/blokir membabi buta."],
+        ["Pemerataan & diaspora", "Ketimpangan perbatasan/tol laut dijawab lewat konektivitas dan layanan berbasis **data kebutuhan riil** (Ps 33 ayat 4), bukan bagi rata matematis. Peneliti LN berkontrak → kolaborasi riset; penerima beasiswa negara (LPDP) berkontrak pengabdian → wajib pulang."],
+        ["Bahasa & paham penyimpang", "Bahasa Indonesia (Ps 36) dan bahasa daerah (Ps 32 ayat 2) bersifat **saling melengkapi**. Tolak *chauvinisme* (merasa unggul & merendahkan bangsa lain), *etnosentrisme/primordialisme*, *radikalisme*, dan *separatisme*."]
+      ],
+      "dense": true,
+      "examples": [
+        {
+          "title": "Nasionalisme inklusif vs proteksionisme sempit",
+          "questionLabel": "Kasus",
+          "question": "Desainer muda daerah ingin menembus pasar ekspor dengan memadukan motif tenun lokal dan potongan busana modern. Sikap paling mencerminkan nasionalisme sesuai Pasal 32 ayat (1) UUD 1945 adalah...",
+          "tiers": [
+            {
+              "badge": "Benar (+5)",
+              "tone": "best",
+              "option": "Mengadaptasi desain modern sambil mencantumkan asal-usul dan makna motif lokal serta menggandeng perajin daerah.",
+              "why": "Memajukan kebudayaan di tengah peradaban dunia tanpa memutus akar identitas dan memberi manfaat ekonomi lokal."
+            },
+            {
+              "badge": "Pengecoh 1",
+              "tone": "low",
+              "option": "Menghapus label asal motif agar lebih mudah diterima selera pasar global.",
+              "why": "Gugur: mengorbankan atribusi dan jati diri budaya demi komersialisasi semata."
+            },
+            {
+              "badge": "Pengecoh 2",
+              "tone": "low",
+              "option": "Menolak seluruh tren desain luar negeri agar tradisi tetap murni tanpa perubahan.",
+              "why": "Gugur: bersifat isolasionis/defensif; bertentangan dengan karakter nasionalisme yang terbuka dan adaptif."
+            }
+          ],
+          "answer": "Adaptif terhadap pasar modern sambil mempertahankan atribusi budaya dan pemberdayaan perajin lokal."
+        }
+      ],
+      "pitfall": "Jangan samakan **persatuan** dengan **penyeragaman** (mis. melarang bahasa daerah di keluarga) atau menyamakan **keadilan** dengan **membagi anggaran sama rata** tanpa melihat ketimpangan wilayah terisolasi.",
+      "practice": [
+        "Pemerintah daerah butuh tenaga ahli bendungan dari luar provinsi sementara sebagian warga menuntut 100% posisi diisi putra daerah tanpa melihat kualifikasi. Solusi paling sesuai nasionalisme inklusif adalah?",
+        "Seleksi berbasis kompetensi (meritokrasi) disertai kewajiban alih keterampilan kepada tenaga lokal",
+        "Nasionalisme inklusif menolak diskriminasi primordial namun tetap memperkuat kapasitas SDM daerah lewat transfer keahlian."
+      ]
+    },
+    {
+      "id": "integritas",
+      "section": "Kebangsaan & Integritas",
+      "title": "Integritas, gratifikasi & netralitas ASN",
+      "lead": "Integritas diuji saat ada godaan, tekanan atasan, atau celah tanpa pengawasan. Pegang prosedur hukum, bukan niat baik sepihak.",
+      "cue": "Konflik kepentingan → deklarasi + mundur. Gratifikasi → tolak atau lapor UPG 10 HK / KPK 30 HK.",
+      "formula_label": "ATURAN HUKUM & 9 NILAI INTEGRITAS",
+      "formula": [
+        "Konflik kepentingan (Ps 42–43 UU 30/2014): **1) Deklarasi tertulis resmi + 2) Mundur/alihkan penilaian (*recusal*)**",
+        "Gratifikasi (Ps 12C UU Tipikor & PerKPK 2/2019 jo. 1/2026): tolak sejak awal; jika telanjur terima → lapor **UPG maks. 10 hari kerja** atau **KPK maks. 30 hari kerja**",
+        "Pemerasan (Ps 12e — pejabat memaksa sepihak) $\\neq$ Suap (kesepakatan 2 arah) $\\neq$ Gratifikasi (pemberian tanpa paksaan)",
+        "UU 20/2023 ASN: netralitas berlaku **24 jam** (tetap pakai hak pilih rahasia di bilik suara); PTDH (Ps 52) **tidak** mencakup perampingan organisasi (huruf d)"
+      ],
+      "methods": [
+        ["Pembeda 9 Nilai KPK", "**Jujur** (akui data/salah meski tak diawasi), **Sederhana** (tolak kemewahan/fasilitas berlebih seperti teladan Moh. Hatta), **Berani** (pegang prinsip walau ada ancaman mutasi/lepas jabatan seperti Buya Hamka 1981), **Adil** (standar sama, tolak pilih kasih), **Tanggung Jawab** (perbaiki salah & kawal amanah), **Peduli, Mandiri, Disiplin, Kerja Keras**."],
+        ["Integritas data & BMN", "Sisa uang dinas wajib disetor kembali ke **kas negara** dengan bukti sah (bukan dialihkan ke kegiatan lain). Mobil dinas dilarang untuk keperluan pribadi meski BBM dibayar sendiri. Temuan angka keliru atau kuitansi fiktif wajib dikoreksi/dilaporkan meski merugikan citra tim."],
+        ["Anti loyalitas buta", "Jika atasan menekan agar memoles laporan atau mengabaikan penyimpangan, tolak sesuai aturan dan laporkan lewat jalur pengawasan internal / *whistleblowing system*."]
+      ],
+      "dense": true,
+      "examples": [
+        {
+          "title": "Dilema konflik kepentingan & jebakan over-kompensasi",
+          "questionLabel": "Kasus",
+          "question": "Anda ditunjuk menjadi anggota tim penilai hibah riset daerah. Saat membuka berkas, ternyata salah satu proposal diajukan oleh adik kandung Anda. Tindakan paling berintegritas adalah...",
+          "tiers": [
+            {
+              "badge": "Benar (+5)",
+              "tone": "best",
+              "option": "Melaporkan hubungan kekerabatan secara tertulis kepada ketua tim dan mengajukan pengalihan penilaian berkas tersebut.",
+              "why": "Memenuhi dua langkah wajib: transparansi (*disclosure*) dan penghindaran konflik (*recusal*)."
+            },
+            {
+              "badge": "Pengecoh 1",
+              "tone": "low",
+              "option": "Langsung menggugurkan proposal adik Anda agar tidak dituduh pilih kasih oleh peserta lain.",
+              "why": "Gugur (over-kompensasi): mencoret sepihak tanpa dasar objektif justru melanggar asas keadilan dan profesionalisme."
+            },
+            {
+              "badge": "Pengecoh 2",
+              "tone": "low",
+              "option": "Meminta staf bawahan memberi skor sementara Anda tetap menandatangani berita acara penetapan akhir.",
+              "why": "Gugur: Anda masih memegang otoritas penentu atas objek berkonflik tanpa deklarasi resmi."
+            }
+          ],
+          "answer": "Deklarasi tertulis potensi konflik kepentingan kepada ketua tim dan mengundurkan diri dari penilaian berkas terkait."
+        }
+      ],
+      "pitfall": "Menyumbangkan bingkisan gratifikasi ke panti asuhan atau menjadikannya inventaris kantor **tetap salah**—penetapan status kepemilikan gratifikasi hanya kewenangan KPK. Netralitas ASN juga **tidak** berarti golput.",
+      "practice": [
+        "Kurir mengantarkan parsel mahal dari pemenang tender ke rumah Anda saat Anda sedang dinas luar. Sesuai Peraturan KPK No. 2/2019 jo. 1/2026 dan UU Tipikor, apa langkah paling tepat?",
+        "Dokumentasikan bukti dan laporkan resmi ke UPG instansi (maks. 10 hari kerja) atau langsung ke KPK (maks. 30 hari kerja)",
+        "Jika pemberian sudah telanjur diterima melalui pihak lain, statusnya harus ditetapkan lewat mekanisme pelaporan resmi, bukan disumbangkan atau dikembalikan diam-diam tanpa berita acara."
+      ]
+    },
+    {
+      "id": "bela-negara",
+      "section": "Kebangsaan & Integritas",
+      "title": "Bela negara & ancaman nonmiliter",
+      "lead": "Bela negara bukan hanya urusan senjata. Bagi ASN dan warga sipil, wujud utamanya adalah pengabdian profesi dan kesiapsiagaan menghadapi ancaman nonmiliter.",
+      "cue": "Ancaman siber/hoaks/pangan/wabah → K/L sipil unsur utama; sesuaikan peran dengan profesi & 5 nilai dasar.",
+      "formula_label": "DASAR HUKUM & 5 NILAI BELA NEGARA",
+      "formula": [
+        "UUD 1945 **Ps 27(3)** (hak & wajib bela negara) · **Ps 30(2)** Sishankamrata (TNI–Polri kekuatan utama, rakyat pendukung)",
+        "UU 3/2002 **Ps 7**: ancaman **militer** $\\to$ TNI komponen utama; ancaman **nonmiliter** (siber, wabah, pangan, ekonomi) $\\to$ **K/L sipil terkait sebagai unsur utama**",
+        "UU 23/2019 PSDN: **Komcad** bersifat **sukarela** (bukan wamil paksa), dimobilisasi oleh **Presiden dengan persetujuan DPR**",
+        "4 Jalur Bela Negara (Ps 6 ayat 2 UU 23/2019): PKn, latsarmil wajib, pengabdian prajurit TNI, dan **pengabdian sesuai profesi**"
+      ],
+      "methods": [
+        ["Pembeda 5 Nilai Dasar Bela Negara", "**1) Cinta Tanah Air** (jaga alam, bangga produk/budaya lokal), **2) Sadar Berbangsa & Bernegara** (taat hukum, pajak, pilih rasional tanpa politik uang), **3) Setia pada Pancasila** (tolak ganti ideologi), **4) Rela Berkorban** (melepas keuntungan/kenyamanan pribadi demi bangsa), **5) Kemampuan Awal Bela Negara** (kesiapsiagaan fisik, mental, & keterampilan teknis darurat: P3K, simulasi evakuasi, keamanan siber)."],
+        ["Respons ancaman siber, spionase & hoaks", "Saat serangan siber/phishing: jangan klik, isolasi sistem sesuai SOP, amankan bukti, lapor **CSIRT/tim insiden** sebelum rilis humas. Hadapi spionase dengan **pembatasan akses ketat** sesuai kewenangan. Hadapi hoaks dengan verifikasi kanal resmi (jangan teruskan walau diberi catatan 'belum pasti')."],
+        ["Koordinasi darurat & diplomasi", "Saat bencana, berkontribusilah **sesuai kompetensi** dan prioritaskan korban berdasarkan **kerentanan/kebutuhan medis** (bukan turun nekat tanpa pelatihan). Saat kritik internasional (lingkungan/karhutla), sampaikan data perbaikan terukur dan buka dialog."]
+      ],
+      "dense": true,
+      "examples": [
+        {
+          "title": "Mengenali 'Kemampuan Awal Bela Negara' vs nilai lain",
+          "questionLabel": "Kasus",
+          "question": "Sebagai pengelola layanan publik di wilayah rawan gempa, Rina rutin mengikuti pelatihan P3K, menjaga kebugaran jasmani, dan melatih timnya prosedur evakuasi warga disabilitas. Nilai dasar bela negara yang paling dominan ditunjukkan Rina adalah...",
+          "tiers": [
+            {
+              "badge": "Benar (+5)",
+              "tone": "best",
+              "option": "Memiliki kemampuan awal bela negara.",
+              "why": "Fokus utamanya adalah membangun kesiapsiagaan fisik (jasmani) dan keterampilan teknis menghadapi kondisi darurat."
+            },
+            {
+              "badge": "Pengecoh 1",
+              "tone": "low",
+              "option": "Cinta tanah air.",
+              "why": "Gugur: tidak berfokus pada pelestarian ruang wilayah, produk dalam negeri, atau warisan budaya."
+            },
+            {
+              "badge": "Pengecoh 2",
+              "tone": "low",
+              "option": "Rela berkorban untuk bangsa dan negara.",
+              "why": "Gugur: tidak ada pengorbanan peluang/aset/kenyamanan pribadi yang dipertaruhkan secara ekstrem; intinya kesiapan teknis."
+            }
+          ],
+          "answer": "Memiliki kemampuan awal bela negara (kesiapsiagaan jasmani dan keterampilan darurat)."
+        }
+      ],
+      "pitfall": "Jangan menyerahkan krisis pangan/siber/*illegal fishing* secara tunggal kepada TNI (itu ancaman nonmiliter: K/L sipil unsur utama), jangan mengira kepala daerah boleh memobilisasi Komcad, dan hindari aksi heroik yang melampaui kewenangan profesi.",
+      "practice": [
+        "Wabah penyakit ternak mengancam ketahanan pangan di beberapa provinsi. Menurut Pasal 7 ayat (3) UU No. 3 Tahun 2002, siapa unsur utama penanganannya?",
+        "Lembaga pemerintah di luar bidang pertahanan sesuai sifat ancaman (mis. Kementerian Pertanian/otoritas karantina) didukung unsur bangsa lain termasuk TNI",
+        "Wabah pangan termasuk ancaman nonmiliter sehingga K/L sipil terkait menjadi unsur utama, bukan pengerahan militer tunggal."
+      ]
+    },
+    {
+      "id": "pancasila",
+      "section": "Empat Konsensus Kebangsaan",
+      "title": "Pancasila & pembeda Sila 1–5",
+      "lead": "Lebih dari sepertiga soal Empat Konsensus menguji penerapan Pancasila. Kunci tercepatnya adalah memisahkan Sila 2 vs Sila 5 serta Sila 3 vs Sila 4.",
+      "cue": "Kasus kemanusiaan vs pemerataan → martabat individu (Sila 2), distribusi & pemberdayaan (Sila 5).",
+      "formula_label": "KEDUDUKAN, IDEOLOGI TERBUKA & KUNCI SILA",
+      "formula": [
+        "Sila **2** (martabat manusia, keselamatan jiwa, HAM, antidiskriminasi personal) vs Sila **5** (pemerataan akses/ekonomi, proporsionalitas hak–kewajiban, pemberdayaan mandiri, HAKI, anti-gaya hidup mewah)",
+        "Sila **3** (kepentingan bangsa di atas golongan, rela berkorban, identitas nasional) vs Sila **4** (proses musyawarah mufakat, undang pihak terdampak, jalankan hasil mufakat walau usul pribadi ditolak)",
+        "Ideologi Terbuka — 3 Tataran: **Nilai Dasar** (tetap di 5 sila) $\\to$ **Nilai Instrumental** (UU/PP/Perda) $\\to$ **Nilai Praksis** (aksi nyata); 3 Dimensi: **Realitas, Idealisme, Fleksibilitas**"
+      ],
+      "methods": [
+        ["Uji fokus utama sila", "Jika soal menyorot **jadwal ibadah/toleransi agama** → Sila 1. Jika menyorot **pertolongan darurat nyawa / akses bermartabat difabel tanpa diskriminasi** → Sila 2. Jika menyorot **upah layak, subsidi tepat sasaran, pelatihan kemandirian, atau bayar lisensi karya** → Sila 5."],
+        ["Kedudukan & sejarah perumusan", "Pancasila adalah **Dasar Negara** dan **Sumber dari Segala Sumber Hukum** (Ps 2 UU 12/2011), sekaligus pandangan hidup (*Weltanschauung*) dan paradigma pembangunan. Perubahan 7 kata Piagam Jakarta pada **18 Agustus 1945** mencerminkan komitmen persatuan nasional di atas ego golongan."],
+        ["Ciri pengecoh Sila 4 & Sila 5", "Pada Sila 4, coret keputusan sepihak pemimpin atau voting tergesa sebelum warga terdampak didengar. Pada Sila 5, coret bantuan konsumtif sesaat tanpa pemberdayaan atau prioritas kelompok bermodal demi pertumbuhan semata."]
+      ],
+      "diagram": "pancasila-sila-map",
+      "diagram_position": "above_examples",
+      "dense": true,
+      "examples": [
+        {
+          "title": "Membedakan Sila 2 dan Sila 5 secara presisi",
+          "questionLabel": "Kasus",
+          "question": "Sebuah koperasi desa membagi sisa hasil usaha secara proporsional sesuai partisipasi anggota, menyediakan pelatihan manajemen bagi anggota kecil agar mandiri, dan membayar royalti desain kemasan karya pemuda setempat. Sila Pancasila yang paling tepat tergambar adalah...",
+          "tiers": [
+            {
+              "badge": "Benar (+5)",
+              "tone": "best",
+              "option": "Sila ke-5 (Keadilan Sosial bagi Seluruh Rakyat Indonesia).",
+              "why": "Memuat tiga indikator khas Sila 5: keadilan distributif proporsional, pemberdayaan kemandirian ekonomi, dan penghargaan hasil karya."
+            },
+            {
+              "badge": "Pengecoh",
+              "tone": "low",
+              "option": "Sila ke-2 (Kemanusiaan yang Adil dan Beradab).",
+              "why": "Gugur: fokus kasus bukan empati/keselamatan jiwa atau antidiskriminasi harkat personal, melainkan tata kelola ekonomi & hak karya."
+            }
+          ],
+          "answer": "Sila ke-5 (Keadilan Sosial bagi Seluruh Rakyat Indonesia)."
+        }
+      ],
+      "pitfall": "Jangan tertukar tataran Ideologi Terbuka: **Perda/UU** = Nilai Instrumental (bukan Praksis), sedangkan **tindakan petugas di lapangan** = Nilai Praksis. Nilai Dasar tidak boleh diubah meski zaman berubah.",
+      "practice": [
+        "Dalam rapat relokasi pasar, usul Anda ditolak forum, tetapi mayoritas dan perwakilan pedagang menyepakati lokasi alternatif yang dilengkapi fasilitas layak. Anda pun ikut menyukseskan pelaksanaannya. Sila keberapa yang tercermin?",
+        "Sila ke-4",
+        "Intinya adalah proses musyawarah mufakat dan kedewasaan melaksanakan keputusan bersama dengan iktikad baik meski usul pribadi tidak terpilih."
+      ]
+    },
+    {
+      "id": "uud-lembaga",
+      "section": "Empat Konsensus Kebangsaan",
+      "title": "UUD NRI 1945 & lembaga negara",
+      "lead": "Tidak perlu menghafal seluruh pasal. Kuasai 6 klaster pasal yang paling sering diuji dalam soal penalaran kelembagaan dan HAM.",
+      "cue": "Pasal 14 (GRa-Re MA / Am-Ab DPR), Pasal 24A vs 24C (MA vs MK), Pasal 28I (7 hak mutlak), APBN & Perppu.",
+      "formula_label": "6 KLASTER PASAL FREKUENSI TINGGI",
+      "formula_grid_headers": ["Klaster Pasal", "Kaidah Wajib Ingat (Anti-Tertukar)"],
+      "formula_grid_align": "left",
+      "formula_grid": [
+        ["**Ps 14(1)–(2)** Hak Prerogatif", "**Grasi & Rehabilitasi** $\\to$ pertimbangan **MA** · **Amnesti & Abolisi** $\\to$ pertimbangan **DPR** *(bukan persetujuan!)*"],
+        ["**Ps 24A vs 24C vs 24B** Kehakiman", "**MA**: uji peraturan di bawah UU thd UU · **MK**: uji UU thd UUD, sengketa lembaga, bubar parpol, PHPU (9 hakim: 3 Pres+3 DPR+3 MA) · **KY**: etik hakim (tak campuri putusan)"],
+        ["**Ps 20, 22, 23, 23E** Legislasi & Keuangan", "RUU disetujui tak diteken **30 hari** $\\to$ sah (Ps 20(5)); **Perppu** ditolak DPR $\\to$ wajib dicabut (Ps 22); RAPBN ditolak $\\to$ pakai **APBN tahun lalu** (Ps 23(3)); **BPK** lapor DPR, DPD, DPRD (Ps 23E)"],
+        ["**Ps 28I(1)** 7 *Non-Derogable Rights*", "Hidup, tak disiksa, pikiran/hati nurani, beragama, tak diperbudak, pribadi di hadapan hukum, tak dituntut hukum surut *(berserikat/pendapat BUKAN bagian 7 hak ini)*"]
+      ],
+      "methods": [
+        ["Pemakzulan & Perjanjian (Ps 7B, 11, 13)", "Usul pemakzulan DPR wajib diperiksa & diputus **MK** dulu baru diputus **MPR** (MK tidak memberhentikan langsung). Perjanjian berdampak luas/keuangan wajib **persetujuan DPR** (Ps 11(2)); angkat/terima duta cukup **pertimbangan DPR** (Ps 13)."],
+        ["Hak warga, ekonomi & tujuan negara", "**WNI** (Ps 26): bangsa asli atau bangsa lain **disahkan UU** (lama tinggal saja tidak otomatis). **Ps 33(2)–(3)**: hajat hidup/SDA dikuasai negara. **Ps 34(3)**: negara wajib sediakan **fasilitas** kesehatan/umum layak (bukan sekadar kampanye). Evakuasi WNI di negara konflik = tujuan Alinea IV **melindungi segenap bangsa**."]
+      ],
+      "diagram": "lembaga-negara-uud",
+      "diagram_position": "above_examples",
+      "dense": true,
+      "examples": [
+        {
+          "title": "Uji materiil Perda vs UU (Pasal 24A vs 24C)",
+          "questionLabel": "Kasus",
+          "question": "Asosiasi pelaku usaha menilai sebuah Peraturan Daerah (Perda) tentang retribusi bertentangan dengan Undang-Undang di atasnya. Jalur konstitusional yang tepat adalah mengajukan uji materiil ke...",
+          "tiers": [
+            {
+              "badge": "Benar (+5)",
+              "tone": "best",
+              "option": "Mahkamah Agung (MA) sesuai Pasal 24A ayat (1) UUD NRI 1945.",
+              "why": "Perda berada di bawah UU (hierarki UU 12/2011); pengujian peraturan di bawah UU terhadap UU adalah kewenangan MA."
+            },
+            {
+              "badge": "Pengecoh",
+              "tone": "low",
+              "option": "Mahkamah Konstitusi (MK) karena menyangkut hak konstitusional warga.",
+              "why": "Gugur: MK (Ps 24C ayat 1) hanya menguji **Undang-Undang terhadap UUD 1945**, bukan Perda/PP/Perpres terhadap UU."
+            }
+          ],
+          "answer": "Mahkamah Agung (MA)."
+        }
+      ],
+      "pitfall": "Cermati perbedaan redaksi **pertimbangan** (Ps 13 duta, Ps 14 grasi/amnesti) vs **persetujuan** (Ps 11 perang/perjanjian, Ps 22 Perppu). Ingat pula: DPD (Ps 22D) mengawasi UU daerah lalu menyerahkan hasilnya ke **DPR**, bukan membatalkan UU sendiri.",
+      "practice": [
+        "DPR tidak menyetujui RUU APBN yang diajukan Presiden hingga akhir tahun anggaran. Menurut Pasal 23 ayat (3) UUD NRI 1945, apa yang wajib dijalankan pemerintah?",
+        "Menjalankan APBN tahun yang lalu",
+        "Pasal 23 ayat (3) secara tegas menetapkan pemerintah memakai APBN tahun sebelumnya (bukan menerbitkan Perppu atau menghentikan layanan negara)."
+      ]
+    },
+    {
+      "id": "nkri-otonomi",
+      "section": "Empat Konsensus Kebangsaan",
+      "title": "NKRI, otonomi & Wawasan Nusantara",
+      "lead": "NKRI bukan negara sentralistik mutlak dan bukan pula negara federal. Kedaulatan tunggal di pusat, pelaksanaan urusan didesentralisasikan ke daerah.",
+      "cue": "6 urusan absolut pusat (Po-Per-Ke-Yus-MoFis-A), batas amandemen Ps 37(5), & laut pemersatu Ps 25A.",
+      "formula_label": "BATAS KEWENANGAN NKRI & OTONOMI",
+      "formula": [
+        "6 Urusan Absolut Pusat (Ps 10 UU 23/2014 — **Po-Per-Ke-Yus-MoFis-A**): **Po**litik luar negeri, **Per**tahanan, **Ke**amanan, **Yus**tisi, **Mo**neter & **Fis**kal nasional, **A**gama",
+        "Batas Mutlak Amandemen (**Ps 37 ayat 5**): meski kuorum tercapai (usul $\\ge 1/3$, sidang $\\ge 2/3$, setuju $\\ge 50\\%+1$), **bentuk NKRI tidak dapat diubah**",
+        "4 Syarat Pengakuan Masyarakat Hukum Adat (**Ps 18B ayat 2**): masih hidup, sesuai perkembangan masyarakat, sesuai prinsip NKRI, & diatur dalam UU"
+      ],
+      "methods": [
+        ["Desentralisasi dalam NKRI (Ps 18 & 18A)", "Daerah menjalankan otonomi seluas-luasnya **kecuali** urusan Pemerintah Pusat, tetap berhak membentuk Perda (Ps 18 ayat 6), dan saat bencana nasional pusat mengoordinasikan lintas daerah **tanpa menghapus otonomi**. Hubungan keuangan & SDA (Ps 18A) dilaksanakan **adil dan selaras** lewat dana bagi hasil (bukan 100% milik daerah penghasil maupun 100% ditahan pusat)."],
+        ["Wawasan Nusantara (Ps 25A & Deklarasi Djuanda)", "Indonesia adalah negara kepulauan berciri Nusantara: laut adalah **penghubung** kedaulatan utuh (menggantikan aturan kolonial 3 mil; tetap menghormati hak lintas damai UNCLOS 1982). Kebijakan daerah wajib tetap selaras dengan kepentingan nasional."],
+        ["Penanganan separatisme & ketimpangan", "Hadapi ancaman separatisme akibat kesenjangan dengan **pendekatan seimbang**: tegakkan hukum terhadap pelanggar, buka dialog konstitusional, dan percepat pemerataan pembangunan—hindari hanya represif atau hanya pembiaran."]
+      ],
+      "dense": true,
+      "examples": [
+        {
+          "title": "Memilah batas otonomi daerah vs kewenangan pusat",
+          "questionLabel": "Kasus",
+          "question": "Demi mempercepat perdagangan lintas batas, sebuah pemerintah provinsi berencana menerbitkan kebijakan tarif bea masuk khusus dan menandatangani perjanjian kerja sama pertahanan laut dengan negara tetangga. Berdasarkan UUD NRI 1945 dan UU 23/2014, rencana tersebut...",
+          "tiers": [
+            {
+              "badge": "Benar (+5)",
+              "tone": "best",
+              "option": "Tidak sah karena kebijakan fiskal nasional, politik luar negeri, dan pertahanan merupakan urusan absolut Pemerintah Pusat.",
+              "why": "Pasal 18 ayat (5) UUD 1945 dan Pasal 10 UU 23/2014 mengecualikan 6 urusan absolut dari otonomi daerah."
+            },
+            {
+              "badge": "Pengecoh 1",
+              "tone": "low",
+              "option": "Sah selama disetujui DPRD provinsi melalui Peraturan Daerah sebagai wujud otonomi seluas-luasnya.",
+              "why": "Gugur: Perda tidak boleh melampaui urusan absolut pusat; kedaulatan luar negeri dan pertahanan tunggal di tangan NKRI."
+            },
+            {
+              "badge": "Pengecoh 2",
+              "tone": "low",
+              "option": "Tidak sah karena dalam NKRI seluruh kebijakan daerah wajib ditetapkan secara sentralistik oleh pusat.",
+              "why": "Gugur: NKRI menganut asas desentralisasi/otonomi (Ps 18 ayat 2), bukan sentralisasi mutlak."
+            }
+          ],
+          "answer": "Tidak sah karena melanggar batas 6 urusan absolut Pemerintah Pusat."
+        }
+      ],
+      "pitfall": "Hati-hati dengan jebakan angka kuorum Pasal 37 ayat (1)–(4): walau 100% anggota MPR setuju, usul mengubah **bentuk NKRI** menjadi negara serikat tetap **inkonstitusional** menurut Pasal 37 ayat (5).",
+      "practice": [
+        "Suatu daerah penghasil tambang menuntut 100% penerimaan SDA dikelola daerah sendiri tanpa mekanisme perimbangan pusat-daerah. Prinsip pasal mana yang dilanggar?",
+        "Pasal 18A ayat (2) UUD NRI 1945 (hubungan keuangan dan SDA pusat-daerah diatur secara adil dan selaras berdasarkan UU)",
+        "Dalam NKRI, pengelolaan keuangan dan pemanfaatan SDA menyeimbangkan kepentingan daerah penghasil dan pemerataan nasional."
+      ]
+    },
+    {
+      "id": "bhinneka",
+      "section": "Empat Konsensus Kebangsaan",
+      "title": "Bhinneka Tunggal Ika",
+      "lead": "Persatuan dalam keberagaman menuntut sikap inklusif dan konvergen: menolak penyeragaman paksa sekaligus menolak pemisahan (segregasi).",
+      "cue": "Konflik ruang bersama atau budaya → tolak penyeragaman, tolak segregasi, tolak voting mayoritas atas hak minoritas.",
+      "formula_label": "PRINSIP INKLUSIF–KONVERGEN",
+      "formula": [
+        "Tolak 2 ekstrem: **Penyeragaman/asimilasi paksa** (hapus ciri lokal) DAN **Segregasi/eksklusivisme** (pisahkan ruang/jadwal per suku atau agama)",
+        "Pilih **jalan tengah partisipatif**: atur kalender/tata tertib bersama secara adil, lindungi tradisi setempat + beri ruang setara bagi pendatang",
+        "**Akulturasi** = memadukan unsur baru tanpa menghilangkan nilai asli · **Tepo Seliro** = jaga ucapan & tempatkan diri di posisi orang lain"
+      ],
+      "methods": [
+        ["Anti voting mayoritas pada hak dasar", "Hak beribadah, keterwakilan seni budaya, dan layanan setara tidak boleh diputus lewat **voting suara terbanyak** atau siapa cepat dia dapat. Gunakan musyawarah berkeadilan, giliran setara, atau format kolaborasi lintas kelompok."],
+        ["Aktif, bukan toleransi pasif", "Menghindari diskusi lintas kelompok atau melarang seluruh kegiatan budaya di fasilitas umum demi 'aman' bukan Bhinneka Tunggal Ika. Yang benar adalah **interaksi sehat, kerja sama lintas latar belakang, dan edukasi saling menghargai**."],
+        ["Anti stereotip & bias layanan", "Di kantor maupun layanan publik, pembagian peran wajib berbasis **minat dan kompetensi individu** (bukan stereotip asal daerah), dan penegakan aturan anti-ujaran kebencian wajib **objektif tanpa bias kelompok tertentu**."]
+      ],
+      "dense": true,
+      "examples": [
+        {
+          "title": "Mengelola aula bersama di lingkungan majemuk",
+          "questionLabel": "Kasus",
+          "question": "Pengelola rumah susun menerima keluhan karena jadwal penggunaan aula bersama kerap didominasi satu komunitas besar sehingga kelompok budaya pendatang tidak kebagian ruang. Kebijakan paling sesuai Bhinneka Tunggal Ika adalah...",
+          "tiers": [
+            {
+              "badge": "Benar (+5)",
+              "tone": "best",
+              "option": "Menyusun tata tertib dan kalender pemakaian aula secara partisipatif bersama seluruh perwakilan warga agar aksesnya adil dan terjadwal.",
+              "why": "Inklusif, melindungi keterwakilan kelompok kecil, dan mendorong ruang interaksi yang tertib."
+            },
+            {
+              "badge": "Pengecoh 1",
+              "tone": "low",
+              "option": "Menentukan jadwal pemakaian aula lewat voting warga atau besarnya iuran komunitas.",
+              "why": "Gugur: tirani mayoritas/finansial mengorbankan hak setara kelompok kecil."
+            },
+            {
+              "badge": "Pengecoh 2",
+              "tone": "low",
+              "option": "Melarang seluruh kegiatan budaya dan keagamaan di aula agar tidak memicu gesekan.",
+              "why": "Gugur: sikap menghindar/represif yang mematikan ruang ekspresi keberagaman."
+            }
+          ],
+          "answer": "Menyusun tata tertib dan jadwal bersama secara partisipatif dan adil bagi seluruh warga."
+        }
+      ],
+      "pitfall": "Waspadai kata **eksklusif** yang diselipkan di kalimat bernada positif (mis. *'membangun program sekolah yang eksklusif'*). Dalam TWK, Bhinneka Tunggal Ika selalu berpasangan dengan **inklusif**, bukan eksklusif.",
+      "practice": [
+        "Untuk mencegah debat saat pelatihan lintas daerah, panitia mengusulkan memisahkan kelas berdasarkan asal pulau. Mengapa usulan ini keliru menurut Bhinneka Tunggal Ika?",
+        "Karena menciptakan segregasi dan menghambat pembauran lintas latar belakang",
+        "Bhinneka Tunggal Ika bersifat konvergen—mempertemukan keberagaman dalam kerja sama setara, bukan mengotak-ngotakkan kelompok."
+      ]
+    },
+    {
+      "id": "bi-bacaan",
+      "section": "Bahasa Indonesia",
+      "title": "Ide pokok, simpulan & inti kalimat",
+      "lead": "Bahasa Indonesia menyumbang 18–20% soal TWK dan bisa dikerjakan paling cepat jika memakai pola pemindaian struktur paragraf.",
+      "cue": "Ide pokok cek awal–akhir–tengah (kalimat 3); simpulan rangkum 2 sisi; inti kalimat pangkas 'yang' & 'agar'.",
+      "formula_label": "RUMUS CEPAT PEMAHAMAN TEKS",
+      "formula": [
+        "**Letak Kalimat Utama** (data 21 paket): Awal/Deduktif ($42\\%$), Akhir/Induktif ($30\\%$ — cek *Oleh karena itu / Dengan demikian*), **Tengah/Ineratif Kalimat 3 ($21\\%$)**",
+        "**Simpulan Sah** = rangkum **2 sisi teks** secara utuh: **(Manfaat/Fakta) + (Kendala/Tantangan) + (Syarat/Solusi)** tanpa menambah asumsi baru",
+        "**Inti Kalimat** = **S inti + P utama (+ O inti)** — coret total keterangan pembuka (*Sejak..., Melalui...*), klausa pewatas (*yang...*), & tujuan (*agar/demi...*)"
+      ],
+      "methods": [
+        ["Memindai Ide Pokok / Kalimat Utama", "Jangan otomatis memilih Kalimat (1)! Jika Kalimat (1)–(2) masih berupa latar/masalah dan kalimat penutup hanya rincian contoh, cek **Kalimat (3)** sebagai gagasan payung yang memayungi kalimat sebelum dan sesudahnya."],
+        ["Menyaring Simpulan & Evaluasi Argumen", "Coret opsi simpulan yang memakai kata ekstrem (*seluruh, selalu, satu-satunya*), hanya menyalin 1 rincian, atau menambah fakta di luar teks. Untuk soal **evaluasi argumen**, cari ketimpangan antara klaim besar dan bukti sempit atau faktor pembanding yang diabaikan."],
+        ["Membedakan Fakta vs Opini & Kesantunan", "Opini ditandai penilaian subjektif tak terukur (*pantas disebut, paling efektif*). Untuk revisi pengumuman/tanggapan resmi, pilih opsi yang **santun** (*Bapak/Ibu*) sekaligus **mempertahankan 100% syarat faktual**."]
+      ],
+      "dense": true,
+      "examples": [
+        {
+          "title": "Memangkas kalimat panjang untuk mencari Inti Kalimat",
+          "questionLabel": "Soal",
+          "question": "“Sejak awal tahun, tim arsip nasional yang bermitra dengan perpustakaan daerah telah mendigitalisasi ribuan naskah kuno dari berbagai provinsi agar akses penelitian publik semakin mudah.” Apa inti kalimat tersebut?",
+          "solution": [
+            "Coret keterangan waktu pembuka (*Sejak awal tahun,*) dan klausa pewatas subjek (*yang bermitra dengan perpustakaan daerah*).",
+            "Coret penjelas objek (*dari berbagai provinsi*) dan anak kalimat tujuan (*agar akses penelitian publik semakin mudah*).",
+            "Tersisa pola utama **S–P–O**: *Tim arsip nasional telah mendigitalisasi naskah kuno*."
+          ],
+          "answer": "Tim arsip nasional mendigitalisasi naskah kuno."
+        }
+      ],
+      "pitfall": "Kesalahan terbanyak pada **Inti Kalimat** adalah mengambil predikat dari dalam klausa *yang...* (*bermitra dengan perpustakaan*) atau mengambil isi anak kalimat tujuan (*akses penelitian mudah*). Pada **Ide Pokok**, jangan terjebak rincian contoh yang spesifik.",
+      "practice": [
+        "(1) Antrean loket kerap menumpuk saat jam istirahat. (2) Beberapa pemohon mengeluhkan waktu tunggu yang lama. (3) Oleh sebab itu, digitalisasi pendaftaran antrean menjadi langkah utama peningkatan mutu layanan. (4) Melalui aplikasi, warga memilih jadwal dari rumah. (5) Petugas pun lebih fokus memverifikasi berkas. Kalimat utama paragraf tersebut ada di nomor berapa?",
+        "Kalimat (3) — paragraf ineratif",
+        "Kalimat (1)–(2) adalah latar masalah dan (4)–(5) menjelaskan rincian manfaat solusi; gagasan payungnya berada di Kalimat (3)."
+      ]
+    },
+    {
+      "id": "bi-efektif-eyd",
+      "section": "Bahasa Indonesia",
+      "title": "Kalimat efektif, EYD V & kata baku",
+      "lead": "Hampir separuh soal Bahasa Indonesia menguji kalimat efektif, tanda baca EYD V, dan kata baku KBBI VI. Hafalkan 4 pola cacat yang berulang muncul.",
+      "cue": "Preposisi di depan S, titik dua setelah 'meliputi', pola -ir → -asi, & koma sebelum 'melainkan'.",
+      "formula_label": "CHEATSHEET EYD V & KATA BAKU KBBI VI",
+      "formula_grid_headers": ["Baku (Benar)", "Salah (Jebakan)", "Baku (Benar)", "Salah (Jebakan)"],
+      "formula_grid": [
+        ["**standardisasi**", "standarisasi", "**legalisasi**", "legalisir"],
+        ["**mengakomodasi**", "mengakomodir", "**mengoordinasikan**", "mengkoordinir"],
+        ["**apotek · familier**", "apotik · familiar", "**saksama · andal**", "seksama · handal"],
+        ["**meterai · personel**", "materai · personil", "**telanjur · risiko**", "terlanjur · resiko"],
+        ["**hektare · saraf**", "hektar · syaraf", "**memosisikan**", "memposisikan"],
+        ["**memengaruhi**", "mempengaruhi", "**menyukseskan**", "mensukseskan"]
+      ],
+      "formula": [
+        "Korelatif baku: **bukan ..., melainkan ...** (nomina) · **tidak ..., tetapi ...** (verba/adj.) · **antara ... dan ...** · **baik ... maupun ...**",
+        "EYD V Tanda Baca: **WAJIB koma** sebelum `, tetapi / , melainkan / , sedangkan` & sesudah `Oleh karena itu, / Namun,`; **DILARANG** titik dua (`:`) langsung setelah `meliputi / berupa / menyiapkan / yaitu`"
+      ],
+      "methods": [
+        ["4 Dosa Terbesar Kalimat Efektif", "**(1) Preposisi hilangkan Subjek:** *Bagi peserta wajib...* / *Dalam laporan memuat...* → buang preposisi awal. **(2) Pleonasme:** *para hadirin sekalian, agar supaya, saling bahu-membahu, banyak petugas-petugas*. **(3) Tak paralel:** *pemetaan, pemeliharaan, dan mengoordinasi* → seragamkan nomina (*pengoordinasian*). **(4) Konjungsi ganda:** *Meskipun ..., tetapi ...* → hapus salah satu."],
+        ["EYD V Kapital & Penulisan Kata", "**Kapital daerah:** jenis generik kecil (`jeruk bali`, `gula jawa`, `harimau sumatra`), kekhasan kuliner/budaya kapital daerahnya (`batik Pekalongan`, `kopi Gayo`, `soto Banjar`). Unsur `suku/bahasa/sungai/selat` = kecil (`suku Asmat`, `menyeberangi selat`). **Maha + kata dasar dipisah** (`Tuhan Yang Maha Kuasa`). Preposisi `di` tempat dipisah (`di aula`), imbuhan pasif serangkai (`disimpan`)."],
+        ["Peluluhan K-T-S-P & Diksi Jebakan", "K-T-S-P + vokal luluh (`memengaruhi`, `memosisikan`, `menyukseskan`), kecuali gugus konsonan (`memproduksi`) dan **`mengkaji`**. Hati-hati diksi: **`membawahkan`** (= memimpin) $\\neq$ `membawahi` (= berada di bawah); **`acuh`** (= peduli); **`bergeming`** (= diam)."]
+      ],
+      "diagram": "kalimat-efektif-check",
+      "diagram_position": "above_examples",
+      "dense": true,
+      "examples": [
+        {
+          "title": "Menyunting 2 cacat kalimat dalam satu detik",
+          "questionLabel": "Soal",
+          "question": "Perbaiki kalimat: *“Dalam rapat koordinasi tersebut membahas meliputi: pemetaan anggaran, penyusunan jadwal, dan menugaskan petugas lapangan.”*",
+          "solution": [
+            "Hapus preposisi *Dalam* di awal agar *Rapat koordinasi tersebut* menjadi Subjek yang jelas.",
+            "Hapus kata ganda *meliputi:* (dilarang titik dua langsung setelah verba) dan sejajarkan *menugaskan* menjadi nomina **penugasan**."
+          ],
+          "answer": "“Rapat koordinasi tersebut membahas pemetaan anggaran, penyusunan jadwal, dan penugasan petugas lapangan.”"
+        }
+      ],
+      "pitfall": "Jangan tertipu kata baku yang terasa 'asing' seperti **tepercaya, notula, kuitansi, hierarki, autentik, hakikat, mengkaji, praktik**—semuanya **BAKU** di KBBI VI. Jangan pula meletakkan koma sebelum `karena`, `sehingga`, atau `bahwa`.",
+      "practice": [
+        "Manakah penulisan yang sepenuhnya sesuai EYD V: (A) Ia membeli jeruk Bali dan batik pekalongan. (B) Ia membeli jeruk bali dan batik Pekalongan.",
+        "Opsi B (jeruk bali dan batik Pekalongan)",
+        "Nama jenis generik ditulis huruf kecil (jeruk bali), sedangkan kekhasan budaya asal daerah memakai kapital pada nama daerahnya (batik Pekalongan)."
+      ]
+    }
+  ],
+  "sources": [
+    ["KepmenPANRB 674/2026, Lampiran I, bagian F.1.a (Materi TWK)", "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=15"],
+    ["UUD NRI Tahun 1945 (Amandemen I–IV), UU No. 20/2023 (ASN), UU No. 23/2019 (PSDN) & PerKPK No. 2/2019 jo. 1/2026", "https://tocpns.my.id/panduan/kisi-kisi-skd-twk-tiu-tkp"],
+    ["EYD Edisi V & KBBI Edisi VI (Badan Pengembangan dan Pembinaan Bahasa)", "https://ejaan.kemdikbud.go.id"]
+  ]
+}

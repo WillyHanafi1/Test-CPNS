@@ -69,16 +69,58 @@
   min-width: 0;
   max-width: 100%;
   line-height: 1.65;
+  overflow-wrap: anywhere;
 }
 
 .steps li + li {
   margin-top: 10px;
 }
 
+.tiers {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tierCard {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  min-width: 0;
+}
+
+.tierBest {
+  border-color: var(--accent-border, var(--accent));
+}
+
+.tierHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tierOption {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.tierWhy {
+  font-size: 13.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
 .answer {
   color: var(--accent);
   min-width: 0;
   max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .cheatList {
@@ -123,4 +165,21 @@
   margin: 0;
   font-size: 14px;
   overflow-wrap: anywhere;
+}
+
+.siblings {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+
+.siblingCard {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.siblingCard p {
+  margin: 0;
+  font-size: 14px;
 }

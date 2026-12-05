@@ -160,6 +160,9 @@ export default function AppShell({
           <Link href="/tips">Tips CPNS</Link>
           <Link href="/panduan/passing-grade-cpns-2026">Passing Grade 2026</Link>
           <Link href="/panduan/kisi-kisi-skd-twk-tiu-tkp">Kisi-Kisi SKD</Link>
+          <Link href="/panduan/cara-cepat-twk">Panduan TWK</Link>
+          <Link href="/panduan/cara-cepat-tiu">Panduan TIU</Link>
+          <Link href="/panduan/cara-cepat-tkp">Panduan TKP</Link>
           <Link href="/faq">Bantuan</Link>
           <Link href="/support">Kontak</Link>
           {donationsEnabled && <Link href="/donasi">Donasi</Link>}

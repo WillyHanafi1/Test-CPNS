@@ -1,0 +1,523 @@
+{
+  "title": "Cara Cepat TKP CPNS",
+  "published": "2026-12-05",
+  "sections": [
+    {
+      "name": "Kerangka Skor 5",
+      "topics": [
+        "Anatomi Skor 5 vs Skor 4 & Rumus 2-Lapis",
+        "Aturan prioritas dilema ganda"
+      ]
+    },
+    {
+      "name": "6 Domain Resmi TKP 2026",
+      "topics": [
+        "Pelayanan publik",
+        "Jejaring kerja",
+        "Sosial budaya",
+        "Adaptasi terhadap perkembangan TIK",
+        "Profesionalisme",
+        "Anti radikalisme"
+      ]
+    },
+    {
+      "name": "Eksekusi CAT",
+      "topics": [
+        "Ritme 35 menit & target skor ≥ 190"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "id": "anatomi-skor-5",
+      "section": "Kerangka Skor 5",
+      "title": "Anatomi Skor 5 vs Skor 4",
+      "lead": "TKP menyumbang 225 dari 550 poin SKD (40,9%). Tantangan utamanya bukan membuang Skor 1, melainkan membedakan Skor 5 dari Skor 4 yang sama-sama sopan.",
+      "cue": "Dua opsi sama-sama baik → pilih yang punya 2 lapis (tuntas hari ini + perbaiki sistem/tutup lingkaran).",
+      "formula_label": "4 META-POLA PENENTU SKOR 5 (AUDIT 945 SOAL)",
+      "formula": [
+        "**Lapis 1 + Lapis 2 (*Fix Now + Fix System*):** Skor 4 selesai di aksi sopan hari ini; **Skor 5** menuntaskan kasus sekarang **sekaligus** membenahi akar/prosedur/panduan agar tidak terulang",
+        "**Tolak Tegas + Tunjukkan Jalur Sah:** Saat menolak permintaan melanggar SOP/akun/jalur pintas, Skor 4 berhenti menolak santun; **Skor 5** memandu jalur resmi pengganti",
+        "**Tutup Lingkaran (*Close the Loop*):** Petugas aktif mengoordinasikan, memberi nomor lacak/konfirmasi akhir—tidak melempar tindak lanjut ke warga atau rekan",
+        "**Bukti Terbatas, Jangan Dibuang & Jangan Disebar:** Pada pelanggaran berat (kebocoran data, suap, radikalisme), amankan bukti secara terbatas untuk jalur resmi"
+      ],
+      "methods": [
+        ["Kompas Core Values ASN BerAKHLAK", "Setiap domain TKP memetakan perilaku UU No. 20/2023: **Berorientasi Pelayanan** (Pelayanan Publik), **Kolaboratif** (Jejaring Kerja), **Harmonis** (Sosial Budaya), **Adaptif & Kompeten** (TIK & Profesionalisme), **Akuntabel** (Profesionalisme), dan **Loyal** (Anti Radikalisme)."],
+        ["Eliminasi 2 detik di awal", "Segera coret 2 opsi terlemah (Skor 1–2): respons pasif/menunda, menyalahkan orang lain, memotong SOP demi kasihan/tekanan, memisahkan kelompok (segregasi), atau main hakim sendiri. Fokuskan energi hanya untuk mengadu 2 opsi terkuat."]
+      ],
+      "diagram": "tkp-ladder-5to1",
+      "diagram_position": "above_examples",
+      "dense": true,
+      "examples": [
+        {
+          "title": "Melihat selisih tipis Skor 5 vs Skor 4 secara nyata",
+          "questionLabel": "Skenario",
+          "question": "Di loket layanan perizinan, beberapa pemohon mengeluh keliru menyiapkan berkas karena brosur di ruang tunggu masih memuat aturan lama. Seorang pemohon dari luar kecamatan datang hari ini membawa berkas versi lama. Apa langkah terbaik Anda?",
+          "tiers": [
+            {
+              "badge": "Skor 5",
+              "tone": "best",
+              "option": "Memeriksa kelengkapan yang sudah sah, memandu jalur pelengkapan/penerimaan bersyarat sesuai SOP, sekaligus mengusulkan pembaruan brosur dan papan info agar pemohon berikutnya tidak terkecoh.",
+              "why": "2 lapis lengkap: menolong tuntas hari ini dalam koridor SOP + menutup akar masalah sistem informasi."
+            },
+            {
+              "badge": "Skor 4",
+              "tone": "mid",
+              "option": "Menjelaskan aturan terbaru dengan ramah kepada pemohon tersebut dan membantunya mencatat daftar berkas yang masih kurang.",
+              "why": "Sudah ramah dan benar secara prosedural (Lapis 1), tetapi membiarkan brosur lama terus menjebak warga berikutnya."
+            },
+            {
+              "badge": "Skor 1",
+              "tone": "low",
+              "option": "Meloloskan saja berkas versi lama karena kesalahan berasal dari brosur kantor, atau menyuruhnya pulang tanpa opsi lain.",
+              "why": "Diskresi ilegal (melanggar SOP) atau birokrasi kaku tanpa solusi."
+            }
+          ],
+          "answerLabel": "Kunci pembeda",
+          "answer": "Skor 5 = selesaikan kasus hari ini dalam koridor SOP + benahi penyebab berulangnya masalah."
+        }
+      ],
+      "pitfall": "Jangan memilih opsi hanya karena paling panjang atau paling sering menyebut kata *'ramah/sabar'*. Cek apakah opsi itu benar-benar **menutup akar masalah** dan **tetap di koridor wewenang**.",
+      "practice": [
+        "Sebuah aplikasi antrean kantor membuat banyak lansia bingung. Opsi A: Membantu menginputkan data lansia yang kesulitan hari itu. Opsi B: Mendampingi praktik pengisian langsung sekaligus mengusulkan panduan ringkas huruf besar di loket. Mana yang Skor 5?",
+        "Opsi B (Skor 5)",
+        "Opsi A baru menyelesaikan kasus sesaat dan memicu ketergantungan (Skor 4); Opsi B memadukan pendampingan mandiri hari ini + perbaikan alat bantu layanan."
+      ]
+    },
+    {
+      "id": "dilema-ganda",
+      "section": "Kerangka Skor 5",
+      "title": "Aturan prioritas dilema ganda",
+      "lead": "Soal TKP HOTS sengaja membenturkan dua nilai yang sama-sama mulia. Kuasai 4 hierarki prioritas ini agar tidak bimbang.",
+      "cue": "Dua nilai baik bertabrakan → keselamatan jiwa > administrasi; SOP & keamanan > kecepatan/empati.",
+      "formula_label": "HIERARKI PRIORITAS SAAT DUA NILAI BERBENTURAN",
+      "formula": [
+        "**Keselamatan Jiwa & Darurat Fisik $>$ Prosedur Administrasi/Presensi:** Pasien gawat darurat ditolong dulu (Ps 174 UU Kesehatan) sambil verifikasi pembiayaan paralel; bahaya korsleting/kecelakaan diamankan dulu",
+        "**Integritas, Hukum & Keamanan Data $>$ Tenggat & Relasi Personal:** Jangan kirim data keliru, jangan bagi akun, dan jangan melanggar spesifikasi kontrak demi kejar tenggat atau serapan anggaran",
+        "**Kewajiban Pokok (Tupoksi) $>$ Bantuan Tambahan/Urusan Pribadi:** Amankan target utama atau delegasikan terukur sebelum membantu rekan/mengurus agenda sampingan",
+        "**Kalibrasi Eskalasi:** Pelanggaran ringan rekan (berisik, salah kecil, beda gaya kerja) $\\to$ **dialog 4 mata dulu**; pelanggaran berat/berulang (suap, UU PDP, ormas terlarang) $\\to$ **amankan bukti + lapor jalur resmi**"
+      ],
+      "methods": [
+        ["Aturan 'Jangan Jadi Pahlawan Kesiangan'", "Menolong warga dengan cara **melanggar SOP** (meloloskan berkas kurang tanpa dasar, menerbitkan surat tanpa periksa, menambah dosis obat sendiri) atau **meninggalkan pos layanan antrean panjang** justru menjatuhkan skor ke level 1–2."],
+        ["Aturan 'Jangan Jadi Eskalator Dini'", "Jika masalah masih dalam kewenangan loket atau konflik ringan antarrekan, langsung melapor ke kepala dinas/HRD sebelum mencoba dialog & verifikasi awal biasanya hanya mendapat **Skor 3–4**."]
+      ],
+      "diagram": "tkp-dilemma-quadrant",
+      "diagram_position": "above_examples",
+      "dense": true,
+      "examples": [
+        {
+          "title": "Dilema keselamatan darurat vs kelengkapan administrasi",
+          "questionLabel": "Skenario",
+          "question": "Di unit gawat darurat puskesmas, seorang pengendara datang dengan luka pendarahan serius namun tidak membawa kartu jaminan maupun uang tunai. Petugas loket ragu memulai layanan. Langkah paling tepat adalah...",
+          "tiers": [
+            {
+              "badge": "Skor 5",
+              "tone": "best",
+              "option": "Segera memasukkan pasien ke penanganan triase medis terlebih dahulu sembari petugas lain memverifikasi NIK dan opsi penjaminan secara paralel.",
+              "why": "Mematuhi prioritas keselamatan jiwa (Ps 174 UU Kesehatan) tanpa mengabaikan ketertiban administrasi."
+            },
+            {
+              "badge": "Skor 4",
+              "tone": "mid",
+              "option": "Menjelaskan dengan tenang prosedur penjaminan darurat kepada pengantar lalu segera mengurus berkas sebelum tindakan dokter.",
+              "why": "Ramah dan prosedural, tetapi menunda penanganan medis kritis demi langkah administrasi."
+            },
+            {
+              "badge": "Skor 1",
+              "tone": "low",
+              "option": "Menolak penanganan sampai keluarga membawa kartu kepesertaan asli atau uang muka.",
+              "why": "Kaku administratif dan membahayakan keselamatan nyawa warga."
+            }
+          ],
+          "answerLabel": "Prinsip utama",
+          "answer": "Pada kondisi gawat darurat, tangani keselamatan dulu dan jalankan administrasi secara paralel."
+        }
+      ],
+      "pitfall": "Hati-hati pada dilema **pekerjaan mendesak vs tugas ganda**: sebagai staf, komunikasikan kondisi + **ajukan usulan prioritas realistis** (jangan hanya bilang 'menunggu arahan'); sebagai koordinator/pimpinan, **delegasikan tugas operasional ke staf kompeten**.",
+      "practice": [
+        "Rekan satu ruangan sering menyetel video keras hingga mengganggu konsentrasi tim, tetapi baru terjadi beberapa hari terakhir. Mana Skor 5: (A) Langsung melaporkan ke bagian kepegawaian, atau (B) Menegur secara personal 4 mata dengan santun dan menyepakati penggunaan pelantang telinga?",
+        "Opsi B (Skor 5)",
+        "Untuk pelanggaran etika kerja ringan yang belum berulang, dialog personal 4 mata + kesepakatan solusi adalah Skor 5; eskalasi langsung ke kepegawaian terlalu dini (Skor 3–4)."
+      ]
+    },
+    {
+      "id": "pelayanan-publik",
+      "section": "6 Domain Resmi TKP 2026",
+      "title": "Pelayanan publik",
+      "lead": "KepmenPANRB 674/2026 menekankan pelayanan ramah, cekatan, tanpa pamrih, dan perbaikan kualitas layanan secara berkesinambungan.",
+      "cue": "Warga marah/rentan/berkas kurang → aktifkan jalur alternatif sah, pindah ruang privat, tutup lingkaran.",
+      "formula_label": "KOMPAS SKOR 5 PELAYANAN PUBLIK",
+      "formula_grid_headers": ["Ciri Skor 5 (Pilih Ini)", "Red Flag Skor 1–2 (Coret Segera)"],
+      "formula_grid_align": "left",
+      "formula_grid": [
+        ["Cek data spesifik di sistem + beri **tanda terima / nomor lacak / kabar balik**", "Menyuruh pulang/datang besok tanpa opsi atau melempar (*'urus sendiri ke unit sebelah'*)"],
+        ["Aktifkan **jalur alternatif sah** (penerimaan bersyarat, surat beda nama, verifikasi Dukcapil/MPP)", "**Diskresi ilegal** (loloskan berkas kurang tanpa dasar, ubah data, potong antrean demi pejabat/viral)"],
+        ["**Afirmasi nyata kelompok rentan** (loket prioritas, bahasa awam + cek paham, ruang konsultasi privat)", "Birokrasi kaku atau menangani komplain emosional/data pribadi di loket terbuka"]
+      ],
+      "methods": [
+        ["Tutup lingkaran & jaga privasi", "Saat warga marah atau mengadu soal bansos/data pribadi, ajak ke **ruang konsultasi privat** agar ruang tunggu tenang dan data terlindungi (UU PDP: jangan pakai pengunjung lain sebagai penerjemah data kependudukan dan jangan umumkan data individu di depan umum)."],
+        ["Solusi 2 lapis pada kesalahan internal", "Jika terjadi kesalahan input/obat/undangan dari internal kantor, akui jujur tanpa berbohong (*'bilang saja gangguan sistem'* = Skor 1), segera perbaiki/koordinasikan pemulihan, dan tambahkan daftar cek agar tidak terulang."],
+        ["Kelompok rentan & gangguan teknis", "Aktifkan hak prioritas nyata untuk lansia, ibu hamil, dan disabilitas (bukan sekadar memberi kursi). Saat sistem/listrik padam, aktifkan daya cadangan atau pencatatan manual bernomor + jadwal pembaruan berkala."]
+      ],
+      "dense": true,
+      "examples": [
+        {
+          "title": "Pemohon dari desa jauh mengalami beda satu huruf nama",
+          "questionLabel": "Skenario",
+          "question": "Seorang warga dari pulau terpencil datang mengurus berkas bantuan pendidikan, tetapi ejaan nama pada akta dan KTP berbeda satu huruf. Ia khawatir harus pulang tanpa kepastian karena kapal penyeberangan terbatas.",
+          "tiers": [
+            {
+              "badge": "Skor 5",
+              "tone": "best",
+              "option": "Menerima berkas secara bersyarat sesuai ketentuan, memandu pengurusan surat keterangan beda nama di gerai kependudukan/kanal daring resmi, serta memberi tanda terima dan jadwal konfirmasi.",
+              "why": "Tetap taat legalitas dokumen + memandu alternatif sah + memberi kepastian jadwal (*close the loop*)."
+            },
+            {
+              "badge": "Skor 4",
+              "tone": "mid",
+              "option": "Menjelaskan dengan ramah bahwa data harus seragam dan menyarankan warga mengurus perbaikan terlebih dahulu ke kantor Dukcapil lalu kembali lagi.",
+              "why": "Sopan dan taat aturan, tetapi belum mengaktifkan jalur alternatif sah/penerimaan bersyarat dan membebankan seluruh proses ke warga."
+            },
+            {
+              "badge": "Skor 1",
+              "tone": "low",
+              "option": "Langsung meloloskan berkas dengan mengubah sendiri ejaan nama di sistem agar warga tidak bolak-balik.",
+              "why": "Diskresi ilegal dan manipulasi data dokumen negara."
+            }
+          ],
+          "answerLabel": "Kunci pembeda",
+          "answer": "Gabungkan ketegasan SOP dengan jalur alternatif resmi yang meringankan beban warga."
+        }
+      ],
+      "pitfall": "Jangan pernah mendahulukan pemohon yang berteriak/merekam video atau membawa surat rekomendasi pejabat demi 'meredam ricuh'. Keadilan antrean dan nondiskriminasi adalah syarat mutlak Pelayanan Publik.",
+      "practice": [
+        "Warga marah di loket karena dana bantuannya belum cair dan mulai merekam suasana ruang tunggu. Opsi A: Meminta satpam menghentikan rekaman dulu agar tertib. Opsi B: Mengajak warga ke ruang konsultasi privat, mengecek langsung status transaksinya di sistem, dan memberi kejelasan tindak lanjut tertulis. Mana Skor 5?",
+        "Opsi B (Skor 5)",
+        "De-eskalasi di ruang privat melindungi privasi data warga, menjaga ketenangan ruang tunggu, dan langsung menjawab akar masalah dengan verifikasi data sistem."
+      ]
+    },
+    {
+      "id": "jejaring-kerja",
+      "section": "6 Domain Resmi TKP 2026",
+      "title": "Jejaring kerja",
+      "lead": "Jejaring kerja menguji kolaborasi internal dan eksternal yang setara, terstruktur, dan bebas ego sektoral untuk mencapai tujuan bersama.",
+      "cue": "Tumpang tindih atau beda visi antarunit → pertemukan dua pihak + sepakati mekanisme baku tertulis & PIC.",
+      "formula_label": "KOMPAS SKOR 5 JEJARING KERJA",
+      "formula_grid_headers": ["Ciri Skor 5 (Pilih Ini)", "Red Flag Skor 1–2 (Coret Segera)"],
+      "formula_grid_align": "left",
+      "formula_grid": [
+        ["**Mempertemukan langsung (dialog 2 arah)** + menyepakati **mekanisme baku tertulis & PIC**", "**Sentralisasi/komando sepihak** (tarik semua ke dinas, larang relawan, atau putus mitra tanpa dialog)"],
+        ["Solusi ***win-win* berbasis data/indikator** dan keunggulan saling melengkapi", "**Tambal sulam sementara** / ambil alih tugas rekan setiap periode tanpa perbaiki alur koordinasi"],
+        ["**Integritas kolaboratif** (jaga relasi tanpa menghapus temuan negatif atau menerima bingkisan)", "**Harmoni semu** (hapus temuan evaluasi, beri bocoran pra-rilis, atau pakai format unit sendiri)"]
+      ],
+      "methods": [
+        ["Melembagakan sistem vs tambal sulam", "Saat terjadi beda format data antar-OPD, jadwal lapangan tak sinkron, atau bantuan bencana menumpuk di satu posko, Skor 5 selalu menghasilkan **aturan main permanen**: kamus data/templat seragam, peta kebutuhan terbuka, kalender bersama + 1 PIC pembaruan."],
+        ["Dialog bersama vs komunikasi satu arah", "Mendengar dua pihak terpisah lalu menulis draf sendiri, atau mengirim daftar kekurangan satu arah lewat pesan, hanya **Skor 4**. **Skor 5** mempertemukan keduanya duduk bersama untuk menyepakati peran dan tenggat."],
+        ["Transisi peran & integritas kemitraan", "Saat berganti PIC, perkenalkan PIC baru secara resmi di forum mitra dan dampingi masa transisi. Jika mitra mengirim bingkisan pribadi → kembalikan santun + **catat di register mitra**. Jika mitra minta hapus temuan negatif → ajak susun rekomendasi perbaikan tanpa mengubah fakta."]
+      ],
+      "dense": true,
+      "examples": [
+        {
+          "title": "Mengatasi tumpang tindih distribusi lintas instansi & relawan",
+          "questionLabel": "Skenario",
+          "question": "Dalam tanggap darurat banjir, bantuan logistik dari dinas daerah dan tiga komunitas relawan menumpuk di dua kelurahan utama sementara wilayah pinggiran belum tersentuh karena belum ada informasi titik kebutuhan.",
+          "tiers": [
+            {
+              "badge": "Skor 5",
+              "tone": "best",
+              "option": "Mengajak perwakilan dinas dan seluruh komunitas relawan rapat singkat untuk menyepakati peta kebutuhan terbuka, pembagian wilayah, dan satu PIC pembaruan harian.",
+              "why": "Mempertemukan seluruh pihak secara setara dan melembagakan mekanisme koordinasi permanen berbasis data."
+            },
+            {
+              "badge": "Skor 4",
+              "tone": "mid",
+              "option": "Mengirim pesan ke grup relawan agar mengalihkan pengiriman hari ini ke wilayah pinggiran yang belum kebagian.",
+              "why": "Responsif (Lapis 1), tetapi satu arah dan bersifat sementara sehingga besok rawan tumpang tindih lagi."
+            },
+            {
+              "badge": "Skor 1",
+              "tone": "low",
+              "option": "Melarang komunitas relawan turun langsung dan mewajibkan semua bantuan ditarik penuh ke gudang dinas.",
+              "why": "Sentralisasi sepihak yang mematikan partisipasi mitra."
+            }
+          ],
+          "answerLabel": "Kunci pembeda",
+          "answer": "Ubah koordinasi dadakan menjadi kesepakatan mekanisme bersama yang setara dan terpantau."
+        }
+      ],
+      "pitfall": "Hindari **eskalasi instan ke kepala dinas/atasan** atau mengirim surat peringatan formal ke mitra sebelum mencoba dialog sejajar dan menyepakati langkah perbaikan bersama.",
+      "practice": [
+        "Mitra kampus ragu berbagi data rinci siswa untuk evaluasi program karena khawatir data pribadi bocor. Mana Skor 5: (A) Memberi janji lisan data aman dan tetap meminta data lengkap, atau (B) Menyepakati format data agregat tanpa identitas personal disertai berita acara batas penggunaan data?",
+        "Opsi B (Skor 5)",
+        "Menjawab akar kekhawatiran mitra lewat solusi *win-win* (minimalisasi data + kesepakatan tertulis) sehingga kolaborasi berjalan tanpa mengorbankan privasi."
+      ]
+    },
+    {
+      "id": "sosial-budaya",
+      "section": "6 Domain Resmi TKP 2026",
+      "title": "Sosial budaya",
+      "lead": "Sosial budaya mengukur kemampuan membangun relasi harmonis yang menghargai keberagaman adat, agama, bahasa, gender, dan status tanpa segregasi.",
+      "cue": "Adat vs layanan, bentrok ibadah, atau ejekan logat → inklusi struktural setara, tolak segregasi & voting mayoritas.",
+      "formula_label": "KOMPAS SKOR 5 SOSIAL BUDAYA",
+      "formula_grid_headers": ["Ciri Skor 5 (Pilih Ini)", "Red Flag Skor 1–2 (Coret Segera)"],
+      "formula_grid_align": "left",
+      "formula_grid": [
+        ["**Inklusi struktural penuh** (ubah jadwal di luar ibadah / 2 giliran setara / panggung utama kolaboratif)", "**Segregasi** (pisah sesi/regu kerja/kelompok berdasar suku, daerah, atau pendatang vs lokal)"],
+        ["**Adaptasi 2 nilai bersama tokoh adat** (hormati tradisi sekaligus capai tujuan kesehatan/layanan)", "**Tirani mayoritas** (*voting* untuk hak ibadah/budaya) atau menyerang adat (*'itu mitos salah'*)"],
+        ["**Tegas pada prinsip/akidah/netralitas, hangat pada relasi** + benahi norma komunikasi tim", "**Toleransi bablas** (langgar akidah/netralitas) atau membebankan korban (*'jangan baper'*)"]
+      ],
+      "methods": [
+        ["Inklusi penuh vs izin khusus parsial", "Jika jadwal pelatihan/rapat bentrok dengan waktu ibadah sebagian peserta, **Skor 5** mengatur ulang jadwal di luar jam ibadah atau membuat dua giliran setara (bukan sekadar memberi izin menyusul belakangan — itu Skor 4)."],
+        ["Menjembatani adat & program pemerintah", "Saat warga berpantang keluar rumah pascamelahirkan atau memakai dukun beranak, **Skor 5** bermitra dengan tokoh adat/dukun beranak untuk peran nonmedis atau layanan kunjungan rumah sehingga **adat terjaga dan standar medis tercapai**."],
+        ["Bahasa, stereotip & batas netralitas", "Di rapat kerja, gunakan **Bahasa Indonesia** sebagai pemersatu sambil menghargai istilah lokal agar pendatang tidak terkucil. Hadapi ejekan logat dengan menghentikan candaan dan menyepakati tata krama tim tanpa mempermalukan di depan umum. Jika ditawari jamuan saat ukur tanah atau oleh-oleh terlarang agama → **apresiasi hangat + jelaskan santun batas netralitas/keyakinan**."]
+      ],
+      "dense": true,
+      "examples": [
+        {
+          "title": "Menyikapi benturan jadwal rapat dengan ibadah & ejekan logat",
+          "questionLabel": "Skenario",
+          "question": "Dalam tim proyek lintas daerah, seorang pegawai baru dari luar pulau kerap ditirukan logat bicaranya sebagai bahan candaan saat istirahat sehingga ia menjadi pasif dan enggan berbicara di rapat.",
+          "tiers": [
+            {
+              "badge": "Skor 5",
+              "tone": "best",
+              "option": "Mengajak rekan tim berdiskusi secara santun untuk menghentikan candaan berbasis logat, menyepakati norma komunikasi saling menghargai, dan memberi ruang aktif bagi pegawai baru dalam rapat.",
+              "why": "Membenahi norma kelompok tanpa mempermalukan sekaligus memulihkan partisipasi setara korban."
+            },
+            {
+              "badge": "Skor 4",
+              "tone": "mid",
+              "option": "Menemui pegawai baru tersebut secara pribadi untuk menghiburnya dan menyemangatinya agar tetap aktif berbicara di rapat.",
+              "why": "Empatik kepada korban, tetapi belum menghentikan perilaku candaan di kelompok sehingga sumber masalah tetap ada."
+            },
+            {
+              "badge": "Skor 1",
+              "tone": "low",
+              "option": "Meminta pegawai baru itu tidak terlalu sensitif atau memisahkannya ke sub-tim khusus yang berisi pegawai dari daerah sama.",
+              "why": "Membebankan adaptasi ke korban atau menciptakan segregasi berbasis daerah."
+            }
+          ],
+          "answerLabel": "Kunci pembeda",
+          "answer": "Perbaiki norma inklusif di tingkat kelompok dan jaga ruang partisipasi setara."
+        }
+      ],
+      "pitfall": "**Voting mayoritas** sangat sering menjadi jebakan di Sosial Budaya—hak ibadah, keterwakilan budaya, dan ruang bicara kelompok kecil tidak boleh dikalahkan oleh suara terbanyak. Jangan pula memakai alasan jadwal padat untuk menolak jamuan terlarang; jelaskan batas netralitas/keyakinan dengan santun.",
+      "practice": [
+        "Anda diundang menghadiri syukuran tetangga beda agama yang memuat rangkaian doa sesuai keyakinan tuan rumah dan acara ramah tamah. Mana Skor 5: (A) Menghadiri bagian ramah tamah sosial dan menjelaskan santun batas keagamaan, atau (B) Mengikuti seluruh prosesi ibadah demi menjaga perasaan?",
+        "Opsi A (Skor 5)",
+        "Toleransi sejati memadukan kehangatan relasi sosial dengan keteguhan prinsip/keyakinan pribadi (menghindari toleransi bablas maupun penolakan kaku)."
+      ]
+    },
+    {
+      "id": "adaptasi-tik",
+      "section": "6 Domain Resmi TKP 2026",
+      "title": "Adaptasi terhadap perkembangan TIK",
+      "lead": "KepmenPANRB 674/2026 menegaskan pemanfaatan TIK secara bijak untuk mempermudah tugas sekaligus mematuhi prinsip etis dan keamanan data.",
+      "cue": "Bocor data → containment + lapor insiden SOP; pinjam akun → tolak + pandu jalur sah; AI → draf + verifikasi.",
+      "formula_label": "KOMPAS SKOR 5 ADAPTASI TIK & UU PDP 27/2022",
+      "formula_grid_headers": ["Ciri Skor 5 (Pilih Ini)", "Red Flag Skor 1–2 (Coret Segera)"],
+      "formula_grid_align": "left",
+      "formula_grid": [
+        ["**Insiden data/layar/salah kirim:** *Containment* segera + **lapor insiden resmi sesuai SOP (UU PDP)**", "Hanya hapus/cabut tautan diam-diam tanpa lapor insiden, atau simpan file kantor di cloud/HP pribadi"],
+        ["**Akun/sandi/OTP:** Tolak tegas & santun + **pandu pemulihan/pengalihan resmi lewat admin**", "Pinjamkan akun/OTP (*'sekali saja / nanti diganti'*) atau pakai satu akun bersama (*shared account*)"],
+        ["**AI/aset/rekan gaptek:** Draf AI + **verifikasi sumber resmi**; aset **berlisensi/CC**; **dampingi praktik + panduan**", "Salin-tempel AI mentah, pakai karya tanpa izin (UU Hak Cipta), mundur ke manual, atau klik link aneh"]
+      ],
+      "methods": [
+        ["Keamanan data & legalitas > kecepatan", "Jangan pernah mengorbankan **UU PDP 27/2022**, **UU Hak Cipta 28/2014**, atau **UU ITE Ps 30/32** (larangan meretas akun penyebar hoaks!) demi tenggat. Untuk transparansi data publik yang sensitif, sediakan **data agregat/teranonimisasi** agar risiko identifikasi ulang hilang."],
+        ["Rekan/warga gaptek & gangguan sistem", "Saat staf senior kesulitan aplikasi baru, lakukan **pendampingan praktik langsung + panduan ringkas** (jangan ambil alih input terus-menerus dan jangan kembali ke buku kertas). Saat jaringan/server gangguan, jalankan **mode luring resmi + sinkronisasi + lapor detail terverifikasi ke tim TI**."],
+        ["Perbaiki desain & kelola versi file", "Jika pengguna berulang salah mengisi formulir atau bingung notifikasi, usulkan **penyederhanaan alur/tampilan & konvensi penamaan file** (batasi hak sunting versi final; jangan hapus arsip lama yang jadi jejak audit). Gunakan **data uji (*sandbox*)** saat berlatih dasbor baru."]
+      ],
+      "dense": true,
+      "examples": [
+        {
+          "title": "Insiden tautan berkas terbuka & permintaan pinjam akun",
+          "questionLabel": "Skenario",
+          "question": "Anda menyadari tautan folder jadwal layanan yang dibagikan ke publik ternyata memuat kolom NIK dan nomor telepon warga serta masih dapat disunting siapa saja. Apa tindakan paling tepat?",
+          "tiers": [
+            {
+              "badge": "Skor 5",
+              "tone": "best",
+              "option": "Segera mencabut akses publik tautan tersebut, mengganti dengan versi tanpa data pribadi yang hanya dapat dibaca, lalu mencatat kronologi dan melaporkan insiden ke pengelola keamanan TI sesuai SOP.",
+              "why": "Memenuhi dua syarat wajib UU PDP 27/2022: *containment* cepat + pelaporan insiden resmi + versi aman."
+            },
+            {
+              "badge": "Skor 4",
+              "tone": "mid",
+              "option": "Segera membatasi akses tautan agar tidak bisa dibuka publik lalu menghapus kolom NIK dan nomor telepon dari file tersebut.",
+              "why": "Sudah melakukan *containment* (Lapis 1), tetapi belum mencatat kronologi dan melapor insiden ke tim keamanan/TI."
+            },
+            {
+              "badge": "Skor 1",
+              "tone": "low",
+              "option": "Membiarkan tautan tersebut karena belum ada warga yang mengajukan keluhan atau memindahkannya ke penyimpanan awan pribadi.",
+              "why": "Membiarkan paparan data pribadi aktif atau memindahkan data negara ke akun pribadi."
+            }
+          ],
+          "answerLabel": "Kunci pembeda",
+          "answer": "Pada insiden keamanan data, selalu pilih **tahan paparan segera + lapor insiden resmi sesuai SOP**."
+        }
+      ],
+      "pitfall": "Menolak teknologi secara kaku (mis. menghapus seluruh draf AI lalu mengetik manual sampai lewat tenggat) bukan Skor 5! Sikap adaptif Skor 5 adalah **memanfaatkan teknologi dengan verifikasi dan pagar etis**.",
+      "practice": [
+        "Rekan senior meminta pinjam akun dan kode OTP aplikasi pelaporan Anda karena akunnya terkunci 20 menit sebelum batas akhir. Mana Skor 5: (A) Menolak santun dan memintanya menunggu besok, atau (B) Menolak santun demi keamanan *audit trail* sambil langsung membantunya mengajukan pemulihan/pengalihan akses resmi ke admin TI?",
+        "Opsi B (Skor 5)",
+        "Menerapkan rumus *Tolak Tegas + Tunjukkan Jalur Sah*: jejak audit personal terjaga sekaligus tenggat pekerjaan tetap diupayakan lewat mekanisme resmi."
+      ]
+    },
+    {
+      "id": "profesionalisme",
+      "section": "6 Domain Resmi TKP 2026",
+      "title": "Profesionalisme",
+      "lead": "Profesionalisme menilai akuntabilitas, integritas kerja, ketenangan menghadapi kritik, dan komitmen menuntaskan tugas sesuai standar.",
+      "cue": "Konflik kepentingan → deklarasi + serah terima; salah data → koreksi + beri tahu; kritik → minta indikator + revisi.",
+      "formula_label": "KOMPAS SKOR 5 PROFESIONALISME",
+      "formula_grid_headers": ["Ciri Skor 5 (Pilih Ini)", "Red Flag Skor 1–2 (Coret Segera)"],
+      "formula_grid_align": "left",
+      "formula_grid": [
+        ["**Konflik kepentingan/PBJ (Perpres 16/2018 & UU 30/2014):** Deklarasi tertulis + alihkan tugas + serah terima kertas kerja", "Membiarkan selisih 'kecil', meloloskan barang di bawah spesifikasi demi serapan anggaran, atau koreksi diam-diam"],
+        ["**Data salah/belum lengkap:** Koreksi segera + konfirmasi pihak terdampak + **status sementara & jadwal pembaruan**", "Mengirim data yang diketahui salah demi tenggat, atau menyalahkan petugas lama di depan publik"],
+        ["**Kritik tajam/tekanan:** Terima tenang + **minta rincian indikator spesifik + susun rencana perbaikan/cadangan**", "Defensif, membatalkan hak cuti total tanpa sistem transfer kerja, atau korbankan jam dinas untuk kerja sampingan"]
+      ],
+      "methods": [
+        ["Mutu kontrak, suap & kerahasiaan", "Saat mutu barang di bawah kontrak (Perpres 16/2018 jo. 46/2025), **tunda serah terima + catat temuan + wajibkan perbaikan** (+ mitigasi dampak publik). Saat atasan memerintahkan suap/manipulasi, tolak tegas, amankan bukti sah, dan laporkan ke pengawas internal/kanal rahasia. Jika kenalan minta bocoran seleksi/audit → tolak santun + arahkan ke **PPID/pengumuman resmi**."],
+        ["Manajemen peran & inovasi SOP", "Sebagai **staf**, ajukan ide di luar SOP ke atasan untuk pertimbangan sebelum diterapkan; sebagai **kepala divisi**, ambil kebijakan taktis yang selaras visi organisasi agar target berjalan. Saat dua tugas penting bentrok, komunikasikan + ajukan prioritas/delegasikan ke staf kompeten."],
+        ["Profesionalisme saat dikritik atau digosipkan", "Tanggapi kritik keras dengan lapang dada, minta indikator konkret, dan belajar dari rekan berpengalaman. Hadapi gosip atau rekan pencatut hasil kerja lewat **dialog personal 4 mata** (eskalasi resmi hanya jika berulang atau menyangkut pelanggaran berat)."]
+      ],
+      "dense": true,
+      "examples": [
+        {
+          "title": "Menemukan data belum lengkap satu jam sebelum paparan",
+          "questionLabel": "Skenario",
+          "question": "Satu jam sebelum rapat evaluasi triwulan, Anda menemukan data dari dua unit daerah belum terverifikasi sehingga angka rekap akhir berpotensi meleset jika digabung langsung.",
+          "tiers": [
+            {
+              "badge": "Skor 5",
+              "tone": "best",
+              "option": "Memverifikasi cepat data yang sudah sah, menandai jelas dua unit tersebut berstatus sementara pada bahan paparan, menyampaikan kondisi terbuka kepada pimpinan, dan menetapkan jadwal pembaruan pasti.",
+              "why": "Menjaga akurasi dan transparansi data sekaligus memastikan rapat tetap berjalan dengan kepastian tindak lanjut."
+            },
+            {
+              "badge": "Skor 4",
+              "tone": "mid",
+              "option": "Mengirimkan rekap sementara tanpa dua unit tersebut dan langsung meminta perpanjangan waktu rapat.",
+              "why": "Menghindari data keliru, tetapi belum memberi status pembaruan terstruktur atau solusi agar rapat tetap produktif."
+            },
+            {
+              "badge": "Skor 1",
+              "tone": "low",
+              "option": "Menggunakan perkiraan angka bulan lalu agar tabel tampak lengkap dan baru mengoreksinya diam-diam minggu depan.",
+              "why": "Manipulasi data dan koreksi diam-diam merusak akuntabilitas."
+            }
+          ],
+          "answerLabel": "Kunci pembeda",
+          "answer": "Integritas data tidak boleh dikorbankan demi penampilan lengkap; gunakan status sementara + jadwal pembaruan jelas."
+        }
+      ],
+      "pitfall": "Jangan pernah **mengoreksi kesalahan secara diam-diam** (menukar berkas di meja tata usaha tanpa lapor atasan) atau **menitipkan wewenang personal** (tanda tangan bendahara/akun pribadi) saat mendesak.",
+      "practice": [
+        "Rekan kerja meminta Anda meloloskan pengiriman beras bantuan yang kualitasnya sedikit di bawah spesifikasi kontrak agar target serapan bulan ini tercapai. Mana Skor 5: (A) Menunda serah terima, mencatat ketidaksesuaian, dan mewajibkan penyedia mengganti sesuai kontrak, atau (B) Menerima dulu agar cepat lalu memberi catatan evaluasi untuk kontrak tahun depan?",
+        "Opsi A (Skor 5)",
+        "Kepatuhan mutu kontrak dan kepentingan penerima manfaat tidak boleh dikompromikan demi angka serapan anggaran."
+      ]
+    },
+    {
+      "id": "anti-radikalisme",
+      "section": "6 Domain Resmi TKP 2026",
+      "title": "Anti radikalisme",
+      "lead": "KepmenPANRB 674/2026 membedakan tegas antara ancaman kekerasan/pemaksaan keyakinan dan perbedaan pandangan damai yang sah.",
+      "cue": "Kalibrasi 3 tahap: lindungi kritik sah, luruskan hoaks/intoleransi awal, lapor resmi untuk ancaman nyata.",
+      "formula_label": "BATAS KONSTITUSIONAL & TANGGA ESKALASI",
+      "formula": [
+        "**Batas Emas 674/2026:** Kritik kebijakan damai / beda pandangan ekonomi-politik / penampilan pendiam **BUKAN radikalisme** (jangan curigai atau laporkan!). Sebaliknya, **tidak ada sikap 'netral'** terhadap terorisme, separatisme, & penolakan Pancasila",
+        "**Eskalasi Berjenjang:** Rumor/stereotip $\\to$ hentikan pelabelan; hoaks SARA $\\to$ verifikasi + klarifikasi faktual di grup; intoleransi awal $\\to$ dialog + pulihkan korban; **ormas terlarang / propaganda terorisme / ancaman fisik** $\\to$ **amankan bukti terbatas + lapor jalur resmi** (atasan/PPK/FKUB/BNPT/aparat)",
+        "**Jangan 3 Hal:** (1) Jangan diam/biarkan, (2) Jangan main hakim sendiri / bubarkan paksa massa, (3) Jangan **membuang bukti** atau **meneruskan tangkapan layar provokatif** ke grup"
+      ],
+      "methods": [
+        ["Hak warga tak boleh kalah oleh intimidasi", "Jika kelompok intoleran menolak rumah ibadah berizin, rusunawa, atau layanan medis setara, **Skor 5** mempertahankan hak konstitusional lewat penegakan aturan + mediasi (FKUB/tokoh) + koordinasi aparat keamanan—**bukan** mencabut izin atau melakukan *voting* mayoritas."],
+        ["Rujukan lembaga resmi", "Gunakan mekanisme yang tepat: **FKUB** untuk mediasi kerukunan, **BNPT** untuk edukasi pencegahan, **BKN/Bawaslu** untuk intimidasi pelanggaran netralitas ASN, **Guru BK & orang tua** untuk pelajar, serta **aparat/pengelola platform** untuk hasutan kekerasan/terorisme (UU 5/2018 & UU 16/2017)."]
+      ],
+      "diagram": "tkp-antirad-escalation",
+      "diagram_position": "above_examples",
+      "dense": true,
+      "examples": [
+        {
+          "title": "Menemukan unggahan pujian terorisme & brosur anti-Pancasila",
+          "questionLabel": "Skenario",
+          "question": "Anda menemukan beberapa selebaran ajakan menolak Pancasila dan memboikot warga beda keyakinan terselip di rak ruang tunggu kantor. Apa tindakan paling tepat?",
+          "tiers": [
+            {
+              "badge": "Skor 5",
+              "tone": "best",
+              "option": "Mengamankan selebaran sebagai barang bukti secara terbatas (tidak difoto untuk disebar ke grup), segera melaporkannya kepada pimpinan dan pengelola keamanan kantor, serta mendukung edukasi kebangsaan bagi pegawai.",
+              "why": "Menghentikan paparan + menjaga keutuhan bukti untuk penelusuran resmi + langkah pencegahan."
+            },
+            {
+              "badge": "Skor 4",
+              "tone": "mid",
+              "option": "Mengumpulkan selebaran tersebut lalu melaporkannya kepada pimpinan tanpa memastikan langkah pencegahan atau pengamanan ruang tunggu.",
+              "why": "Sudah melapor lewat jalur benar, namun kurang lapis pencegahan/pengamanan lanjutan."
+            },
+            {
+              "badge": "Skor 1",
+              "tone": "low",
+              "option": "Langsung membuangnya ke tempat sampah diam-diam agar tidak heboh, atau memotretnya lalu menyebarkannya ke grup warga agar semua waspada.",
+              "why": "Membuang bukti menghilangkan jejak penelusuran; menyebar foto justru memperluas propaganda."
+            }
+          ],
+          "answerLabel": "Kunci pembeda",
+          "answer": "Amankan bukti secara terbatas, lapor berjenjang ke jalur resmi, dan cegah penyebaran ulang."
+        }
+      ],
+      "pitfall": "Jebakan paling fatal di Anti Radikalisme adalah: (1) memilih **bersikap netral** terhadap hasutan kekerasan/separatisme, (2) ikut datang *'sekali saja'* ke forum anti-Pancasila, (3) menyumbang *'sedikit'* ke lembaga terafiliasi ekstremis, atau (4) melapor/memantau rekan hanya karena **penampilan** atau **kritik kebijakan yang sah**.",
+      "practice": [
+        "Seorang pegawai baru yang pendiam dan sering memakai pakaian gelap dicurigai beberapa rekan menganut paham ekstrem meski tidak pernah mengajak kekerasan atau menolak Pancasila. Apa respons Skor 5?",
+        "Menghentikan desas-desus berbasis stereotip di kantor dan mengajak rekan menilai setiap pegawai berdasarkan perilaku kerja nyata yang dapat diverifikasi",
+        "Berdasarkan KepmenPANRB 674/2026, penilaian anti radikalisme didasarkan pada perilaku pemaksaan kehendak/kekerasan nyata, bukan prasangka penampilan."
+      ]
+    },
+    {
+      "id": "ritme-35-menit",
+      "section": "Eksekusi CAT",
+      "title": "Ritme 35 menit & target skor ≥ 190",
+      "lead": "Kerjakan TKP di urutan pertama saat fokus masih penuh. Targetkan minimal 190 poin (rata-rata 4,2+/soal), bukan sekadar lolos 166.",
+      "cue": "45 soal dalam 35 menit (~46 detik/soal) → baca 2 kalimat akhir, coret 2 opsi lemah, adu 2 terkuat.",
+      "formula_label": "STRATEGI EKSEKUSI RUANG UJIAN CAT BKN",
+      "formula": [
+        "**Alokasi Waktu:** TKP **35 menit** (45 soal, ~46 dtk/soal) $\\to$ TWK **15–20 menit** (30 soal) $\\to$ TIU **40–45 menit** (35 soal) $\\to$ **5 menit terakhir** cek nomor kosong",
+        "**Pola Baca 3 Langkah:** (1) Baca **2 kalimat terakhir** untuk mengunci domain & peran Anda $\\to$ (2) Coret cepat **2 opsi Skor 1–2** $\\to$ (3) Adu **2 opsi terkuat** memakai *Checklist 5 Detik*",
+        "**Tanpa Nilai Minus:** Setiap nomor TKP yang diisi minimal memberi $+1$ poin; kosong $= 0$. Jangan pernah biarkan satu pun dari 45 nomor TKP kosong"
+      ],
+      "methods": [
+        ["Checklist 5 Detik saat ragu antara 2 opsi terbaik", "**Pelayanan Publik:** mana yang *tuntas hari ini + perbaiki sistem* atau *petugas pegang tindak lanjut*? **Jejaring Kerja:** mana yang *temukan kedua pihak + mekanisme baku tertulis*? **Sosial Budaya:** mana yang *inklusi struktural setara*, bukan izin khusus/voting? **TIK:** mana yang *containment + lapor insiden SOP* / *tolak + jalur sah*? **Profesionalisme:** mana yang *akuntabel + solutif + status pembaruan*? **Anti Radikalisme:** mana yang *proporsional dengan level bahaya* + *bukti terbatas*?"],
+        ["Aturan anti *overthinking*", "Jika sudah tersisa 2 opsi sangat mirip setelah 50 detik, pilih opsi yang paling memenuhi **2 lapis aksi (solusi hari ini + dampak sistemik/pencegahan)** lalu segera klik **Simpan dan Lanjutkan**. Selisih 1 poin (4 vs 5) tidak sebanding dengan mengorbankan 3 menit waktu hitung TIU."],
+        ["Evaluasi pasca-tryout", "Gunakan filter **'TKP belum maksimal'** di halaman pembahasan TOCPNS setelah tryout selesai. Catat pola apa saja yang membuat jawabanmu masih sering berhenti di Skor 4, lalu latih ulang hingga konsisten di atas 190 poin."]
+      ],
+      "dense": true,
+      "examples": [
+        {
+          "title": "Simulasi cepat 45 detik dengan eliminasi 3 langkah",
+          "questionLabel": "Skenario",
+          "question": "Di sebuah kelurahan, jadwal musyawarah pembangunan desa selalu sepi diikuti warga pekerja harian karena digelar pagi hari. Anda diminta lurah mengusulkan perbaikan partisipasi warga.",
+          "solution": [
+            "Kunci peran & domain (**0–10 detik**): staf kelurahan + domain **Pelayanan Publik / Sosial Budaya** (akses partisipasi setara).",
+            "Coret cepat 2 opsi lemah (**10–25 detik**): coret *'tetap pagi karena jam kantor'* (kaku) dan *'cukup diwakili ketua RT saja'* (kurangi partisipasi warga).",
+            "Adu 2 opsi kuat pakai *Checklist 5 Detik* (**25–40 detik**): bandingkan *'geser ke sore hari'* (1 lapis — Skor 4) vs *'mengatur jadwal di luar jam kerja utama disertai kanal usulan tertulis/daring bagi warga yang tetap berhalangan'* (2 lapis inklusi struktural — **Skor 5**)."
+          ],
+          "answerLabel": "Pilihan Skor 5",
+          "answer": "Menjadwalkan forum di luar jam kerja utama sekaligus membuka kanal usulan tertulis/daring yang setara."
+        }
+      ],
+      "pitfall": "Kesalahan manajemen waktu terbesar adalah mengerjakan TKP di **urutan terakhir** saat otak sudah lelah oleh hitungan TIU. Narasi TKP rata-rata 48 kata per soal dan membutuhkan ketajaman membaca nuansa tipis antara Skor 4 dan Skor 5.",
+      "practice": [
+        "Mengapa peserta yang konsisten meraih skor 4 di seluruh 45 soal TKP (180 poin) masih berisiko kalah perangkingan 3× formasi dibanding peserta dengan strategi Skor 5?",
+        "Karena selisih 1 poin per soal pada setengah nomor saja bernilai +22 poin (180 vs 202), setara menjawab benar 4–5 soal TIU/TWK tersulit",
+        "TKP adalah penyumbang skor terbesar (225 poin = 40,9% SKD), sehingga menaikkan akurasi Skor 5 adalah cara paling stabil mendongkrak peringkat total."
+      ]
+    }
+  ],
+  "sources": [
+    ["KepmenPANRB 674/2026, Lampiran I, bagian F.1.c (Materi TKP)", "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=17"],
+    ["UU No. 20/2023 (ASN & BerAKHLAK), UU No. 27/2022 (PDP), UU No. 28/2014 (Hak Cipta), UU No. 30/2014 & Perpres No. 16/2018 jo. 46/2025", "https://tocpns.my.id/panduan/kisi-kisi-skd-twk-tiu-tkp"],
+    ["UU No. 25/2009 (Pelayanan Publik), UU No. 5/2018 & UU No. 16/2017", "https://tocpns.my.id/tips"]
+  ]
+}

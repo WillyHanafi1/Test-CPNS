@@ -184,14 +184,51 @@ export default function TipsCpnsPage() {
           </p>
         </section>
 
-        <section className="panel between" aria-labelledby="panduan-cepat-tiu" style={{ flexWrap: "wrap" }}>
+        <section className="panel stack" aria-labelledby="panduan-cepat-skd">
           <div>
-            <h2 id="panduan-cepat-tiu">Cara Cepat TIU CPNS</h2>
-            <p className="muted">Pelajari cara mengerjakan soal pekerja, deret, silogisme, dan figural. Ada PDF gratis dan latihan dengan kunci.</p>
+            <p className="eyebrow" style={{ marginBottom: 4 }}>
+              PANDUAN PDF GRATIS · TRILOGI SKD 2026
+            </p>
+            <h2 id="panduan-cepat-skd">Cara Cepat TWK, TIU &amp; TKP CPNS</h2>
+            <p className="muted" style={{ margin: "6px 0 0" }}>
+              Unduh rangkuman PDF gratis yang diselaraskan dengan KepmenPANRB 674/2026 dan pola 21 paket tryout TOCPNS—lengkap dengan peta pembeda, contoh bedah, dan latihan berkunci.
+            </p>
           </div>
-          <Link className="button button-secondary" href="/panduan/cara-cepat-tiu">
-            Buka panduan TIU <ArrowRight size={16} aria-hidden="true" />
-          </Link>
+          <div
+            className="two-column"
+            style={{ gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 14 }}
+          >
+            <article className="panel stack" style={{ padding: 18 }}>
+              <span className="eyebrow" style={{ margin: 0 }}>TWK · 30 SOAL</span>
+              <h3 style={{ margin: 0 }}>Cara Cepat TWK CPNS</h3>
+              <p className="muted" style={{ fontSize: 13.5, margin: 0 }}>
+                Matriks 4 dimensi kebangsaan, pasal kunci UUD 1945, dan trik cepat 6 tipe Bahasa Indonesia.
+              </p>
+              <Link className="button button-small button-secondary" href="/panduan/cara-cepat-twk">
+                Buka panduan TWK <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </article>
+            <article className="panel stack" style={{ padding: 18 }}>
+              <span className="eyebrow" style={{ margin: 0 }}>TIU · 35 SOAL</span>
+              <h3 style={{ margin: 0 }}>Cara Cepat TIU CPNS</h3>
+              <p className="muted" style={{ fontSize: 13.5, margin: 0 }}>
+                Cara cepat soal pekerja, deret, silogisme, induktif, dan figural lengkap dengan diagram.
+              </p>
+              <Link className="button button-small button-secondary" href="/panduan/cara-cepat-tiu">
+                Buka panduan TIU <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </article>
+            <article className="panel stack" style={{ padding: 18 }}>
+              <span className="eyebrow" style={{ margin: 0 }}>TKP · 45 SOAL</span>
+              <h3 style={{ margin: 0 }}>Cara Cepat TKP CPNS</h3>
+              <p className="muted" style={{ fontSize: 13.5, margin: 0 }}>
+                Kompas Skor 5 vs Skor 4, aturan prioritas dilema ganda, dan bedah 6 domain resmi TKP.
+              </p>
+              <Link className="button button-small button-secondary" href="/panduan/cara-cepat-tkp">
+                Buka panduan TKP <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </article>
+          </div>
         </section>
 
         <section className="stack" aria-labelledby="daftar-tips">

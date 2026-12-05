@@ -175,6 +175,11 @@ export function ResultView({ id }: { id: string }) {
                 const target =
                   data.passing_grades?.[segment] ??
                   { TWK: 65, TIU: 80, TKP: 166 }[segment];
+                const guidePath = {
+                  TWK: "/panduan/cara-cepat-twk",
+                  TIU: "/panduan/cara-cepat-tiu",
+                  TKP: "/panduan/cara-cepat-tkp",
+                }[segment];
                 return (
                   <section className={styles.scoreCard} key={segment}>
                     <h2>
@@ -182,6 +187,23 @@ export function ResultView({ id }: { id: string }) {
                     </h2>
                     <strong>{value}</strong>
                     <p data-met={value >= target}>Passing Grade {target}</p>
+                    {value < target && (
+                      <Link
+                        href={guidePath}
+                        style={{
+                          fontSize: 13,
+                          fontWeight: 600,
+                          color: "var(--accent)",
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: 4,
+                          marginTop: 6,
+                        }}
+                      >
+                        Pelajari cara cepat {segment}{" "}
+                        <ArrowRight size={13} aria-hidden="true" />
+                      </Link>
+                    )}
                   </section>
                 );
               })}

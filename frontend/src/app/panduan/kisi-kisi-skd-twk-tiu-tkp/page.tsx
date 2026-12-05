@@ -257,6 +257,11 @@ export default function KisiKisiSkdPage() {
               </div>
             ))}
           </div>
+          <div>
+            <Link className="button button-secondary" href="/panduan/cara-cepat-twk">
+              Buka panduan cara cepat TWK <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
         </section>
 
         <section className="panel stack" aria-labelledby="kisi-tiu">
@@ -343,6 +348,11 @@ export default function KisiKisiSkdPage() {
                 ))}
               </tbody>
             </table>
+          </div>
+          <div>
+            <Link className="button button-secondary" href="/panduan/cara-cepat-tkp">
+              Buka panduan cara cepat TKP <ArrowRight size={16} aria-hidden="true" />
+            </Link>
           </div>
         </section>
 
