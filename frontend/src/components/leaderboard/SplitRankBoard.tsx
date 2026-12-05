@@ -1,8 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
+import {
+  BENCHMARK_GRADUATION_THRESHOLD,
+  buildBenchmarkComparisonRows,
+  findBenchmarkProgress,
+  type BoardDisplayRow,
+} from "./skd-benchmarks";
 import styles from "./SplitRankBoard.module.css";
 
 export interface RankBoardEntry {
@@ -48,10 +54,31 @@ export default function SplitRankBoard({
   showProNudge = false,
   listHeading,
 }: SplitRankBoardProps) {
+  const isColdStart = totalParticipants < BENCHMARK_GRADUATION_THRESHOLD;
+  const [modeOverride, setModeOverride] = useState<"peers" | "benchmark" | null>(
+    null,
+  );
   const [expanded, setExpanded] = useState(false);
 
-  const canExpand = rows.length > initialVisibleCount;
-  const visibleRows = expanded ? rows : rows.slice(0, initialVisibleCount);
+  const activeMode: "peers" | "benchmark" =
+    modeOverride ?? (isColdStart ? "benchmark" : "peers");
+  const isBenchmarkMode = activeMode === "benchmark";
+
+  const displayRows: BoardDisplayRow[] = useMemo(() => {
+    if (isBenchmarkMode) {
+      return buildBenchmarkComparisonRows(rows, currentUser);
+    }
+    return rows.map((r) => ({
+      ...r,
+      isBenchmark: false,
+      isMine: currentUser !== null && r.name === currentUser.name,
+    }));
+  }, [isBenchmarkMode, rows, currentUser]);
+
+  const canExpand = displayRows.length > initialVisibleCount;
+  const visibleRows = expanded
+    ? displayRows
+    : displayRows.slice(0, initialVisibleCount);
 
   const isAlone = totalParticipants === 1;
   const percentile =
@@ -73,43 +100,67 @@ export default function SplitRankBoard({
       currentUser.tkp >= PG.tkp
     : false;
 
-  const myIndexInRows = currentUser
+  const myIndexInRealRows = currentUser
     ? rows.findIndex((r) => r.name === currentUser.name)
     : -1;
-  const inTopVisible =
+  const inTopVisibleReal =
     currentUser !== null &&
-    myIndexInRows >= 0 &&
-    myIndexInRows < initialVisibleCount;
+    myIndexInRealRows >= 0 &&
+    myIndexInRealRows < initialVisibleCount;
 
-  const prevInRows =
-    myIndexInRows > 0 ? rows[myIndexInRows - 1] : null;
-  const cutoffRow =
+  const myIndexInDisplay = currentUser
+    ? displayRows.findIndex((r) => r.isMine)
+    : -1;
+  const inTopVisibleDisplay =
+    myIndexInDisplay >= 0 && myIndexInDisplay < initialVisibleCount;
+
+  const prevInRealRows =
+    myIndexInRealRows > 0 ? rows[myIndexInRealRows - 1] : null;
+  const cutoffRealRow =
     rows.length >= initialVisibleCount
       ? rows[initialVisibleCount - 1]
       : rows[rows.length - 1] ?? null;
 
   const gapToCutoff =
-    currentUser && cutoffRow && currentUser.rank > initialVisibleCount
-      ? Math.max(1, cutoffRow.score - currentUser.score + 1)
+    currentUser && cutoffRealRow && currentUser.rank > initialVisibleCount
+      ? Math.max(1, cutoffRealRow.score - currentUser.score + 1)
       : null;
   const gapToPrev =
-    currentUser && prevInRows
-      ? Math.max(1, prevInRows.score - currentUser.score + 1)
+    currentUser && prevInRealRows
+      ? Math.max(1, prevInRealRows.score - currentUser.score + 1)
       : null;
+
+  const benchmarkProgress = useMemo(
+    () => (currentUser ? findBenchmarkProgress(currentUser.score) : null),
+    [currentUser],
+  );
 
   const resolvedTitle =
     listHeading ??
-    (expanded
-      ? `Semua ${rows.length} peserta teratas`
-      : rows.length >= initialVisibleCount
-        ? `${initialVisibleCount} besar peserta tryout`
-        : "Peringkat peserta tryout");
+    (isBenchmarkMode
+      ? "Perbandingan skor vs Acuan SKD BKN"
+      : expanded
+        ? `Semua ${rows.length} peserta teratas`
+        : rows.length >= initialVisibleCount
+          ? `${initialVisibleCount} besar peserta tryout`
+          : "Peringkat peserta tryout");
 
-  const resolvedSub = currentUser
-    ? inTopVisible
-      ? "Posisimu tersorot langsung di dalam daftar"
-      : "Posisimu disematkan di panel kiri agar tetap mudah dibandingkan"
-    : "Skor terbaik per peserta pada versi tryout ini";
+  const resolvedSub = isBenchmarkMode
+    ? isColdStart
+      ? `Menampilkan 10 patokan acuan SKD BKN selama peserta nyata pada versi ini masih di bawah ${BENCHMARK_GRADUATION_THRESHOLD} orang.`
+      : "Membandingkan skormu dengan 10 tangga acuan skor SKD BKN."
+    : currentUser
+      ? inTopVisibleReal
+        ? "Posisimu tersorot langsung di dalam daftar peserta"
+        : "Posisimu disematkan di panel kiri agar tetap mudah dibandingkan"
+      : "Skor terbaik per peserta pada versi tryout ini";
+
+  const showUpgradeLink =
+    showProNudge &&
+    (!isPassed ||
+      (isColdStart
+        ? (currentUser?.score ?? 0) < 422
+        : !inTopVisibleReal));
 
   return (
     <div
@@ -129,7 +180,7 @@ export default function SplitRankBoard({
                   #{currentUser.rank.toLocaleString("id-ID")}
                 </div>
                 <p className={styles.railMeta}>
-                  dari {totalParticipants.toLocaleString("id-ID")} peserta
+                  dari {totalParticipants.toLocaleString("id-ID")} peserta nyata
                   {percentile !== null && percentile > 0 && (
                     <>
                       {" "}
@@ -185,7 +236,34 @@ export default function SplitRankBoard({
           </div>
 
           <div className={styles.callout}>
-            {isAlone ? (
+            {isBenchmarkMode && benchmarkProgress ? (
+              benchmarkProgress.nextTarget ? (
+                <>
+                  {benchmarkProgress.clearedHighest ? (
+                    <>
+                      Melewati{" "}
+                      <strong>{benchmarkProgress.clearedHighest.name}</strong> ·{" "}
+                    </>
+                  ) : null}
+                  Tinggal{" "}
+                  <strong>
+                    +{benchmarkProgress.nextTarget.score - currentUser.score}{" "}
+                    poin
+                  </strong>{" "}
+                  untuk mencapai{" "}
+                  <strong>
+                    {benchmarkProgress.nextTarget.name} (
+                    {benchmarkProgress.nextTarget.score})
+                  </strong>
+                  .
+                </>
+              ) : (
+                <>
+                  Skormu sudah melampaui seluruh patokan acuan SKD (Top 1%
+                  Instansi Pusat: 468). Pertahankan di paket berikutnya!
+                </>
+              )
+            ) : isAlone ? (
               <>
                 Skormu menjadi patokan awal pada versi tryout ini. Peringkat
                 akan langsung diperbarui saat peserta lain selesai.
@@ -195,17 +273,17 @@ export default function SplitRankBoard({
                 Kamu memimpin peringkat pada versi tryout ini. Pertahankan
                 konsistensi di paket berikutnya.
               </>
-            ) : !inTopVisible && gapToCutoff !== null ? (
+            ) : !inTopVisibleReal && gapToCutoff !== null ? (
               <>
                 Di luar {initialVisibleCount} besar — tinggal{" "}
                 <strong>+{gapToCutoff} poin</strong> lagi untuk masuk{" "}
                 {initialVisibleCount} besar.
               </>
-            ) : gapToPrev !== null && prevInRows ? (
+            ) : gapToPrev !== null && prevInRealRows ? (
               <>
                 Kamu sudah di {initialVisibleCount} besar! Tinggal{" "}
                 <strong>+{gapToPrev} poin</strong> untuk menyalip #
-                {prevInRows.rank}.
+                {prevInRealRows.rank}.
               </>
             ) : (
               <>
@@ -215,7 +293,7 @@ export default function SplitRankBoard({
             )}
           </div>
 
-          {(fullLeaderboardHref || (showProNudge && (!inTopVisible || !isPassed))) && (
+          {(fullLeaderboardHref || showUpgradeLink) && (
             <div className={styles.railFooter}>
               {fullLeaderboardHref && (
                 <Link className={styles.railLink} href={fullLeaderboardHref}>
@@ -223,7 +301,7 @@ export default function SplitRankBoard({
                   <ArrowRight size={14} aria-hidden="true" />
                 </Link>
               )}
-              {showProNudge && (!inTopVisible || !isPassed) && (
+              {showUpgradeLink && (
                 <Link className={styles.railLink} href="/catalog/upgrade">
                   Latih 20+ paket Pro untuk kejar skor{" "}
                   <ArrowRight size={14} aria-hidden="true" />
@@ -240,16 +318,46 @@ export default function SplitRankBoard({
             <h3 className={styles.listTitle}>{resolvedTitle}</h3>
             <p className={styles.listSub}>{resolvedSub}</p>
           </div>
-          <div className={styles.legendRow} aria-label="Keterangan warna subtes">
-            <span className={styles.legendItem}>
-              <span className={`${styles.dot} ${styles.dotTwk}`} /> TWK
-            </span>
-            <span className={styles.legendItem}>
-              <span className={`${styles.dot} ${styles.dotTiu}`} /> TIU
-            </span>
-            <span className={styles.legendItem}>
-              <span className={`${styles.dot} ${styles.dotTkp}`} /> TKP
-            </span>
+          <div className={styles.listHeaderRight}>
+            <div
+              className={styles.modeTabs}
+              role="group"
+              aria-label="Mode tampilan peringkat"
+            >
+              <button
+                type="button"
+                className={`${styles.modeTab} ${activeMode === "peers" ? styles.modeTabActive : ""}`}
+                aria-pressed={activeMode === "peers"}
+                onClick={() => {
+                  setModeOverride("peers");
+                  setExpanded(false);
+                }}
+              >
+                Peserta ({totalParticipants.toLocaleString("id-ID")})
+              </button>
+              <button
+                type="button"
+                className={`${styles.modeTab} ${activeMode === "benchmark" ? styles.modeTabActive : ""}`}
+                aria-pressed={activeMode === "benchmark"}
+                onClick={() => {
+                  setModeOverride("benchmark");
+                  setExpanded(false);
+                }}
+              >
+                Acuan SKD
+              </button>
+            </div>
+            <div className={styles.legendRow} aria-label="Keterangan warna subtes">
+              <span className={styles.legendItem}>
+                <span className={`${styles.dot} ${styles.dotTwk}`} /> TWK
+              </span>
+              <span className={styles.legendItem}>
+                <span className={`${styles.dot} ${styles.dotTiu}`} /> TIU
+              </span>
+              <span className={styles.legendItem}>
+                <span className={`${styles.dot} ${styles.dotTkp}`} /> TKP
+              </span>
+            </div>
           </div>
         </div>
 
@@ -259,70 +367,76 @@ export default function SplitRankBoard({
           </p>
         ) : (
           <ol className={styles.rowList}>
-            {visibleRows.map((row, index) => {
-              const isMine =
-                currentUser !== null && row.name === currentUser.name;
-              return (
-                <li
-                  key={`${index}-${row.name}`}
-                  className={`${styles.row} ${isMine ? styles.rowMine : ""}`}
-                  data-mine={isMine ? "true" : "false"}
-                >
-                  <span className={styles.rankNum}>#{row.rank}</span>
-                  <div className={styles.rowMain}>
-                    <div className={styles.rowTop}>
-                      <span className={styles.rowName}>{row.name}</span>
-                      <span className={styles.rowParts}>
-                        {row.twk} · {row.tiu} · {row.tkp}
-                      </span>
-                    </div>
-                    <div
-                      className={styles.stackedTrack}
-                      role="img"
-                      aria-label={`Komposisi skor TWK ${row.twk}, TIU ${row.tiu}, TKP ${row.tkp} dari 550`}
-                    >
-                      <span
-                        className={styles.segTwk}
-                        style={{ width: pct(row.twk) }}
-                      />
-                      <span
-                        className={styles.segTiu}
-                        style={{ width: pct(row.tiu) }}
-                      />
-                      <span
-                        className={styles.segTkp}
-                        style={{ width: pct(row.tkp) }}
-                      />
-                    </div>
+            {visibleRows.map((row, index) => (
+              <li
+                key={`${index}-${row.isBenchmark ? "bench" : "real"}-${row.name}`}
+                className={`${styles.row} ${row.isMine ? styles.rowMine : ""} ${row.isBenchmark ? styles.rowBenchmark : ""}`}
+                data-mine={row.isMine ? "true" : "false"}
+                data-benchmark={row.isBenchmark ? "true" : "false"}
+              >
+                <span className={styles.rankNum}>#{row.rank}</span>
+                <div className={styles.rowMain}>
+                  <div className={styles.rowTop}>
+                    <span className={styles.rowName}>
+                      {row.name}
+                      {row.isBenchmark && (
+                        <span className={styles.benchmarkTag}>Acuan</span>
+                      )}
+                    </span>
+                    <span className={styles.rowParts}>
+                      {row.twk} · {row.tiu} · {row.tkp}
+                    </span>
                   </div>
-                  <span className={styles.rowScore}>{row.score}</span>
-                </li>
-              );
-            })}
+                  <div
+                    className={styles.stackedTrack}
+                    role="img"
+                    aria-label={`Komposisi skor TWK ${row.twk}, TIU ${row.tiu}, TKP ${row.tkp} dari 550`}
+                  >
+                    <span
+                      className={styles.segTwk}
+                      style={{ width: pct(row.twk) }}
+                    />
+                    <span
+                      className={styles.segTiu}
+                      style={{ width: pct(row.tiu) }}
+                    />
+                    <span
+                      className={styles.segTkp}
+                      style={{ width: pct(row.tkp) }}
+                    />
+                  </div>
+                </div>
+                <span className={styles.rowScore}>{row.score}</span>
+              </li>
+            ))}
           </ol>
         )}
 
-        {(canExpand || (!currentUser && fullLeaderboardHref)) && (
+        {canExpand && (
           <div className={styles.listFooter}>
-            {canExpand && (
-              <button
-                type="button"
-                className={styles.toggleBtn}
-                onClick={() => setExpanded((v) => !v)}
-              >
-                {expanded ? (
-                  <>
-                    Ringkas {initialVisibleCount} besar{" "}
-                    <ChevronUp size={14} aria-hidden="true" />
-                  </>
-                ) : (
-                  <>
-                    Lihat #{initialVisibleCount + 1}–#{rows.length}{" "}
-                    <ChevronDown size={14} aria-hidden="true" />
-                  </>
-                )}
-              </button>
-            )}
+            <button
+              type="button"
+              className={styles.toggleBtn}
+              onClick={() => setExpanded((v) => !v)}
+            >
+              {expanded ? (
+                <>
+                  Ringkas {initialVisibleCount} besar{" "}
+                  <ChevronUp size={14} aria-hidden="true" />
+                </>
+              ) : (
+                <>
+                  Lihat{" "}
+                  {initialVisibleCount + 1 === displayRows.length
+                    ? `#${displayRows.length}`
+                    : `#${initialVisibleCount + 1}–#${displayRows.length}`}
+                  {!inTopVisibleDisplay && currentUser && isBenchmarkMode
+                    ? " (termasuk posisimu)"
+                    : ""}{" "}
+                  <ChevronDown size={14} aria-hidden="true" />
+                </>
+              )}
+            </button>
           </div>
         )}
       </section>

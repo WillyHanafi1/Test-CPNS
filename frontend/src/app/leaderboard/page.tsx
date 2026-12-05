@@ -2,11 +2,7 @@
 import { Suspense, useState, useEffect } from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
-import AppShell, {
-  Loading,
-  ErrorPanel,
-  EmptyState,
-} from "@/components/AppShell";
+import AppShell, { Loading, ErrorPanel } from "@/components/AppShell";
 import SplitRankBoard, {
   type RankBoardEntry,
 } from "@/components/leaderboard/SplitRankBoard";
@@ -84,10 +80,6 @@ function Ranking() {
             <Loading />
           ) : ranking.error ? (
             <ErrorPanel message={ranking.error} retry={ranking.reload} />
-          ) : !ranking.data?.rows.length ? (
-            <section className="panel">
-              <EmptyState title="Belum ada skor untuk versi tryout ini." />
-            </section>
           ) : (
             <div className="stack">
               <p className="muted" style={{ margin: 0, fontSize: 13.5 }}>
@@ -96,9 +88,9 @@ function Ranking() {
                 yang sama berbagi peringkat.
               </p>
               <SplitRankBoard
-                rows={ranking.data.rows}
-                currentUser={ranking.data.current_user}
-                totalParticipants={ranking.data.total_participants}
+                rows={ranking.data?.rows ?? []}
+                currentUser={ranking.data?.current_user ?? null}
+                totalParticipants={ranking.data?.total_participants ?? 0}
                 initialVisibleCount={10}
                 showProNudge={!user?.is_pro}
               />

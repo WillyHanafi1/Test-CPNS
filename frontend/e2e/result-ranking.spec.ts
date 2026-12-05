@@ -64,25 +64,32 @@ test("result shows split left-rail rank board with 3-color subtest bars without 
   const myRail = page.getByLabel("Ringkasan peringkatmu");
   await expect(myRail).toBeVisible();
   await expect(myRail).toContainText("#67");
-  await expect(myRail).toContainText("dari 126 peserta");
+  await expect(myRail).toContainText("dari 126 peserta nyata");
   await expect(myRail).toContainText("405");
   await expect(myRail).toContainText("Skor percobaan ini: 395");
 
   const board = page.getByLabel("Peringkat peserta");
   await expect(board.getByRole("listitem")).toHaveCount(10);
   await expect(board.getByText("Peserta 1", { exact: true })).toBeVisible();
+  await expect(board.getByRole("button", { name: "Peserta (126)" })).toHaveAttribute("aria-pressed", "true");
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 
   await page.getByRole("link", { name: "Lihat peringkat paket" }).click();
   await expect(page).toHaveURL(/\/leaderboard\?package_id=to1&revision_id=v1/);
   await expect(page.getByLabel("Ringkasan peringkatmu")).toContainText("#67");
 
+  // Cold-start (< 10 real participants): automatically shows transparent SKD benchmarks + toggle to peers-only
   state = "alone";
   await page.goto("/session/session/result");
   await expect(page.getByLabel("Ringkasan peringkatmu")).toContainText(
     "Kamu peserta pertama yang selesai",
   );
-  await expect(page.getByLabel("Peringkat peserta").getByRole("listitem")).toHaveCount(1);
+  const aloneBoard = page.getByLabel("Peringkat peserta");
+  await expect(aloneBoard.getByRole("button", { name: "Acuan SKD" })).toHaveAttribute("aria-pressed", "true");
+  await expect(aloneBoard.getByRole("listitem")).toHaveCount(10);
+  await expect(aloneBoard.locator('[data-benchmark="true"]').first()).toBeVisible();
+  await aloneBoard.getByRole("button", { name: "Peserta (1)" }).click();
+  await expect(aloneBoard.getByRole("listitem")).toHaveCount(1);
 
   state = "preview";
   const count = rankingRequests;
