@@ -1,0 +1,53 @@
+.content {
+  display: grid;
+  gap: 26px;
+}
+
+.download {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 26px;
+}
+
+.download p {
+  max-width: 60ch;
+  margin: 7px 0 0;
+}
+
+.outline,
+.example {
+  display: grid;
+  gap: 14px;
+}
+
+.groups {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 238px), 1fr));
+}
+
+.groups ul,
+.example ol {
+  margin: 7px 0 0;
+  padding-inline-start: 22px;
+}
+
+.groups ul {
+  list-style: disc;
+}
+
+.example ol {
+  list-style: decimal;
+}
+
+.groups li + li,
+.example li + li {
+  margin-top: 6px;
+}
+
+.example p,
+.example ol {
+  margin: 0;
+}

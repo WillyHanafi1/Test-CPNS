@@ -184,6 +184,16 @@ export default function TipsCpnsPage() {
           </p>
         </section>
 
+        <section className="panel between" aria-labelledby="panduan-cepat-tiu" style={{ flexWrap: "wrap" }}>
+          <div>
+            <h2 id="panduan-cepat-tiu">Cara Cepat TIU CPNS</h2>
+            <p className="muted">Pelajari cara mengerjakan soal pekerja, deret, silogisme, dan figural. Ada PDF gratis dan latihan dengan kunci.</p>
+          </div>
+          <Link className="button button-secondary" href="/panduan/cara-cepat-tiu">
+            Buka panduan TIU <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </section>
+
         <section className="stack" aria-labelledby="daftar-tips">
           <div className="inline" style={{ gap: 10 }}>
             <Lightbulb size={20} color="var(--accent)" aria-hidden="true" />

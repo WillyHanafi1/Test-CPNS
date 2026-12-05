@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { canonicalUrl, CONTENT_DATES } from "@/lib/seo";
 import { donationsEnabled } from "@/lib/donation-feature";
 import { fetchPublicPackages } from "@/lib/server-api";
+import tiuGuide from "@/content/tiu-guide.json";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +15,7 @@ const STATIC_ROUTES: {
   { path: "/", lastModified: CONTENT_DATES.home, changeFrequency: "weekly", priority: 1.0 },
   { path: "/catalog", lastModified: CONTENT_DATES.catalog, changeFrequency: "daily", priority: 0.95 },
   { path: "/tips", lastModified: CONTENT_DATES.tipsModified, changeFrequency: "monthly", priority: 0.9 },
+  { path: "/panduan/cara-cepat-tiu", lastModified: tiuGuide.published, changeFrequency: "monthly", priority: 0.8 },
   {
     path: "/panduan/passing-grade-cpns-2026",
     lastModified: CONTENT_DATES.passingGradeModified,

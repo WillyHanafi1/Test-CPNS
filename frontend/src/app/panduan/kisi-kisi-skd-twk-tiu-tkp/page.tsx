@@ -286,6 +286,11 @@ export default function KisiKisiSkdPage() {
               </div>
             ))}
           </div>
+          <div>
+            <Link className="button button-secondary" href="/panduan/cara-cepat-tiu">
+              Buka panduan cara cepat TIU <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
         </section>
 
         <section className="panel stack" aria-labelledby="kisi-tkp">
