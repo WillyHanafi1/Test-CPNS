@@ -210,6 +210,51 @@ async def test_device_cookie_fallback_and_cross_session_exam_device_rejection(db
     assert await program.unlocked_package_ids(db, inviter.id) == set()
 
 
+async def test_cookie_shadowing_and_non_gmail_plus_alias_are_rejected(db_session):
+    db = db_session
+    inviter = await account(db, "peserta.asli@outlook.com")
+    inviter_cookie_device = uuid4()
+    inviter_req = Request({
+        "type": "http",
+        "client": ("192.0.2.40", 4000),
+        "headers": [
+            (b"user-agent", b"Inviter Chrome"),
+            (b"cookie", f"tocpns_device={inviter_cookie_device}".encode()),
+        ],
+    })
+    await program.record_referral_identity(db, inviter, inviter_req)
+
+    # 1. Cookie shadowing: attacker sends fresh spoofed body device_id + different IP/UA
+    # while browser still sends inviter's device cookie -> MUST be caught as same_device.
+    shadow_learner = await account(db, "shadow@example.org")
+    shadow_req = Request({
+        "type": "http",
+        "client": ("198.51.100.41", 4000),
+        "headers": [
+            (b"user-agent", b"Spoofed Agent"),
+            (b"cookie", f"tocpns_device={inviter_cookie_device}".encode()),
+        ],
+    })
+    shadow_ref = await program.attach_referral_on_signup(
+        db, shadow_learner, inviter.referral_code, shadow_req, uuid4()
+    )
+    assert shadow_ref.status == "rejected" and shadow_ref.reject_reason == "same_device"
+
+    # 2. Non-Gmail +alias self-referral (Outlook) -> MUST be caught as duplicate_canonical_email.
+    alias_learner = await account(db, "peserta.asli+farm1@outlook.com")
+    alias_ref = await program.attach_referral_on_signup(
+        db, alias_learner, inviter.referral_code, request("198.51.100.42", "Clean Agent"), uuid4()
+    )
+    assert alias_ref.status == "rejected" and alias_ref.reject_reason == "duplicate_canonical_email"
+
+    # 3. Non-Gmail dots remain distinct (no false positive between peserta.asli@outlook.com and pesertaasli@outlook.com).
+    distinct_learner = await account(db, "pesertaasli@outlook.com")
+    distinct_ref = await program.attach_referral_on_signup(
+        db, distinct_learner, inviter.referral_code, request("198.51.100.43", "Another Agent"), uuid4()
+    )
+    assert distinct_ref.status == "pending" and distinct_ref.reject_reason is None
+
+
 @pytest.mark.skipif(not os.getenv("TEST_DATABASE_URL", "").startswith("postgresql"), reason="Tests real PostgreSQL row locks")
 async def test_parallel_activation_workers_award_once(db_session):
     db = db_session

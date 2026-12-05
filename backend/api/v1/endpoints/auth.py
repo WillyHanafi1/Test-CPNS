@@ -84,6 +84,24 @@ def _set_auth_cookie(response: Response, access_token: str, expire_minutes: int)
     )
 
 
+def _ensure_device_cookie(request: Request, response: Response) -> str:
+    """Issue a tamper-resistant HttpOnly device cookie so JS storage wipes cannot mask same-browser self-referrals."""
+    existing = referrals.valid_device_uuid(request.cookies.get("tocpns_device"))
+    device_token = existing or str(uuid.uuid4())
+    max_age = 365 * 86400
+    response.set_cookie(
+        key="tocpns_device",
+        value=device_token,
+        httponly=True,
+        max_age=max_age,
+        expires=max_age,
+        samesite="lax",
+        secure=app_settings.COOKIE_SECURE,
+        path="/",
+    )
+    return device_token
+
+
 def _login_fail_key(email: str) -> str:
     digest = hashlib.sha256(_normalize_email(email).encode("utf-8")).hexdigest()
     return f"auth:login_fail:{digest}"
@@ -235,7 +253,10 @@ async def register(request: Request, response: Response, user_in: UserCreate, db
     )
     db.add(new_profile)
     await referrals.attach_referral_on_signup(db, new_user, user_in.referral_code, request, user_in.device_id)
-    
+    if new_user.role == "participant":
+        server_device = _ensure_device_cookie(request, response)
+        await referrals.record_referral_identity(db, new_user, request, server_device)
+
     await db.commit()
     await db.refresh(new_user)
 
@@ -280,6 +301,9 @@ async def login(
 
     await _clear_login_failures(normalized_email)
     await referrals.record_referral_identity(db, user, request, device_id or request.headers.get("X-Referral-Device"))
+    if user.role == "participant":
+        server_device = _ensure_device_cookie(request, response)
+        await referrals.record_referral_identity(db, user, request, server_device)
     await db.commit()
     expire_minutes = _session_expire_minutes(user)
     access_token = create_access_token(
@@ -445,6 +469,9 @@ async def google_login(
             profile = UserProfile(user_id=user.id, full_name=full_name)
             db.add(profile)
             await referrals.attach_referral_on_signup(db, user, payload.referral_code, request, payload.device_id)
+            if user.role == "participant":
+                server_device = _ensure_device_cookie(request, response)
+                await referrals.record_referral_identity(db, user, request, server_device)
             await db.commit()
             await db.refresh(user)
         else:
@@ -462,6 +489,9 @@ async def google_login(
                 user.auth_provider = "google"
             if user.is_active:
                 await referrals.record_referral_identity(db, user, request, payload.device_id)
+                if user.role == "participant":
+                    server_device = _ensure_device_cookie(request, response)
+                    await referrals.record_referral_identity(db, user, request, server_device)
                 await db.commit()
             
         if not user.is_active:

@@ -74,3 +74,38 @@ async def test_signup_scoring_and_catalog_agree_on_referral_access(
     await login_and_get_cookies(client, admin_user.email, "AdminPassword123")
     funnel = (await client.get("/api/v1/admin/analytics/referrals")).json()
     assert (funnel["registered"], funnel["qualified"], funnel["unlocks"]) == (1, 1, 2)
+
+
+async def test_httponly_device_cookie_persists_across_logout_and_blocks_self_referral(
+        client, db_session, test_user):
+    # Inviter logs in; server issues HttpOnly tocpns_device cookie.
+    client.headers["user-agent"] = "Inviter Browser"
+    login_resp = await client.post("/api/v1/auth/login", data={
+        "username": test_user.email,
+        "password": "TestPassword123",
+    })
+    assert login_resp.status_code == 200
+    device_cookie = login_resp.cookies.get("tocpns_device")
+    assert device_cookie is not None
+    set_cookie_headers = [v.lower() for k, v in login_resp.headers.multi_items() if k.lower() == "set-cookie" and "tocpns_device=" in v.lower()]
+    assert set_cookie_headers and "httponly" in set_cookie_headers[0]
+
+    code = (await client.get("/api/v1/referrals/me")).json()["code"]
+
+    # Inviter logs out; access_token is cleared but HttpOnly tocpns_device stays in browser jar.
+    logout_resp = await client.post("/api/v1/auth/logout")
+    assert logout_resp.status_code == 200
+    assert client.cookies.get("tocpns_device") == device_cookie
+
+    # Attacker spoofs a new UA and a brand-new random body device_id in the same browser.
+    client.headers["user-agent"] = "Different Agent After Logout"
+    reg = await client.post("/api/v1/auth/register", json={
+        "email": "self.ref.same.browser@example.org",
+        "password": "StrongPassword123",
+        "full_name": "Self Ref",
+        "referral_code": code,
+        "device_id": str(uuid4()),
+    })
+    assert reg.status_code == 201, reg.text
+    summary = (await client.get("/api/v1/referrals/me")).json()
+    assert summary["incoming_status"] == "rejected"

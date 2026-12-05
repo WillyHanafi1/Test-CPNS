@@ -43,9 +43,39 @@ def _digest(kind, value):
 
 def canonical_email_hash(email):
     local, _, domain = email.strip().casefold().rpartition("@")
+    base = local.split("+", 1)[0]
+    if base:
+        local = base
     if domain in {"gmail.com", "googlemail.com"}:
-        local, domain = local.split("+", 1)[0].replace(".", ""), "gmail.com"
+        local, domain = local.replace(".", ""), "gmail.com"
     return _digest("email", f"{local}@{domain}")
+
+
+def valid_device_uuid(raw):
+    if not raw:
+        return None
+    try:
+        return str(UUID(str(raw).strip()))
+    except (ValueError, TypeError):
+        return None
+
+
+def _device_hashes(request, device_id):
+    """Collect every valid device UUID from cookies, header, and payload so no field can shadow another."""
+    candidates = (
+        request.cookies.get("tocpns_device"),
+        request.cookies.get("tocpns_ref_device"),
+        request.headers.get("x-referral-device"),
+        device_id,
+    )
+    hashes = []
+    seen = set()
+    for raw in candidates:
+        normalized = valid_device_uuid(raw)
+        if normalized and normalized not in seen:
+            seen.add(normalized)
+            hashes.append(_digest("device", normalized))
+    return hashes
 
 
 def _identity(request, device_id):
@@ -53,17 +83,8 @@ def _identity(request, device_id):
     ip_hash = _digest("ip", ip) if ip and ip != "unknown" else None
     agent = request.headers.get("user-agent", "").strip()[:512]
     pair = _digest("ip-ua", f"{ip_hash}:{agent}") if ip_hash and agent else None
-    raw_device = (
-        device_id
-        or request.headers.get("x-referral-device")
-        or request.cookies.get("tocpns_ref_device")
-        or request.cookies.get("tocpns_device")
-    )
-    try:
-        device = str(UUID(str(raw_device)))
-    except (ValueError, TypeError):
-        device = None
-    return ip_hash, pair, _digest("device", device) if device else None
+    devices = _device_hashes(request, device_id)
+    return ip_hash, pair, devices
 
 
 async def _lock_key(db, key):
@@ -98,20 +119,27 @@ async def record_referral_identity(db, user, request, device_id=None):
     if user.canonical_email_hash != mailbox:
         await _lock_key(db, "referral-email:" + mailbox)
         user.canonical_email_hash = mailbox
-    _, pair, device = _identity(request, device_id)
-    if not pair and not device:
+    _, pair, devices = _identity(request, device_id)
+    if not pair and not devices:
         return
     now = datetime.now(timezone.utc)
-    insert = _insert(db, ReferralIdentity).values(
-        user_id=user.id, fingerprint=_digest("identity", f"{device}:{pair}"),
-        device_hash=device, ip_agent_hash=pair, last_seen_at=now)
-    await db.execute(insert.on_conflict_do_update(
-        index_elements=["user_id", "fingerprint"], set_={"last_seen_at": now},
-        where=ReferralIdentity.last_seen_at < now - timedelta(minutes=5)))
+    targets = devices or [None]
+    for device in targets:
+        insert = _insert(db, ReferralIdentity).values(
+            user_id=user.id, fingerprint=_digest("identity", f"{device}:{pair}"),
+            device_hash=device, ip_agent_hash=pair, last_seen_at=now)
+        await db.execute(insert.on_conflict_do_update(
+            index_elements=["user_id", "fingerprint"], set_={"last_seen_at": now},
+            where=ReferralIdentity.last_seen_at < now - timedelta(minutes=5)))
 
 
 async def _share_device_or_network(db, inviter_id, device, pair, now, referee_id=None):
-    device_hashes = {device} if device else set()
+    if isinstance(device, str):
+        device_hashes = {device}
+    elif device:
+        device_hashes = {d for d in device if d}
+    else:
+        device_hashes = set()
     pair_hashes = {pair} if pair else set()
     if referee_id is not None:
         observed = (await db.execute(select(ReferralIdentity.device_hash, ReferralIdentity.ip_agent_hash).where(
@@ -147,7 +175,8 @@ async def attach_referral_on_signup(db, user, code, request, device_id=None):
         _audit(db, "invalid_code", user.id, user.id, code=normalized_code[:16])
         return None
     now = datetime.now(timezone.utc)
-    ip, pair, device = _identity(request, device_id)
+    ip, pair, devices = _identity(request, device_id)
+    primary_device = devices[0] if devices else None
     if ip:
         await _lock_key(db, "referral-signup-ip:" + ip)
     domain = user.email.rsplit("@", 1)[-1].casefold()
@@ -156,13 +185,13 @@ async def attach_referral_on_signup(db, user, code, request, device_id=None):
         reason = "self_referral"
     elif any(domain == bad or domain.endswith("." + bad) for bad in DISPOSABLE_DOMAINS):
         reason = "disposable_email"
-    elif not device:
+    elif not devices:
         reason = "missing_device"
     elif await db.scalar(select(User.id).where(
             User.id != user.id, User.canonical_email_hash == user.canonical_email_hash).limit(1)):
         reason = "duplicate_canonical_email"
     else:
-        reason = await _share_device_or_network(db, inviter.id, device, pair, now)
+        reason = await _share_device_or_network(db, inviter.id, devices, pair, now)
     if not reason and ip:
         recent = await db.scalar(select(func.count(Referral.id)).where(
             Referral.signup_ip_hash == ip, Referral.created_at >= now - timedelta(days=1)))
@@ -170,7 +199,7 @@ async def attach_referral_on_signup(db, user, code, request, device_id=None):
             reason = "ip_velocity_limit"
     row = Referral(referrer_id=inviter.id, referee_id=user.id, referral_code_used=inviter.referral_code,
                    referrer_was_pro=inviter.is_pro_active, status="rejected" if reason else "pending",
-                   reject_reason=reason, signup_ip_hash=ip, ip_agent_hash=pair, device_hash=device, created_at=now)
+                   reject_reason=reason, signup_ip_hash=ip, ip_agent_hash=pair, device_hash=primary_device, created_at=now)
     if inviter.id != user.id:
         user.referred_by_id = inviter.id
     db.add(row)
