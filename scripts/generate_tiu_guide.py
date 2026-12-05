@@ -61,7 +61,36 @@ DISPLAY = ParagraphStyle("Display", parent=BODY, fontName="GuideBold", fontSize=
 TITLE = ParagraphStyle("Title", parent=DISPLAY, fontSize=21.5, leading=26, spaceAfter=4)
 SUBTITLE = ParagraphStyle("Subtitle", parent=BODY, fontName="GuideBold", fontSize=11.5, leading=15, spaceBefore=0, spaceAfter=3)
 LEAD = ParagraphStyle("Lead", parent=BODY, fontSize=11.2, leading=15.5, textColor=MUTED, spaceAfter=7)
-FORMULA = ParagraphStyle("Formula", parent=BODY, fontName="GuideBold", fontSize=9.3, leading=13.5, textColor=INK, spaceAfter=2)
+FORMULA_HEAD = ParagraphStyle(
+    "FormulaHead",
+    parent=SMALL,
+    fontName="GuideBold",
+    fontSize=8.0,
+    leading=10.5,
+    textColor=ACCENT,
+    spaceAfter=3,
+)
+FORMULA = ParagraphStyle(
+    "Formula",
+    parent=BODY,
+    fontName="GuideBold",
+    fontSize=9.1,
+    leading=13.0,
+    textColor=INK,
+    leftIndent=10,
+    firstLineIndent=-10,
+    spaceAfter=2,
+)
+GRID_CELL = ParagraphStyle(
+    "GridCell",
+    parent=BODY,
+    fontName="GuideBold",
+    fontSize=8.9,
+    leading=11.5,
+    textColor=INK,
+    alignment=1,
+    spaceAfter=0,
+)
 STEP = ParagraphStyle(
     "Step",
     parent=BODY,
@@ -106,18 +135,37 @@ def box(contents, fill=PAPER, pad_v=7):
     return table
 
 
-def formula_box(lines):
-    rows = [Paragraph(f'<font color="#4033A0"><b>Pola cepat:</b></font> {_fmt(lines[0])}', FORMULA)]
-    for extra in lines[1:]:
-        rows.append(Paragraph(_fmt(extra), FORMULA))
+def formula_box(lines, grid=None):
+    rows = [Paragraph("POLA CEPAT", FORMULA_HEAD)]
+    if grid:
+        inner_w = WIDTH - 22
+        cols = len(grid[0])
+        grid_table = Table(
+            [[Paragraph(_fmt(cell), GRID_CELL) for cell in row] for row in grid],
+            colWidths=[inner_w / cols] * cols,
+        )
+        grid_table.setStyle(TableStyle([
+            ("BACKGROUND", (0, 0), (-1, -1), colors.white),
+            ("GRID", (0, 0), (-1, -1), 0.45, LINE),
+            ("TOPPADDING", (0, 0), (-1, -1), 3.5),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 3.5),
+            ("LEFTPADDING", (0, 0), (-1, -1), 4),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+            ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ]))
+        rows.extend([grid_table, Spacer(1, 5)])
+    for item in lines:
+        rows.append(Paragraph(f'<font color="#4033A0">•</font> {_fmt(item)}', FORMULA))
     table = Table([[rows]], colWidths=[WIDTH])
     table.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, -1), FORMULA_BG),
         ("LINEBEFORE", (0, 0), (0, -1), 3.0, ACCENT),
-        ("BOX", (0, 0), (-1, -1), 0.4, LINE),
-        ("LEFTPADDING", (0, 0), (-1, -1), 10),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 10),
-        ("TOPPADDING", (0, 0), (-1, -1), 5),
+        ("LINEABOVE", (0, 0), (-1, 0), 0.5, LINE),
+        ("LINEBELOW", (0, -1), (-1, -1), 0.5, LINE),
+        ("LINEAFTER", (-1, 0), (-1, -1), 0.5, LINE),
+        ("LEFTPADDING", (0, 0), (-1, -1), 11),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 11),
+        ("TOPPADDING", (0, 0), (-1, -1), 6),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
     ]))
     return table
@@ -476,8 +524,8 @@ def chapter_page(chapter):
         heading(chapter["title"], chapter["id"]),
         plain(chapter["lead"], LEAD),
     ]
-    if chapter.get("formula"):
-        page.extend([formula_box(chapter["formula"]), Spacer(1, 6)])
+    if chapter.get("formula") or chapter.get("formula_grid"):
+        page.extend([formula_box(chapter.get("formula", []), grid=chapter.get("formula_grid")), Spacer(1, 6)])
     page.extend(label(name, method) for name, method in chapter["methods"])
     for idx, example in enumerate(chapter["examples"]):
         diag = chapter.get("diagram") if idx == 0 else None

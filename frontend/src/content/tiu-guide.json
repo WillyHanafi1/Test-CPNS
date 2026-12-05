@@ -20,8 +20,9 @@
       "lead": "Cari kesimpulan yang pasti benar di setiap keadaan yang memenuhi premis.",
       "cue": "Semua, sebagian, jika → petakan himpunan atau balik dan negasikan implikasi.",
       "formula": [
-        "Rantai himpunan: Semua A adalah B, semua B adalah C  →  semua A adalah C  ·  “Tidak semua A = B”  ≡  sebagian A bukan B",
-        "Kontraposisi: A → B  ≡  ~B → ~A   ·   Jika (A atau B) → C, maka ~C → (~A dan ~B)"
+        "Rantai himpunan: Semua A = B dan semua B = C → semua A = C",
+        "Negasi kuantor: “Tidak semua A = B” berarti sebagian A bukan B",
+        "Kontraposisi: A → B setara ~B → ~A  |  (A atau B) → C, maka ~C → ~A dan ~B"
       ],
       "methods": [
         ["Semua dan tidak semua", "Baca “semua A adalah B” sebagai A di dalam B (boleh ditelusuri A → B → C). “Tidak semua A adalah B” berarti minimal ada satu A yang bukan B (sebagian A bukan B)."],
@@ -53,7 +54,8 @@
       "lead": "Pilih dugaan yang paling didukung oleh pola, sampel, dan kondisi yang diamati.",
       "cue": "Pola dari beberapa pengamatan → cek kondisi dan pengecualiannya.",
       "formula": [
-        "Aturan bukti: Cek kelompok pembanding/kontrol  ·  Pakai proporsi bila sampel beda  ·  Jelaskan pengecualian"
+        "Bandingkan kondisi setara dan cek kelompok pembanding/kontrol",
+        "Pakai proporsi (%) bila ukuran sampel berbeda; jelaskan pengecualiannya"
       ],
       "methods": [
         ["Bandingkan kondisi & kontrol", "Pisahkan kelompok yang kondisinya berbeda dan cek kelompok pembanding/kontrol. Jika kelompok tanpa program ikut naik hampir sama, program belum tentu penyebab tunggal. Bandingkan proporsi (%) bila ukuran sampel tak sama."],
@@ -84,7 +86,8 @@
       "lead": "Gambar tempatnya, isi posisi pasti, lalu periksa syarat yang paling membatasi.",
       "cue": "Tepat sebelum, di antara, berhadapan → gambar slot dan pasang posisi pasti.",
       "formula": [
-        "Tepat n orang di antara A & B  →  selisih nomor = n + 1  ·  Meja bundar (hadap tengah): kiri = searah jarum jam"
+        "Tepat n orang di antara A dan B → selisih nomor posisi = n + 1",
+        "Meja bundar (menghadap tengah): kiri = searah jarum jam, kanan = berlawanan"
       ],
       "methods": [
         ["Urutan atau rak", "Buat slot bernomor sesuai arah yang diminta. Satukan dua nama yang harus berdampingan menjadi satu blok."],
@@ -116,7 +119,8 @@
       "lead": "Lihat arah ruas dan baca targetnya. Menghitung rute, mencari jarak minimum, dan membatasi singgah adalah tugas berbeda.",
       "cue": "Banyak cara atau rute terpendek → pisahkan hitungan jalur dari jarak.",
       "formula": [
-        "Banyak rute (satu arah tanpa siklus): tulis 1 di titik awal, lalu jumlahkan nilai semua panah yang masuk ke tiap titik"
+        "Hitung rute (satu arah tanpa siklus): tulis 1 di awal, jumlahkan panah masuk",
+        "Rute terpendek: bandingkan total jarak ruas; bedakan dari jumlah rute"
       ],
       "methods": [
         ["Hitung rute satu arah", "Tulis 1 di titik awal. Ikuti arah panah dari kiri ke kanan, lalu jumlahkan angka dari semua titik yang mengarah ke titik tersebut."],
@@ -147,9 +151,14 @@
       "title": "Berhitung tanpa angka besar",
       "lead": "Ubah bentuk angka agar bisa dicoret atau dihitung di kepala. Pertahankan urutan operasinya.",
       "cue": "Pecahan, persen, dan kuadrat → sederhanakan sebelum menghitung.",
+      "formula_grid": [
+        ["12,5% = 1/8", "20% = 1/5", "25% = 1/4", "33,3% ≈ 1/3"],
+        ["37,5% = 3/8", "62,5% = 5/8", "75% = 3/4", "87,5% = 7/8"]
+      ],
       "formula": [
-        "Hafalan cepat: 12,5% = 1/8 · 20% = 1/5 · 25% = 1/4 · 33,3% ≈ 1/3 · 37,5% = 3/8 · 62,5% = 5/8 · 75% = 3/4 · 87,5% = 7/8",
-        "Identitas: a² − b² = (a − b)(a + b)  ·  a×b + a×c = a(b + c)  ·  Akar desimal: √2,25 = √(225/100) = 1,5"
+        "Selisih kuadrat: a² − b² = (a − b)(a + b)",
+        "Faktor sama (distributif): a × b + a × c = a × (b + c)",
+        "Akar desimal: √2,25 = √(225/100) = 15/10 = 1,5"
       ],
       "methods": [
         ["Pecahan, desimal, dan akar", "Ubah pecahan campuran dulu; balik pembagi lalu coret faktor perkalian. Untuk pembagian desimal, geser koma sama banyak. Untuk akar desimal, ubah ke pecahan pangkat 10 (misal √2,25 = 15/10 = 1,5)."],
@@ -190,7 +199,8 @@
       "lead": "Bandingkan suku berdekatan. Kalau satu aturan tidak cocok, periksa pola dua langkah.",
       "cue": "Suku campuran → cek selisih, rasio, lalu pisahkan ganjil dan genap.",
       "formula": [
-        "Urutan cek: 1) selisih (+/−) · 2) rasio (×/÷) · 3) tingkat 2 / Fibonacci · 4) dua jalur · 5) pecahan: pisah pembilang & penyebut"
+        "Urutan cek: 1) selisih (+/−) → 2) rasio (×/÷) → 3) tingkat 2 / Fibonacci",
+        "Pola khusus: pisah ganjil–genap (dua jalur) atau pisah pembilang & penyebut"
       ],
       "methods": [
         ["Selisih, rasio, dan Fibonacci", "Uji selisih pertama lalu selisih kedua. Bila lonjakan tajam, cek ×/÷. Jika tiap suku adalah jumlah 2 suku sebelumnya (misal 2, 3, 5, 8, 13), itu pola Fibonacci."],
@@ -232,7 +242,8 @@
       "lead": "Samakan satuan dan baca hubungan yang diminta. Opsi bisa membandingkan kelipatan, rasio, atau tiga besaran.",
       "cue": "P dan Q → ambil selisih. Jika nilainya bebas, uji dua kasus yang sah.",
       "formula": [
-        "Selisih: P − Q > 0 maka P > Q  ·  Kali silang (b, d > 0): bandingkan a/b vs c/d lewat a × d vs c × b"
+        "Uji selisih: jika P − Q > 0 untuk semua kasus, maka P > Q",
+        "Kali silang pecahan (b, d > 0): bandingkan a/b vs c/d lewat a × d vs c × b"
       ],
       "methods": [
         ["Selisih dan kali silang", "Hitung P − Q bila keduanya punya suku sama agar variabel langsung habis. Untuk pecahan berpenyebut positif, cukup bandingkan hasil kali silangnya."],
@@ -273,7 +284,8 @@
       "lead": "Gunakan orang-hari jika pekerja setara, jam kerja harian sama, dan beban proyek tetap.",
       "cue": "Jumlah pekerja berubah → bagi sisa beban dengan jumlah pekerja setelah perubahan.",
       "formula": [
-        "Beban = orang × hari  ·  Sisa hari = sisa beban ÷ pekerja aktif  ·  Tambahan = (sisa beban ÷ sisa hari, bulatkan ke atas) − pekerja lama"
+        "Beban proyek = orang × hari  |  Sisa hari = sisa beban ÷ pekerja aktif",
+        "Tambahan pekerja = (sisa beban ÷ sisa hari, bulatkan ke atas) − pekerja lama"
       ],
       "methods": [
         ["Hitung sisa beban", "Beban awal = orang × hari rencana. Kurangi (orang × hari kerja) dari tiap tahap yang selesai. Saat proyek libur/berhenti, hasil kerja = 0."],
@@ -287,7 +299,8 @@
           "solution": [
             "Beban awal = 12 × 20 = 240 orang-hari.",
             "Sudah dikerjakan 8 hari = 12 × 8 = 96 → sisa beban = 240 − 96 = 144 orang-hari.",
-            "Pekerja baru = 12 + 4 = 16 orang → sisa waktu = 144 ÷ 16 = 9 hari; total = 8 + 9 = 17 hari."
+            "Pekerja baru = 12 + 4 = 16 orang → sisa waktu = 144 ÷ 16 = 9 hari.",
+            "Total waktu sejak mulai = 8 + 9 = 17 hari."
           ],
           "answer": "Sisa 9 hari kerja; total 17 hari."
         },
@@ -316,7 +329,8 @@
       "lead": "Saat produktivitas berbeda, catat bagian pekerjaan atau jumlah produk per satuan waktu.",
       "cue": "Kemampuan tiap orang berbeda → ubah waktu selesai menjadi laju per jam atau hari.",
       "formula": [
-        "Kerja bersama: 1/t_gab = 1/a + 1/b (− 1/c bila melawan)  ·  Produksi: laju 1 alat = hasil ÷ (alat × jam)"
+        "Kerja bersama: 1/t = 1/a + 1/b (kurangi 1/c bila ada katup/hambatan)",
+        "Produksi identik: laju 1 alat per jam = hasil ÷ (jumlah alat × jam efektif)"
       ],
       "methods": [
         ["Kerja bersamaan", "Jika selesai sendiri dalam a jam, lajunya 1/a per jam. Jumlahkan semua laju yang bekerja bersama, dan kurangi laju yang melawan (misal katup buang)."],
@@ -358,7 +372,9 @@
       "lead": "Mulai dari saat keduanya bergerak. Tentukan jarak awal dan seberapa cepat jarak itu menyusut.",
       "cue": "Susul atau papasan → hitung jarak awal saat kendaraan kedua mulai.",
       "formula": [
-        "Berpapasan: t = s_sisa ÷ (v₁ + v₂)  ·  Menyusul: t = s_unggul ÷ (v_cepat − v_lambat)  ·  v_rata = s_total ÷ t_total"
+        "Berpapasan: waktu = jarak sisa ÷ (v₁ + v₂)",
+        "Menyusul: waktu = jarak awal ÷ (v cepat − v lambat)",
+        "Kecepatan rata-rata = total jarak ÷ total waktu"
       ],
       "methods": [
         ["Berangkat beda waktu", "Hitung jarak yang sudah ditempuh kendaraan pertama sampai saat kendaraan kedua mulai. Samakan satuan waktu (30 menit = 0,5 jam; 45 menit = 0,75 jam)."],
@@ -371,7 +387,8 @@
         "solution": [
           "Selisih berangkat = 30 menit (0,5 jam) → saat mobil berangkat, bus sudah unggul 48 × 0,5 = 24 km.",
           "Kecepatan relatif menyusul = 72 − 48 = 24 km/jam.",
-          "Waktu susul dihitung dari pukul 08.30 = 24 ÷ 24 = 1 jam → 08.30 + 1 jam = 09.30."
+          "Waktu susul dihitung dari pukul 08.30 = 24 ÷ 24 = 1 jam.",
+          "Pukul menyusul = 08.30 + 1 jam = 09.30."
         ],
         "answer": "Pukul 09.30."
       }],
@@ -389,7 +406,8 @@
       "lead": "Tentukan dasar setiap persen atau perbandingan sebelum memilih rumus.",
       "cue": "Persen bertingkat → kalikan faktor. Rasio berubah → tulis bagian dengan satu variabel.",
       "formula": [
-        "Diskon d%: × (1 − d/100)  ·  Naik k%: × (1 + k/100)  ·  % Untung = (Jual − Modal total) ÷ Modal total × 100%"
+        "Diskon d%: kalikan (1 − d/100)  |  Kenaikan k%: kalikan (1 + k/100)",
+        "Persen untung = (harga jual − modal total) ÷ modal total × 100%"
       ],
       "methods": [
         ["Rasio berubah dan luas", "Tulis a : b sebagai ak dan bk, lalu terapkan perubahan (+/−) pada tiap bagian (bila barang dipindah, total tetap). Untuk cat, pupuk, atau ubin, kebutuhan sebanding dengan luas (panjang × lebar), bukan panjang saja."],
@@ -431,7 +449,8 @@
       "lead": "Baca judul, satuan, dan yang diminta sebelum menjumlah atau membagi.",
       "cue": "Persen dari kelompok berbeda → hitung jumlah orang atau barangnya dulu.",
       "formula": [
-        "Persen gabungan = total memenuhi ÷ total anggota  ·  Kenaikan relatif = (Baru − Lama) ÷ Lama × 100%"
+        "Persen gabungan = total yang memenuhi ÷ total seluruh anggota × 100%",
+        "Kenaikan relatif = (nilai baru − nilai lama) ÷ nilai lama × 100%"
       ],
       "methods": [
         ["Ubah persentase ke jumlah", "Kalikan persen tiap kelompok dengan ukuran kelompoknya. Untuk persen gabungan, bagi total yang memenuhi syarat dengan total seluruh anggota."],
@@ -442,9 +461,10 @@
         "title": "Persen gabungan ≠ rata-rata persen",
         "question": "Kelas X punya 40 peserta (75% lulus). Kelas Y punya 60 peserta (90% lulus). Berapa persen kelulusan gabungan?",
         "solution": [
-          "Hitung jumlah lulus tiap kelas: Kelas X = 75% × 40 = 30 orang; Kelas Y = 90% × 60 = 54 orang.",
-          "Jumlahkan total lulus = 30 + 54 = 84 orang; total peserta = 40 + 60 = 100 orang.",
-          "Persen gabungan = 84 ÷ 100 × 100% = 84% (cek cepat: lebih dekat ke 90% karena Kelas Y lebih besar)."
+          "Jumlah lulus Kelas X = 75% × 40 = 30 orang.",
+          "Jumlah lulus Kelas Y = 90% × 60 = 54 orang.",
+          "Total lulus = 30 + 54 = 84 orang dari total 40 + 60 = 100 peserta.",
+          "Persen gabungan = 84 ÷ 100 × 100% = 84% (lebih dekat ke 90% karena Kelas Y lebih besar)."
         ],
         "answer": "84%."
       }],
@@ -462,7 +482,8 @@
       "lead": "Lacak satu ciri dulu, lalu periksa ciri kedua. Gunakan pola pada semua perpindahan panel.",
       "cue": "Gambar berurutan → pisahkan pola posisi dan pola isi.",
       "formula": [
-        "Strategi 2 tahap: 1) eliminasi opsi lewat posisi/rotasi penanda  →  2) kunci jawaban lewat bentuk/arsiran/jumlah"
+        "Tahap 1: coret opsi yang salah posisi atau arah rotasi penanda",
+        "Tahap 2: kunci jawaban lewat bentuk tengah, jumlah unsur, atau arsiran"
       ],
       "methods": [
         ["Posisi atau arah", "Catat posisi dengan arah jam atau indeks 0 sampai 7. Cek apakah langkahnya putar (45°/90°), geser, pantul, atau bolak-balik."],
@@ -493,7 +514,8 @@
       "lead": "Cari operasi dari A ke B, lalu terapkan operasi yang sama pada C.",
       "cue": "A ke B seperti C ke ? → pakai perubahan yang sama pada C.",
       "formula": [
-        "Aturan analogi: Temukan transformasi A → B (putar, cermin, geser, balik arsiran), lalu terapkan persis ke C"
+        "Catat semua operasi A → B (putar, cermin, geser, balik arsiran)",
+        "Terapkan operasi yang persis sama pada C untuk membentuk D (?)"
       ],
       "methods": [
         ["Tuliskan perubahan", "Pisahkan bentuk, arah, posisi, jumlah, dan arsiran. Catat operasi pastinya: putar 90°, cermin vertikal/horizontal, tukar posisi, atau balik isi."],
@@ -524,7 +546,8 @@
       "lead": "Cari aturan yang menghasilkan kotak ketiga, lalu uji aturan pada baris atau kolom utuh.",
       "cue": "Kisi 3 × 3 → uji aturan pada baris dan kolom yang lengkap.",
       "formula": [
-        "Operasi sel sejajar: Gabungan (OR = minimal 1)  ·  Irisan (AND = keduanya)  ·  Tepat satu (XOR = hilang bila dobel)"
+        "Operasi sel sejajar: OR (minimal 1), AND (keduanya), XOR (tepat 1 kali)",
+        "Distribusi 3 unsur: pastikan tiap baris dan kolom memuat 3 variasi berbeda"
       ],
       "methods": [
         ["Bandingkan posisi yang sama", "Untuk tiap sel sejajar: gabungan (OR) mempertahankan isi yang muncul minimal sekali; irisan (AND) hanya isi yang muncul di keduanya; tepat satu (XOR) menghapus yang muncul dua kali."],

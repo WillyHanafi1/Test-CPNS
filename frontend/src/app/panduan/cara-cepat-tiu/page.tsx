@@ -58,7 +58,12 @@ export default function TiuGuidePage() {
           <h2 id="tiu-pekerja">Contoh cara cepat menghitung hari kerja</h2>
           {workerChapter.formula && (
             <div className={styles.formula}>
-              <strong>Pola cepat:</strong> {workerChapter.formula[0]}
+              <strong>Pola cepat:</strong>
+              <ul>
+                {workerChapter.formula.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
             </div>
           )}
           <p>

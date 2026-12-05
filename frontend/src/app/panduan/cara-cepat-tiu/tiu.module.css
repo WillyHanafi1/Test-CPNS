@@ -49,6 +49,16 @@
   overflow-wrap: anywhere;
 }
 
+.formula ul {
+  margin: 6px 0 0;
+  padding-inline-start: 18px;
+  list-style: disc;
+}
+
+.formula li + li {
+  margin-top: 4px;
+}
+
 .answer {
   color: var(--accent);
 }
