@@ -14,6 +14,7 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
+import MarkdownRenderer from "@/components/ui/MarkdownRenderer";
 import styles from "./home-preview.module.css";
 
 type Segment = "TWK" | "TIU" | "TKP";
@@ -73,8 +74,7 @@ export const SAMPLE_QUESTIONS: SampleQuestion[] = [
     number: 2,
     segment: "TIU",
     topic: "Numerik & Aljabar",
-    content:
-      "Jika x = 4, berapakah nilai dari (x² − 4) ÷ (√x + 1)?",
+    content: String.raw`Jika $x = 4$, berapakah nilai dari $\dfrac{x^2 - 4}{\sqrt{x} + 1}$?`,
     options: [
       { label: "A", content: "2", score: 0 },
       { label: "B", content: "3", score: 0 },
@@ -82,8 +82,14 @@ export const SAMPLE_QUESTIONS: SampleQuestion[] = [
       { label: "D", content: "5", score: 0 },
       { label: "E", content: "6", score: 0 },
     ],
-    discussion:
-      "Substitusikan x = 4: pembilang x² − 4 = 16 − 4 = 12, sedangkan penyebut √4 + 1 = 2 + 1 = 3. Maka 12 ÷ 3 = 4.",
+    discussion: String.raw`Substitusikan $x = 4$ ke pembilang dan penyebut:
+
+- Pembilang: $x^2 - 4 = 4^2 - 4 = 16 - 4 = 12$
+- Penyebut: $\sqrt{x} + 1 = \sqrt{4} + 1 = 2 + 1 = 3$
+
+$$
+\frac{x^2 - 4}{\sqrt{x} + 1} = \frac{12}{3} = 4
+$$`,
   },
   {
     number: 3,
@@ -250,7 +256,9 @@ export function ExamPreviewWindow({
             )}
           </div>
 
-          <p className={styles.questionText}>{q.content}</p>
+          <div className={styles.questionText}>
+            <MarkdownRenderer>{q.content}</MarkdownRenderer>
+          </div>
 
           <ul className={styles.options} aria-label={`Pilihan soal ${q.number}`}>
             {q.options.map((option) => {
@@ -314,9 +322,9 @@ export function ExamPreviewWindow({
                 aria-hidden="true"
                 style={{ marginTop: 2 }}
               />
-              <div>
+              <div className={styles.discussionBody}>
                 <h3>Pembahasan soal</h3>
-                <p>{q.discussion}</p>
+                <MarkdownRenderer>{q.discussion}</MarkdownRenderer>
               </div>
             </div>
           ) : (

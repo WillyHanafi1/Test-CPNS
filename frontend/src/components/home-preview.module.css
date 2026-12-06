@@ -208,9 +208,13 @@
   color: var(--accent);
 }
 .questionText {
+  min-width: 0;
   font-size: 15px;
   line-height: 1.72;
   color: var(--ink);
+}
+.questionText :global(.katex) {
+  font-size: 1.08em;
 }
 
 .options {
@@ -325,15 +329,27 @@
   border-left: 3px solid var(--accent);
   background: var(--surface-subtle);
 }
-.discussionBox h3 {
-  font-size: 14px;
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-.discussionBox p {
+.discussionBody {
+  min-width: 0;
   font-size: 14px;
   line-height: 1.65;
   color: var(--muted);
+}
+.discussionBox h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.discussionBody :global(.katex) {
+  color: var(--ink);
+}
+.discussionBody :global(.katex-display) {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin: 0.55em 0 0.15em;
+  padding: 0.2em 0.1em;
 }
 
 .statusRow {
