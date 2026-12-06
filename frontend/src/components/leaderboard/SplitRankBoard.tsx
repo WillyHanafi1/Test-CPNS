@@ -12,6 +12,7 @@ export interface RankBoardEntry {
   twk: number;
   tiu: number;
   tkp: number;
+  is_passed?: boolean;
 }
 
 interface SplitRankBoardProps {
@@ -36,6 +37,11 @@ const PG = { twk: 65, tiu: 80, tkp: 166 } as const;
 function pct(value: number): string {
   const clamped = Math.max(0, Math.min(value, MAX_SCORE));
   return `${((clamped / MAX_SCORE) * 100).toFixed(2)}%`;
+}
+
+function entryPassed(entry: RankBoardEntry): boolean {
+  if (typeof entry.is_passed === "boolean") return entry.is_passed;
+  return entry.twk >= PG.twk && entry.tiu >= PG.tiu && entry.tkp >= PG.tkp;
 }
 
 export default function SplitRankBoard({
@@ -67,11 +73,7 @@ export default function SplitRankBoard({
         )
       : null;
 
-  const isPassed = currentUser
-    ? currentUser.twk >= PG.twk &&
-      currentUser.tiu >= PG.tiu &&
-      currentUser.tkp >= PG.tkp
-    : false;
+  const isPassed = currentUser ? entryPassed(currentUser) : false;
 
   const myIndexInRows = currentUser
     ? rows.findIndex((r) => r.name === currentUser.name)
@@ -88,12 +90,20 @@ export default function SplitRankBoard({
       ? rows[initialVisibleCount - 1]
       : rows[rows.length - 1] ?? null;
 
+  const samePgAsCutoff =
+    !!cutoffRow && isPassed === entryPassed(cutoffRow);
+  const samePgAsPrev =
+    !!prevInRows && isPassed === entryPassed(prevInRows);
+
   const gapToCutoff =
-    currentUser && cutoffRow && currentUser.rank > initialVisibleCount
+    currentUser &&
+    cutoffRow &&
+    samePgAsCutoff &&
+    currentUser.rank > initialVisibleCount
       ? Math.max(1, cutoffRow.score - currentUser.score + 1)
       : null;
   const gapToPrev =
-    currentUser && prevInRows
+    currentUser && prevInRows && samePgAsPrev
       ? Math.max(1, prevInRows.score - currentUser.score + 1)
       : null;
 
@@ -109,7 +119,7 @@ export default function SplitRankBoard({
     ? inTopVisible
       ? "Posisimu tersorot langsung di dalam daftar"
       : "Posisimu disematkan di panel kiri agar tetap mudah dibandingkan"
-    : "Skor terbaik per peserta pada versi tryout ini";
+    : "Skor percobaan pertama per peserta pada versi tryout ini";
 
   return (
     <div
@@ -142,12 +152,19 @@ export default function SplitRankBoard({
           </div>
 
           <div className={styles.scoreRow}>
-            <span className={styles.scoreLabel}>Skor terbaikmu</span>
+            <div>
+              <span className={styles.scoreLabel}>Skor percobaan ke-1</span>
+              <span
+                className={`${styles.pgPill} ${isPassed ? styles.pgPillOk : styles.pgPillFail}`}
+              >
+                {isPassed ? "Lulus PG" : "Belum Lulus PG"}
+              </span>
+            </div>
             <strong className={styles.scoreBig}>{currentUser.score}</strong>
           </div>
           {attemptScore !== undefined && attemptScore !== currentUser.score && (
             <p className={styles.attemptNote}>
-              Skor percobaan ini: {attemptScore}
+              Skor percobaan ini: {attemptScore} (latihan)
             </p>
           )}
 
@@ -194,6 +211,11 @@ export default function SplitRankBoard({
               <>
                 Kamu memimpin peringkat pada versi tryout ini. Pertahankan
                 konsistensi di paket berikutnya.
+              </>
+            ) : !isPassed ? (
+              <>
+                Penuhi Passing Grade di semua subtes (TWK 65 · TIU 80 · TKP
+                166) pada paket berikutnya agar naik ke kelompok lulus PG.
               </>
             ) : !inTopVisible && gapToCutoff !== null ? (
               <>
@@ -271,7 +293,17 @@ export default function SplitRankBoard({
                   <span className={styles.rankNum}>#{row.rank}</span>
                   <div className={styles.rowMain}>
                     <div className={styles.rowTop}>
-                      <span className={styles.rowName}>{row.name}</span>
+                      <span className={styles.rowNameWrap}>
+                        <span className={styles.rowName}>{row.name}</span>
+                        {entryPassed(row) && (
+                          <span
+                            className={styles.rowPgBadge}
+                            title="Lulus Passing Grade"
+                          >
+                            PG
+                          </span>
+                        )}
+                      </span>
                       <span className={styles.rowParts}>
                         {row.twk} · {row.tiu} · {row.tkp}
                       </span>

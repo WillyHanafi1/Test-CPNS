@@ -87,9 +87,10 @@ def test_public_display_name_formats_profile_and_hides_emails():
         assert not label.startswith('Peserta ')
 
 
-async def test_result_ranking_shares_ties_and_keeps_own_best_outside_the_shortlist(
+async def test_result_ranking_uses_first_attempt_prioritizes_passing_grade_and_shares_ties(
     client, test_user, test_package_with_questions, db_session
 ):
+    from datetime import timedelta
     from backend.services.exams import publish_revision
 
     await login_and_get_cookies(client, test_user.email, 'TestPassword123')
@@ -98,33 +99,72 @@ async def test_result_ranking_shares_ties_and_keeps_own_best_outside_the_shortli
     original = await publish_revision(db_session, package)
     package.title += ' (versi baru)'
     latest = await publish_revision(db_session, package)
-    peers = [User(email=f'peer{i}@example.test', hashed_password='unused') for i in range(2)]
+    peers = [User(email=f'peer{i}@example.test', hashed_password='unused') for i in range(3)]
     db_session.add_all(peers)
     await db_session.flush()
 
-    def attempt(user, score, revision_id=original.id, status='finished', preview=False):
-        session = ExamSession(user_id=user.id, package_id=package.id, revision_id=revision_id,
-                              status=status, is_preview=preview, total_score=score, score_tiu=score)
+    base_time = datetime(2026, 12, 1, 8, 0, tzinfo=timezone.utc)
+
+    def attempt(
+        user,
+        score,
+        *,
+        twk=0,
+        tiu=None,
+        tkp=0,
+        is_passed=False,
+        offset_minutes=0,
+        revision_id=original.id,
+        status='finished',
+        preview=False,
+    ):
+        ts = base_time + timedelta(minutes=offset_minutes)
+        session = ExamSession(
+            user_id=user.id,
+            package_id=package.id,
+            revision_id=revision_id,
+            start_time=ts,
+            end_time=ts + timedelta(minutes=30),
+            status=status,
+            is_preview=preview,
+            total_score=score,
+            score_twk=twk,
+            score_tiu=score if tiu is None else tiu,
+            score_tkp=tkp,
+            is_passed=is_passed,
+        )
         db_session.add(session)
         return session
 
-    lower = attempt(test_user, 0)
-    attempt(test_user, 5)
-    for peer in peers:
-        attempt(peer, 10)
-    preview = attempt(test_user, 15, preview=True)
-    processing = attempt(test_user, 15, status='processing')
-    legacy = attempt(test_user, 15, revision_id=None)
-    attempt(test_user, 15, revision_id=latest.id)
+    # First finished attempt for test_user (score 5, not passed) MUST lock leaderboard entry,
+    # even when a later repeat attempt scores 500 and passes PG.
+    first_attempt = attempt(test_user, 5, offset_minutes=0, is_passed=False)
+    attempt(test_user, 500, twk=125, tiu=175, tkp=200, offset_minutes=60, is_passed=True)
+    # Peer 0 passed PG with total 350 -> MUST rank #1 ahead of peers with higher non-passing total 420.
+    attempt(peers[0], 350, twk=80, tiu=90, tkp=180, offset_minutes=10, is_passed=True)
+    # Peers 1 & 2 did not pass PG (TIU 70) with identical total 420 -> share rank #2.
+    attempt(peers[1], 420, twk=140, tiu=70, tkp=210, offset_minutes=15, is_passed=False)
+    attempt(peers[2], 420, twk=140, tiu=70, tkp=210, offset_minutes=20, is_passed=False)
+    # Excluded attempts: preview, processing, legacy (no revision), and different revision.
+    preview = attempt(test_user, 550, offset_minutes=-5, preview=True, is_passed=True)
+    processing = attempt(test_user, 550, offset_minutes=-4, status='processing', is_passed=True)
+    legacy = attempt(test_user, 550, offset_minutes=-3, revision_id=None, is_passed=True)
+    attempt(test_user, 550, offset_minutes=-2, revision_id=latest.id, is_passed=True)
     await db_session.commit()
 
     path = f'/api/v1/exam/ranking/{package.id}?revision_id={original.id}'
     full = (await client.get(path)).json()
-    assert [row['rank'] for row in full['rows']] == [1, 1, 3]
+    assert [row['rank'] for row in full['rows']] == [1, 2, 2, 4]
+    assert full['rows'][0]['score'] == 350 and full['rows'][0]['is_passed'] is True
+    assert full['rows'][1]['score'] == 420 and full['rows'][1]['is_passed'] is False
+    assert full['rows'][3]['name'] == 'Kamu' and full['rows'][3]['score'] == 5
+
     short = (await client.get(path + '&limit=1')).json()
-    assert short['total_participants'] == 3 and len(short['rows']) == 1
-    assert short['current_user']['rank'] == 3 and short['current_user']['score'] == 5
-    for session, eligible in [(lower, True), (preview, False), (processing, False), (legacy, False)]:
+    assert short['total_participants'] == 4 and len(short['rows']) == 1
+    assert short['current_user']['rank'] == 4 and short['current_user']['score'] == 5
+    assert short['current_user']['is_passed'] is False
+
+    for session, eligible in [(first_attempt, True), (preview, False), (processing, False), (legacy, False)]:
         result = await client.get(f'/api/v1/exam/result/{session.id}')
         assert result.status_code == 200
         assert result.json()['ranking_available'] is eligible

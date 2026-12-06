@@ -1,9 +1,30 @@
-"""One private, version-aware leaderboard shared by current and legacy routes."""
+"""One private, version-aware leaderboard shared by current and legacy routes.
+
+Ranking policy (CAT BKN best practice):
+- Uses each participant's FIRST finished non-preview attempt per package revision
+  so repeat practice after reading discussions cannot inflate the leaderboard.
+- Prioritizes participants who passed Passing Grade (is_passed=True) ahead of
+  those who have not passed, then orders by total_score, TKP, TIU, and TWK.
+- Caches the shared Top-50 snapshot in Redis with a short TTL and invalidates
+  immediately whenever a new session finishes scoring.
+"""
 import hashlib
+import logging
 import re
 from fastapi import HTTPException
-from sqlalchemy import func, or_, select
+from sqlalchemy import case, func, or_, select
+from backend.core.redis_service import redis_service
 from backend.models.models import ExamSession, Package, PackageRevision, UserProfile
+
+logger = logging.getLogger(__name__)
+
+RANKING_CACHE_PREFIX = "ranking:v2"
+RANKING_CACHE_TTL = 45
+MAX_RANKING_LIMIT = 50
+RANKING_NOTICE = (
+    "Peringkat dihitung dari percobaan pertama setiap peserta pada versi paket yang sama. "
+    "Peserta yang lulus Passing Grade diurutkan lebih dahulu. Bukan peringkat seleksi resmi."
+)
 
 _FALLBACK_NAMES = (
     "Ilham P.", "Raka S.", "Nadia K.", "Dimas R.", "Aulia N.", "Bagus W.",
@@ -16,6 +37,20 @@ _FALLBACK_NAMES = (
 )
 _GENERIC_NAMES = frozenset({"kamu", "google user", "peserta", "user", "admin", "test", "testing"})
 _WORD_RE = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ]+")
+
+
+def ranking_cache_key(package_id, revision_id) -> str:
+    return f"{RANKING_CACHE_PREFIX}:{package_id}:{revision_id}"
+
+
+async def invalidate_ranking_cache(package_id, revision_id=None) -> None:
+    """Best-effort invalidation when a participant finishes a revision."""
+    if not package_id or not revision_id:
+        return
+    try:
+        await redis_service.delete_cache(ranking_cache_key(package_id, revision_id))
+    except Exception as exc:
+        logger.warning("Ranking cache invalidation failed: %s", type(exc).__name__)
 
 
 def public_display_name(full_name: str | None, package_id, participant_id) -> str:
@@ -38,6 +73,18 @@ def public_display_name(full_name: str | None, package_id, participant_id) -> st
     return _FALLBACK_NAMES[digest % len(_FALLBACK_NAMES)]
 
 
+def _present_entry(entry: dict, viewer_id_str: str) -> dict:
+    return {
+        "rank": entry["rank"],
+        "name": "Kamu" if entry["user_id"] == viewer_id_str else entry["display_name"],
+        "score": entry["score"],
+        "twk": entry["twk"],
+        "tiu": entry["tiu"],
+        "tkp": entry["tkp"],
+        "is_passed": bool(entry["is_passed"]),
+    }
+
+
 async def ranking(db, package_id, user_id, revision_id=None, limit=50):
     package = await db.scalar(select(Package).where(Package.id == package_id,
         Package.is_published.is_(True), Package.is_active.is_(True)))
@@ -52,30 +99,120 @@ async def ranking(db, package_id, user_id, revision_id=None, limit=50):
         PackageRevision.id == target, PackageRevision.package_id == package.id))
     if not revision:
         raise HTTPException(404, "Versi latihan tidak ditemukan.")
-    order = [ExamSession.total_score.desc(), ExamSession.score_tkp.desc(),
-        ExamSession.score_tiu.desc(), ExamSession.score_twk.desc(), ExamSession.start_time.asc(), ExamSession.id]
-    best = select(ExamSession.user_id, ExamSession.total_score.label('score'),
-        ExamSession.score_twk.label('twk'), ExamSession.score_tiu.label('tiu'), ExamSession.score_tkp.label('tkp'),
-        func.row_number().over(partition_by=ExamSession.user_id, order_by=order).label('attempt_rank')).where(
-            ExamSession.package_id == package.id, ExamSession.revision_id == target,
-            ExamSession.status == 'finished', ExamSession.is_preview.is_(False)).subquery()
-    scores = [best.c.score.desc(), best.c.tkp.desc(), best.c.tiu.desc(), best.c.twk.desc()]
-    ranked = select(best.c.user_id, best.c.score, best.c.twk, best.c.tiu, best.c.tkp,
-        func.rank().over(order_by=scores).label('rank'),
-        func.row_number().over(order_by=[*scores, best.c.user_id]).label('position'),
-        func.count().over().label('total')).where(best.c.attempt_rank == 1).subquery()
-    limit = min(limit, 50)
+
+    limit = max(1, min(limit, MAX_RANKING_LIMIT))
+    viewer_id_str = str(user_id)
+    cache_key = ranking_cache_key(package.id, target)
+
+    cached = await redis_service.get_cache(cache_key)
+    if isinstance(cached, dict) and isinstance(cached.get("top"), list):
+        top_entries = cached["top"]
+        mine_entry = next((e for e in top_entries if e["user_id"] == viewer_id_str), None)
+        if mine_entry is not None or cached.get("total_participants", 0) == 0:
+            return {
+                "rows": [_present_entry(e, viewer_id_str) for e in top_entries[:limit]],
+                "current_user": _present_entry(mine_entry, viewer_id_str) if mine_entry else None,
+                "total_participants": cached.get("total_participants", 0),
+                "revision_id": target,
+                "notice": RANKING_NOTICE,
+            }
+        # Viewer is not in Top 50: check quickly if they have any finished attempt at all.
+        has_finished = await db.scalar(
+            select(ExamSession.id)
+            .where(
+                ExamSession.package_id == package.id,
+                ExamSession.revision_id == target,
+                ExamSession.user_id == user_id,
+                ExamSession.status == "finished",
+                ExamSession.is_preview.is_(False),
+            )
+            .limit(1)
+        )
+        if not has_finished:
+            return {
+                "rows": [_present_entry(e, viewer_id_str) for e in top_entries[:limit]],
+                "current_user": None,
+                "total_participants": cached.get("total_participants", 0),
+                "revision_id": target,
+                "notice": RANKING_NOTICE,
+            }
+
+    # First finished attempt per participant for this package revision.
+    first_attempt_order = [ExamSession.start_time.asc(), ExamSession.id.asc()]
+    passed_rank = case((ExamSession.is_passed.is_(True), 1), else_=0)
+    first = select(
+        ExamSession.user_id,
+        ExamSession.total_score.label("score"),
+        ExamSession.score_twk.label("twk"),
+        ExamSession.score_tiu.label("tiu"),
+        ExamSession.score_tkp.label("tkp"),
+        passed_rank.label("passed_rank"),
+        func.row_number()
+        .over(partition_by=ExamSession.user_id, order_by=first_attempt_order)
+        .label("attempt_rank"),
+    ).where(
+        ExamSession.package_id == package.id,
+        ExamSession.revision_id == target,
+        ExamSession.status == "finished",
+        ExamSession.is_preview.is_(False),
+    ).subquery()
+
+    # Passing Grade priority, then total score -> TKP -> TIU -> TWK.
+    scores = [
+        first.c.passed_rank.desc(),
+        first.c.score.desc(),
+        first.c.tkp.desc(),
+        first.c.tiu.desc(),
+        first.c.twk.desc(),
+    ]
+    ranked = select(
+        first.c.user_id,
+        first.c.score,
+        first.c.twk,
+        first.c.tiu,
+        first.c.tkp,
+        first.c.passed_rank,
+        func.rank().over(order_by=scores).label("rank"),
+        func.row_number().over(order_by=[*scores, first.c.user_id]).label("position"),
+        func.count().over().label("total"),
+    ).where(first.c.attempt_rank == 1).subquery()
+
     rows = (await db.execute(
-        select(ranked, UserProfile.full_name.label('full_name'))
+        select(ranked, UserProfile.full_name.label("full_name"))
         .outerjoin(UserProfile, UserProfile.user_id == ranked.c.user_id)
-        .where(or_(ranked.c.position <= limit, ranked.c.user_id == user_id))
+        .where(or_(ranked.c.position <= MAX_RANKING_LIMIT, ranked.c.user_id == user_id))
         .order_by(ranked.c.position)
     )).mappings().all()
-    mine = next((row for row in rows if row['user_id'] == user_id), None)
-    def public(row):
-        return {'rank': row['rank'], 'name': 'Kamu' if row['user_id'] == user_id else
-            public_display_name(row['full_name'], package_id, row['user_id']),
-            **{key: row[key] for key in ('score', 'twk', 'tiu', 'tkp')}}
-    return {'rows': [public(row) for row in rows if row['position'] <= limit], 'current_user': public(mine) if mine else None,
-        'total_participants': rows[0]['total'] if rows else 0, 'revision_id': target,
-        'notice': 'Satu hasil terbaik per peserta pada versi yang sama. Bukan peringkat seleksi resmi.'}
+
+    total_participants = int(rows[0]["total"]) if rows else 0
+    top_entries = []
+    mine_entry = None
+    for row in rows:
+        entry = {
+            "user_id": str(row["user_id"]),
+            "rank": int(row["rank"]),
+            "display_name": public_display_name(row["full_name"], package_id, row["user_id"]),
+            "score": int(row["score"] or 0),
+            "twk": int(row["twk"] or 0),
+            "tiu": int(row["tiu"] or 0),
+            "tkp": int(row["tkp"] or 0),
+            "is_passed": bool(row["passed_rank"]),
+        }
+        if row["position"] <= MAX_RANKING_LIMIT:
+            top_entries.append(entry)
+        if row["user_id"] == user_id:
+            mine_entry = entry
+
+    await redis_service.set_cache(
+        cache_key,
+        {"total_participants": total_participants, "top": top_entries},
+        expire=RANKING_CACHE_TTL,
+    )
+
+    return {
+        "rows": [_present_entry(e, viewer_id_str) for e in top_entries[:limit]],
+        "current_user": _present_entry(mine_entry, viewer_id_str) if mine_entry else None,
+        "total_participants": total_participants,
+        "revision_id": target,
+        "notice": RANKING_NOTICE,
+    }

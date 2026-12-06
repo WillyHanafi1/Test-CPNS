@@ -256,8 +256,9 @@ export default function PackageDetailClient({
                 <li>
                   <BookOpen size={16} aria-hidden="true" />
                   <span>
-                    Skor TWK/TIU/TKP, pembahasan lengkap, dan leaderboard
-                    langsung tersedia setelah selesai.
+                    Skor percobaan pertama dicatat di Leaderboard. Percobaan
+                    ulang tetap bebas dilakukan untuk latihan dan tersimpan di
+                    Riwayat.
                   </span>
                 </li>
               </ul>

@@ -131,7 +131,7 @@ async def test_ranking_separates_revisions_and_excludes_preview(client, test_use
     await db_session.commit()
     response = await client.get(f'/api/v1/exam/ranking/{package.id}?revision_id={old_revision}')
     assert response.status_code == 200, response.text
-    assert response.json()['rows'] == [{'rank':1,'name':'Kamu','score':5,'twk':5,'tiu':0,'tkp':0}]
+    assert response.json()['rows'] == [{'rank':1,'name':'Kamu','score':5,'twk':5,'tiu':0,'tkp':0,'is_passed':False}]
     assert test_user.email not in response.text and admin_user.email not in response.text
 
 

@@ -44,7 +44,7 @@ function Ranking() {
   return (
     <AppShell
       title="Leaderboard"
-      description="Bandingkan skor terbaik peserta pada versi paket yang sama."
+      description="Bandingkan skor percobaan pertama peserta pada versi paket yang sama."
     >
       {packages.loading || authLoading ? (
         <Loading />
@@ -93,9 +93,10 @@ function Ranking() {
           ) : (
             <div className="stack">
               <p className="muted" style={{ margin: 0, fontSize: 13.5 }}>
-                Peringkat dihitung dari skor total terbaik. Jika seri, urutannya
-                mengikuti skor TKP, TIU, lalu TWK. Peserta dengan seluruh skor
-                yang sama berbagi peringkat.
+                Peringkat dihitung dari <strong>percobaan pertama</strong>{" "}
+                setiap peserta agar adil. Peserta yang lulus Passing Grade
+                diurutkan lebih dahulu, lalu total skor (seri: TKP, TIU, lalu
+                TWK). Percobaan ulang tetap tersimpan di Riwayat untuk latihan.
               </p>
               <SplitRankBoard
                 rows={ranking.data.rows}

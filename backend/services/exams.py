@@ -296,3 +296,6 @@ async def score(db, session):
     if job:
         job.status, job.completed_at = "completed", datetime.now(timezone.utc)
     await db.commit()
+    if not session.is_preview and session.revision_id:
+        from backend.services.rankings import invalidate_ranking_cache
+        await invalidate_ranking_cache(session.package_id, session.revision_id)
