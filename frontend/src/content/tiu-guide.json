@@ -283,7 +283,8 @@
       "lead": "Gunakan orang-hari jika pekerja setara, jam kerja harian sama, dan beban proyek tetap.",
       "cue": "Jumlah pekerja berubah → bagi sisa beban dengan jumlah pekerja setelah perubahan.",
       "formula": [
-        "Beban $= \\text{orang} \\times \\text{hari}$  ·  Sisa hari $= \\dfrac{\\text{sisa beban}}{\\text{pekerja aktif}}$",
+        "Beban $= \\text{orang} \\times \\text{hari}$",
+        "Sisa hari $= \\dfrac{\\text{sisa beban}}{\\text{pekerja aktif}}$",
         "Tambahan pekerja $= \\left\\lceil \\dfrac{\\text{sisa beban}}{\\text{sisa hari efektif}} \\right\\rceil - \\text{pekerja lama}$"
       ],
       "methods": [

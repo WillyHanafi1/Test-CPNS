@@ -59,7 +59,10 @@ export default function AppShell({
       window.removeEventListener("offline", update);
     };
   }, []);
-  const active = (href: string) => path === href || path.startsWith(href + "/");
+  const active = (href: string) =>
+    path === href ||
+    path.startsWith(href + "/") ||
+    (href === "/tips" && path.startsWith("/panduan/"));
   const navigation = user
     ? [
         { href: "/dashboard", title: "Beranda", icon: Home },
@@ -114,7 +117,15 @@ export default function AppShell({
             <Link
               className="button button-small button-secondary"
               href={user ? "/account" : "/login"}
-              aria-current={user && active("/account") ? "page" : undefined}
+              aria-current={
+                user
+                  ? active("/account")
+                    ? "page"
+                    : undefined
+                  : active("/login")
+                    ? "page"
+                    : undefined
+              }
             >
               {user ? (user.is_pro ? "Pro aktif" : "Akun saya") : "Masuk"}
               <ArrowUpRight size={14} aria-hidden="true" />
@@ -166,7 +177,7 @@ export default function AppShell({
                 href="/catalog"
                 aria-current={active("/catalog") ? "page" : undefined}
               >
-                Paket soal
+                Paket Soal
               </Link>
               <Link
                 href="/catalog/upgrade"
@@ -229,7 +240,9 @@ export default function AppShell({
         {children}
       </main>
       {!hideFooter && (
-        <footer className="app-footer">
+        <footer
+          className={`app-footer${user ? " app-footer-has-mobile-nav" : ""}`}
+        >
           <div className="app-footer-brand">
             <span>TOCPNS · Latihan dengan lebih tenang.</span>
             <FooterVisitorStats />

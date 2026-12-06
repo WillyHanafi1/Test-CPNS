@@ -8,7 +8,8 @@ import { useRouter } from "next/navigation";
 import AppShell, { Loading, ErrorPanel } from "@/components/AppShell";
 import { useAuth } from "@/context/AuthContext";
 import { useResource } from "@/lib/useResource";
-import { api, dateLabel } from "@/lib/api";
+import { api, dateLabel, dateTimeLabel } from "@/lib/api";
+import { safeDokuCheckoutUrl } from "@/lib/donations";
 import Modal from "@/components/Modal";
 import DonationVisibility from "@/components/donations/DonationVisibility";
 import { useTheme } from "@/context/ThemeContext";
@@ -55,6 +56,9 @@ export default function Account() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [receipt, setReceipt] = useState<Transaction | null>(null);
+  const [confirmLogout, setConfirmLogout] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
+  const [logoutError, setLogoutError] = useState("");
 
   useEffect(() => {
     if (!loading && !user) router.replace("/login?next=/account");
@@ -69,7 +73,7 @@ export default function Account() {
 
   return (
     <AppShell
-      title="Akunmu"
+      title="Akun Saya"
       description="Kelola profil, cek masa aktif Pro, dan lihat riwayat transaksi."
     >
       <div className="two-column">
@@ -212,7 +216,9 @@ export default function Account() {
             <div className="between">
               <h2>Riwayat transaksi</h2>
               <button
+                type="button"
                 className="button button-small button-secondary"
+                disabled={transactions.loading}
                 onClick={transactions.reload}
               >
                 Perbarui
@@ -244,11 +250,17 @@ export default function Account() {
                         : donationsEnabled ? "Donasi" : "Transaksi terdahulu"}
                     </strong>
                     <p className="muted" style={{ fontSize: 13 }}>
-                      {dateLabel(t.created_at)} · Rp{" "}
+                      {dateTimeLabel(t.created_at)} · Rp{" "}
                       {t.amount.toLocaleString("id-ID")}
                     </p>
                     <span
-                      className={`badge ${t.payment_status === "success" ? "badge-green" : "badge-neutral"}`}
+                      className={`badge ${
+                        t.payment_status === "success"
+                          ? "badge-green"
+                          : t.payment_status === "pending"
+                            ? "badge-amber"
+                            : "badge-danger"
+                      }`}
                     >
                       {t.payment_status === "success"
                         ? "Berhasil"
@@ -259,6 +271,7 @@ export default function Account() {
                   </div>
                   <div className="inline">
                     <button
+                      type="button"
                       className="button button-small button-secondary"
                       onClick={() => setReceipt(t)}
                     >
@@ -266,7 +279,7 @@ export default function Account() {
                     </button>
                     {donationsEnabled && t.transaction_type === "donation" && t.order_id && (
                       <DonationVisibility
-                        key={`${t.order_id}:${t.is_anonymous}`}
+                        key={t.order_id}
                         orderId={t.order_id}
                         anonymous={t.is_anonymous ?? true}
                         onUpdated={transactions.reload}
@@ -284,25 +297,29 @@ export default function Account() {
                 </div>
               ))
             )}
-            <div className="between">
-              <button
-                className="button button-small button-secondary"
-                disabled={page === 0 || transactions.loading}
-                onClick={() => setPage((p) => Math.max(0, p - 1))}
-              >
-                Sebelumnya
-              </button>
-              <span className="muted">Halaman {page + 1}</span>
-              <button
-                className="button button-small button-secondary"
-                disabled={
-                  transactions.loading || (transactions.data?.length || 0) < 20
-                }
-                onClick={() => setPage((p) => p + 1)}
-              >
-                Berikutnya
-              </button>
-            </div>
+            {(page > 0 || (transactions.data?.length ?? 0) >= 20) && (
+              <div className="between">
+                <button
+                  type="button"
+                  className="button button-small button-secondary"
+                  disabled={page === 0 || transactions.loading}
+                  onClick={() => setPage((p) => Math.max(0, p - 1))}
+                >
+                  Sebelumnya
+                </button>
+                <span className="muted">Halaman {page + 1}</span>
+                <button
+                  type="button"
+                  className="button button-small button-secondary"
+                  disabled={
+                    transactions.loading || (transactions.data?.length || 0) < 20
+                  }
+                  onClick={() => setPage((p) => p + 1)}
+                >
+                  Berikutnya
+                </button>
+              </div>
+            )}
           </section>
         </div>
 
@@ -327,11 +344,15 @@ export default function Account() {
           </p>
           <hr style={{ borderColor: "var(--line)" }} />
           <h2>Keamanan akun</h2>
-          <Link className="button button-secondary" href="/forgot-password">
+          <Link
+            className="button button-secondary"
+            href={`/forgot-password?email=${encodeURIComponent(user.email)}&from=account`}
+          >
             Ganti password via email
           </Link>
-          <p className="muted">
-            Mengganti password akan otomatis logout dari sesi lama.
+          <p className="muted" style={{ fontSize: 13 }}>
+            Mengganti password akan otomatis logout dari sesi lama. Jika kamu
+            masuk dengan Google, pengelolaan sandi mengikuti akun Google-mu.
           </p>
           <hr style={{ borderColor: "var(--line)" }} />
           <h2>Bantuan dan masukan</h2>
@@ -412,62 +433,142 @@ export default function Account() {
             )}
             {error && <ErrorPanel message={error} />}
           </form>
+          <hr style={{ borderColor: "var(--line)" }} />
+          {logoutError && <ErrorPanel message={logoutError} />}
           <button
+            type="button"
             className="button button-secondary"
-            onClick={() => logout().catch((e) => setError(e.message))}
+            disabled={loggingOut}
+            onClick={() => {
+              setLogoutError("");
+              setConfirmLogout(true);
+            }}
           >
-            Keluar dari akun
+            {loggingOut ? "Keluar…" : "Keluar dari akun"}
           </button>
         </aside>
       </div>
+      <Modal
+        open={confirmLogout}
+        title="Keluar dari akun?"
+        onClose={() => {
+          if (!loggingOut) setConfirmLogout(false);
+        }}
+      >
+        <div className="stack" style={{ gap: 14 }}>
+          <p className="muted">
+            Kamu akan keluar dari sesi di browser ini. Riwayat latihan dan status
+            Pro tetap tersimpan di akunmu.
+          </p>
+          <div className="inline">
+            <button
+              type="button"
+              className="button button-danger"
+              disabled={loggingOut}
+              onClick={async () => {
+                setLoggingOut(true);
+                setLogoutError("");
+                try {
+                  await logout();
+                } catch (e) {
+                  setLogoutError(
+                    e instanceof Error ? e.message : "Gagal keluar dari akun.",
+                  );
+                  setConfirmLogout(false);
+                } finally {
+                  setLoggingOut(false);
+                }
+              }}
+            >
+              {loggingOut ? "Keluar…" : "Ya, keluar"}
+            </button>
+            <button
+              type="button"
+              className="button button-secondary"
+              disabled={loggingOut}
+              onClick={() => setConfirmLogout(false)}
+            >
+              Batal
+            </button>
+          </div>
+        </div>
+      </Modal>
       <Modal
         open={!!receipt}
         title="Detail transaksi"
         onClose={() => setReceipt(null)}
       >
-        {receipt && (
-          <div className="stack" style={{ gap: 14 }}>
-            <p className="transaction-id">
-              <strong>{receipt.order_id}</strong>
-            </p>
-            <p>
-              {dateLabel(receipt.created_at)} · Rp{" "}
-              {receipt.amount.toLocaleString("id-ID")}
-            </p>
-            <p>
-              Status:{" "}
-              {receipt.payment_status === "success"
-                ? "Berhasil"
-                : receipt.payment_status === "pending"
-                  ? "Menunggu"
-                  : "Tidak berhasil"}
-            </p>
-            <div className="inline">
-              {receipt.payment_status === "pending" && receipt.payment_url && (
-                <a className="button" href={receipt.payment_url} rel="noreferrer">
-                  Lanjutkan pembayaran
-                </a>
-              )}
-              <button
-                type="button"
-                className="button button-small button-secondary"
-                onClick={() => window.print()}
-              >
-                Cetak bukti
-              </button>
-              <a
-                className="button button-small button-secondary"
-                href={whatsappHref(
-                  `Halo Admin TOCPNS, mohon bantu periksa transaksi saya dengan ID: ${receipt.order_id}`,
+        {receipt && (() => {
+          const checkoutHref =
+            receipt.payment_status === "pending"
+              ? safeDokuCheckoutUrl(receipt.payment_url)
+              : null;
+          return (
+            <div className="stack" style={{ gap: 12 }}>
+              <p className="transaction-id">
+                <strong>{receipt.order_id}</strong>
+              </p>
+              <p className="muted" style={{ fontSize: 14 }}>
+                Akun: {user.email}
+              </p>
+              <p>
+                <strong>
+                  {receipt.transaction_type === "pro_upgrade"
+                    ? "Paket Pro (365 hari)"
+                    : donationsEnabled
+                      ? "Dukungan Sukarela (Donasi)"
+                      : "Transaksi terdahulu"}
+                </strong>
+              </p>
+              <p>
+                {dateTimeLabel(receipt.created_at)} · Rp{" "}
+                {receipt.amount.toLocaleString("id-ID")}
+              </p>
+              <p>
+                Status:{" "}
+                <span
+                  className={`badge ${
+                    receipt.payment_status === "success"
+                      ? "badge-green"
+                      : receipt.payment_status === "pending"
+                        ? "badge-amber"
+                        : "badge-danger"
+                  }`}
+                >
+                  {receipt.payment_status === "success"
+                    ? "Berhasil"
+                    : receipt.payment_status === "pending"
+                      ? "Menunggu"
+                      : "Tidak berhasil"}
+                </span>
+              </p>
+              <div className="inline">
+                {checkoutHref && (
+                  <a className="button" href={checkoutHref} rel="noreferrer">
+                    Lanjutkan pembayaran
+                  </a>
                 )}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Tanya admin
-              </a>
+                <button
+                  type="button"
+                  className="button button-small button-secondary"
+                  onClick={() => window.print()}
+                >
+                  Cetak bukti
+                </button>
+                <a
+                  className="button button-small button-secondary"
+                  href={whatsappHref(
+                    `Halo Admin TOCPNS, mohon bantu periksa transaksi saya dengan ID: ${receipt.order_id}`,
+                  )}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Tanya admin
+                </a>
+              </div>
             </div>
-          </div>
-        )}
+          );
+        })()}
       </Modal>
     </AppShell>
   );

@@ -10,7 +10,8 @@ export default function DonationVisibility({
   anonymous: boolean;
   onUpdated: () => void;
 }) {
-  const [hidden, setHidden] = useState(anonymous);
+  const [localHidden, setLocalHidden] = useState<boolean | null>(null);
+  const hidden = localHidden ?? anonymous;
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
@@ -32,7 +33,7 @@ export default function DonationVisibility({
                 body: JSON.stringify({ is_anonymous: !hidden }),
               },
             );
-            setHidden(result.is_anonymous);
+            setLocalHidden(result.is_anonymous);
             setNotice(
               result.is_anonymous
                 ? "Nama tampil sebagai Anonim di papan publik dan dashboard. Nominal dan pesan tetap terlihat."
@@ -66,7 +67,11 @@ export default function DonationVisibility({
         </p>
       )}
       {error && (
-        <p className="donation-small" role="alert">
+        <p
+          className="donation-small"
+          role="alert"
+          style={{ color: "var(--danger)", fontWeight: 500 }}
+        >
           {error}
         </p>
       )}

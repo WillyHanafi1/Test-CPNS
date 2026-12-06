@@ -173,6 +173,8 @@ function QuestionsAdminContent() {
   >(null);
   const [publishing, setPublishing] = useState(false);
   const [itemToDelete, setItemToDelete] = useState<AdminQuestion | null>(null);
+  const [draftConfirmTarget, setDraftConfirmTarget] =
+    useState<AdminPackage | null>(null);
   const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
   const [deleteLoading, setDeleteLoading] = useState(false);
 
@@ -218,8 +220,9 @@ function QuestionsAdminContent() {
   };
 
   const openCreateDrawer = () => {
-    const nextNumber =
-      questions.length > 0
+    const nextNumber = activePackage
+      ? activePackage.question_count + 1
+      : questions.length > 0
         ? Math.max(...questions.map((q) => q.number)) + 1
         : 1;
     const defaultSeg = segment || "TWK";
@@ -240,19 +243,20 @@ function QuestionsAdminContent() {
   };
 
   const openEditDrawer = (q: AdminQuestion) => {
-    const sortedOpts = [...(q.options ?? [])].sort((a, b) =>
-      a.label.localeCompare(b.label),
+    const existingByLabel = new Map(
+      (q.options ?? []).map((o) => [o.label.toUpperCase(), o]),
     );
-    const normalizedOpts =
-      sortedOpts.length >= 5
-        ? sortedOpts.map((o) => ({
-            id: o.id,
-            label: o.label,
-            content: o.content ?? "",
-            image_url: o.image_url ?? "",
-            score: o.score ?? 0,
-          }))
-        : makeEmptyOptions(q.segment);
+    const normalizedOpts = makeEmptyOptions(q.segment).map((fallback) => {
+      const existing = existingByLabel.get(fallback.label);
+      if (!existing) return fallback;
+      return {
+        id: existing.id,
+        label: existing.label,
+        content: existing.content ?? "",
+        image_url: existing.image_url ?? "",
+        score: existing.score ?? 0,
+      };
+    });
     setIsEditing(true);
     setMobileEditorTab("edit");
     setShowOptionImages(normalizedOpts.some((o) => Boolean(o.image_url)));
@@ -286,7 +290,20 @@ function QuestionsAdminContent() {
   const handleSaveQuestion = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!isEditing && !draft.package_id) {
+      setMobileEditorTab("edit");
       toast.error("Pilih paket ujian tujuan terlebih dahulu.");
+      return;
+    }
+    if (!draft.content.trim()) {
+      setMobileEditorTab("edit");
+      toast.error("Teks pertanyaan wajib diisi.");
+      return;
+    }
+    const targetPkg = packages.find((p) => p.id === draft.package_id);
+    if (targetPkg?.is_published) {
+      toast.error(
+        "Paket masih Published (terkunci). Ubah ke Draft terlebih dahulu untuk menyimpan perubahan.",
+      );
       return;
     }
     setFormLoading(true);
@@ -564,6 +581,25 @@ function QuestionsAdminContent() {
     search || selectedPackage || segment || missingDiscussion,
   );
 
+  const closeImportModal = () => {
+    if (importLoading) return;
+    setIsImportOpen(false);
+    setImportFile(null);
+    setImportReplace(false);
+    setImportErrors([]);
+    setImportDragActive(false);
+  };
+
+  const draftPackage = useMemo(
+    () => packages.find((p) => p.id === draft.package_id) ?? null,
+    [packages, draft.package_id],
+  );
+
+  const importTargetPackage = useMemo(
+    () => packages.find((p) => p.id === importPackageId) ?? null,
+    [packages, importPackageId],
+  );
+
   const previewBestScore = Math.max(
     0,
     ...draft.options.map((o) => Number(o.score) || 0),
@@ -632,7 +668,7 @@ function QuestionsAdminContent() {
                 <button
                   type="button"
                   disabled={statusSwitching}
-                  onClick={() => void handleSetPackageDraft(activePackage)}
+                  onClick={() => setDraftConfirmTarget(activePackage)}
                   className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-line bg-canvas px-3 text-xs font-semibold text-ink hover:bg-surface-hover disabled:opacity-50"
                 >
                   <Unlock className="h-3.5 w-3.5 text-warning" />
@@ -755,7 +791,7 @@ function QuestionsAdminContent() {
 
       {/* Floating Bulk Actions */}
       {selectedIds.size > 0 && (
-        <div className="fixed bottom-6 left-1/2 z-40 -translate-x-1/2">
+        <div className="fixed bottom-6 left-1/2 z-40 -translate-x-1/2 lg:left-[calc(50%+124px)]">
           <div className="flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-2.5 shadow-lg">
             <span className="inline-flex items-center gap-2 border-r border-line pr-3 text-xs font-semibold text-ink">
               <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-lg bg-accent-solid px-1.5 text-white tabular-nums">
@@ -805,7 +841,7 @@ function QuestionsAdminContent() {
               <button
                 type="submit"
                 form="admin-question-editor-form"
-                disabled={formLoading}
+                disabled={formLoading || Boolean(draftPackage?.is_published)}
                 className="inline-flex h-9 items-center gap-2 rounded-xl bg-accent-solid px-4 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50"
               >
                 {formLoading ? (
@@ -818,6 +854,16 @@ function QuestionsAdminContent() {
             </>
           }
         >
+          {draftPackage?.is_published && (
+            <div className="mb-4 flex items-center gap-2 rounded-xl border border-warning-solid/30 bg-warning-soft px-3.5 py-2.5 text-xs font-medium text-warning">
+              <Lock className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>
+                Paket <strong>{draftPackage.title}</strong> sedang Published
+                (terkunci). Kamu tetap bisa menguji live preview, namun untuk
+                menyimpan perubahan ubah paket ke Draft terlebih dahulu.
+              </span>
+            </div>
+          )}
           {/* Mobile Tab Switcher */}
           <div className="mb-4 flex items-center gap-1 rounded-xl border border-line bg-surface-subtle p-1 lg:hidden">
             <button
@@ -849,6 +895,7 @@ function QuestionsAdminContent() {
             {/* Left: Form Editor */}
             <form
               id="admin-question-editor-form"
+              noValidate
               onSubmit={handleSaveQuestion}
               className={`space-y-4 lg:col-span-7 ${
                 mobileEditorTab === "preview" ? "hidden lg:block" : ""
@@ -1169,7 +1216,7 @@ function QuestionsAdminContent() {
                             <span
                               className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs font-semibold ${
                                 isBest
-                                  ? "bg-success text-white"
+                                  ? "bg-success-solid text-white"
                                   : "bg-surface-hover text-ink"
                               }`}
                             >
@@ -1230,16 +1277,13 @@ function QuestionsAdminContent() {
           title="Impor soal dari Excel atau CSV"
           subtitle="Kami memeriksa judul kolom dan isi file sebelum menyimpan soal ke draft."
           size="md"
-          onClose={() => !importLoading && setIsImportOpen(false)}
+          onClose={closeImportModal}
           footer={
             <>
               <button
                 type="button"
                 disabled={importLoading}
-                onClick={() => {
-                  setIsImportOpen(false);
-                  setImportReplace(false);
-                }}
+                onClick={closeImportModal}
                 className="inline-flex h-9 items-center rounded-xl border border-line bg-surface px-4 text-sm font-medium text-ink hover:bg-surface-hover"
               >
                 Batal
@@ -1247,7 +1291,12 @@ function QuestionsAdminContent() {
               <button
                 type="submit"
                 form="admin-import-questions-form"
-                disabled={importLoading || !importFile || !importPackageId}
+                disabled={
+                  importLoading ||
+                  !importFile ||
+                  !importPackageId ||
+                  Boolean(importTargetPackage?.is_published)
+                }
                 className="inline-flex h-9 items-center gap-2 rounded-xl bg-accent-solid px-4 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-45"
               >
                 {importLoading ? (
@@ -1369,7 +1418,7 @@ function QuestionsAdminContent() {
                   const dropped = e.dataTransfer.files?.[0] ?? null;
                   pickImportFile(dropped);
                 }}
-                className={`rounded-2xl border-2 border-dashed p-6 text-center transition-colors ${
+                className={`rounded-2xl border-2 border-dashed p-6 text-center transition-colors focus-within:ring-2 focus-within:ring-accent focus-within:ring-offset-2 ${
                   importDragActive || importFile
                     ? "border-accent bg-accent-soft/40"
                     : "border-line bg-canvas hover:border-control-line"
@@ -1379,7 +1428,7 @@ function QuestionsAdminContent() {
                   id="admin-question-file-upload"
                   type="file"
                   accept=".xlsx,.xls,.csv"
-                  className="hidden"
+                  className="sr-only"
                   onChange={(e) => pickImportFile(e.target.files?.[0] ?? null)}
                 />
                 <label
@@ -1456,6 +1505,22 @@ function QuestionsAdminContent() {
           )}
         </AdminDialog>
       )}
+
+      <ConfirmModal
+        isOpen={Boolean(draftConfirmTarget)}
+        onClose={() => !statusSwitching && setDraftConfirmTarget(null)}
+        onConfirm={async () => {
+          if (!draftConfirmTarget) return;
+          const target = draftConfirmTarget;
+          await handleSetPackageDraft(target);
+          setDraftConfirmTarget(null);
+        }}
+        title="Ubah paket ke Draft?"
+        description={`"${draftConfirmTarget?.title}" sementara tidak tampil di katalog peserta sampai diterbitkan ulang. Sesi ujian yang sudah berjalan tetap aman.`}
+        confirmText="Jadikan Draft"
+        variant="warning"
+        loading={statusSwitching}
+      />
 
       <ConfirmModal
         isOpen={Boolean(itemToDelete)}

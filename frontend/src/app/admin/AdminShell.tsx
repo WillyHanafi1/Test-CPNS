@@ -19,9 +19,8 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import ThemeToggle from "@/components/ThemeToggle";
-import Modal from "@/components/Modal";
 import { Loading } from "@/components/AppShell";
-import { AdminCommandPalette } from "@/components/admin";
+import { AdminCommandPalette, AdminDialog } from "@/components/admin";
 import { api } from "@/lib/api";
 import type { AdminActionSummary } from "@/types/admin";
 
@@ -107,9 +106,10 @@ export default function AdminShell({
   const [badges, setBadges] = useState<AdminActionSummary | null>(null);
 
   useEffect(() => {
-    if (!loading && !user) router.replace("/login?next=/admin");
+    if (!loading && !user)
+      router.replace(`/login?next=${encodeURIComponent(pathname || "/admin")}`);
     else if (!loading && user?.role !== "admin") router.replace("/dashboard");
-  }, [loading, user, router]);
+  }, [loading, user, router, pathname]);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -328,21 +328,38 @@ export default function AdminShell({
         </main>
       </div>
 
-      <Modal
-        open={mobileOpen}
-        title="Navigasi admin"
-        onClose={() => setMobileOpen(false)}
-      >
-        {navContent}
-        <button
-          type="button"
-          className="button button-secondary"
-          onClick={() => void logout()}
+      {mobileOpen && (
+        <AdminDialog
+          variant="drawer"
+          size="sm"
+          label="Navigasi admin"
+          title="Navigasi admin"
+          subtitle="Panel pengelolaan TOCPNS"
+          onClose={() => setMobileOpen(false)}
+          footer={
+            <div className="flex w-full items-center justify-between gap-3">
+              <div className="min-w-0">
+                <p className="text-xs font-semibold text-ink truncate">
+                  {user.full_name || "Administrator"}
+                </p>
+                <p className="text-xs text-muted truncate" title={user.email}>
+                  {user.email}
+                </p>
+              </div>
+              <button
+                type="button"
+                className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border border-line bg-canvas px-3 text-xs font-semibold text-ink hover:bg-surface-hover"
+                onClick={() => void logout()}
+              >
+                <LogOut size={15} aria-hidden="true" />
+                Keluar
+              </button>
+            </div>
+          }
         >
-          <LogOut size={16} />
-          Keluar
-        </button>
-      </Modal>
+          {navContent}
+        </AdminDialog>
+      )}
 
       <AdminCommandPalette
         open={paletteOpen}

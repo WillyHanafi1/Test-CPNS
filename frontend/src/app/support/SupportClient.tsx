@@ -4,7 +4,8 @@ import { useDonationsEnabled } from "@/context/DonationFeatureContext";
 import { useState } from "react";
 import Link from "next/link";
 import { Heart, Mail, MessageCircle, ShieldCheck } from "lucide-react";
-import AppShell, { ErrorPanel } from "@/components/AppShell";
+import AppShell, { ErrorPanel, Loading } from "@/components/AppShell";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import { useAuth } from "@/context/AuthContext";
 import { api } from "@/lib/api";
 import {
@@ -18,7 +19,7 @@ import {
 
 export default function SupportClient() {
   const donationsEnabled = useDonationsEnabled();
-  const { user } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [category, setCategory] = useState<FeedbackCategory>("suggestion");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -30,6 +31,12 @@ export default function SupportClient() {
       title="Kontak & Bantuan"
       description="Hubungi admin jika kamu butuh bantuan atau ingin mengirim saran."
     >
+      <Breadcrumbs
+        items={[
+          { name: "Beranda", path: "/" },
+          { name: "Kontak & Bantuan", path: "/support" },
+        ]}
+      />
       <div className="two-column">
         <div className="stack">
           <section className="panel stack">
@@ -45,13 +52,25 @@ export default function SupportClient() {
             <div
               className="two-column"
               style={{
-                gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))",
+                gridTemplateColumns:
+                  "repeat(auto-fit, minmax(min(100%, 230px), 1fr))",
                 gap: 16,
               }}
             >
-              <div className="panel stack" style={{ padding: 20, gap: 14 }}>
+              <div
+                className="panel stack"
+                style={{
+                  padding: 20,
+                  gap: 14,
+                  background: "var(--surface-subtle)",
+                }}
+              >
                 <div className="inline">
-                  <MessageCircle size={19} color="var(--accent)" />
+                  <MessageCircle
+                    size={19}
+                    color="var(--accent)"
+                    aria-hidden="true"
+                  />
                   <strong>WhatsApp Admin</strong>
                 </div>
                 <p className="muted" style={{ fontSize: 14 }}>
@@ -68,12 +87,22 @@ export default function SupportClient() {
                   Chat via WhatsApp
                 </a>
               </div>
-              <div className="panel stack" style={{ padding: 20, gap: 14 }}>
+              <div
+                className="panel stack"
+                style={{
+                  padding: 20,
+                  gap: 14,
+                  background: "var(--surface-subtle)",
+                }}
+              >
                 <div className="inline">
-                  <Mail size={19} color="var(--accent)" />
+                  <Mail size={19} color="var(--accent)" aria-hidden="true" />
                   <strong>Email Dukungan</strong>
                 </div>
-                <p className="muted" style={{ fontSize: 14 }}>
+                <p
+                  className="muted"
+                  style={{ fontSize: 14, overflowWrap: "anywhere" }}
+                >
                   {SUPPORT_EMAIL}
                 </p>
                 <a
@@ -88,7 +117,8 @@ export default function SupportClient() {
               <div>
                 <strong>Tips agar kendala cepat ditangani</strong>
                 <p className="muted" style={{ marginTop: 4, fontSize: 13 }}>
-                  Untuk kendala pembayaran {donationsEnabled ? "Pro atau donasi" : "Pro"}, sertakan{" "}
+                  Untuk kendala pembayaran{" "}
+                  {donationsEnabled ? "Pro atau donasi" : "Pro"}, sertakan{" "}
                   <strong>ID Transaksi (Order ID)</strong> atau alamat email
                   akunmu. Untuk koreksi soal tertentu, gunakan tombol{" "}
                   <strong>Laporkan masalah soal</strong> langsung di halaman
@@ -107,11 +137,18 @@ export default function SupportClient() {
                 dan kenyamanan latihan.
               </p>
             </div>
-            {user ? (
+            {authLoading ? (
+              <Loading label="Memeriksa sesi…" />
+            ) : user ? (
               <form
                 className="stack"
                 onSubmit={async (e) => {
                   e.preventDefault();
+                  const trimmed = message.trim();
+                  if (trimmed.length < 5) {
+                    setError("Tuliskan pesan minimal 5 karakter.");
+                    return;
+                  }
                   setBusy(true);
                   setNotice("");
                   setError("");
@@ -120,7 +157,7 @@ export default function SupportClient() {
                       method: "POST",
                       body: JSON.stringify({
                         category,
-                        content: message,
+                        content: trimmed,
                         path_context: "/support",
                       }),
                     });
@@ -142,6 +179,7 @@ export default function SupportClient() {
                   <select
                     className="input"
                     value={category}
+                    disabled={busy}
                     onChange={(e) =>
                       setCategory(e.target.value as FeedbackCategory)
                     }
@@ -154,24 +192,30 @@ export default function SupportClient() {
                   </select>
                 </label>
                 <label className="field">
-                  Pesan atau detail kendala
+                  <span className="between" style={{ width: "100%" }}>
+                    <span>Pesan atau detail kendala</span>
+                    <span className="muted" style={{ fontSize: 12, fontWeight: 400 }}>
+                      {message.length}/3000
+                    </span>
+                  </span>
                   <textarea
                     className="input"
                     rows={4}
                     minLength={5}
                     maxLength={3000}
                     required
+                    disabled={busy}
                     placeholder="Ceritakan saran, kendala transaksi, atau bagian yang perlu kami perbaiki…"
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                   />
                 </label>
                 <div className="inline">
-                  <button className="button" disabled={busy}>
+                  <button type="submit" className="button" disabled={busy}>
                     {busy ? "Mengirim…" : "Kirim masukan"}
                   </button>
                   <Link className="button button-secondary" href="/faq">
-                    Baca panduan (FAQ)
+                    Baca FAQ
                   </Link>
                 </div>
                 {notice && (
@@ -193,7 +237,7 @@ export default function SupportClient() {
                     Masuk untuk kirim via akun
                   </Link>
                   <Link className="button button-secondary" href="/faq">
-                    Panduan aplikasi (FAQ)
+                    Baca FAQ
                   </Link>
                 </div>
               </div>
@@ -204,7 +248,7 @@ export default function SupportClient() {
         <aside className="stack">
           <section className="panel stack">
             <div className="inline">
-              <ShieldCheck size={20} color="var(--accent)" />
+              <ShieldCheck size={20} color="var(--accent)" aria-hidden="true" />
               <h2>Tentang TOCPNS</h2>
             </div>
             <p className="muted">
@@ -233,20 +277,22 @@ export default function SupportClient() {
             </div>
           </section>
 
-          {donationsEnabled && (<section className="panel stack">
-            <div className="inline">
-              <Heart size={19} color="var(--accent)" />
-              <h2>Dukungan sukarela</h2>
-            </div>
-            <p className="muted">
-              Dukungan komunitas bersifat sukarela dan terpisah dari pembelian
-              Paket Pro. Kontribusimu membantu biaya server dan pemeliharaan
-              platform ini.
-            </p>
-            <Link className="button button-secondary" href="/donasi">
-              Buka halaman donasi
-            </Link>
-          </section>)}
+          {donationsEnabled && (
+            <section className="panel stack">
+              <div className="inline">
+                <Heart size={19} color="var(--accent)" aria-hidden="true" />
+                <h2>Dukungan sukarela</h2>
+              </div>
+              <p className="muted">
+                Dukungan komunitas bersifat sukarela dan terpisah dari pembelian
+                Paket Pro. Kontribusimu membantu biaya server dan pemeliharaan
+                platform ini.
+              </p>
+              <Link className="button button-secondary" href="/donasi">
+                Buka halaman donasi
+              </Link>
+            </section>
+          )}
         </aside>
       </div>
     </AppShell>

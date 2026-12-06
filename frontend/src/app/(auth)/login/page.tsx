@@ -4,12 +4,16 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { GoogleLogin } from "@react-oauth/google";
 import AppShell, { Loading, ErrorPanel } from "@/components/AppShell";
+import PasswordInput from "@/components/PasswordInput";
 import { useAuth } from "@/context/AuthContext";
+import { useTheme } from "@/context/ThemeContext";
 import { api, loginDestination, safeReturn } from "@/lib/api";
 import InvitationField from "@/components/InvitationField";
 import { forgetInvitation, signupReferral } from "@/lib/referrals";
+
 function Form() {
-  const { user, login, refreshSession } = useAuth();
+  const { user, loading: authLoading, login, refreshSession } = useAuth();
+  const { resolvedTheme } = useTheme();
   const router = useRouter();
   const params = useSearchParams();
   const next = safeReturn(params.get("next"));
@@ -19,12 +23,20 @@ function Form() {
   );
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [show, setShow] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   useEffect(() => {
     if (user) router.replace(destination);
   }, [user, router, destination]);
+
+  if (authLoading || user) {
+    return (
+      <AppShell>
+        <Loading label="Memeriksa sesi…" />
+      </AppShell>
+    );
+  }
+
   return (
     <AppShell>
       <div className="panel auth-panel stack">
@@ -36,9 +48,10 @@ function Form() {
           </p>
         </div>
         {params.get("registered") && (
-          <p className="notice">Akunmu sudah siap. Masuk untuk mulai latihan.</p>
+          <p className="notice" role="status">
+            Akunmu sudah siap. Masuk untuk mulai latihan.
+          </p>
         )}
-        {error && <ErrorPanel message={error} />}
         <InvitationField />
         <form
           className="stack"
@@ -47,7 +60,7 @@ function Form() {
             setBusy(true);
             setError("");
             try {
-              await login(email, password);
+              await login(email.trim(), password);
             } catch (e) {
               setError(
                 e instanceof Error ? e.message : "Koneksi belum tersedia.",
@@ -63,74 +76,83 @@ function Form() {
               className="input"
               type="email"
               autoComplete="email"
+              spellCheck={false}
               required
+              disabled={busy}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
           </label>
-          <label className="field">
-            Password
-            <div className="inline" style={{ flexWrap: "nowrap" }}>
-              <input
-                className="input"
-                aria-label="Password"
-                type={show ? "text" : "password"}
-                autoComplete="current-password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-              <button
-                className="button button-secondary button-small"
-                type="button"
-                aria-pressed={show}
-                onClick={() => setShow((v) => !v)}
+          <PasswordInput
+            label="Password"
+            value={password}
+            onChange={setPassword}
+            autoComplete="current-password"
+            disabled={busy}
+            labelAction={
+              <Link
+                href="/forgot-password"
+                className="markdown-link"
+                style={{ fontSize: 13 }}
               >
-                {show ? "Sembunyikan" : "Lihat"}
-              </button>
-            </div>
-          </label>
-          <Link href="/forgot-password" className="muted">
-            Lupa password?
-          </Link>
+                Lupa password?
+              </Link>
+            }
+          />
+          {error && <ErrorPanel message={error} />}
           <button className="button" disabled={busy}>
             {busy ? "Sedang masuk…" : "Masuk"}
           </button>
         </form>
         {process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID && (
-          <>
-            <p className="muted" style={{ textAlign: "center" }}>
+          <div className="stack" style={{ gap: 14 }}>
+            <p className="muted" style={{ textAlign: "center", fontSize: 13 }}>
               atau gunakan akun Google
             </p>
-            <GoogleLogin
-              onSuccess={async (credential) => {
-                setBusy(true);
-                setError("");
-                try {
-                  await api("/auth/google", {
-                    method: "POST",
-                    body: JSON.stringify({ token: credential.credential, ...signupReferral() }),
-                  });
-                  forgetInvitation();
-                  await refreshSession();
-                } catch (e) {
-                  setError(
-                    e instanceof Error
-                      ? e.message
-                      : "Gagal masuk dengan Google. Coba lagi.",
-                  );
-                } finally {
-                  setBusy(false);
-                }
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                pointerEvents: busy ? "none" : "auto",
+                opacity: busy ? 0.6 : 1,
               }}
-              onError={() => setError("Gagal masuk dengan Google. Coba lagi.")}
-            />
-          </>
+            >
+              <GoogleLogin
+                theme={resolvedTheme === "dark" ? "filled_black" : "outline"}
+                onSuccess={async (credential) => {
+                  setBusy(true);
+                  setError("");
+                  try {
+                    await api("/auth/google", {
+                      method: "POST",
+                      body: JSON.stringify({
+                        token: credential.credential,
+                        ...signupReferral(),
+                      }),
+                    });
+                    forgetInvitation();
+                    await refreshSession();
+                  } catch (e) {
+                    setError(
+                      e instanceof Error
+                        ? e.message
+                        : "Gagal masuk dengan Google. Coba lagi.",
+                    );
+                  } finally {
+                    setBusy(false);
+                  }
+                }}
+                onError={() =>
+                  setError("Gagal masuk dengan Google. Coba lagi.")
+                }
+              />
+            </div>
+          </div>
         )}
         <p className="muted">
           Belum punya akun?{" "}
           <Link
-            style={{ color: "var(--accent)" }}
+            className="markdown-link"
             href={`/register?next=${encodeURIComponent(next)}`}
           >
             Daftar gratis
@@ -138,7 +160,7 @@ function Form() {
         </p>
         <p className="muted" style={{ fontSize: 13 }}>
           Kendala masuk akun?{" "}
-          <Link href="/support" style={{ color: "var(--accent)" }}>
+          <Link className="markdown-link" href="/support">
             Hubungi bantuan
           </Link>
         </p>

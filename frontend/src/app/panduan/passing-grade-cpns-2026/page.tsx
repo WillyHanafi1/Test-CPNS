@@ -147,7 +147,7 @@ export default function PassingGradeCpns2026Page() {
       <JsonLd data={buildFaqJsonLd(PASSING_GRADE_FAQS)} />
 
       <Breadcrumbs items={breadcrumbs} />
-      <p className="muted" style={{ fontSize: 13, marginBottom: 18 }}>
+      <p className="muted" style={{ fontSize: 13, marginBottom: 12 }}>
         Diperbarui{" "}
         <time dateTime={CONTENT_DATES.passingGradeModified}>
           2 Desember 2026
@@ -157,7 +157,7 @@ export default function PassingGradeCpns2026Page() {
           href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          style={{ color: "var(--accent)" }}
+          className="markdown-link"
         >
           KepmenPANRB Nomor 674 Tahun 2026 (PDF JDIH)
           <ExternalLink
@@ -167,6 +167,22 @@ export default function PassingGradeCpns2026Page() {
           />
         </a>
       </p>
+      <nav
+        aria-label="Daftar isi passing grade"
+        className="inline"
+        style={{ gap: 8, marginBottom: 20 }}
+      >
+        {[
+          { href: "#tabel-ambang-batas", label: "Tabel Ambang Batas" },
+          { href: "#pembobotan-skd", label: "Pembobotan & Durasi" },
+          { href: "#aturan-nilai-2024", label: "Nilai SKD 2024" },
+          { href: "#faq-passing-grade", label: "FAQ" },
+        ].map((item) => (
+          <a key={item.href} href={item.href} className="filter" style={{ minHeight: 36, padding: "6px 12px" }}>
+            {item.label}
+          </a>
+        ))}
+      </nav>
 
       <div className="stack" style={{ maxWidth: 900 }}>
         <section className="panel stack" aria-labelledby="tabel-ambang-batas">
@@ -182,14 +198,24 @@ export default function PassingGradeCpns2026Page() {
             <span className="badge badge-green">Ditetapkan 20 Nov 2026</span>
           </div>
 
-          <div style={{ overflowX: "auto" }}>
+          <div
+            role="region"
+            aria-label="Tabel Nilai Ambang Batas SKD CPNS 2026"
+            tabIndex={0}
+            style={{ overflowX: "auto" }}
+          >
             <table
               style={{
                 width: "100%",
+                minWidth: 560,
                 borderCollapse: "collapse",
                 fontSize: 14,
+                fontVariantNumeric: "tabular-nums",
               }}
             >
+              <caption className="sr-only">
+                Nilai ambang batas SKD CPNS 2026 untuk jalur umum dan kebutuhan khusus
+              </caption>
               <thead>
                 <tr
                   style={{
@@ -200,13 +226,13 @@ export default function PassingGradeCpns2026Page() {
                   <th scope="col" style={{ padding: "10px 12px" }}>
                     Jenis Kebutuhan
                   </th>
-                  <th scope="col" style={{ padding: "10px 12px" }}>
+                  <th scope="col" style={{ padding: "10px 12px", whiteSpace: "nowrap" }}>
                     TWK
                   </th>
-                  <th scope="col" style={{ padding: "10px 12px" }}>
+                  <th scope="col" style={{ padding: "10px 12px", whiteSpace: "nowrap" }}>
                     TIU
                   </th>
-                  <th scope="col" style={{ padding: "10px 12px" }}>
+                  <th scope="col" style={{ padding: "10px 12px", whiteSpace: "nowrap" }}>
                     TKP
                   </th>
                   <th scope="col" style={{ padding: "10px 12px" }}>
@@ -223,9 +249,24 @@ export default function PassingGradeCpns2026Page() {
                     <td style={{ padding: "10px 12px", fontWeight: 600 }}>
                       {row.jalur}
                     </td>
-                    <td style={{ padding: "10px 12px" }}>{row.twk}</td>
-                    <td style={{ padding: "10px 12px" }}>{row.tiu}</td>
-                    <td style={{ padding: "10px 12px" }}>{row.tkp}</td>
+                    <td
+                      style={{ padding: "10px 12px", whiteSpace: "nowrap" }}
+                      aria-label={row.twk === "—" ? "Tidak ditetapkan secara terpisah" : undefined}
+                    >
+                      {row.twk}
+                    </td>
+                    <td
+                      style={{ padding: "10px 12px", whiteSpace: "nowrap" }}
+                      aria-label={row.tiu === "—" ? "Tidak ditetapkan secara terpisah" : undefined}
+                    >
+                      {row.tiu}
+                    </td>
+                    <td
+                      style={{ padding: "10px 12px", whiteSpace: "nowrap" }}
+                      aria-label={row.tkp === "—" ? "Tidak ditetapkan secara terpisah" : undefined}
+                    >
+                      {row.tkp}
+                    </td>
                     <td style={{ padding: "10px 12px" }} className="muted">
                       {row.kumulatif}
                     </td>
@@ -316,15 +357,52 @@ export default function PassingGradeCpns2026Page() {
             Pertanyaan Umum Seputar Passing Grade CPNS 2026
           </h2>
           {PASSING_GRADE_FAQS.map(({ question, answer }) => (
-            <details className="panel" key={question}>
-              <summary style={{ cursor: "pointer", fontWeight: 650 }}>
+            <details className="panel" key={question} style={{ padding: 0 }}>
+              <summary
+                style={{
+                  cursor: "pointer",
+                  fontWeight: 650,
+                  padding: "20px 24px",
+                }}
+              >
                 {question}
               </summary>
-              <p className="muted" style={{ marginTop: 12 }}>
+              <p
+                className="muted"
+                style={{ padding: "0 24px 20px", marginTop: 0 }}
+              >
                 {answer}
               </p>
             </details>
           ))}
+        </section>
+
+        <section className="panel stack" aria-labelledby="panduan-cara-cepat">
+          <h2 id="panduan-cara-cepat">Pelajari Cara Cepat Tiap Subtes SKD</h2>
+          <p className="muted" style={{ margin: 0 }}>
+            Siapkan strategi pengerjaan cepat per subtes agar skor aman di atas
+            ambang batas.
+          </p>
+          <div className="inline">
+            <Link
+              className="button button-small button-secondary"
+              href="/panduan/cara-cepat-twk"
+            >
+              Cara Cepat TWK <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+            <Link
+              className="button button-small button-secondary"
+              href="/panduan/cara-cepat-tiu"
+            >
+              Cara Cepat TIU <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+            <Link
+              className="button button-small button-secondary"
+              href="/panduan/cara-cepat-tkp"
+            >
+              Cara Cepat TKP <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+          </div>
         </section>
 
         <section className="feature-card between" style={{ flexWrap: "wrap" }}>

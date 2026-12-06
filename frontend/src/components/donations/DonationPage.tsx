@@ -1,9 +1,15 @@
 "use client";
 import { Suspense, useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { BookOpen, Heart, RefreshCw, Server, Wrench } from "lucide-react";
 import { ErrorPanel, Loading } from "@/components/AppShell";
-import { DonationPeriod, donationAmount } from "@/lib/donations";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import {
+  DonationOverview,
+  DonationPeriod,
+  donationAmount,
+} from "@/lib/donations";
 import DonationForm from "./DonationForm";
 import { useDonations } from "./DonationDisplay";
 
@@ -18,11 +24,23 @@ function DonationQueryForm() {
 export default function DonationPage() {
   const [period, setPeriod] = useState<DonationPeriod>("month");
   const { data, error, loading, refreshing, reload } = useDonations(period, 20);
+  const [shownData, setShownData] = useState<DonationOverview | null>(null);
+  if (data && data !== shownData) {
+    setShownData(data);
+  }
+  const activeData = data ?? shownData;
+
   return (
     <div className="donation-page">
+      <Breadcrumbs
+        items={[
+          { name: "Beranda", path: "/" },
+          { name: "Dukungan Komunitas", path: "/donasi" },
+        ]}
+      />
       <div className="donation-page-heading">
         <span className="badge">
-          <Heart size={14} />
+          <Heart size={14} aria-hidden="true" />
           Dukungan sukarela
         </span>
         <h1>
@@ -80,15 +98,29 @@ export default function DonationPage() {
             >
               <RefreshCw
                 size={16}
-                className={refreshing ? "animate-spin" : ""}
+                aria-hidden="true"
+                className={loading || refreshing ? "animate-spin" : ""}
               />
             </button>
           </div>
           {error && <ErrorPanel message={error} retry={reload} />}
-          {loading ? (
+          {loading && !activeData ? (
             <Loading label="Memuat dukungan komunitas…" />
           ) : (
-            data && <DonationCommunity data={data} format="overlay" />
+            activeData && (
+              <div
+                style={{
+                  opacity: loading && !data ? 0.65 : 1,
+                  transition: "opacity 150ms ease",
+                }}
+              >
+                <DonationCommunity
+                  data={activeData}
+                  format="overlay"
+                  inDonationPage
+                />
+              </div>
+            )
           )}
         </div>
       </div>
@@ -137,33 +169,60 @@ export default function DonationPage() {
         aria-labelledby="donation-faq-title"
       >
         <h2 id="donation-faq-title">Sebelum mendukung</h2>
-        {[
-          [
-            "Apakah donasi wajib?",
-            "Tidak. Dukungan sepenuhnya sukarela. Kamu tetap bisa menggunakan paket yang termasuk dalam akunmu tanpa berdonasi.",
-          ],
-          [
-            "Apakah donasi memberi Paket Pro?",
-            "Donasi membantu operasional platform dan tidak mengaktifkan Pro. Paket Pro tersedia terpisah melalui halaman Paket Pro.",
-          ],
-          [
-            "Apakah nama saya harus tampil?",
-            "Tidak wajib. Jika centang tampilkan nama aktif, nama profilmu terlihat di halaman donasi publik dan dashboard akun. Jika dimatikan, namamu diganti menjadi Anonim pada kedua tampilan. Nominal dan pesan tetap terlihat, termasuk di leaderboard dan pin jika menjadi pendukung teratas. Pilihan nama ini dapat diubah kapan saja melalui riwayat transaksi di Akun.",
-          ],
-          [
-            "Bagaimana pembayaran dan konfirmasinya?",
-            "Masuk akun untuk mengirim donasi. Pembayaran dilakukan melalui DOKU dengan metode yang tersedia di halaman checkout. Setelah pembayaran terverifikasi, dukungan dan pesan masuk ke papan publik serta dashboard, menggunakan nama profil atau Anonim sesuai pilihanmu. Status tersedia di riwayat transaksi akunmu.",
-          ],
-          [
-            "Apakah ini pembayaran berulang?",
-            "Tidak. Setiap donasi adalah satu pembayaran. Tidak ada penagihan donasi otomatis.",
-          ],
-        ].map(([question, answer]) => (
-          <details key={question}>
-            <summary>{question}</summary>
-            <p className="muted">{answer}</p>
-          </details>
-        ))}
+        <details>
+          <summary>Apakah donasi wajib?</summary>
+          <p className="muted">
+            Tidak. Dukungan sepenuhnya sukarela. Kamu tetap bisa menggunakan
+            paket yang termasuk dalam akunmu tanpa berdonasi.
+          </p>
+        </details>
+        <details>
+          <summary>Apakah donasi memberi Paket Pro?</summary>
+          <p className="muted">
+            Donasi membantu operasional platform dan tidak mengaktifkan Pro.
+            Paket Pro tersedia terpisah melalui halaman{" "}
+            <Link href="/catalog/upgrade" className="markdown-link">
+              Paket Pro
+            </Link>
+            .
+          </p>
+        </details>
+        <details>
+          <summary>Apakah nama saya harus tampil?</summary>
+          <p className="muted">
+            Tidak wajib. Jika centang tampilkan nama aktif, nama profilmu
+            terlihat di halaman donasi publik dan dashboard akun. Jika
+            dimatikan, namamu diganti menjadi Anonim pada kedua tampilan.
+            Nominal dan pesan tetap terlihat, termasuk di leaderboard dan pin
+            jika menjadi pendukung teratas. Pilihan nama ini dapat diubah kapan
+            saja melalui riwayat transaksi di{" "}
+            <Link href="/account" className="markdown-link">
+              Akun
+            </Link>
+            .
+          </p>
+        </details>
+        <details>
+          <summary>Bagaimana pembayaran dan konfirmasinya?</summary>
+          <p className="muted">
+            Masuk akun untuk mengirim donasi. Pembayaran dilakukan melalui DOKU
+            dengan metode yang tersedia di halaman checkout. Setelah pembayaran
+            terverifikasi, dukungan dan pesan masuk ke papan publik serta
+            dashboard, menggunakan nama profil atau Anonim sesuai pilihanmu.
+            Status tersedia di riwayat transaksi{" "}
+            <Link href="/account" className="markdown-link">
+              akunmu
+            </Link>
+            .
+          </p>
+        </details>
+        <details>
+          <summary>Apakah ini pembayaran berulang?</summary>
+          <p className="muted">
+            Tidak. Setiap donasi adalah satu pembayaran. Tidak ada penagihan
+            donasi otomatis.
+          </p>
+        </details>
       </section>
     </div>
   );

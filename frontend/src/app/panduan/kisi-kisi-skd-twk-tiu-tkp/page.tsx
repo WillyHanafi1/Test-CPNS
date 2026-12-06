@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight, Check, ExternalLink } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
@@ -209,7 +209,7 @@ export default function KisiKisiSkdPage() {
       <JsonLd data={buildFaqJsonLd(KISI_FAQS)} />
 
       <Breadcrumbs items={breadcrumbs} />
-      <p className="muted" style={{ fontSize: 13, marginBottom: 18 }}>
+      <p className="muted" style={{ fontSize: 13, marginBottom: 12 }}>
         Diperbarui{" "}
         <time dateTime={CONTENT_DATES.kisiKisiModified}>2 Desember 2026</time> ·
         Sumber resmi:{" "}
@@ -217,7 +217,7 @@ export default function KisiKisiSkdPage() {
           href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          style={{ color: "var(--accent)" }}
+          className="markdown-link"
         >
           KepmenPANRB Nomor 674 Tahun 2026 (Lampiran I)
           <ExternalLink
@@ -227,6 +227,22 @@ export default function KisiKisiSkdPage() {
           />
         </a>
       </p>
+      <nav
+        aria-label="Daftar isi kisi-kisi SKD"
+        className="inline"
+        style={{ gap: 8, marginBottom: 20 }}
+      >
+        {[
+          { href: "#kisi-twk", label: "TWK (30 soal)" },
+          { href: "#kisi-tiu", label: "TIU (35 soal)" },
+          { href: "#kisi-tkp", label: "TKP (45 soal)" },
+          { href: "#faq-kisi", label: "FAQ" },
+        ].map((item) => (
+          <a key={item.href} href={item.href} className="filter" style={{ minHeight: 36, padding: "6px 12px" }}>
+            {item.label}
+          </a>
+        ))}
+      </nav>
 
       <div className="stack" style={{ maxWidth: 900 }}>
         <section className="panel stack" aria-labelledby="kisi-twk">
@@ -282,8 +298,12 @@ export default function KisiKisiSkdPage() {
                 <ul className="check-list muted">
                   {group.items.map((item) => (
                     <li key={item.name}>
+                      <Check size={16} aria-hidden="true" />
                       <span>
-                        <strong>{item.name}:</strong> {item.detail}
+                        <strong style={{ color: "var(--ink)" }}>
+                          {item.name}:
+                        </strong>{" "}
+                        {item.detail}
                       </span>
                     </li>
                   ))}
@@ -309,14 +329,23 @@ export default function KisiKisiSkdPage() {
             <span className="badge badge-green">Skala 1–5 · Maks 225</span>
           </div>
 
-          <div style={{ overflowX: "auto" }}>
+          <div
+            role="region"
+            aria-label="Tabel Domain TKP SKD CPNS 2026"
+            tabIndex={0}
+            style={{ overflowX: "auto" }}
+          >
             <table
               style={{
                 width: "100%",
+                minWidth: 480,
                 borderCollapse: "collapse",
                 fontSize: 14,
               }}
             >
+              <caption className="sr-only">
+                6 domain resmi Tes Karakteristik Pribadi (TKP) dan indikator skor tertinggi
+              </caption>
               <thead>
                 <tr
                   style={{
@@ -359,11 +388,20 @@ export default function KisiKisiSkdPage() {
         <section className="stack" aria-labelledby="faq-kisi">
           <h2 id="faq-kisi">Pertanyaan Umum Seputar Kisi-Kisi SKD</h2>
           {KISI_FAQS.map(({ question, answer }) => (
-            <details className="panel" key={question}>
-              <summary style={{ cursor: "pointer", fontWeight: 650 }}>
+            <details className="panel" key={question} style={{ padding: 0 }}>
+              <summary
+                style={{
+                  cursor: "pointer",
+                  fontWeight: 650,
+                  padding: "20px 24px",
+                }}
+              >
                 {question}
               </summary>
-              <p className="muted" style={{ marginTop: 12 }}>
+              <p
+                className="muted"
+                style={{ padding: "0 24px 20px", marginTop: 0 }}
+              >
                 {answer}
               </p>
             </details>
@@ -381,7 +419,7 @@ export default function KisiKisiSkdPage() {
           </div>
           <div className="inline">
             <Link className="button" href="/catalog">
-              Buka katalog soal
+              Lihat Paket Soal
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
             <Link

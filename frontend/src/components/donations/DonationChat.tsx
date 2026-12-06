@@ -41,21 +41,21 @@ function PinnedMessage({ top, period }: { top: TopSupporter; period: string }) {
         className="dc-pin-restore"
         onClick={() => setHidden(false)}
       >
-        <Pin size={13} /> Tampilkan pesan pendukung teratas
+        <Pin size={13} aria-hidden="true" /> Tampilkan pesan pendukung teratas
       </button>
     );
   return (
     <aside className="dc-pin" aria-label="Pesan pendukung teratas">
       <div>
         <span>
-          <Pin size={13} /> PENDUKUNG TERATAS · {period}
+          <Pin size={13} aria-hidden="true" /> PENDUKUNG TERATAS · {period}
         </span>
         <button
           type="button"
           aria-label="Sembunyikan pesan pin"
           onClick={() => setHidden(true)}
         >
-          <X size={15} />
+          <X size={15} aria-hidden="true" />
         </button>
       </div>
       <strong>
@@ -82,6 +82,7 @@ export default function DonationChat({
   pinned = true,
   compact = false,
   demo = false,
+  inDonationPage = false,
 }: {
   rows: RecentSupporter[];
   top?: TopSupporter;
@@ -89,6 +90,7 @@ export default function DonationChat({
   pinned?: boolean;
   compact?: boolean;
   demo?: boolean;
+  inDonationPage?: boolean;
 }) {
   const ordered = [...rows].sort(
     (a, b) =>
@@ -130,7 +132,7 @@ export default function DonationChat({
     >
       <div className="dc-chat-heading">
         <div>
-          <MessageCircle size={17} />
+          <MessageCircle size={17} aria-hidden="true" />
           <h3>Pesan & doa</h3>
         </div>
         <span>{demo ? "CONTOH" : "TERBARU"}</span>
@@ -217,7 +219,7 @@ export default function DonationChat({
       </div>
       {!atLatest && ordered.length > 0 && (
         <button type="button" className="dc-chat-latest" onClick={goLatest}>
-          <ArrowDown size={14} /> Ke pesan terbaru
+          <ArrowDown size={14} aria-hidden="true" /> Ke pesan terbaru
         </button>
       )}
       <div className="dc-chat-footer">
@@ -225,9 +227,13 @@ export default function DonationChat({
           <span className="dc-status-dot" />{" "}
           {demo ? "Simulasi pesan · WIB" : "Diperbarui berkala · WIB"}
         </span>
-        <Link href="/donasi#donation-form">
-          Titip pesan <ArrowUpRight size={13} />
-        </Link>
+        {inDonationPage ? (
+          <a href="#donation-form">Titip pesan</a>
+        ) : (
+          <Link href="/donasi#donation-form">
+            Titip pesan <ArrowUpRight size={13} aria-hidden="true" />
+          </Link>
+        )}
       </div>
     </section>
   );

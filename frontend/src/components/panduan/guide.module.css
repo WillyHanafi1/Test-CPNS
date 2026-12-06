@@ -2,6 +2,32 @@
   display: grid;
   gap: 26px;
   min-width: 0;
+  max-width: 900px;
+}
+
+.tocNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tocLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tocLink:hover {
+  border-color: var(--accent-border);
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .outline,
@@ -51,7 +77,7 @@
   min-width: 0;
   max-width: 100%;
   overflow-x: auto;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .formula ul {
@@ -69,7 +95,7 @@
   min-width: 0;
   max-width: 100%;
   line-height: 1.65;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .steps li + li {
@@ -87,8 +113,8 @@
   gap: 6px;
   padding: 12px 14px;
   border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--surface);
+  border: 1px solid var(--line);
+  background: var(--surface-subtle);
   min-width: 0;
 }
 
@@ -107,20 +133,20 @@
   font-weight: 600;
   font-size: 14px;
   line-height: 1.5;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .tierWhy {
   font-size: 13.5px;
   line-height: 1.5;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .answer {
   color: var(--accent);
   min-width: 0;
   max-width: 100%;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .cheatList {
@@ -143,7 +169,7 @@
 
 .cueItem {
   padding-top: 10px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--line);
   display: grid;
   gap: 4px;
 }
@@ -164,7 +190,7 @@
 .cueItem p {
   margin: 0;
   font-size: 14px;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .siblings {

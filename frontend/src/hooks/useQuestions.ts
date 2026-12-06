@@ -43,6 +43,7 @@ export function useQuestions(options: UseQuestionsOptions = {}) {
     const timer = setTimeout(() => {
       setDebouncedSearch(search);
       setPage(1);
+      setSelectedIds(new Set());
     }, 350);
     return () => clearTimeout(timer);
   }, [search]);
@@ -174,7 +175,10 @@ export function useQuestions(options: UseQuestionsOptions = {}) {
     total,
     page,
     pageSize,
-    setPage,
+    setPage: (next: number) => {
+      setPage(next);
+      setSelectedIds(new Set());
+    },
     search,
     setSearch,
     selectedPackage,
@@ -187,11 +191,13 @@ export function useQuestions(options: UseQuestionsOptions = {}) {
     setSegment: (value: string) => {
       setSegment(value);
       setPage(1);
+      setSelectedIds(new Set());
     },
     missingDiscussion,
     setMissingDiscussion: (value: boolean) => {
       setMissingDiscussion(value);
       setPage(1);
+      setSelectedIds(new Set());
     },
     selectedIds,
     setSelectedIds,

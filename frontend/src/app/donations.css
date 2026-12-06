@@ -407,8 +407,9 @@
   background: var(--surface-subtle);
   color: var(--muted);
   border-radius: 999px;
-  padding: 5px 11px;
-  font-size: 12px;
+  min-height: 36px;
+  padding: 7px 12px;
+  font-size: 12.5px;
   line-height: 1.4;
   cursor: pointer;
   text-align: left;

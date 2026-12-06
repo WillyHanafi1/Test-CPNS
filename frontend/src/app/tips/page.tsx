@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Flame, Lightbulb } from "lucide-react";
+import { ArrowRight, BookOpen, ExternalLink, Flame, Lightbulb } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
@@ -127,7 +127,7 @@ export default function TipsCpnsPage() {
       action={
         <Link href="/catalog" className="button button-small">
           Mulai Tryout
-          <ArrowRight size={15} />
+          <ArrowRight size={15} aria-hidden="true" />
         </Link>
       }
     >
@@ -144,11 +144,27 @@ export default function TipsCpnsPage() {
           { name: "Tips CPNS", path: "/tips" },
         ]}
       />
-      <p className="muted" style={{ fontSize: 13, marginBottom: 16 }}>
+      <p className="muted" style={{ fontSize: 13, marginBottom: 12 }}>
         Diperbarui{" "}
         <time dateTime={CONTENT_DATES.tipsModified}>2 Desember 2026</time> ·
         Mengacu KepmenPANRB Nomor 674 Tahun 2026
       </p>
+      <nav
+        aria-label="Loncat ke bagian"
+        className="inline"
+        style={{ gap: 8, marginBottom: 20 }}
+      >
+        {[
+          { href: "#acuan-skd", label: "Passing Grade" },
+          { href: "#panduan-cepat-skd", label: "Panduan PDF Gratis" },
+          { href: "#daftar-tips", label: "10 Strategi SKD" },
+          { href: "#panduan-terkait", label: "Aturan & Kisi-Kisi" },
+        ].map((item) => (
+          <a key={item.href} href={item.href} className="filter" style={{ minHeight: 36, padding: "6px 12px" }}>
+            {item.label}
+          </a>
+        ))}
+      </nav>
       <div className="stack" style={{ maxWidth: 880 }}>
         <section className="panel" aria-labelledby="acuan-skd">
           <div className="between" style={{ flexWrap: "wrap", gap: 8 }}>
@@ -158,7 +174,15 @@ export default function TipsCpnsPage() {
               </p>
               <h2 id="acuan-skd">Ambang batas &amp; waktu pengerjaan</h2>
             </div>
-            <a className="badge badge-green" href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf" target="_blank" rel="noopener noreferrer">KepmenPANRB 674/2026</a>
+            <a
+              className="badge badge-green"
+              href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              KepmenPANRB 674/2026
+              <ExternalLink size={12} aria-hidden="true" />
+            </a>
           </div>
 
           <div className="score-grid" style={{ marginBottom: 14 }}>
@@ -191,12 +215,12 @@ export default function TipsCpnsPage() {
             </p>
             <h2 id="panduan-cepat-skd">Cara Cepat TWK, TIU &amp; TKP CPNS</h2>
             <p className="muted" style={{ margin: "6px 0 0" }}>
-              Unduh rangkuman PDF gratis yang diselaraskan dengan KepmenPANRB 674/2026 dan pola 21 paket tryout TOCPNS—lengkap dengan peta pembeda, contoh bedah, dan latihan berkunci.
+              Unduh rangkuman PDF gratis yang diselaraskan dengan KepmenPANRB 674/2026 dan pola 21+ paket tryout TOCPNS—lengkap dengan peta pembeda, contoh bedah, dan latihan berkunci.
             </p>
           </div>
           <div
             className="two-column"
-            style={{ gridTemplateColumns: "repeat(auto-fit, minmax(230px, 1fr))", gap: 14 }}
+            style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 230px), 1fr))", gap: 14 }}
           >
             <article className="panel stack" style={{ padding: 18 }}>
               <span className="eyebrow" style={{ margin: 0 }}>TWK · 30 SOAL</span>
@@ -291,7 +315,7 @@ export default function TipsCpnsPage() {
           </div>
           <div
             className="two-column"
-            style={{ gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}
+            style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: 16 }}
           >
             <article className="panel stack" style={{ padding: 20 }}>
               <span className="eyebrow" style={{ margin: 0 }}>KEPMENPANRB 674/2026</span>
@@ -334,8 +358,8 @@ export default function TipsCpnsPage() {
           </div>
           <div className="inline">
             <Link className="button" href="/catalog">
-              Pilih paket tryout
-              <ArrowRight size={16} />
+              Pilih Paket Soal
+              <ArrowRight size={16} aria-hidden="true" />
             </Link>
             <Link className="button button-secondary" href="/faq">
               Lihat FAQ

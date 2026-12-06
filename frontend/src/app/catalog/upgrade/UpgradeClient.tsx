@@ -3,9 +3,11 @@ import Link from "next/link";
 import { useState } from "react";
 import { Check } from "lucide-react";
 import AppShell, { Loading, ErrorPanel } from "@/components/AppShell";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import { useAuth } from "@/context/AuthContext";
 import { useResource } from "@/lib/useResource";
 import { api, dateLabel, rememberPayment } from "@/lib/api";
+import { dokuCheckoutUrl } from "@/lib/donations";
 import { proInvitationReward } from "@/lib/referrals";
 import type { MembershipOffer } from "@/components/HomeProPrice";
 
@@ -28,17 +30,29 @@ export default function UpgradeClient({
   const hasQris =
     data?.preferred_payment_method === "QRIS" ||
     Boolean(data?.payment_methods?.includes("QRIS"));
+  const durationCopy =
+    data?.duration_days === 365
+      ? "1 tahun (365 hari)"
+      : `${data?.duration_days ?? 365} hari`;
+
   return (
     <AppShell
       title="Paket Pro"
       description="Kerjakan semua paket tryout dan pelajari pembahasan setiap soal."
     >
+      <Breadcrumbs
+        items={[
+          { name: "Beranda", path: "/" },
+          { name: "Paket Soal", path: "/catalog" },
+          { name: "Paket Pro", path: "/catalog/upgrade" },
+        ]}
+      />
       {loading && !data ? (
         <Loading />
       ) : (error && !data) || !data ? (
         <ErrorPanel message={error} retry={reload} />
       ) : (
-        <div className="two-column">
+        <div className="two-column two-column-reverse-mobile">
           <section className="panel stack">
             <h2>Fokus pada latihanmu.</h2>
             <ul className="check-list">
@@ -50,21 +64,22 @@ export default function UpgradeClient({
                 "Kamu tetap bisa membuka hasil dan pembahasan latihanmu setelah Pro berakhir.",
               ].map((t) => (
                 <li key={t}>
-                  <Check size={19} />
+                  <Check size={19} aria-hidden="true" />
                   {t}
                 </li>
               ))}
             </ul>
-            <p className="muted">
-              Rp{data.price.toLocaleString("id-ID")} sekali bayar untuk {data.duration_days} hari.
-            </p>
             <p className="muted">{proInvitationReward}</p>
-            <Link className="muted" href="/catalog">
-              Lihat paket yang tersedia →
-            </Link>
-            <Link className="muted" href="/referral">Lihat bonus undangan</Link>
+            <div className="inline">
+              <Link className="markdown-link" href="/catalog">
+                Lihat paket yang tersedia →
+              </Link>
+              <Link className="markdown-link" href="/referral">
+                Lihat bonus undangan
+              </Link>
+            </div>
           </section>
-          <aside className="panel stack">
+          <aside className="feature-card stack">
             <h2 className="sr-only">Ringkasan harga Paket Pro</h2>
             <div className="inline" style={{ gap: 8 }}>
               <span className="badge">PRO</span>
@@ -97,8 +112,7 @@ export default function UpgradeClient({
               </p>
             </div>
             <p className="muted">
-              Sekali bayar untuk 1 tahun ({data.duration_days} hari) · tanpa
-              auto-debit.
+              Sekali bayar untuk {durationCopy} · tanpa auto-debit.
             </p>
             {isEarlyBird && (
               <p className="muted" style={{ fontSize: 13 }}>
@@ -107,15 +121,23 @@ export default function UpgradeClient({
                 masa aktifmu.
               </p>
             )}
-            {hasQris && (
-              <div className="notice" style={{ fontSize: 13 }}>
-                Pembayaran tersedia via{" "}
-                <strong>QRIS (disarankan — cepat &amp; instan)</strong>
-                {data.payment_methods && data.payment_methods.length > 1
-                  ? " serta Virtual Account melalui DOKU."
-                  : " melalui DOKU."}
-              </div>
-            )}
+            <div className="notice" style={{ fontSize: 13 }}>
+              {hasQris ? (
+                <span>
+                  Pembayaran tersedia via{" "}
+                  <strong>QRIS (disarankan — cepat &amp; instan)</strong>
+                  {data.payment_methods && data.payment_methods.length > 1
+                    ? " serta Virtual Account melalui DOKU."
+                    : " melalui DOKU."}
+                </span>
+              ) : (
+                <span>
+                  Pembayaran diproses aman melalui{" "}
+                  <strong>DOKU Payment Gateway</strong> dan otomatis terverifikasi
+                  di server.
+                </span>
+              )}
+            </div>
             {data.environment !== "production" && (
               <div className="notice notice-warning">
                 Mode sandbox. Pembayaran ini adalah simulasi dan bukan
@@ -123,13 +145,21 @@ export default function UpgradeClient({
               </div>
             )}
             {user?.is_pro && (
-              <p className="notice">
-                Paket Pro kamu aktif{" "}
-                {user.pro_expires_at
-                  ? `sampai ${dateLabel(user.pro_expires_at)}`
-                  : "tanpa batas waktu"}
-                .
-              </p>
+              <div className="notice" style={{ display: "block" }}>
+                <p>
+                  Paket Pro kamu aktif{" "}
+                  {user.pro_expires_at
+                    ? `sampai ${dateLabel(user.pro_expires_at)}`
+                    : "tanpa batas waktu"}
+                  .
+                </p>
+                {user.pro_expires_at && (
+                  <p className="muted" style={{ fontSize: 13, marginTop: 4 }}>
+                    Perpanjangan menambah {data.duration_days} hari dari tanggal
+                    berakhir saat ini.
+                  </p>
+                )}
+              </div>
             )}
             {payError && <ErrorPanel message={payError} />}
             {!user ? (
@@ -138,10 +168,11 @@ export default function UpgradeClient({
               </Link>
             ) : !user.pro_expires_at && user.is_pro ? (
               <Link className="button" href="/catalog">
-                Buka paket soal
+                Buka Paket Soal
               </Link>
             ) : (
               <button
+                type="button"
                 className="button"
                 disabled={busy || !data.checkout_available}
                 onClick={async () => {
@@ -155,8 +186,9 @@ export default function UpgradeClient({
                       `/transactions/upgrade-pro?callback_url=${encodeURIComponent(window.location.origin + "/payment/success")}`,
                       { method: "POST" },
                     );
+                    const checkoutHref = dokuCheckoutUrl(d.redirect_url);
                     rememberPayment(d.order_id, user.id);
-                    window.location.assign(d.redirect_url);
+                    window.location.assign(checkoutHref);
                   } catch (e) {
                     setPayError(
                       e instanceof Error
@@ -179,11 +211,11 @@ export default function UpgradeClient({
             <p className="muted" style={{ fontSize: 13 }}>
               Aktivasi mengikuti verifikasi pembayaran di server. Paket
               terjadwal tetap mengikuti jadwalnya. Baca{" "}
-              <Link href="/terms" style={{ color: "var(--accent)" }}>
+              <Link href="/terms" className="markdown-link">
                 ketentuan layanan
               </Link>{" "}
               atau{" "}
-              <Link href="/support" style={{ color: "var(--accent)" }}>
+              <Link href="/support" className="markdown-link">
                 hubungi bantuan
               </Link>{" "}
               jika ada pertanyaan.

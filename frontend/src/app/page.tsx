@@ -130,12 +130,12 @@ export default async function Home() {
               "Pelajari alasan di balik jawaban dan lihat bobot poin untuk mengevaluasi hasil latihanmu.",
             ],
             [
-              "Akses paket Pro",
-              "Kerjakan semua paket yang tersedia selama Paket Pro aktif.",
+              "Leaderboard & Statistik",
+              "Bandingkan skor percobaan pertama secara adil dan pantau penguasaan sub-topik terlemahmu.",
             ],
           ].map(([title, description]) => (
             <article className="panel stack" key={title}>
-              <Check size={21} color="var(--accent)" />
+              <Check size={21} color="var(--accent)" aria-hidden="true" />
               <h2>{title}</h2>
               <p className="muted">{description}</p>
             </article>
@@ -145,7 +145,12 @@ export default async function Home() {
 
       <section className="home-section stack">
         <h2>Paket gratis dan Pro</h2>
-        <div className="two-column" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))" }}>
+        <div
+          className="two-column"
+          style={{
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
+          }}
+        >
           <article className="panel stack">
             <div className="between">
               <span className="badge badge-neutral">Gratis</span>
@@ -154,43 +159,66 @@ export default async function Home() {
             <h3>Coba simulasi SKD</h3>
             <ul className="check-list muted">
               <li>
-                <Check size={18} />
-                <span>Mulai dengan 110 soal TO 1 gratis. Buka TO 2 dan TO 3 lewat <Link href="/referral">Referral</Link>.</span>
+                <Check size={18} aria-hidden="true" />
+                <span>
+                  Mulai dengan 110 soal TO 1 gratis. Buka TO 2 dan TO 3 lewat{" "}
+                  <Link className="markdown-link" href="/referral">
+                    Referral
+                  </Link>
+                  .
+                </span>
               </li>
               <li>
-                <Check size={18} />
-                <span>Kerjakan simulasi CAT dengan batas waktu. Jawaban tersimpan otomatis.</span>
+                <Check size={18} aria-hidden="true" />
+                <span>
+                  Kerjakan simulasi CAT dengan batas waktu. Jawaban tersimpan
+                  otomatis.
+                </span>
               </li>
               <li>
-                <Check size={18} />
-                <span>Lihat nilai per subtes dan pembahasan setelah selesai.</span>
+                <Check size={18} aria-hidden="true" />
+                <span>
+                  Lihat nilai per subtes dan pembahasan setelah selesai.
+                </span>
               </li>
             </ul>
             <Link className="button button-secondary" href="/catalog">
-              Lihat paket gratis
+              Lihat Paket Gratis
             </Link>
           </article>
 
-          <article className="panel stack" style={{ borderColor: "var(--accent-border)" }}>
+          <article
+            className="panel stack"
+            style={{ borderColor: "var(--accent-border)" }}
+          >
             <HomeProPrice initialOffer={initialOffer} />
             <h3>Latihan dengan lebih banyak paket</h3>
             <ul className="check-list muted">
               <li>
-                <Check size={18} />
-                <span>Akses semua paket soal Pro yang tersedia, termasuk paket baru yang dirilis selama masa aktif.</span>
+                <Check size={18} aria-hidden="true" />
+                <span>
+                  Akses semua paket soal Pro yang tersedia, termasuk paket baru
+                  yang dirilis selama masa aktif.
+                </span>
               </li>
               <li>
-                <Check size={18} />
-                <span>Baca pembahasan, lihat tren nilai, dan kenali sub-topik yang perlu dilatih lagi.</span>
+                <Check size={18} aria-hidden="true" />
+                <span>
+                  Baca pembahasan, lihat tren nilai, dan kenali sub-topik yang
+                  perlu dilatih lagi.
+                </span>
               </li>
               <li>
-                <Check size={18} />
-                <span>Sekali bayar untuk 1 tahun (365 hari). Tidak ada perpanjangan otomatis / auto-debit.</span>
+                <Check size={18} aria-hidden="true" />
+                <span>
+                  Sekali bayar untuk 1 tahun (365 hari). Tidak ada perpanjangan
+                  otomatis / auto-debit.
+                </span>
               </li>
             </ul>
             <Link className="button" href="/catalog/upgrade">
               Lihat detail Pro
-              <ArrowRight size={16} />
+              <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </article>
         </div>
@@ -234,8 +262,8 @@ export default async function Home() {
             </p>
           </div>
           <Link className="button" href="/catalog">
-            Lihat katalog soal
-            <ArrowRight size={16} />
+            Lihat Paket Soal
+            <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </section>
       </div>

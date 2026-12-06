@@ -22,6 +22,7 @@ import {
   AdminPageHeader,
   AdminPagination,
   AdminSwitch,
+  ConfirmModal,
   type Column,
 } from "@/components/admin";
 import {
@@ -32,9 +33,17 @@ import type { AdminUser, AdminUserList } from "@/types/admin";
 
 const PAGE_SIZE = 15;
 
-function addDaysDatetimeInput(days: number): string {
-  const target = new Date(Date.now() + days * 86400 * 1000);
+function addDaysDatetimeInput(days: number, existingIso?: string | null): string {
+  const existingMs = existingIso ? new Date(existingIso).getTime() : 0;
+  const baseMs = Number.isFinite(existingMs) && existingMs > Date.now() ? existingMs : Date.now();
+  const target = new Date(baseMs + days * 86400 * 1000);
   return toLocalDatetimeInput(target.toISOString());
+}
+
+function authProviderLabel(provider?: string | null): string {
+  if (!provider || provider === "local") return "Email & sandi";
+  if (provider === "google") return "Google";
+  return provider;
 }
 
 function UsersAdminContent() {
@@ -65,6 +74,7 @@ function UsersAdminContent() {
   const [editProExpiry, setEditProExpiry] = useState("");
   const [editActive, setEditActive] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [confirmSensitiveOpen, setConfirmSensitiveOpen] = useState(false);
 
   const abortRef = useRef<AbortController | null>(null);
 
@@ -130,8 +140,7 @@ function UsersAdminContent() {
     setEditActive(u.is_active);
   };
 
-  const handleSaveUser = async (event: React.FormEvent) => {
-    event.preventDefault();
+  const performSaveUser = async () => {
     if (!selected) return;
     setSaving(true);
     try {
@@ -150,6 +159,11 @@ function UsersAdminContent() {
       });
       toast.success(`Perubahan akun ${updated.email} disimpan.`);
       setSelected(updated);
+      setEditRole(updated.role);
+      setEditPro(updated.is_pro);
+      setEditProExpiry(toLocalDatetimeInput(updated.pro_expires_at));
+      setEditActive(updated.is_active);
+      setConfirmSensitiveOpen(false);
       await fetchUsers();
     } catch (err) {
       toast.error(
@@ -158,6 +172,18 @@ function UsersAdminContent() {
     } finally {
       setSaving(false);
     }
+  };
+
+  const handleSaveUser = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!selected) return;
+    const roleChanged = editRole !== selected.role;
+    const deactivating = selected.is_active && !editActive;
+    if (roleChanged || deactivating) {
+      setConfirmSensitiveOpen(true);
+      return;
+    }
+    await performSaveUser();
   };
 
   const isSelf = selected?.id === currentAdmin?.id;
@@ -251,6 +277,7 @@ function UsersAdminContent() {
       render: (u) => (
         <button
           type="button"
+          aria-label={`Kelola ${u.profile?.full_name || u.email}`}
           onClick={(e) => {
             e.stopPropagation();
             openDrawer(u);
@@ -404,8 +431,8 @@ function UsersAdminContent() {
               </div>
               <div className="flex items-center justify-between gap-4 px-4 py-2.5">
                 <dt className="text-xs text-muted">Metode login</dt>
-                <dd className="text-xs font-medium uppercase text-muted">
-                  {selected.auth_provider || "local"}
+                <dd className="text-xs font-medium text-ink">
+                  {authProviderLabel(selected.auth_provider)}
                 </dd>
               </div>
               <div className="flex items-center justify-between gap-4 px-4 py-2.5">
@@ -457,7 +484,12 @@ function UsersAdminContent() {
                         key={String(days)}
                         type="button"
                         onClick={() =>
-                          setEditProExpiry(addDaysDatetimeInput(Number(days)))
+                          setEditProExpiry(
+                            addDaysDatetimeInput(
+                              Number(days),
+                              editProExpiry || selected.pro_expires_at,
+                            ),
+                          )
                         }
                         className="rounded-lg border border-line bg-canvas px-2.5 py-1 text-xs font-semibold text-ink hover:bg-surface-hover"
                       >
@@ -537,6 +569,30 @@ function UsersAdminContent() {
           </form>
         </AdminDialog>
       )}
+
+      <ConfirmModal
+        isOpen={confirmSensitiveOpen && Boolean(selected)}
+        onClose={() => !saving && setConfirmSensitiveOpen(false)}
+        onConfirm={() => void performSaveUser()}
+        title="Konfirmasi perubahan sensitif akun"
+        description={
+          selected
+            ? [
+                editRole !== selected.role
+                  ? `Peran ${selected.email} akan diubah dari ${selected.role} menjadi ${editRole}.`
+                  : null,
+                selected.is_active && !editActive
+                  ? `Akun ${selected.email} akan dinonaktifkan dan sesi loginnya dicabut.`
+                  : null,
+              ]
+                .filter(Boolean)
+                .join(" ")
+            : ""
+        }
+        confirmText="Ya, simpan perubahan"
+        variant={selected?.is_active && !editActive ? "danger" : "warning"}
+        loading={saving}
+      />
     </div>
   );
 }

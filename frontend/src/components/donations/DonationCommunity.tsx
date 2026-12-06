@@ -46,12 +46,12 @@ function Stats({ data }: { data: DonationOverview }) {
       </div>
       <div className="dc-stat-counts">
         <div>
-          <UsersRound size={17} />
+          <UsersRound size={17} aria-hidden="true" />
           <strong>{stats.supporter_count}</strong>
           <span>pendukung</span>
         </div>
         <div>
-          <Repeat2 size={17} />
+          <Repeat2 size={17} aria-hidden="true" />
           <strong>{stats.donation_count}</strong>
           <span>dukungan berhasil</span>
         </div>
@@ -65,6 +65,7 @@ export default function DonationCommunity({
   compact = false,
   pinned = true,
   demo = false,
+  inDonationPage = false,
   controls,
 }: {
   data: DonationOverview;
@@ -72,6 +73,7 @@ export default function DonationCommunity({
   compact?: boolean;
   pinned?: boolean;
   demo?: boolean;
+  inDonationPage?: boolean;
   controls?: ReactNode;
 }) {
   return (
@@ -86,7 +88,7 @@ export default function DonationCommunity({
           <div className="dc-board-heading">
             <div>
               <span className="dc-section-kicker">
-                <Trophy size={14} /> PAPAN DUKUNGAN
+                <Trophy size={14} aria-hidden="true" /> PAPAN DUKUNGAN
               </span>
               <h2>
                 {data.period === "month"
@@ -102,7 +104,7 @@ export default function DonationCommunity({
             compact={compact}
           />
           <p className="dc-board-note">
-            <Heart size={13} /> Total per akun · semua dukungan sama berartinya
+            <Heart size={13} aria-hidden="true" /> Total per akun · semua dukungan sama berartinya
           </p>
         </section>
         <DonationChat
@@ -113,6 +115,7 @@ export default function DonationCommunity({
           pinned={pinned}
           compact={compact}
           demo={demo}
+          inDonationPage={inDonationPage}
         />
       </div>
     </div>

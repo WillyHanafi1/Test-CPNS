@@ -22,15 +22,19 @@ export default function Modal({
     <dialog
       ref={ref}
       className="dialog-panel app-surface"
-      style={{ margin: "auto", border: 0, minHeight: 0 }}
+      style={{ margin: "auto", minHeight: 0 }}
       aria-labelledby={id}
       onCancel={onClose}
       onClose={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
     >
       <div className="stack">
         <div className="between">
           <h2 id={id}>{title}</h2>
           <button
+            type="button"
             className="button button-secondary button-small"
             aria-label="Tutup dialog"
             onClick={onClose}

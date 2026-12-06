@@ -73,41 +73,65 @@ export default function AdminDashboard() {
     {
       key: "ops",
       label: "Kesehatan layanan",
-      value:
-        act && act.ops_issues_count > 0
+      value: actions.error
+        ? "Gagal memuat"
+        : act && act.ops_issues_count > 0
           ? `${act.ops_issues_count} perlu diperiksa`
           : "Berjalan baik",
-      tone: act && act.ops_issues_count > 0 ? "danger" : "success",
+      tone: actions.error
+        ? "warning"
+        : act && act.ops_issues_count > 0
+          ? "danger"
+          : "success",
       icon:
-        act && act.ops_issues_count > 0 ? AlertTriangle : CheckCircle2,
+        actions.error || (act && act.ops_issues_count > 0)
+          ? AlertTriangle
+          : CheckCircle2,
       href: "/admin/operations",
     },
     {
       key: "feedback",
       label: "Masukan belum dibaca",
-      value: `${act?.pending_feedback ?? 0} pending`,
-      tone: (act?.pending_feedback ?? 0) > 0 ? "warning" : "neutral",
+      value: actions.error ? "Gagal memuat" : `${act?.pending_feedback ?? 0} pending`,
+      tone: actions.error
+        ? "warning"
+        : (act?.pending_feedback ?? 0) > 0
+          ? "warning"
+          : "neutral",
       icon: MessageSquare,
       href: "/admin/feedback?status=pending",
     },
     {
       key: "payments",
-      label: "Transaksi tertunda",
-      value: `${(act?.pending_transactions ?? 0) + (act?.review_payment_events ?? 0)} antrean`,
-      tone:
+      label:
         (act?.review_payment_events ?? 0) > 0
+          ? "Pembayaran perlu tinjau"
+          : "Transaksi tertunda",
+      value: actions.error
+        ? "Gagal memuat"
+        : `${(act?.pending_transactions ?? 0) + (act?.review_payment_events ?? 0)} antrean`,
+      tone: actions.error
+        ? "warning"
+        : (act?.review_payment_events ?? 0) > 0
           ? "danger"
           : (act?.pending_transactions ?? 0) > 0
             ? "warning"
             : "neutral",
       icon: CreditCard,
-      href: "/admin/transactions?status=pending",
+      href:
+        (act?.review_payment_events ?? 0) > 0
+          ? "/admin/transactions"
+          : "/admin/transactions?status=pending",
     },
     {
       key: "drafts",
       label: "Paket masih draft",
-      value: `${act?.draft_packages ?? 0} paket`,
-      tone: (act?.draft_packages ?? 0) > 0 ? "accent" : "neutral",
+      value: actions.error ? "Gagal memuat" : `${act?.draft_packages ?? 0} paket`,
+      tone: actions.error
+        ? "warning"
+        : (act?.draft_packages ?? 0) > 0
+          ? "accent"
+          : "neutral",
       icon: Package,
       href: "/admin/packages?status=draft",
     },
@@ -116,7 +140,7 @@ export default function AdminDashboard() {
   return (
     <div className="space-y-6">
       <AdminPageHeader
-        eyebrow="Command Center"
+        eyebrow="Operasional"
         title="Ringkasan platform"
         subtitle="Lihat hal yang perlu ditangani, aktivitas peserta, dan transaksi terbaru."
         actions={
@@ -145,6 +169,9 @@ export default function AdminDashboard() {
 
       {overview.error && (
         <ErrorPanel message={overview.error} retry={overview.reload} />
+      )}
+      {actions.error && (
+        <ErrorPanel message={actions.error} retry={actions.reload} />
       )}
 
       {/* Row 1: Action Queue (Needs Attention) */}
@@ -270,6 +297,9 @@ export default function AdminDashboard() {
           </Link>
         </div>
 
+        {visitors.error ? (
+          <ErrorPanel message={visitors.error} retry={visitors.reload} />
+        ) : (
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <div className="rounded-xl border border-line bg-surface-subtle/50 px-4 py-3">
             <div className="flex items-center justify-between gap-2">
@@ -319,6 +349,7 @@ export default function AdminDashboard() {
             </p>
           </div>
         </div>
+        )}
       </section>
 
       {/* Row 3: Revenue Chart + Recent Transactions / Quick Links */}
@@ -333,11 +364,16 @@ export default function AdminDashboard() {
                 Berdasarkan tanggal konfirmasi pembayaran Paket Pro (WIB).
               </p>
             </div>
-            <div className="inline-flex items-center rounded-xl border border-line bg-surface-subtle p-1 self-start">
+            <div
+              role="group"
+              aria-label="Rentang waktu tren pendapatan"
+              className="inline-flex items-center rounded-xl border border-line bg-surface-subtle p-1 self-start"
+            >
               {([7, 30] as const).map((range) => (
                 <button
                   key={range}
                   type="button"
+                  aria-pressed={days === range}
                   onClick={() => setDays(range)}
                   className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors ${
                     days === range
@@ -417,38 +453,40 @@ export default function AdminDashboard() {
                       ? "warning"
                       : "danger";
                 return (
-                  <li
-                    key={tx.id}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-line bg-surface-subtle/40 px-3 py-2.5"
-                  >
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-1.5">
-                        {donationsEnabled && isDonation ? (
-                          <Heart className="h-3.5 w-3.5 shrink-0 text-accent" />
-                        ) : (
-                          <CreditCard className="h-3.5 w-3.5 shrink-0 text-warning" />
-                        )}
-                        <p className="text-xs font-semibold text-ink truncate">
-                          {tx.email}
+                  <li key={tx.id}>
+                    <Link
+                      href={`/admin/transactions?search=${encodeURIComponent(tx.order_id || tx.email)}`}
+                      className="flex items-center justify-between gap-3 rounded-xl border border-line bg-surface-subtle/40 px-3 py-2.5 transition-colors hover:border-accent-border hover:bg-surface-hover"
+                    >
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          {donationsEnabled && isDonation ? (
+                            <Heart className="h-3.5 w-3.5 shrink-0 text-accent" aria-hidden="true" />
+                          ) : (
+                            <CreditCard className="h-3.5 w-3.5 shrink-0 text-warning" aria-hidden="true" />
+                          )}
+                          <p className="text-xs font-semibold text-ink truncate">
+                            {tx.email}
+                          </p>
+                        </div>
+                        <p className="mt-0.5 text-xs text-muted truncate">
+                          {isDonation ? (donationsEnabled ? "Donasi" : "Transaksi terdahulu") : "Paket Pro"} ·{" "}
+                          {formatDateTimeJakarta(tx.created_at)}
                         </p>
                       </div>
-                      <p className="mt-0.5 text-xs text-muted truncate">
-                        {isDonation ? (donationsEnabled ? "Donasi" : "Transaksi terdahulu") : "Paket Pro"} ·{" "}
-                        {formatDateTimeJakarta(tx.created_at)}
-                      </p>
-                    </div>
-                    <div className="text-right shrink-0">
-                      <p className="text-xs font-semibold text-ink tabular-nums">
-                        {formatRupiah(tx.amount)}
-                      </p>
-                      <AdminBadge tone={statusTone} className="mt-0.5">
-                        {tx.payment_status === "success"
-                          ? "Sukses"
-                          : tx.payment_status === "pending"
-                            ? "Pending"
-                            : "Gagal"}
-                      </AdminBadge>
-                    </div>
+                      <div className="text-right shrink-0">
+                        <p className="text-xs font-semibold text-ink tabular-nums">
+                          {formatRupiah(tx.amount)}
+                        </p>
+                        <AdminBadge tone={statusTone} className="mt-0.5">
+                          {tx.payment_status === "success"
+                            ? "Sukses"
+                            : tx.payment_status === "pending"
+                              ? "Pending"
+                              : "Gagal"}
+                        </AdminBadge>
+                      </div>
+                    </Link>
                   </li>
                 );
               })}

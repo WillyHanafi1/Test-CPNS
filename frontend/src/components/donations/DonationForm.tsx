@@ -191,8 +191,18 @@ export default function DonationForm({
             setError("");
           }}
         />
-        <p id={`${id}-amount-help`} className="muted donation-small">
-          Mulai Rp 1.000. Boleh ketik 10000, 10.000, atau Rp 10.000.
+        <p
+          id={`${id}-amount-help`}
+          className="muted donation-small"
+          style={
+            custom.trim() && !amount
+              ? { color: "var(--danger)", fontWeight: 500 }
+              : undefined
+          }
+        >
+          {custom.trim() && !amount
+            ? "Nominal harus berupa angka bulat minimal Rp 1.000 (contoh: 5000 atau 15.000)."
+            : "Mulai Rp 1.000. Boleh ketik 10000, 10.000, atau Rp 10.000."}
         </p>
       </fieldset>
 
@@ -284,7 +294,9 @@ export default function DonationForm({
             <strong>{previewName}</strong>
           </div>
           <strong className="donation-row-amount">
-            {rupiah(amount || preset || 5000)}
+            {custom.trim() && !amount
+              ? "Periksa nominal"
+              : rupiah(amount || preset || 5000)}
           </strong>
         </div>
         <div className="donation-chat-bubble" style={{ marginTop: 6 }}>
@@ -307,11 +319,11 @@ export default function DonationForm({
           disabled={busy || loading}
         >
           {busy || loading ? (
-            <Loader2 size={18} className="animate-spin" />
+            <Loader2 size={18} className="animate-spin" aria-hidden="true" />
           ) : user ? (
-            <Heart size={18} />
+            <Heart size={18} aria-hidden="true" />
           ) : (
-            <ArrowUpRight size={18} />
+            <ArrowUpRight size={18} aria-hidden="true" />
           )}
           {busy
             ? "Menyiapkan pembayaran…"
@@ -335,10 +347,7 @@ export default function DonationForm({
           <LockKeyhole size={14} aria-hidden="true" />
           {demo
             ? "Mode contoh · Tidak memproses pembayaran"
-            : "Pembayaran melalui DOKU · Sekali bayar"}
-        </p>
-        <p className="muted donation-small">
-          Donasi sukarela dan terpisah dari Paket Pro.
+            : "Pembayaran via DOKU · Sekali bayar · Terpisah dari Paket Pro"}
         </p>
       </div>
     </form>

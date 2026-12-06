@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight, Download, ExternalLink } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import MarkdownRenderer from "@/components/ui/MarkdownRenderer";
+import { dateLabel } from "@/lib/api";
 import { buildArticleJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo";
 import styles from "./guide.module.css";
 
@@ -92,6 +93,7 @@ function preserveBreaks(text: string): string {
 function tierBadgeClass(tone?: GuideTier["tone"]): string {
   if (tone === "best") return "badge badge-green";
   if (tone === "mid") return "badge badge-amber";
+  if (tone === "low") return "badge badge-danger";
   return "badge badge-neutral";
 }
 
@@ -122,13 +124,15 @@ export default function GuidePageView({
   featuredChapterId,
   featuredHeading,
   featuredHeadingId,
-  featuredFormulaLabel = "Pola cepat:",
+  featuredFormulaLabel,
   featuredFootnote,
   mapHeading,
 }: GuidePageViewProps) {
   const featuredChapter =
     guide.chapters.find((chapter) => chapter.id === featuredChapterId) ??
     guide.chapters[0];
+  const resolvedFormulaLabel =
+    featuredFormulaLabel ?? featuredChapter.formula_label ?? "Pola cepat:";
   const featuredExample = featuredChapter.examples[0];
   const pageById = new Map(
     guide.chapters.map((chapter, index) => [chapter.id, index + 2]),
@@ -145,6 +149,7 @@ export default function GuidePageView({
   return (
     <AppShell
       title={guide.title}
+      description={description}
       action={
         <a className="button shrink-0" href={pdfPath} download>
           <Download size={18} aria-hidden="true" /> Unduh PDF gratis
@@ -164,7 +169,43 @@ export default function GuidePageView({
         })}
       />
       <div className={styles.content}>
-        <Breadcrumbs items={trail} />
+        <div>
+          <Breadcrumbs items={trail} />
+          <p className="muted" style={{ fontSize: 13, margin: "0 0 12px" }}>
+            Diperbarui{" "}
+            <time dateTime={guide.published}>{dateLabel(guide.published)}</time>{" "}
+            · Format PDF ({guide.chapters.length} bab) ·{" "}
+            <a
+              href={pdfPath}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="markdown-link"
+            >
+              Pratinjau di tab baru{" "}
+              <ExternalLink
+                size={12}
+                aria-hidden="true"
+                style={{ display: "inline", verticalAlign: "-1px" }}
+              />
+            </a>
+          </p>
+          <nav className={styles.tocNav} aria-label="Daftar isi panduan">
+            <a className={styles.tocLink} href={`#${guideId}-materi`}>
+              Materi PDF
+            </a>
+            <a className={styles.tocLink} href={`#${featuredHeadingId}`}>
+              Contoh bedah
+            </a>
+            <a className={styles.tocLink} href="#peta-cara-cepat">
+              Peta cara cepat
+            </a>
+            {guide.sources?.length > 0 && (
+              <a className={styles.tocLink} href="#sumber-referensi">
+                Sumber
+              </a>
+            )}
+          </nav>
+        </div>
 
         <section aria-labelledby={`${guideId}-materi`} className={styles.outline}>
           <h2 id={`${guideId}-materi`}>Materi dalam PDF</h2>
@@ -189,7 +230,7 @@ export default function GuidePageView({
           <h2 id={featuredHeadingId}>{featuredHeading}</h2>
           {featuredChapter.formula && featuredChapter.formula.length > 0 && (
             <div className={styles.formula}>
-              <strong>{featuredFormulaLabel}</strong>
+              <strong>{resolvedFormulaLabel}</strong>
               <ul>
                 {featuredChapter.formula.map((line) => (
                   <li key={line}>
@@ -273,6 +314,46 @@ export default function GuidePageView({
           </div>
         </section>
 
+        {guide.sources && guide.sources.length > 0 && (
+          <section
+            id="sumber-referensi"
+            className="panel stack"
+            aria-labelledby="sumber-referensi-title"
+          >
+            <h2 id="sumber-referensi-title">Sumber &amp; Acuan Materi</h2>
+            <ul className="prose-list muted" style={{ fontSize: 14 }}>
+              {guide.sources.map((entry, idx) => {
+                const [label, detail] = entry;
+                const isUrl = Boolean(detail && /^https?:\/\//i.test(detail));
+                return (
+                  <li key={`${label}-${idx}`}>
+                    {isUrl ? (
+                      <a
+                        href={detail}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="markdown-link"
+                      >
+                        {label}{" "}
+                        <ExternalLink
+                          size={12}
+                          aria-hidden="true"
+                          style={{ display: "inline", verticalAlign: "-1px" }}
+                        />
+                      </a>
+                    ) : (
+                      <>
+                        <strong>{label}</strong>
+                        {detail ? ` — ${detail}` : ""}
+                      </>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
+
         <section aria-labelledby="panduan-skd-lain" className={styles.outline}>
           <h2 id="panduan-skd-lain">Lengkapi persiapan subtes SKD lainnya</h2>
           <div className={styles.siblings}>
@@ -296,17 +377,36 @@ export default function GuidePageView({
           </div>
         </section>
 
-        <div className="inline">
-          <Link className="button button-secondary" href="/catalog">
-            Latihan di paket tryout <ArrowRight size={16} aria-hidden="true" />
-          </Link>
-          <Link
-            className="button button-secondary"
-            href="/panduan/kisi-kisi-skd-twk-tiu-tkp"
-          >
-            Lihat kisi-kisi SKD
-          </Link>
-        </div>
+        <section className="feature-card between" style={{ flexWrap: "wrap" }}>
+          <div style={{ maxWidth: 500 }}>
+            <h2>Langsung praktikkan di simulasi CAT</h2>
+            <p className="muted" style={{ marginTop: 8 }}>
+              Uji pemahamanmu pada 110 soal berwaktu 100 menit sesuai
+              KepmenPANRB 674/2026 lengkap dengan pembahasan per soal.
+            </p>
+          </div>
+          <div className="inline">
+            <Link className="button" href="/catalog">
+              Latihan di Paket Soal{" "}
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <a className="button button-secondary" href={pdfPath} download>
+              <Download size={16} aria-hidden="true" /> Unduh salinan PDF
+            </a>
+            <Link
+              className="button button-secondary"
+              href="/panduan/passing-grade-cpns-2026"
+            >
+              Passing Grade 2026
+            </Link>
+            <Link
+              className="button button-secondary"
+              href="/panduan/kisi-kisi-skd-twk-tiu-tkp"
+            >
+              Kisi-Kisi SKD
+            </Link>
+          </div>
+        </section>
       </div>
     </AppShell>
   );

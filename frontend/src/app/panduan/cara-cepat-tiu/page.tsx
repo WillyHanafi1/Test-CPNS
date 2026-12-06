@@ -7,7 +7,7 @@ const path = "/panduan/cara-cepat-tiu";
 const pdfPath = "/panduan/cara-cepat-tiu-cpns.pdf";
 const ogImagePath = `${path}/opengraph-image`;
 const description =
-  "Unduh rangkuman TIU CPNS 2026. Temukan cara cepat, contoh, dan latihan untuk materi verbal, numerik, dan figural.";
+  "Unduh rangkuman PDF gratis TIU CPNS 2026. Temukan cara cepat, contoh, dan latihan untuk materi verbal, numerik, dan figural.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: guide.title,

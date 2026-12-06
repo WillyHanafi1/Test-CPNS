@@ -49,6 +49,15 @@ const CATEGORY_META: Record<string, { label: string; tone: AdminTone }> = {
   other: { label: "Lainnya", tone: "neutral" },
 };
 
+function isSafeInternalPath(path?: string | null): path is string {
+  return Boolean(
+    path &&
+      path.startsWith("/") &&
+      !path.startsWith("//") &&
+      !path.includes("\\"),
+  );
+}
+
 function FeedbackAdminContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -69,6 +78,13 @@ function FeedbackAdminContent() {
   const [statusFilter, setStatusFilter] = useState(
     searchParams.get("status") ?? "",
   );
+  const urlStatus = searchParams.get("status") ?? "";
+  const [lastUrlStatus, setLastUrlStatus] = useState(urlStatus);
+  if (urlStatus !== lastUrlStatus) {
+    setLastUrlStatus(urlStatus);
+    setStatusFilter(urlStatus);
+    setPage(1);
+  }
   const [categoryFilter, setCategoryFilter] = useState(
     searchParams.get("category") ?? "",
   );
@@ -476,21 +492,22 @@ function FeedbackAdminContent() {
                   {CATEGORY_META[selected.category?.toLowerCase()]?.label ??
                     selected.category}
                 </AdminBadge>
-                {selected.path_context && (
-                  <a
-                    href={
-                      selected.path_context.startsWith("/")
-                        ? selected.path_context
-                        : undefined
-                    }
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-mono text-accent hover:underline"
-                  >
-                    {selected.path_context}
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
-                )}
+                {selected.path_context &&
+                  (isSafeInternalPath(selected.path_context) ? (
+                    <a
+                      href={selected.path_context}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-mono text-accent hover:underline"
+                    >
+                      {selected.path_context}
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <code className="rounded border border-line bg-surface px-1.5 py-0.5 text-xs font-mono text-muted">
+                      {selected.path_context}
+                    </code>
+                  ))}
               </div>
               <p className="text-sm text-ink leading-relaxed whitespace-pre-wrap">
                 {selected.content}
@@ -554,7 +571,11 @@ function FeedbackAdminContent() {
         onClose={() => setDeleteTarget(null)}
         onConfirm={() => void handleDelete()}
         title="Hapus masukan?"
-        description="Masukan ini akan dihapus permanen dari daftar."
+        description={
+          deleteTarget
+            ? `Masukan dari ${deleteTarget.user?.email || "Anonim"} ("${deleteTarget.content.slice(0, 80)}${deleteTarget.content.length > 80 ? "…" : ""}") akan dihapus permanen.`
+            : "Masukan ini akan dihapus permanen dari daftar."
+        }
         confirmText="Hapus"
         loading={saving}
       />

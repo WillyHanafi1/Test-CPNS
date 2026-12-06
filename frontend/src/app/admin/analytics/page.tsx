@@ -104,7 +104,7 @@ export default function AnalyticsAdmin() {
   return (
     <div className="space-y-6">
       <AdminPageHeader
-        eyebrow="Analitik"
+        eyebrow="Laporan"
         title="Analitik"
         subtitle={donationsEnabled ? "Pantau pendapatan Pro dan donasi, rata-rata skor, dan paket yang paling sering dikerjakan." : "Pantau pendapatan Pro, skor SKD, dan aktivitas latihan peserta."}
         actions={
@@ -117,6 +117,7 @@ export default function AnalyticsAdmin() {
               <button
                 key={range}
                 type="button"
+                aria-pressed={days === range}
                 onClick={() => setDays(range)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                   days === range
@@ -131,29 +132,34 @@ export default function AnalyticsAdmin() {
         }
       />
 
-      {(overview.error || exams.error || revenue.error) && (
+      {(overview.error || exams.error || revenue.error || visitors.error) && (
         <ErrorPanel
           message={
             overview.error ||
             exams.error ||
             revenue.error ||
+            visitors.error ||
             "Sebagian data analitik belum dapat dimuat."
           }
           retry={() => {
             overview.reload();
             exams.reload();
             revenue.reload();
+            visitors.reload();
           }}
         />
       )}
 
-      <ReferralMetrics days={days} />
       {/* Top KPI Row */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <AdminStatCard
-          label="Total pendapatan"
+          label="Total pendapatan (sepanjang waktu)"
           value={formatRupiah(ov?.total_revenue)}
-          hint={donationsEnabled ? `Pro ${formatRupiah(ov?.pro_revenue)} · Donasi ${formatRupiah(ov?.donation_revenue)}` : undefined}
+          hint={
+            donationsEnabled
+              ? `Pro ${formatRupiah(ov?.pro_revenue)} · Donasi ${formatRupiah(ov?.donation_revenue)}`
+              : "Akumulasi transaksi Paket Pro sukses"
+          }
           icon={CreditCard}
           tone="success"
           loading={overview.loading}
@@ -161,7 +167,7 @@ export default function AnalyticsAdmin() {
         <AdminStatCard
           label="Rata-rata skor SKD"
           value={ex ? ex.avg_total_score.toFixed(1) : "0"}
-          hint={`Dari ${ex?.total_finished_sessions ?? 0} sesi ujian selesai`}
+          hint={`Sepanjang waktu · ${ex?.total_finished_sessions ?? 0} sesi selesai`}
           icon={Target}
           tone="accent"
           loading={exams.loading}
@@ -179,10 +185,12 @@ export default function AnalyticsAdmin() {
           value={(ov?.participants_count ?? ov?.total_users ?? 0).toLocaleString("id-ID")}
           hint={`${ov?.active_exams ?? 0} sedang ujian · ${ov?.pro_users_count ?? 0} Pro`}
           icon={ov?.active_exams ? Activity : Users}
-          tone={ov?.active_exams ? "danger" : "neutral"}
+          tone={ov?.active_exams ? "accent" : "neutral"}
           loading={overview.loading}
         />
       </div>
+
+      <ReferralMetrics days={days} />
 
       {/* Subtest Averages vs Passing Grade */}
       <section className="rounded-2xl border border-line bg-surface p-5">
@@ -214,9 +222,13 @@ export default function AnalyticsAdmin() {
                   <span className="text-xs font-semibold text-muted">
                     {item.label}
                   </span>
-                  <AdminBadge tone={passed ? "success" : "warning"}>
-                    {passed ? "Di atas PG" : "Di bawah PG"}
-                  </AdminBadge>
+                  {exams.loading ? (
+                    <AdminBadge tone="neutral">Memuat…</AdminBadge>
+                  ) : (
+                    <AdminBadge tone={passed ? "success" : "warning"}>
+                      {passed ? "Di atas PG" : "Di bawah PG"}
+                    </AdminBadge>
+                  )}
                 </div>
                 <div className="flex items-baseline gap-1.5 tabular-nums">
                   <span className="text-2xl font-semibold text-ink">
@@ -229,7 +241,7 @@ export default function AnalyticsAdmin() {
                 <div className="relative h-2 w-full rounded-full bg-surface-hover overflow-hidden">
                   <div
                     className={`h-full rounded-full ${
-                      passed ? "bg-success" : "bg-accent-solid"
+                      passed ? "bg-success-solid" : "bg-accent-solid"
                     }`}
                     style={{ width: `${pct}%` }}
                   />
@@ -423,7 +435,11 @@ export default function AnalyticsAdmin() {
 
       {/* Bottom Row: Most Attempted Packages + Revenue Mix */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <section className="lg:col-span-2 rounded-2xl border border-line bg-surface p-5">
+        <section
+          className={`${
+            donationsEnabled ? "lg:col-span-2" : "lg:col-span-3"
+          } rounded-2xl border border-line bg-surface p-5`}
+        >
           <div className="mb-4 flex items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-semibold text-ink">

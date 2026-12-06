@@ -59,7 +59,9 @@ export function AdminStatCard({
       </div>
       {(hint || badge) && (
         <div className="mt-3 flex items-center justify-between gap-2 text-xs text-muted">
-          <span className="truncate">{hint}</span>
+          <span className="truncate" title={hint}>
+            {hint}
+          </span>
           {badge && (
             <span className="shrink-0 rounded-full bg-surface-hover px-2 py-0.5 text-xs font-semibold text-ink">
               {badge}

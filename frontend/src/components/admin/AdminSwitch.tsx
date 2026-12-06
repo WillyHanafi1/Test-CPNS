@@ -13,7 +13,7 @@ interface AdminSwitchProps {
 
 const ACTIVE_BG = {
   accent: "bg-accent-solid",
-  success: "bg-success",
+  success: "bg-success-solid",
   warning: "bg-warning-solid",
 };
 

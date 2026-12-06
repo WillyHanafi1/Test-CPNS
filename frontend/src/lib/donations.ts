@@ -93,6 +93,15 @@ export function dokuCheckoutUrl(value: string): string {
   return target.href;
 }
 
+export function safeDokuCheckoutUrl(value?: string | null): string | null {
+  if (!value) return null;
+  try {
+    return dokuCheckoutUrl(value);
+  } catch {
+    return null;
+  }
+}
+
 export type DonationPeriod = "month" | "all";
 export interface DonationStats {
   total_amount: number;

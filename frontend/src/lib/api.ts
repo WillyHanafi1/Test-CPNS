@@ -123,6 +123,25 @@ export const dateLabel = (value?: string | null) =>
       })
     : "Tanpa batas waktu";
 
+export const dateTimeLabel = (value?: string | null) => {
+  if (!value) return "—";
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return "—";
+  const date = d.toLocaleDateString("id-ID", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "Asia/Jakarta",
+  });
+  const time = d.toLocaleTimeString("id-ID", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+    timeZone: "Asia/Jakarta",
+  });
+  return `${date}, ${time} WIB`;
+};
+
 export function loginDestination(role: string, next: string | null) {
   return next ? safeReturn(next) : role === "admin" ? "/admin" : "/dashboard";
 }

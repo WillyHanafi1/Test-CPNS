@@ -27,6 +27,7 @@ import {
   AdminPageHeader,
   AdminPagination,
   AdminStatCard,
+  ConfirmModal,
   type Column,
 } from "@/components/admin";
 import PaymentAudit from "@/components/admin/PaymentAudit";
@@ -69,6 +70,10 @@ function TransactionsAdminContent() {
   const [selected, setSelected] = useState<AdminTransaction | null>(null);
   const [overrideReason, setOverrideReason] = useState("");
   const [actionLoading, setActionLoading] = useState(false);
+  const [pendingOverride, setPendingOverride] = useState<
+    "pending" | "success" | "failed" | null
+  >(null);
+  const [auditVersion, setAuditVersion] = useState(0);
 
   const abortRef = useRef<AbortController | null>(null);
 
@@ -153,7 +158,20 @@ function TransactionsAdminContent() {
     });
   };
 
-  const handleOverrideStatus = async (newStatus: "pending" | "success" | "failed") => {
+  const requestOverrideStatus = (
+    newStatus: "pending" | "success" | "failed",
+  ) => {
+    if (!selected) return;
+    if (!overrideReason.trim()) {
+      toast.error("Masukkan alasan agar perubahan tercatat di riwayat audit.");
+      return;
+    }
+    setPendingOverride(newStatus);
+  };
+
+  const handleOverrideStatus = async (
+    newStatus: "pending" | "success" | "failed",
+  ) => {
     if (!selected) return;
     if (!overrideReason.trim()) {
       toast.error("Masukkan alasan agar perubahan tercatat di riwayat audit.");
@@ -174,6 +192,8 @@ function TransactionsAdminContent() {
         prev ? { ...prev, payment_status: res.new_status } : null,
       );
       setOverrideReason("");
+      setPendingOverride(null);
+      setAuditVersion((v) => v + 1);
       await Promise.all([fetchTransactions(), fetchSummary()]);
     } catch (err) {
       toast.error(
@@ -230,7 +250,9 @@ function TransactionsAdminContent() {
       className: "min-w-[190px]",
       render: (t) => {
         if (t.transaction_type === "donation") {
-          if (!donationsEnabled) return <span>Transaksi terdahulu</span>;
+          if (!donationsEnabled) {
+            return <AdminBadge tone="neutral">Transaksi terdahulu</AdminBadge>;
+          }
           return (
             <div className="space-y-0.5">
               <AdminBadge tone="accent">
@@ -318,7 +340,11 @@ function TransactionsAdminContent() {
         subtitle={donationsEnabled ? "Pantau transaksi Paket Pro, donasi komunitas, dan riwayat verifikasi webhook DOKU." : "Pantau transaksi dan riwayat verifikasi pembayaran DOKU."}
       />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div
+        className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${
+          donationsEnabled ? "xl:grid-cols-4" : "xl:grid-cols-3"
+        }`}
+      >
         <AdminStatCard
           label="Pendapatan Paket Pro"
           value={formatRupiah(summary?.pro_revenue)}
@@ -530,7 +556,10 @@ function TransactionsAdminContent() {
 
             {/* DOKU Provider Events & Audit Trail */}
             <div className="rounded-xl border border-line bg-surface p-4">
-              <PaymentAudit id={selected.id} />
+              <PaymentAudit
+                key={`${selected.id}-${auditVersion}`}
+                id={selected.id}
+              />
             </div>
 
             {/* Audited Status Override */}
@@ -571,8 +600,8 @@ function TransactionsAdminContent() {
                     <button
                       type="button"
                       disabled={actionLoading}
-                      onClick={() => void handleOverrideStatus("success")}
-                      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl bg-success px-3 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50"
+                      onClick={() => requestOverrideStatus("success")}
+                      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-xl bg-success-solid px-3 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-50"
                     >
                       {actionLoading && (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -584,7 +613,7 @@ function TransactionsAdminContent() {
                       disabled={
                         actionLoading || selected.payment_status === "pending"
                       }
-                      onClick={() => void handleOverrideStatus("pending")}
+                      onClick={() => requestOverrideStatus("pending")}
                       className="inline-flex h-9 items-center justify-center rounded-xl border border-line bg-canvas px-3 text-xs font-semibold text-ink hover:bg-surface-hover disabled:opacity-45"
                     >
                       Set Pending
@@ -594,7 +623,7 @@ function TransactionsAdminContent() {
                       disabled={
                         actionLoading || selected.payment_status === "failed"
                       }
-                      onClick={() => void handleOverrideStatus("failed")}
+                      onClick={() => requestOverrideStatus("failed")}
                       className="inline-flex h-9 items-center justify-center rounded-xl bg-danger-soft px-3 text-xs font-semibold text-danger hover:opacity-90 disabled:opacity-45"
                     >
                       Tandai Gagal
@@ -606,6 +635,35 @@ function TransactionsAdminContent() {
           </div>
         </AdminDialog>
       )}
+
+      <ConfirmModal
+        isOpen={Boolean(pendingOverride && selected)}
+        onClose={() => !actionLoading && setPendingOverride(null)}
+        onConfirm={() => {
+          if (pendingOverride) void handleOverrideStatus(pendingOverride);
+        }}
+        title={
+          pendingOverride === "success"
+            ? "Tandai transaksi sebagai Sukses?"
+            : pendingOverride === "failed"
+              ? "Tandai transaksi sebagai Gagal?"
+              : "Ubah status transaksi ke Pending?"
+        }
+        description={
+          pendingOverride === "success"
+            ? `Order ${selected?.order_id || selected?.id} akan ditandai Sukses dan terkunci permanen. Hak akses Pro (jika relevan) akan langsung aktif. Alasan: "${overrideReason.trim()}".`
+            : `Status order ${selected?.order_id || selected?.id} akan diubah menjadi ${pendingOverride}. Alasan: "${overrideReason.trim()}".`
+        }
+        confirmText={
+          pendingOverride === "success"
+            ? "Ya, tandai Sukses"
+            : pendingOverride === "failed"
+              ? "Ya, tandai Gagal"
+              : "Ya, set Pending"
+        }
+        variant={pendingOverride === "failed" ? "danger" : "warning"}
+        loading={actionLoading}
+      />
     </div>
   );
 }

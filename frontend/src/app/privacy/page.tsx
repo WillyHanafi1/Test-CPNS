@@ -1,24 +1,31 @@
 import type { Metadata } from "next";
 import { donationsEnabled } from "@/lib/donation-feature";
-
 import Link from "next/link";
 import AppShell from "@/components/AppShell";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import {
   mailtoHref,
   SUPPORT_EMAIL,
   SUPPORT_WHATSAPP_DISPLAY,
+  whatsappHref,
 } from "@/lib/contact";
-import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  CONTENT_DATES,
+} from "@/lib/seo";
+import { dateLabel } from "@/lib/api";
 
 export const dynamic = "force-dynamic";
 
 export function generateMetadata(): Metadata {
   return buildPageMetadata({
-  title: "Kebijakan Privasi",
-  description:
-    donationsEnabled() ? "Penjelasan mengenai data yang dikumpulkan, penyimpanan sesi latihan, visibilitas peringkat dan donasi, serta perlindungan privasi di TOCPNS." : "Penjelasan mengenai data yang dikumpulkan, penyimpanan sesi latihan, visibilitas peringkat, serta perlindungan privasi di TOCPNS.",
-  path: "/privacy",
+    title: "Kebijakan Privasi",
+    description: donationsEnabled()
+      ? "Penjelasan mengenai data yang dikumpulkan, penyimpanan sesi latihan, visibilitas leaderboard dan donasi, serta perlindungan privasi di TOCPNS."
+      : "Penjelasan mengenai data yang dikumpulkan, penyimpanan sesi latihan, visibilitas leaderboard, serta perlindungan privasi di TOCPNS.",
+    path: "/privacy",
   });
 }
 
@@ -26,7 +33,7 @@ export default function PrivacyPage() {
   const enabled = donationsEnabled();
   return (
     <AppShell
-      title="Kebijakan privasi"
+      title="Kebijakan Privasi"
       description="Kami hanya mengumpulkan data yang benar-benar diperlukan untuk menjalankan simulasi dan mencatat progres belajarmu."
     >
       <JsonLd
@@ -35,37 +42,41 @@ export default function PrivacyPage() {
           { name: "Kebijakan Privasi", path: "/privacy" },
         ])}
       />
+      <Breadcrumbs
+        items={[
+          { name: "Beranda", path: "/" },
+          { name: "Kebijakan Privasi", path: "/privacy" },
+        ]}
+      />
+      <p className="muted" style={{ fontSize: 13, marginBottom: 18 }}>
+        Terakhir diperbarui: {dateLabel(CONTENT_DATES.legal)}
+      </p>
       <div className="stack" style={{ maxWidth: 820 }}>
         <section className="panel stack">
           <h2>1. Data yang kami kumpulkan</h2>
           <p className="muted">
             Saat kamu membuat akun dan berlatih di TOCPNS, kami menyimpan:
           </p>
-          <ul className="check-list muted">
+          <ul className="prose-list muted">
             <li>
-              <span>
-                • <strong>Data profil dasar:</strong> nama tampilan, alamat
-                email, kata sandi yang di-hash dengan bcrypt (atau identitas
-                email terverifikasi saat masuk dengan Google), serta nomor
-                telepon dan target instansi jika kamu mengisinya secara opsional
-                di halaman Akun.
-              </span>
+              <strong>Data profil dasar:</strong> nama tampilan, alamat email,
+              password yang di-hash dengan bcrypt (atau identitas email
+              terverifikasi saat masuk dengan Google), serta nomor telepon dan
+              target instansi jika kamu mengisinya secara opsional di halaman
+              Akun.
             </li>
             <li>
-              <span>
-                • <strong>Data latihan:</strong> waktu mulai dan selesai sesi,
-                pilihan jawaban, skor TWK/TIU/TKP, serta laporan koreksi soal
-                atau masukan yang kamu kirimkan.
-              </span>
+              <strong>Data latihan:</strong> waktu mulai dan selesai sesi,
+              pilihan jawaban, skor TWK/TIU/TKP, serta laporan koreksi soal atau
+              masukan yang kamu kirimkan.
             </li>
             <li>
-              <span>
-                • <strong>Data transaksi:</strong> ID pesanan (`order_id`),
-                nominal, jenis transaksi{enabled ? " (Pro atau donasi)" : ""}, waktu dan status
-                verifikasi pembayaran dari penyedia pembayaran resmi (DOKU).
-                Kami tidak menyimpan nomor kartu kredit/debit atau kredensial
-                perbankanmu di server kami.
-              </span>
+              <strong>Data transaksi:</strong> ID pesanan (
+              <code>order_id</code>), nominal, jenis transaksi
+              {enabled ? " (Pro atau donasi)" : ""}, waktu dan status verifikasi
+              pembayaran dari penyedia pembayaran resmi (DOKU). Kami tidak
+              menyimpan nomor kartu kredit/debit atau kredensial perbankanmu di
+              server kami.
             </li>
           </ul>
         </section>
@@ -77,53 +88,59 @@ export default function PrivacyPage() {
             simulasi CAT, menyimpan jawaban selama ujian berlangsung,
             menampilkan hasil dan pembahasan, menyajikan analisis perkembangan
             topik belajarmu, memverifikasi masa aktif keanggotaan Pro, serta
-            mengirimkan tautan pemulihan kata sandi saat kamu memintanya.
+            mengirimkan tautan pemulihan password saat kamu memintanya.
           </p>
         </section>
 
         <section className="panel stack">
-          <h2>3. Visibilitas pada peringkat{enabled ? " & papan donasi" : ""}</h2>
+          <h2>
+            3. Visibilitas pada Leaderboard{enabled ? " & papan dukungan" : ""}
+          </h2>
           <p className="muted">
             Kami menjaga agar alamat email dan nomor teleponmu tidak pernah
             ditampilkan ke publik:
           </p>
-          <ul className="check-list muted">
+          <ul className="prose-list muted">
             <li>
-              <span>
-                • <strong>Peringkat latihan:</strong> peserta yang masuk dapat
-                melihat nama samaran dan skor pada versi paket yang sama.
-              </span>
+              <strong>Leaderboard:</strong> peserta yang masuk dapat melihat
+              nama tampilan ringkas dan skor percobaan pertama pada versi paket
+              yang sama.
             </li>
             {enabled && (
-          <li>
-              <span>
-                • <strong>Papan dukungan (`/donasi`):</strong> kamu bebas
-                memilih untuk menampilkan nama profil atau tampil sebagai{" "}
-                <strong>Anonim</strong> saat mengirim dukungan, dan pilihan
-                tersebut dapat diubah kapan saja melalui riwayat transaksi di
-                halaman Akun. Nominal dan pesan tetap tampil di papan publik
-                saat nama disembunyikan. Hindari menyertakan data pribadi dalam
-                pesan.
-              </span>
-            </li>
-        )}
+              <li>
+                <strong>
+                  Papan dukungan (
+                  <Link className="markdown-link" href="/donasi">
+                    /donasi
+                  </Link>
+                  ):
+                </strong>{" "}
+                kamu bebas memilih untuk menampilkan nama profil atau tampil
+                sebagai <strong>Anonim</strong> saat mengirim dukungan, dan
+                pilihan tersebut dapat diubah kapan saja melalui riwayat
+                transaksi di halaman Akun. Nominal dan pesan tetap tampil di
+                papan publik saat nama disembunyikan. Hindari menyertakan data
+                pribadi dalam pesan.
+              </li>
+            )}
           </ul>
         </section>
 
         <section className="panel stack">
-          <h2>4. Cookie & penyimpanan lokal</h2>
+          <h2>4. Cookie &amp; penyimpanan lokal</h2>
           <p className="muted">
             TOCPNS menggunakan <em>HttpOnly Cookie</em> untuk menjaga keamanan
-            sesi masuk, serta penyimpanan lokal browser (`localStorage` dan
-            `sessionStorage`) untuk menyimpan pilihan tema tampilan (Terang /
-            Gelap / Sistem) dan cadangan sementara antrean jawaban ujian ketika
-            koneksi terputus. Cadangan jawaban lokal otomatis dibersihkan saat
-            kamu keluar dari akun.
+            sesi masuk, serta penyimpanan lokal browser (
+            <code>localStorage</code> dan <code>sessionStorage</code>) untuk
+            menyimpan pilihan tema tampilan (Terang / Gelap / Sistem) dan
+            cadangan sementara antrean jawaban ujian ketika koneksi terputus.
+            Cadangan jawaban lokal otomatis dibersihkan saat kamu keluar dari
+            akun.
           </p>
         </section>
 
         <section className="panel stack">
-          <h2>5. Penyimpanan & pengelolaan data</h2>
+          <h2>5. Penyimpanan &amp; pengelolaan data</h2>
           <p className="muted">
             Kami menyimpan profil dan riwayat latihan agar kamu bisa memakai
             akun dan melihat perkembanganmu. Kami menyimpan cadangan data
@@ -135,20 +152,32 @@ export default function PrivacyPage() {
             Kamu dapat memperbarui nama lengkap, nomor telepon, dan target
             instansi melalui halaman <strong>Akun</strong>. Untuk meminta akses,
             koreksi, atau penghapusan data, hubungi kami melalui{" "}
-            <a href={mailtoHref("Permintaan data TOCPNS")}>{SUPPORT_EMAIL}</a>{" "}
-            atau WhatsApp <strong>{SUPPORT_WHATSAPP_DISPLAY}</strong>. Kami akan
-            memverifikasi kepemilikan akun dan mengabari hasil serta data yang
-            masih perlu dipertahankan.
+            <a
+              className="markdown-link"
+              href={mailtoHref("Permintaan data TOCPNS")}
+            >
+              {SUPPORT_EMAIL}
+            </a>{" "}
+            atau WhatsApp{" "}
+            <a
+              className="markdown-link"
+              href={whatsappHref(
+                "Halo Admin TOCPNS, saya ingin mengajukan pertanyaan terkait privasi data akun...",
+              )}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {SUPPORT_WHATSAPP_DISPLAY}
+            </a>
+            . Kami akan memverifikasi kepemilikan akun dan mengabari hasil serta
+            data yang masih perlu dipertahankan.
           </p>
           <div className="inline">
-            <Link className="button" href="/account">
-              Kelola profil akun
-            </Link>
-            <Link className="button button-secondary" href="/support">
-              Kontak & dukungan
+            <Link className="button" href="/support">
+              Kontak &amp; Bantuan
             </Link>
             <Link className="button button-secondary" href="/terms">
-              Ketentuan layanan
+              Ketentuan Layanan
             </Link>
           </div>
         </section>

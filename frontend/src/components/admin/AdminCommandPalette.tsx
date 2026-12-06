@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   Activity,
@@ -141,6 +141,13 @@ export function AdminCommandPalette({
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
+  const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const handleClose = useCallback(() => {
+    setQuery("");
+    setActiveIndex(0);
+    onClose();
+  }, [onClose]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -154,6 +161,11 @@ export function AdminCommandPalette({
   }, [query]);
 
   const clampedIndex = Math.min(activeIndex, Math.max(0, filtered.length - 1));
+
+  useEffect(() => {
+    if (!open) return;
+    itemRefs.current[clampedIndex]?.scrollIntoView({ block: "nearest" });
+  }, [open, clampedIndex]);
 
   useEffect(() => {
     if (!open) return;
@@ -171,19 +183,19 @@ export function AdminCommandPalette({
       } else if (event.key === "Enter" && filtered[clampedIndex]) {
         event.preventDefault();
         router.push(filtered[clampedIndex].href);
-        onClose();
+        handleClose();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, filtered, clampedIndex, router, onClose]);
+  }, [open, filtered, clampedIndex, router, handleClose]);
 
   if (!open) return null;
 
   return (
     <AdminDialog
       label="Navigasi cepat admin"
-      onClose={onClose}
+      onClose={handleClose}
       size="md"
     >
       <div className="w-[calc(100vw-24px)] max-w-xl rounded-2xl border border-line bg-surface text-ink shadow-xl overflow-hidden">
@@ -192,6 +204,14 @@ export function AdminCommandPalette({
           <input
             autoFocus
             type="text"
+            role="combobox"
+            aria-expanded={true}
+            aria-controls="admin-command-list"
+            aria-activedescendant={
+              filtered[clampedIndex]
+                ? `admin-cmd-${filtered[clampedIndex].id}`
+                : undefined
+            }
             value={query}
             onChange={(e) => {
               setQuery(e.target.value);
@@ -204,7 +224,12 @@ export function AdminCommandPalette({
           <kbd className="admin-kbd">Esc</kbd>
         </div>
 
-        <div className="max-h-[60vh] overflow-y-auto p-2">
+        <div
+          id="admin-command-list"
+          role="listbox"
+          aria-label="Daftar menu admin"
+          className="max-h-[60vh] overflow-y-auto p-2"
+        >
           {filtered.length === 0 ? (
             <p className="px-4 py-8 text-center text-sm text-muted">
               Tidak ada menu yang cocok dengan &ldquo;{query}&rdquo;.
@@ -216,11 +241,17 @@ export function AdminCommandPalette({
               return (
                 <button
                   key={item.id}
+                  id={`admin-cmd-${item.id}`}
+                  ref={(el) => {
+                    itemRefs.current[idx] = el;
+                  }}
                   type="button"
+                  role="option"
+                  aria-selected={active}
                   onMouseEnter={() => setActiveIndex(idx)}
                   onClick={() => {
                     router.push(item.href);
-                    onClose();
+                    handleClose();
                   }}
                   className={`flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors ${
                     active

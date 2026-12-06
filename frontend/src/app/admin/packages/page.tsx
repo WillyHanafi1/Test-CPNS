@@ -111,6 +111,29 @@ function PackagesAdminContent() {
   >(null);
   const [publishing, setPublishing] = useState(false);
   const [previewingId, setPreviewingId] = useState<string | null>(null);
+  const [validatingId, setValidatingId] = useState<string | null>(null);
+  const [restoringId, setRestoringId] = useState<string | null>(null);
+
+  const paramKey = `${searchParams.get("status") ?? ""}|${searchParams.get("action") ?? ""}`;
+  const [lastParamKey, setLastParamKey] = useState(paramKey);
+  if (paramKey !== lastParamKey) {
+    setLastParamKey(paramKey);
+    const paramStatus = searchParams.get("status");
+    if (
+      paramStatus === "published" ||
+      paramStatus === "draft" ||
+      paramStatus === "archived" ||
+      paramStatus === "active"
+    ) {
+      setStatusTab(paramStatus);
+      setPage(1);
+    }
+    if (searchParams.get("action") === "create") {
+      setSelectedPackage(null);
+      setFormData(EMPTY_FORM);
+      setIsFormOpen(true);
+    }
+  }
 
   const abortRef = useRef<AbortController | null>(null);
 
@@ -215,6 +238,15 @@ function PackagesAdminContent() {
 
   const handleSubmitForm = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (
+      formData.is_weekly &&
+      formData.start_at &&
+      formData.end_at &&
+      new Date(formData.end_at) <= new Date(formData.start_at)
+    ) {
+      toast.error("Waktu selesai harus setelah waktu mulai.");
+      return;
+    }
     setFormLoading(true);
     const isEdit = Boolean(selectedPackage);
     const payload = {
@@ -261,6 +293,15 @@ function PackagesAdminContent() {
   const handleCopyPackage = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!copyTarget) return;
+    if (
+      copyWeekly &&
+      copyStart &&
+      copyEnd &&
+      new Date(copyEnd) <= new Date(copyStart)
+    ) {
+      toast.error("Waktu selesai harus setelah waktu mulai.");
+      return;
+    }
     setCopyLoading(true);
     try {
       const created = await api<AdminPackage>(
@@ -305,6 +346,7 @@ function PackagesAdminContent() {
   };
 
   const handleRestore = async (pkg: AdminPackage) => {
+    setRestoringId(pkg.id);
     try {
       await api(`/admin/packages/${pkg.id}/restore`, { method: "POST" });
       toast.success(`Paket "${pkg.title}" dipulihkan.`);
@@ -313,10 +355,13 @@ function PackagesAdminContent() {
       toast.error(
         err instanceof Error ? err.message : "Gagal memulihkan paket.",
       );
+    } finally {
+      setRestoringId(null);
     }
   };
 
   const handleValidate = async (pkg: AdminPackage) => {
+    setValidatingId(pkg.id);
     try {
       const data = await api<PackageValidationResult>(
         `/admin/packages/${pkg.id}/validation`,
@@ -326,6 +371,8 @@ function PackagesAdminContent() {
       toast.error(
         err instanceof Error ? err.message : "Gagal memvalidasi paket.",
       );
+    } finally {
+      setValidatingId(null);
     }
   };
 
@@ -356,12 +403,18 @@ function PackagesAdminContent() {
         `/admin/packages/${pkg.id}/quick-preview`,
         { method: "POST" },
       );
-      toast.success("Preview dibuka di tab baru.");
-      window.open(
+      const win = window.open(
         `/exam/${data.session_id}/result`,
         "_blank",
         "noopener,noreferrer",
       );
+      if (win) {
+        toast.success("Preview dibuka di tab baru.");
+      } else {
+        toast.error(
+          "Popup diblokir browser. Izinkan popup untuk membuka preview.",
+        );
+      }
     } catch (err) {
       toast.error(
         err instanceof Error ? err.message : "Gagal membuat preview paket.",
@@ -428,7 +481,7 @@ function PackagesAdminContent() {
               <AdminBadge tone={ready ? "success" : "warning"}>
                 {pkg.question_count} / 110 soal
               </AdminBadge>
-              <span className="text-xs font-medium text-accent opacity-0 transition-opacity group-hover:opacity-100">
+              <span className="text-xs font-medium text-accent opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                 Kelola →
               </span>
             </span>
@@ -475,19 +528,26 @@ function PackagesAdminContent() {
             <>
               <Link
                 href={`/admin/questions?package_id=${pkg.id}`}
+                aria-label={`Kelola soal ${pkg.title}`}
                 title="Kelola soal paket"
                 className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-canvas px-2.5 text-xs font-semibold text-ink hover:bg-surface-hover"
               >
-                <BookOpen className="h-3.5 w-3.5 text-accent" />
+                <BookOpen className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                 <span className="hidden xl:inline">Soal</span>
               </Link>
               <button
                 type="button"
+                aria-label={`${pkg.is_published ? "Validasi" : "Terbitkan"} ${pkg.title}`}
+                disabled={validatingId === pkg.id}
                 onClick={() => void handleValidate(pkg)}
                 title="Validasi 110 soal & terbitkan"
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-accent-border bg-accent-soft px-2.5 text-xs font-semibold text-accent hover:opacity-90"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-accent-border bg-accent-soft px-2.5 text-xs font-semibold text-accent hover:opacity-90 disabled:opacity-50"
               >
-                <ShieldCheck className="h-3.5 w-3.5" />
+                {validatingId === pkg.id ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                ) : (
+                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
                 <span className="hidden xl:inline">
                   {pkg.is_published ? "Validasi" : "Terbitkan"}
                 </span>
@@ -537,10 +597,15 @@ function PackagesAdminContent() {
           ) : (
             <button
               type="button"
+              disabled={restoringId === pkg.id}
               onClick={() => void handleRestore(pkg)}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-canvas px-3 text-xs font-semibold text-success hover:bg-success-soft"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line bg-canvas px-3 text-xs font-semibold text-success hover:bg-success-soft disabled:opacity-50"
             >
-              <RotateCcw className="h-3.5 w-3.5" />
+              {restoringId === pkg.id ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+              ) : (
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
               Pulihkan
             </button>
           )}
