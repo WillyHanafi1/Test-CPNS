@@ -645,6 +645,33 @@ def validate_pack(
                         Issue("WARNING", num, "discussion_key_unexplicit", f"Pembahasan tidak menyebut kunci '{best_letter}' secara eksplisit (disarankan mulai dengan '{hint}').")
                     )
 
+                # TWK/TIU multi-option rejection bullet integrity check (catches duplicate letters or accidental key rejection)
+                if seg in ("TWK", "TIU") and q.get("discussion"):
+                    bullet_re = re.compile(
+                        r"(?m)^\s*[-*]\s*\*{0,2}(?:opsi|pilihan|pengecoh)\s+([A-E](?:\s*(?:,\s*(?:(?:dan|atau|serta|&)\s+)?|(?:dan|atau|serta|&|/)\s*)[A-E])*)\b[^:\n]*:",
+                        re.IGNORECASE,
+                    )
+                    for bm in bullet_re.finditer(q["discussion"]):
+                        ltrs = re.findall(r"(?<![A-Za-z])([A-E])(?![A-Za-z])", bm.group(1).upper())
+                        if len(ltrs) != len(set(ltrs)):
+                            summary.errors.append(
+                                Issue(
+                                    "ERROR",
+                                    num,
+                                    "discussion_option_list_collision",
+                                    f"Bullet penolakan pembahasan menduplikasi huruf opsi ({bm.group(0).strip()}).",
+                                )
+                            )
+                        if best_letter in ltrs:
+                            summary.errors.append(
+                                Issue(
+                                    "ERROR",
+                                    num,
+                                    "discussion_option_list_collision",
+                                    f"Bullet penolakan pembahasan menyebut kunci jawaban benar '{best_letter}' ({bm.group(0).strip()}).",
+                                )
+                            )
+
                 # TKP full 5-score breakdown consistency check (e.g. Opsi B=5, Opsi A=4, ...)
                 if seg == "TKP":
                     claimed_scores = extract_tkp_claimed_scores(q["discussion"])

@@ -151,11 +151,11 @@ def remap_discussion(discussion_text: str, letter_mapping: dict) -> str:
     for i, letter_upper in enumerate(LETTERS_UPPER):
         ph_map[letter_upper] = f"{PH_PREFIX}{i}__"
 
-    # --- PASS 1a-list: MULTI-OPTION LIST patterns (e.g., "Opsi A, C, dan D", "Opsi B dan E", "Pilihan A, B, serta C") ---
+    # --- PASS 1a-list: MULTI-OPTION LIST patterns (e.g., "Opsi A, C, dan D", "Opsi B & E", "Opsi E, B, & D", "Opsi A/B") ---
     # Must run BEFORE single-option patterns so ALL letters in a list are atomically placeholder-mapped!
     kw_union = "|".join(re.escape(k) for k in OPTION_KEYWORDS)
     multi_opt_re = re.compile(
-        rf'(\b(?:{kw_union})\s+)([A-E](?:\s*(?:,\s*(?:(?:dan|atau|serta)\s+)?|\s+(?:dan|atau|serta)\s+)[A-E])+)(?![a-zA-Z])'
+        rf'(\b(?:{kw_union})\s+\*{{0,2}})([A-E](?:\s*(?:,\s*(?:(?:dan|atau|serta|&)\s+)?|(?:dan|atau|serta|&|/)\s*)[A-E])+)(?![a-zA-Z])'
     )
 
     def _replace_list_match(m: re.Match) -> str:

@@ -401,3 +401,31 @@ def test_split_sub_category_blocks_warns_on_fragmented_full_pack():
     res = vqp.validate_pack(qs, partial=False, profile="skd-2026")
     assert any(w.code == "split_sub_category_blocks" and "Deret Angka" in w.message for w in res.warnings)
 
+
+def test_shuffle_remap_discussion_handles_ampersand_and_slash_lists():
+    mapping = {"A": "D", "B": "C", "C": "E", "D": "B", "E": "A"}
+    disc = (
+        "Jawaban yang benar adalah **Opsi C**.\n\n"
+        "- **Opsi A & B:** Keliru.\n"
+        "- **Opsi D, A, & E:** Keliru juga.\n"
+        "- **Opsi B/D:** Salah."
+    )
+    out = shuf.remap_discussion(disc, mapping)
+    assert "Jawaban yang benar adalah **Opsi E**." in out
+    assert "- **Opsi D & C:** Keliru." in out
+    assert "- **Opsi B, D, & A:** Keliru juga." in out
+    assert "- **Opsi C/B:** Salah." in out
+
+
+def test_validator_catches_discussion_option_list_collision():
+    q_dup = _make_twk(1, 2, ["Satu", "Dua", "Tiga", "Empat", "Lima"])
+    q_dup["discussion"] = (
+        "Jawaban yang benar adalah **Opsi C**.\n\n"
+        "- **Opsi B & B:** Duplikat huruf.\n"
+        "- **Opsi D & C:** Keliru menyebut kunci C."
+    )
+    res = vqp.validate_pack([q_dup], partial=True)
+    collision_errs = [e for e in res.errors if e.code == "discussion_option_list_collision"]
+    assert len(collision_errs) == 2
+
+
