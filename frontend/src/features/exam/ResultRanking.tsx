@@ -17,10 +17,12 @@ export function ResultRanking({
   packageId,
   revisionId,
   score,
+  isPassed,
 }: {
   packageId: string;
   revisionId: string;
   score: number;
+  isPassed?: boolean;
 }) {
   const { user } = useAuth();
   const query = new URLSearchParams({ revision_id: revisionId, limit: "10" });
@@ -69,6 +71,7 @@ export function ResultRanking({
         currentUser={mine}
         totalParticipants={data.total_participants}
         attemptScore={score}
+        attemptPassed={isPassed}
         initialVisibleCount={10}
         fullLeaderboardHref={fullHref}
         showProNudge={!user?.is_pro}

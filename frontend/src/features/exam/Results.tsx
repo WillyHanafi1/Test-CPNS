@@ -291,6 +291,7 @@ export function ResultView({ id }: { id: string }) {
                 packageId={data.package_id}
                 revisionId={data.revision_id}
                 score={data.total_score}
+                isPassed={data.is_passed}
               />
             )}
             <ResultReferralOffer packageId={data.package_id} sessionId={id} />

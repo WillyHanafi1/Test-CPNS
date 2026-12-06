@@ -19,8 +19,10 @@ interface SplitRankBoardProps {
   rows: RankBoardEntry[];
   currentUser: RankBoardEntry | null;
   totalParticipants: number;
-  /** Optional score of the just-finished attempt (if different from best score). */
+  /** Optional score of the just-finished attempt (if different from first attempt). */
   attemptScore?: number;
+  /** Optional Passing Grade status of the just-finished attempt. */
+  attemptPassed?: boolean;
   /** Default visible rows in the right column before expanding (default 10). */
   initialVisibleCount?: number;
   /** Optional link to the full leaderboard page (shown on Result page). */
@@ -49,6 +51,7 @@ export default function SplitRankBoard({
   currentUser,
   totalParticipants,
   attemptScore,
+  attemptPassed,
   initialVisibleCount = 10,
   fullLeaderboardHref,
   showProNudge = false,
@@ -83,8 +86,13 @@ export default function SplitRankBoard({
     myIndexInRows >= 0 &&
     myIndexInRows < initialVisibleCount;
 
-  const prevInRows =
-    myIndexInRows > 0 ? rows[myIndexInRows - 1] : null;
+  // Find the closest participant strictly ahead in rank (skipping exact tie partners).
+  const prevAhead =
+    currentUser && myIndexInRows > 0
+      ? [...rows.slice(0, myIndexInRows)]
+          .reverse()
+          .find((r) => r.rank < currentUser.rank) ?? null
+      : null;
   const cutoffRow =
     rows.length >= initialVisibleCount
       ? rows[initialVisibleCount - 1]
@@ -93,7 +101,7 @@ export default function SplitRankBoard({
   const samePgAsCutoff =
     !!cutoffRow && isPassed === entryPassed(cutoffRow);
   const samePgAsPrev =
-    !!prevInRows && isPassed === entryPassed(prevInRows);
+    !!prevAhead && isPassed === entryPassed(prevAhead);
 
   const gapToCutoff =
     currentUser &&
@@ -103,9 +111,14 @@ export default function SplitRankBoard({
       ? Math.max(1, cutoffRow.score - currentUser.score + 1)
       : null;
   const gapToPrev =
-    currentUser && prevInRows && samePgAsPrev
-      ? Math.max(1, prevInRows.score - currentUser.score + 1)
+    currentUser && prevAhead && samePgAsPrev
+      ? Math.max(1, prevAhead.score - currentUser.score + 1)
       : null;
+  const showRepeatAttemptNote =
+    currentUser !== null &&
+    attemptScore !== undefined &&
+    (attemptScore !== currentUser.score ||
+      (attemptPassed !== undefined && attemptPassed !== isPassed));
 
   const resolvedTitle =
     listHeading ??
@@ -162,7 +175,7 @@ export default function SplitRankBoard({
             </div>
             <strong className={styles.scoreBig}>{currentUser.score}</strong>
           </div>
-          {attemptScore !== undefined && attemptScore !== currentUser.score && (
+          {showRepeatAttemptNote && (
             <p className={styles.attemptNote}>
               Skor percobaan ini: {attemptScore} (latihan)
             </p>
@@ -207,6 +220,12 @@ export default function SplitRankBoard({
                 Skormu menjadi patokan awal pada versi tryout ini. Peringkat
                 akan langsung diperbarui saat peserta lain selesai.
               </>
+            ) : currentUser.rank === 1 && !isPassed ? (
+              <>
+                Kamu di peringkat #1 sementara, tetapi belum memenuhi Passing
+                Grade. Penuhi PG di semua subtes (TWK 65 · TIU 80 · TKP 166)
+                pada paket berikutnya.
+              </>
             ) : currentUser.rank === 1 ? (
               <>
                 Kamu memimpin peringkat pada versi tryout ini. Pertahankan
@@ -223,11 +242,11 @@ export default function SplitRankBoard({
                 <strong>+{gapToCutoff} poin</strong> lagi untuk masuk{" "}
                 {initialVisibleCount} besar.
               </>
-            ) : gapToPrev !== null && prevInRows ? (
+            ) : gapToPrev !== null && prevAhead ? (
               <>
                 Kamu sudah di {initialVisibleCount} besar! Tinggal{" "}
                 <strong>+{gapToPrev} poin</strong> untuk menyalip #
-                {prevInRows.rank}.
+                {prevAhead.rank}.
               </>
             ) : (
               <>

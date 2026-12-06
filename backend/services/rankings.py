@@ -11,8 +11,10 @@ Ranking policy (CAT BKN best practice):
 import hashlib
 import logging
 import re
+import redis.asyncio as aioredis
 from fastapi import HTTPException
 from sqlalchemy import case, func, or_, select
+from backend.config import settings
 from backend.core.redis_service import redis_service
 from backend.models.models import ExamSession, Package, PackageRevision, UserProfile
 
@@ -44,11 +46,34 @@ def ranking_cache_key(package_id, revision_id) -> str:
 
 
 async def invalidate_ranking_cache(package_id, revision_id=None) -> None:
-    """Best-effort invalidation when a participant finishes a revision."""
+    """Best-effort invalidation when a participant finishes a revision.
+
+    Falls back to a loop-local Redis client if the shared singleton was bound to
+    a previously closed Celery task event loop.
+    """
     if not package_id or not revision_id:
         return
+    key = ranking_cache_key(package_id, revision_id)
     try:
-        await redis_service.delete_cache(ranking_cache_key(package_id, revision_id))
+        await redis_service.delete_cache(key)
+    except RuntimeError:
+        client = None
+        try:
+            client = aioredis.from_url(
+                settings.REDIS_URL,
+                decode_responses=True,
+                socket_timeout=3,
+                socket_connect_timeout=3,
+            )
+            await client.delete(key)
+        except Exception as exc:
+            logger.warning("Ranking cache fallback invalidation failed: %s", type(exc).__name__)
+        finally:
+            if client is not None:
+                try:
+                    await client.aclose()
+                except Exception:
+                    pass
     except Exception as exc:
         logger.warning("Ranking cache invalidation failed: %s", type(exc).__name__)
 
@@ -105,13 +130,13 @@ async def ranking(db, package_id, user_id, revision_id=None, limit=50):
     cache_key = ranking_cache_key(package.id, target)
 
     cached = await redis_service.get_cache(cache_key)
-    if isinstance(cached, dict) and isinstance(cached.get("top"), list):
+    if isinstance(cached, dict) and isinstance(cached.get("top"), list) and cached.get("total_participants", 0) > 0:
         top_entries = cached["top"]
         mine_entry = next((e for e in top_entries if e["user_id"] == viewer_id_str), None)
-        if mine_entry is not None or cached.get("total_participants", 0) == 0:
+        if mine_entry is not None:
             return {
                 "rows": [_present_entry(e, viewer_id_str) for e in top_entries[:limit]],
-                "current_user": _present_entry(mine_entry, viewer_id_str) if mine_entry else None,
+                "current_user": _present_entry(mine_entry, viewer_id_str),
                 "total_participants": cached.get("total_participants", 0),
                 "revision_id": target,
                 "notice": RANKING_NOTICE,
@@ -138,14 +163,15 @@ async def ranking(db, package_id, user_id, revision_id=None, limit=50):
             }
 
     # First finished attempt per participant for this package revision.
+    # COALESCE prevents NULL scores from sorting ahead of real scores in PostgreSQL DESC order.
     first_attempt_order = [ExamSession.start_time.asc(), ExamSession.id.asc()]
     passed_rank = case((ExamSession.is_passed.is_(True), 1), else_=0)
     first = select(
         ExamSession.user_id,
-        ExamSession.total_score.label("score"),
-        ExamSession.score_twk.label("twk"),
-        ExamSession.score_tiu.label("tiu"),
-        ExamSession.score_tkp.label("tkp"),
+        func.coalesce(ExamSession.total_score, 0).label("score"),
+        func.coalesce(ExamSession.score_twk, 0).label("twk"),
+        func.coalesce(ExamSession.score_tiu, 0).label("tiu"),
+        func.coalesce(ExamSession.score_tkp, 0).label("tkp"),
         passed_rank.label("passed_rank"),
         func.row_number()
         .over(partition_by=ExamSession.user_id, order_by=first_attempt_order)
@@ -203,11 +229,12 @@ async def ranking(db, package_id, user_id, revision_id=None, limit=50):
         if row["user_id"] == user_id:
             mine_entry = entry
 
-    await redis_service.set_cache(
-        cache_key,
-        {"total_participants": total_participants, "top": top_entries},
-        expire=RANKING_CACHE_TTL,
-    )
+    if total_participants > 0:
+        await redis_service.set_cache(
+            cache_key,
+            {"total_participants": total_participants, "top": top_entries},
+            expire=RANKING_CACHE_TTL,
+        )
 
     return {
         "rows": [_present_entry(e, viewer_id_str) for e in top_entries[:limit]],
