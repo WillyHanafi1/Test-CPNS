@@ -100,8 +100,13 @@ python scripts/validate_question_pack.py data/generated/<kode_paket>/<kode_paket
 
 **Wajib Exit Code 0 (`Hard Errors: 0` & `Warnings: 0` pasca upload gambar) serta `0 .katex-error` / `0 raw $` pada parser frontend!** Jika ada error atau warning, perbaiki batch sumber lalu ulangi Langkah 3.
 
-### Langkah 4 — Review Silang Beda Model (Sangat Disarankan)
-Kirim 6 berkas di `cross_audit/` ke model AI berbeda mengikuti [CROSS_MODEL_REVIEW.md](file:///d:/ProjectAI/Test-CPNS/docs/question-authoring/CROSS_MODEL_REVIEW.md).
+### Langkah 4 — Audit Soal-per-Soal (1-by-1) Independen (WAJIB Sebelum Terbit)
+Validator otomatis hanya menjamin struktur, format, bias permukaan, dan ekuivalensi aljabar sederhana — **tidak cukup** untuk menggantikan telaah substantif. Lakukan audit independen soal-per-soal (110/110 soal, 0 dilewati) oleh auditor terpisah (atau model berbeda via `cross_audit/` sesuai [CROSS_MODEL_REVIEW.md](file:///d:/ProjectAI/Test-CPNS/docs/question-authoring/CROSS_MODEL_REVIEW.md)) untuk memverifikasi:
+1. Akurasi hukum/konstitusi/sejarah/EYD V TWK dan ketunggalan kunci semantik;
+2. Bukti formal TIU (model himpunan Silogisme, asumsi eksplisit Numerik/Analitis, ketajaman & non-kloning Penalaran Induktif);
+3. Inspeksi visual & uji anti-centroid piksel pada 100% PNG Figural + diagram pembahasan;
+4. Monotonisitas etika/hukum `5 > 4 > 3 > 2 > 1` TKP (UU PDP, COI/recusal, Tipikor, Anti Radikalisme 674/2026) serta koherensi pembahasan.
+Perbaiki seluruh temuan `KRITIS`, `MAYOR`, dan `MINOR`, lalu jalankan ulang Langkah 3 hingga **0 Hard Errors & 0 Warnings** (termasuk uji lintas seluruh paket aktif di server).
 
 ### Langkah 5 — Upload Figural Terpisah & Diagram Pembahasan, Spot-Check 15 Menit, & Impor Admin
 1. Upload seluruh 42 gambar Figural (`gambar/figural/q06*/{soal,opsi-a..e,pembahasan}.png`) ke bucket publik Supabase `exam-assets/figural/<kode_paket>/q06*/` dan seluruh diagram pembahasan TIU (`gambar/diagram_*.png`) ke `exam-assets/pembahasan/<kode_paket>/` (via `scripts/ops/upload_figural_from_ops_env.py`), perbarui `image_url`, `option.image_url`, serta tautan Markdown `![...](...)` di `discussion`, lalu ekspor ulang `.xlsx` dan verifikasi ulang **0 Warnings** (`0 local_image_url`, `0 local_discussion_image_url`).
