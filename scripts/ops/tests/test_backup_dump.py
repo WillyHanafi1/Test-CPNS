@@ -80,6 +80,20 @@ class DatabaseEnvironmentTests(unittest.TestCase):
         result = helper.database_environment('postgresql://postgres.ref:synthetic@aws-1.pooler.supabase.com:6543/postgres')
         self.assertIn('PGPORT=5432\n', result)
 
+    def test_prepare_backup_covers_redis_env_and_backup_script_self_heals_missing_image(self):
+        spec = importlib.util.spec_from_file_location('prepare_backup', ROOT / 'scripts/ops/prepare_backup.py')
+        helper = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(helper)
+        self.assertIn('.secrets/redis.env', helper.OPTIONAL)
+
+        script = (ROOT / 'scripts/ops/backup-ujian.sh').read_text(encoding='utf-8')
+        self.assertIn('docker image inspect "$image"', script)
+        self.assertIn('docker pull "$image"', script)
+        # Ensure configuration backup still runs independently if database backup fails
+        self.assertIn('db_status=0', script)
+        self.assertIn('cfg_status=0', script)
+        self.assertLess(script.index('docker pull "$image"'), script.index('BACKUP_STDOUT=1 database-backup'))
+
 
 if __name__ == '__main__':
     unittest.main()
