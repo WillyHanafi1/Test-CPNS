@@ -246,6 +246,37 @@ async function mockAdminApi(page: Page) {
       };
     } else if (target.endsWith("/events")) {
       data = { provider_events: [], audit: [] };
+    } else if (target === `/admin/users/${USER_ID}/sessions`) {
+      data = {
+        items: [
+          {
+            id: "44444444-4444-4444-4444-444444444444",
+            package_id: PKG_ID,
+            package_title: "Tryout SKD CPNS 2026 #1",
+            package_category: "Mix",
+            status: "finished",
+            start_time: "2026-11-20T02:00:00Z",
+            end_time: "2026-11-20T03:20:00Z",
+            submitted_at: "2026-11-20T03:20:00Z",
+            total_score: 415,
+            score_twk: 105,
+            score_tiu: 125,
+            score_tkp: 185,
+            is_passed: true,
+          },
+        ],
+        total: 1,
+        limit: 5,
+        offset: 0,
+        has_more: false,
+        summary: {
+          total_sessions: 1,
+          finished_count: 1,
+          passed_count: 1,
+          best_score: 415,
+          avg_score: 415,
+        },
+      };
     } else if (target === "/admin/users") {
       data = {
         items: [
@@ -396,10 +427,13 @@ test("transactions, users, feedback, and analytics render accurately on desktop 
   await expect(page.getByText("Alasan perubahan (wajib untuk log audit)")).toBeVisible();
   await page.getByRole("button", { name: "Tutup panel" }).click();
 
-  // Users: Detail drawer with Pro duration presets
+  // Users: Detail drawer with Recent Exam History & Pro duration presets
   await page.goto("/admin/users");
   await expect(page.getByText("Budi Santoso")).toBeVisible();
   await page.getByRole("button", { name: "Kelola" }).click();
+  await expect(page.getByText("Riwayat ujian terakhir")).toBeVisible();
+  await expect(page.getByText("Tryout SKD CPNS 2026 #1")).toBeVisible();
+  await expect(page.getByText("TWK 105")).toBeVisible();
   await expect(page.getByText("Keanggotaan Paket Pro")).toBeVisible();
   await expect(page.getByRole("button", { name: "+365 hari" })).toBeVisible();
   await page.getByRole("button", { name: "Tutup panel" }).click();

@@ -191,6 +191,39 @@ export interface AdminUserList {
   size: number;
 }
 
+export interface AdminUserSessionItem {
+  id: string;
+  package_id: string;
+  package_title: string;
+  package_category: string;
+  status: "ongoing" | "finished" | "scoring" | string;
+  start_time: string;
+  end_time: string | null;
+  submitted_at: string | null;
+  total_score: number;
+  score_twk: number;
+  score_tiu: number;
+  score_tkp: number;
+  is_passed: boolean;
+}
+
+export interface AdminUserSessionSummary {
+  total_sessions: number;
+  finished_count: number;
+  passed_count: number;
+  best_score: number | null;
+  avg_score: number | null;
+}
+
+export interface AdminUserSessionList {
+  items: AdminUserSessionItem[];
+  total: number;
+  limit: number;
+  offset: number;
+  has_more: boolean;
+  summary: AdminUserSessionSummary;
+}
+
 export interface AdminFeedback {
   id: string;
   user_id: string;

@@ -29,6 +29,7 @@ import {
   formatDateJakarta,
   toLocalDatetimeInput,
 } from "@/lib/admin-format";
+import UserExamHistory from "@/components/admin/UserExamHistory";
 import type { AdminUser, AdminUserList } from "@/types/admin";
 
 const PAGE_SIZE = 15;
@@ -449,6 +450,13 @@ function UsersAdminContent() {
                 </dd>
               </div>
             </dl>
+
+            {/* Recent Exam Sessions */}
+            <UserExamHistory
+              key={selected.id}
+              userId={selected.id}
+              totalSessionsHint={selected.total_sessions}
+            />
 
             {/* Paket Pro Control */}
             <section className="space-y-3 rounded-xl border border-line bg-surface p-4">

@@ -1,14 +1,14 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select, func, or_
+from sqlalchemy import case, select, func, or_
 from sqlalchemy.orm import selectinload
 import uuid
 from typing import List, Optional
-from pydantic import BaseModel, ConfigDict, EmailStr
+from pydantic import BaseModel, ConfigDict
 from datetime import datetime
 
 from backend.db.session import get_async_session
-from backend.models.models import User, UserProfile, ExamSession, UserTransaction, AuditEvent
+from backend.models.models import User, UserProfile, ExamSession, Package, UserTransaction, AuditEvent
 from backend.api.v1.endpoints.auth import get_current_admin
 from backend.core.utils import sanitize_search
 import logging
@@ -48,6 +48,39 @@ class UserUpdate(BaseModel):
     is_active: Optional[bool] = None
     is_pro: Optional[bool] = None
     pro_expires_at: Optional[datetime] = None
+
+
+class AdminUserSessionItem(BaseModel):
+    id: uuid.UUID
+    package_id: uuid.UUID
+    package_title: str
+    package_category: str
+    status: str
+    start_time: datetime
+    end_time: Optional[datetime] = None
+    submitted_at: Optional[datetime] = None
+    total_score: int = 0
+    score_twk: int = 0
+    score_tiu: int = 0
+    score_tkp: int = 0
+    is_passed: bool = False
+
+
+class AdminUserSessionSummary(BaseModel):
+    total_sessions: int = 0
+    finished_count: int = 0
+    passed_count: int = 0
+    best_score: Optional[int] = None
+    avg_score: Optional[float] = None
+
+
+class AdminUserSessionListResponse(BaseModel):
+    items: List[AdminUserSessionItem]
+    total: int
+    limit: int
+    offset: int
+    has_more: bool
+    summary: AdminUserSessionSummary
 
 @router.get("", response_model=UserListResponse)
 async def list_users_admin(
@@ -173,6 +206,107 @@ async def get_user_detail_admin(
     user.total_transactions = t_count.scalar() or 0
     
     return user
+
+
+@router.get("/{user_id}/sessions", response_model=AdminUserSessionListResponse)
+async def get_user_sessions_admin(
+    user_id: uuid.UUID,
+    limit: int = Query(5, ge=1, le=50),
+    offset: int = Query(0, ge=0),
+    db: AsyncSession = Depends(get_async_session),
+    admin: User = Depends(get_current_admin),
+):
+    exists = await db.scalar(select(User.id).where(User.id == user_id))
+    if not exists:
+        raise HTTPException(status_code=404, detail="User not found")
+
+    summary_stmt = select(
+        func.count(ExamSession.id).label("total_sessions"),
+        func.coalesce(
+            func.sum(case((ExamSession.status == "finished", 1), else_=0)),
+            0,
+        ).label("finished_count"),
+        func.coalesce(
+            func.sum(
+                case(
+                    (
+                        (ExamSession.status == "finished") & ExamSession.is_passed.is_(True),
+                        1,
+                    ),
+                    else_=0,
+                )
+            ),
+            0,
+        ).label("passed_count"),
+        func.max(
+            case((ExamSession.status == "finished", ExamSession.total_score), else_=None)
+        ).label("best_score"),
+        func.avg(
+            case((ExamSession.status == "finished", ExamSession.total_score), else_=None)
+        ).label("avg_score"),
+    ).where(
+        ExamSession.user_id == user_id,
+        ExamSession.is_preview.is_(False),
+    )
+    summary_row = (await db.execute(summary_stmt)).one()
+    total = int(summary_row.total_sessions or 0)
+    finished_count = int(summary_row.finished_count or 0)
+    passed_count = int(summary_row.passed_count or 0)
+    best_score = int(summary_row.best_score) if summary_row.best_score is not None else None
+    avg_score = round(float(summary_row.avg_score), 1) if summary_row.avg_score is not None else None
+
+    sessions_stmt = (
+        select(
+            ExamSession,
+            Package.title.label("package_title"),
+            Package.category.label("package_category"),
+        )
+        .outerjoin(Package, ExamSession.package_id == Package.id)
+        .where(
+            ExamSession.user_id == user_id,
+            ExamSession.is_preview.is_(False),
+        )
+        .order_by(
+            func.coalesce(ExamSession.end_time, ExamSession.start_time).desc(),
+            ExamSession.start_time.desc(),
+        )
+        .offset(offset)
+        .limit(limit)
+    )
+    rows = (await db.execute(sessions_stmt)).all()
+    items = [
+        AdminUserSessionItem(
+            id=session.id,
+            package_id=session.package_id,
+            package_title=pkg_title or "Paket tidak tersedia",
+            package_category=pkg_category or "SKD",
+            status=session.status,
+            start_time=session.start_time,
+            end_time=session.end_time,
+            submitted_at=session.submitted_at,
+            total_score=int(session.total_score or 0),
+            score_twk=int(session.score_twk or 0),
+            score_tiu=int(session.score_tiu or 0),
+            score_tkp=int(session.score_tkp or 0),
+            is_passed=bool(session.is_passed),
+        )
+        for session, pkg_title, pkg_category in rows
+    ]
+
+    return AdminUserSessionListResponse(
+        items=items,
+        total=total,
+        limit=limit,
+        offset=offset,
+        has_more=(offset + len(items)) < total,
+        summary=AdminUserSessionSummary(
+            total_sessions=total,
+            finished_count=finished_count,
+            passed_count=passed_count,
+            best_score=best_score,
+            avg_score=avg_score,
+        ),
+    )
 
 @router.put("/{user_id}", response_model=UserResponse)
 async def update_user_admin(
