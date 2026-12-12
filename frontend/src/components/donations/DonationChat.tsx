@@ -228,10 +228,13 @@ export default function DonationChat({
           {demo ? "Simulasi pesan · WIB" : "Diperbarui berkala · WIB"}
         </span>
         {inDonationPage ? (
-          <a href="#donation-form">Titip pesan</a>
+          <a href="#donation-form">
+            <span>Titip pesan</span>
+          </a>
         ) : (
           <Link href="/donasi#donation-form">
-            Titip pesan <ArrowUpRight size={13} aria-hidden="true" />
+            <span>Titip pesan</span>
+            <ArrowUpRight size={13} aria-hidden="true" />
           </Link>
         )}
       </div>

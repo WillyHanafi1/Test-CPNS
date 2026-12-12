@@ -1,8 +1,14 @@
 .content {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 26px;
   min-width: 0;
   max-width: 900px;
+}
+
+.content > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .tocNav {
@@ -77,7 +83,7 @@
   min-width: 0;
   max-width: 100%;
   overflow-x: auto;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 .formula ul {
@@ -95,7 +101,7 @@
   min-width: 0;
   max-width: 100%;
   line-height: 1.65;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 .steps li + li {
@@ -133,20 +139,20 @@
   font-weight: 600;
   font-size: 14px;
   line-height: 1.5;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 .tierWhy {
   font-size: 13.5px;
   line-height: 1.5;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 .answer {
   color: var(--accent);
   min-width: 0;
   max-width: 100%;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 .cheatList {
@@ -190,7 +196,7 @@
 .cueItem p {
   margin: 0;
   font-size: 14px;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 .siblings {

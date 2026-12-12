@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { toast } from "react-hot-toast";
 import {
   Activity,
   CheckCircle2,
@@ -385,7 +384,6 @@ export default function Operations() {
                       { method: "POST" },
                     );
                     setNotice(result.message);
-                    toast.success(result.message);
                     setSelected(null);
                     health.reload();
                     queue.reload();
