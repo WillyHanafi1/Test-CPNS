@@ -57,7 +57,7 @@ const TWK_TOPICS = [
   {
     name: "Bahasa Indonesia",
     detail:
-      "Pengetahuan kebahasaan dan kemampuan berbahasa secara baik dan benar: kalimat efektif (kesepadanan, keparalelan, kehematan) serta ide pokok paragraf.",
+      "Gunakan bahasa Indonesia dengan baik dan benar. Latih pemahaman, evaluasi dan refleksi informasi, misalnya dengan menguji bukti sebuah klaim atau menerapkan isi teks pada konteks baru.",
   },
 ];
 
@@ -211,7 +211,7 @@ export default function KisiKisiSkdPage() {
       <Breadcrumbs items={breadcrumbs} />
       <p className="muted" style={{ fontSize: 13, marginBottom: 12 }}>
         Diperbarui{" "}
-        <time dateTime={CONTENT_DATES.kisiKisiModified}>2 Desember 2026</time> ·
+        <time dateTime={CONTENT_DATES.kisiKisiModified}>13 Desember 2026</time> ·
         Sumber resmi:{" "}
         <a
           href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
@@ -273,7 +273,8 @@ export default function KisiKisiSkdPage() {
               </div>
             ))}
           </div>
-          <div>
+          <div className="inline" style={{ flexWrap: "wrap" }}>
+            <Link className="button" href="/panduan/latihan-twk">Latihan TWK per submateri</Link>
             <Link className="button button-secondary" href="/panduan/cara-cepat-twk">
               Buka panduan cara cepat TWK <ArrowRight size={16} aria-hidden="true" />
             </Link>

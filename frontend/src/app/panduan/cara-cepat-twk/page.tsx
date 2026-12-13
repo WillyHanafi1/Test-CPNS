@@ -7,7 +7,7 @@ const path = "/panduan/cara-cepat-twk";
 const pdfPath = "/panduan/cara-cepat-twk-cpns.pdf";
 const ogImagePath = `${path}/opengraph-image`;
 const description =
-  "Unduh rangkuman TWK CPNS 2026 gratis. Pelajari peta pembeda 4 dimensi kebangsaan, pasal kunci UUD 1945, Pancasila, dan trik cepat Bahasa Indonesia.";
+  "Pelajari lima bidang TWK CPNS 2026 dalam 12 bab. Bandingkan opsi yang mirip dan evaluasi argumen lewat 60 soal di aplikasi atau PDF gratis.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: guide.title,
@@ -41,11 +41,13 @@ export default function TwkGuidePage() {
         "Empat Konsensus Kebangsaan",
         "Bahasa Indonesia EYD V dan KBBI VI",
       ]}
-      featuredChapterId="peta-4-dimensi"
-      featuredHeading="Contoh cara cepat membedakan dimensi soal TWK HOTS"
+      practiceHref="/panduan/latihan-twk"
+      mapHeading="Materi, contoh kasus dan latihan per bab"
+      featuredChapterId="peta-twk"
+      featuredHeading="Cara membedakan dua jawaban TWK yang hampir sama"
       featuredHeadingId="twk-dimensi"
-      featuredFormulaLabel="Aturan cepat bedah kasus:"
-      featuredFootnote="Kunci TWK 2026 bukan hafalan mentah, melainkan mengenali dimensi soal dan mengeliminasi pengecoh yang terdengar mulia tetapi salah konsep."
+      featuredFormulaLabel="Tiga langkah memilih jawaban"
+      featuredFootnote="Seperti pada TIU, latihan membantu jika kamu meninjau langkah yang keliru. Untuk TWK, coba jelaskan kapan opsi kedua menjadi benar. Ulangi setelah beberapa hari dan cek pemahaman dengan kasus baru."
     />
   );
 }

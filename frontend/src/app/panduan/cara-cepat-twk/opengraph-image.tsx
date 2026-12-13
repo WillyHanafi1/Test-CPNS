@@ -12,9 +12,9 @@ export default function TwkGuideOpenGraphImage() {
   return createOgCard({
     badge: "Panduan PDF Gratis · TWK 2026",
     headline: "Cara Cepat TWK CPNS.",
-    accentLine: "10 Bab · Bedah Kasus HOTS & EYD V.",
+    accentLine: "12 Bab · 60 Soal Latihan.",
     subtitle:
-      "Matriks pembeda Nasionalisme, Integritas, Bela Negara, dan 4 Konsensus Kebangsaan, pasal kunci UUD 1945, serta trik cepat Bahasa Indonesia.",
-    pills: ["PDF Gratis", "10 Bab Cepat", "KepmenPANRB 674/2026"],
+      "Bedakan pilihan yang hampir sama, kenali batas kewenangan lembaga negara dan uji kekuatan bukti dalam bacaan.",
+    pills: ["PDF Gratis", "6 Sesi Latihan", "KepmenPANRB 674/2026"],
   });
 }

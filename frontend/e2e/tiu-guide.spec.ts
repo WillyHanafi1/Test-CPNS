@@ -6,7 +6,7 @@ const GUIDES = [
     id: "twk",
     linkName: "Buka panduan TWK",
     title: "Cara Cepat TWK CPNS",
-    featuredHeading: "Contoh cara cepat membedakan dimensi soal TWK HOTS",
+    featuredHeading: "Cara membedakan dua jawaban TWK yang hampir sama",
     pdfFilename: "cara-cepat-twk-cpns.pdf",
   },
   {

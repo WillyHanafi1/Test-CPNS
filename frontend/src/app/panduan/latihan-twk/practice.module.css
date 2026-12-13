@@ -1,0 +1,182 @@
+.root,
+.grid,
+.card,
+.topic,
+.answers,
+.comparison {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.root {
+  margin: 16px auto;
+  scroll-margin-top: 90px;
+  outline: none;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.root p,
+.root h2,
+.root h3,
+.root :global(.eyebrow) {
+  margin: 0;
+}
+.grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 275px), 1fr));
+}
+.topic,
+.option {
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  border: 1px solid var(--line);
+}
+.topic {
+  grid-template-rows: auto auto 1fr auto;
+  gap: 8px;
+}
+.topic strong {
+  font-size: 18px;
+}
+.topic:hover,
+.option:hover {
+  border-color: var(--accent);
+}
+.start,
+.unsure,
+.actions,
+.row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.start {
+  margin-top: 10px;
+  color: var(--accent);
+  font-weight: 650;
+}
+.card {
+  max-width: 800px;
+  width: 100%;
+  margin: auto;
+}
+.row {
+  justify-content: space-between;
+  font-size: 14px;
+}
+.card progress {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--accent);
+}
+.root .prompt {
+  font-size: clamp(16px, 2vw, 19px);
+  line-height: 1.5;
+}
+.answers,
+.comparison {
+  gap: 10px;
+}
+.option {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 12px;
+  background: var(--surface);
+  border-radius: 10px;
+}
+.option b {
+  text-align: center;
+  border-radius: 6px;
+  background: var(--surface-subtle);
+}
+.option[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.card button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.unsure {
+  min-height: 40px;
+  cursor: pointer;
+}
+.unsure input {
+  accent-color: var(--accent);
+  width: 18px;
+  height: 18px;
+}
+.exit {
+  color: var(--muted);
+  font-size: 14px;
+  text-decoration: underline;
+  padding: 8px;
+  cursor: pointer;
+}
+.comparison > div {
+  padding: 14px;
+  border-radius: 10px;
+}
+.comparison p {
+  margin-top: 6px;
+}
+.best {
+  background: var(--success-soft);
+}
+.best strong,
+.correct {
+  color: var(--success);
+}
+.near {
+  background: var(--warning-soft);
+}
+.near strong {
+  color: var(--warning);
+}
+.missed {
+  background: var(--danger-soft);
+}
+.missed strong,
+.wrong {
+  color: var(--danger);
+}
+.root summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+  padding: 8px 0;
+}
+.review {
+  border-top: 1px solid var(--line);
+}
+.root :global(.button) {
+  white-space: normal;
+  height: auto;
+  text-align: center;
+}
+@media (max-width: 1023px) {
+  .root {
+    scroll-margin-top: 135px;
+  }
+}
+@media (max-width: 520px) {
+  .root {
+    scroll-margin-top: 165px;
+  }
+  .root :global(.button) {
+    width: 100%;
+  }
+  .root {
+    font-size: 14px;
+  }
+  .option {
+    padding: 10px;
+    gap: 6px;
+  }
+}

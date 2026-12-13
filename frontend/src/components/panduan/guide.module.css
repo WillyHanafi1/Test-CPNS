@@ -12,6 +12,7 @@
 }
 
 .tocNav {
+  margin-top: 12px;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -214,4 +215,61 @@
 .siblingCard p {
   margin: 0;
   font-size: 14px;
+}
+
+.cueItem,
+.lesson,
+.cheatGroup,
+.details,
+.cueList,
+.cheatList {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.content :target,
+.cueItem {
+  scroll-margin-top: 96px;
+}
+@media (max-width: 1023px) {
+  .content :target,
+  .cueItem {
+    scroll-margin-top: 135px;
+  }
+}
+@media (max-width: 520px) {
+  .content :target,
+  .cueItem {
+    scroll-margin-top: 165px;
+  }
+}
+.details summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 650;
+  font-size: 14px;
+  padding: 8px 0;
+}
+.lesson {
+  display: grid;
+  gap: 14px;
+  margin: 6px 0 14px;
+  line-height: 1.6;
+}
+.tableWrap {
+  overflow-x: auto;
+}
+.tableWrap table {
+  width: 100%;
+  font-size: 14px;
+  border-collapse: collapse;
+}
+.tableWrap th,
+.tableWrap td {
+  border: 1px solid var(--line);
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.tableWrap th {
+  background: var(--surface-subtle);
 }

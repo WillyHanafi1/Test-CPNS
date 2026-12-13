@@ -45,11 +45,14 @@ export const GUIDE_CONFIGS = {
     id: "twk",
     docTag: "PANDUAN TWK 2026",
     coverLead:
-      "Kerangka penalaran kasus HOTS, peta pembeda 4 dimensi kebangsaan, pasal kunci UUD 1945, dan trik cepat Bahasa Indonesia sesuai KepmenPANRB 674/2026.",
+      "Lima bidang TWK sesuai KepmenPANRB 674/2026. Pelajari 12 contoh, jawab soal singkat tiap bab, lalu uji dua pilihan terdekat dalam 6 sesi berisi 60 soal latihan mandiri.",
     formulaBoxLabel: "PETA KONSEP & ATURAN KUNCI",
-    ctaHead: "Uji ketepatan penalaran TWK-mu di simulasi CAT.",
+    ctaHead: "Bandingkan alasan di balik kelima pilihan.",
     ctaBody:
-      "Latih langsung 30 soal TWK HOTS bersama TIU dan TKP (total 110 soal, timer 100 menit, pembahasan tuntas) di",
+      "Kerjakan versi interaktif dengan urutan acak dan ulangi soal yang salah di",
+    reviewTip: "Seperti pada TIU, cek cara berpikir saat latihan. Untuk TWK, catat penyebab tiap kesalahan atau tebakan. Apakah kamu lupa fakta, salah menangkap perintah, atau menarik simpulan terlalu jauh? Tulis satu perubahan pada kasus yang membuat pilihan kedua tepat. Ulangi beberapa hari kemudian, lalu uji dengan kasus baru.",
+    ctaPath: "tocpns.my.id/panduan/latihan-twk",
+    practicePath: path.join(FRONTEND_DIR, "src", "content", "twk-practice.json"),
     sourcePath: path.join(FRONTEND_DIR, "src", "content", "twk-guide.json"),
     defaultOutput: path.join(FRONTEND_DIR, "public", "panduan", "cara-cepat-twk-cpns.pdf"),
     renderDiagram: renderTwkDiagram,

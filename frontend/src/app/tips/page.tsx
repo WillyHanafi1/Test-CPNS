@@ -14,7 +14,7 @@ import {
 export const metadata: Metadata = buildPageMetadata({
   title: "Tips CPNS — Strategi & Panduan Lulus SKD CAT BKN 2026",
   description:
-    "10 strategi lulus SKD CPNS 2026 sesuai KepmenPANRB 674/2026: 1 tryout sehari, ambang batas TWK/TIU/TKP, urutan TKP-TWK-TIU, dan aturan 54 detik CAT BKN.",
+    "10 strategi SKD CPNS 2026, dari ambang batas KepmenPANRB 674/2026 hingga latihan TWK per submateri, cara membandingkan opsi dan pembagian waktu.",
   path: "/tips",
   type: "article",
   ogImagePath: "/tips/opengraph-image",
@@ -26,7 +26,7 @@ export const metadata: Metadata = buildPageMetadata({
     "passing grade cpns 2026",
     "kepmenpanrb 674 2026",
     "urutan mengerjakan skd tkp twk tiu",
-    "aturan 54 detik cat bkn",
+    "latihan TWK per submateri",
   ],
 });
 
@@ -42,9 +42,9 @@ const TIPS: TipItem[] = [
   {
     number: "01",
     tag: "Kunci Utama",
-    title: "Kerja Keras & Konsisten 1 Tryout Sehari Selama Sebulan",
+    title: "Latih Satu Kelemahan, Lalu Uji dengan Soal Baru",
     summary:
-      "Disiplin mengerjakan minimal 1 paket tryout penuh (110 soal, timer 100 menit) setiap hari selama 30 hari lalu langsung membedah pembahasannya secara nyata meningkatkan peluang lolos SKD. Latihan rutin harian melatih refleks pola soal HOTS, kecepatan baca, dan ketahanan fokus jauh lebih efektif dibanding sekadar membaca materi pasif.",
+      "Kerjakan 10 soal satu topik tanpa membuka catatan. Tandai tebakan meski benar. Bedakan kesalahan fakta, salah membaca perintah, dan kesimpulan yang terlalu jauh. Ulangi beberapa hari kemudian, lalu ukur ketepatan dengan soal baru dalam simulasi penuh. Mengingat letak kunci dapat menaikkan skor latihan tanpa memperbaiki pemahaman.",
     featured: true,
   },
   {
@@ -57,23 +57,23 @@ const TIPS: TipItem[] = [
   {
     number: "03",
     tag: "Navigasi CAT",
-    title: "Jangan Kerjakan Berurutan dari Nomor 1",
+    title: "Dahulukan Soal yang Bisa Kamu Selesaikan",
     summary:
-      "Sistem CAT BKN membebaskan peserta berpindah nomor lewat panel navigasi. Hindari terpaku mengerjakan urut dari nomor 1 karena berisiko menghabiskan energi dan waktu pada soal sulit di awal sebelum sempat mengamankan soal mudah di nomor belakang.",
+      "Jika menemui soal sulit, catat nomor itu untuk diperiksa kembali. Pada TWK, sisihkan dulu pilihan yang salah pelaku, waktu, atau dasar hukumnya. Kembali ke dua opsi tersisa dengan membaca ulang perintah.",
   },
   {
     number: "04",
-    tag: "Urutan Ideal",
-    title: "Gunakan Urutan Strategis: TKP → TWK → TIU",
+    tag: "Simulasi",
+    title: "Uji Pembagian Waktu dalam Simulasi",
     summary:
-      "Mulai dari TKP (±35 menit) saat otak masih segar untuk membaca studi kasus panjang sekaligus menabung poin pasti (skala 1–5), lanjut ke TWK (±15–20 menit) yang relatif cepat dijawab atau dilewati, lalu gunakan sisa waktu terbesar (±40–45 menit) untuk hitungan dan logika TIU.",
+      "Coba 35 menit untuk TKP, 25 menit untuk TWK, 37 menit untuk TIU, lalu 3 menit untuk pemeriksaan. Ini contoh pembagian 100 menit. Ubah urutan dan alokasi sesuai hasil latihan, terutama bila banyak salah membaca bacaan TWK karena terburu-buru.",
   },
   {
     number: "05",
     tag: "Manajemen Waktu",
-    title: "Terapkan Aturan 54 Detik per Soal",
+    title: "Gunakan Rata-Rata Waktu sebagai Patokan",
     summary:
-      "Dengan 110 soal dalam 100 menit, rata-rata waktu tiap soal hanya sekitar 54 detik. Jika sebuah soal (terutama hitungan TIU) menyita lebih dari 1 menit tanpa arah jelas, segera tandai Ragu-ragu lalu lewati dulu agar tidak mengorbankan soal mudah lainnya.",
+      "Untuk 110 soal dalam 100 menit, rata-ratanya sekitar 55 detik per soal. Contoh alokasi 25 menit untuk 30 soal TWK memberi rata-rata 50 detik. Simpan waktu dari pertanyaan singkat untuk menimbang dua jawaban mirip dan membaca argumen yang panjang.",
   },
   {
     number: "06",
@@ -92,9 +92,9 @@ const TIPS: TipItem[] = [
   {
     number: "08",
     tag: "Strategi TWK",
-    title: "Fokus Penalaran Kasus HOTS, Bukan Sekadar Hafalan Pasal",
+    title: "Bedakan Konsep dengan Mengubah Pertanyaan",
     summary:
-      "Soal TWK modern lebih banyak menguji penalaran implementasi nilai Pancasila, integritas, bela negara, empat konsensus kebangsaan, dan kalimat efektif bahasa Indonesia dalam situasi nyata—bukan sekadar hafalan tanggal atau bunyi pasal.",
+      "Misalnya, warga bermusyawarah agar dusun terjauh mendapat tambahan jam layanan. Jika ditanya cara memutuskan, pilih sila keempat. Jika ditanya dasar pemerataan akses, pilih sila kelima. Untuk argumen, cari bukti yang membedakan dua penjelasan. Antrean yang turun setelah aplikasi hadir belum membuktikan aplikasi penyebabnya bila petugas juga bertambah.",
   },
   {
     number: "09",
@@ -116,7 +116,7 @@ const SUBTEST_RULES = [
   { label: "TWK", value: "≥ 65", detail: "30 soal · benar +5 · maks 150" },
   { label: "TIU", value: "≥ 80", detail: "35 soal · benar +5 · maks 175" },
   { label: "TKP", value: "≥ 166", detail: "45 soal · bobot 1–5 · maks 225" },
-  { label: "Waktu CAT", value: "100 mnt", detail: "110 soal · ~54 dtk/soal · 0 minus" },
+  { label: "Waktu CAT", value: "100 mnt", detail: "110 soal · ~55 dtk/soal · 0 minus" },
 ];
 
 export default function TipsCpnsPage() {
@@ -146,7 +146,7 @@ export default function TipsCpnsPage() {
       />
       <p className="muted" style={{ fontSize: 13, marginBottom: 12 }}>
         Diperbarui{" "}
-        <time dateTime={CONTENT_DATES.tipsModified}>2 Desember 2026</time> ·
+        <time dateTime={CONTENT_DATES.tipsModified}>13 Desember 2026</time> ·
         Mengacu KepmenPANRB Nomor 674 Tahun 2026
       </p>
       <nav
@@ -215,7 +215,7 @@ export default function TipsCpnsPage() {
             </p>
             <h2 id="panduan-cepat-skd">Cara Cepat TWK, TIU &amp; TKP CPNS</h2>
             <p className="muted" style={{ margin: "6px 0 0" }}>
-              Unduh rangkuman PDF gratis yang diselaraskan dengan KepmenPANRB 674/2026 dan pola 21+ paket tryout TOCPNS—lengkap dengan peta pembeda, contoh bedah, dan latihan berkunci.
+              Pelajari contoh, cara memilih jawaban dan latihan berkunci. Cakupan materi mengacu pada KepmenPANRB 674/2026.
             </p>
           </div>
           <div
@@ -226,8 +226,11 @@ export default function TipsCpnsPage() {
               <span className="eyebrow" style={{ margin: 0 }}>TWK · 30 SOAL</span>
               <h3 style={{ margin: 0 }}>Cara Cepat TWK CPNS</h3>
               <p className="muted" style={{ fontSize: 13.5, margin: 0 }}>
-                Matriks 4 dimensi kebangsaan, pasal kunci UUD 1945, dan trik cepat 6 tipe Bahasa Indonesia.
+                Bandingkan dua jawaban mirip, bedakan kewenangan lembaga dan uji argumen. Tersedia 6 sesi interaktif berisi 10 soal per sesi.
               </p>
+              <Link className="button button-small" href="/panduan/latihan-twk">
+                Latihan TWK per submateri <ArrowRight size={14} aria-hidden="true" />
+              </Link>
               <Link className="button button-small button-secondary" href="/panduan/cara-cepat-twk">
                 Buka panduan TWK <ArrowRight size={14} aria-hidden="true" />
               </Link>
@@ -350,10 +353,9 @@ export default function TipsCpnsPage() {
 
         <section className="feature-card between" style={{ flexWrap: "wrap" }}>
           <div style={{ maxWidth: 520 }}>
-            <h2>Mulai target 1 tryout sehari dari hari ini</h2>
+            <h2>Uji hasil latihan di simulasi lengkap</h2>
             <p className="muted" style={{ marginTop: 8 }}>
-              Terapkan langsung urutan TKP &rarr; TWK &rarr; TIU dengan timer
-              100 menit dan soal HOTS lengkap beserta pembahasannya.
+              Bandingkan waktu dan akurasi pada paket baru, lalu tinjau kembali soal yang salah atau masih diragukan.
             </p>
           </div>
           <div className="inline">

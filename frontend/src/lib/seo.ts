@@ -37,11 +37,11 @@ export const CONTENT_DATES = {
   catalog: "2026-12-02T12:00:00+07:00",
   upgrade: "2026-12-02T12:00:00+07:00",
   tipsPublished: "2026-11-28T09:00:00+07:00",
-  tipsModified: "2026-12-02T12:00:00+07:00",
+  tipsModified: "2026-12-13T09:00:00+07:00",
   passingGradePublished: "2026-12-02T18:00:00+07:00",
   passingGradeModified: "2026-12-02T18:00:00+07:00",
   kisiKisiPublished: "2026-12-02T18:00:00+07:00",
-  kisiKisiModified: "2026-12-02T18:00:00+07:00",
+  kisiKisiModified: "2026-12-13T09:00:00+07:00",
   faq: "2026-12-02T12:00:00+07:00",
   donasi: "2026-11-25T12:00:00+07:00",
   support: "2026-11-25T12:00:00+07:00",
@@ -350,7 +350,7 @@ export function buildTipsArticleJsonLd(
   return buildArticleJsonLd({
     headline: "Tips CPNS — 10 Strategi & Panduan Lulus SKD CAT BKN 2026",
     description:
-      "10 strategi lulus SKD CPNS 2026 sesuai KepmenPANRB 674/2026: 1 tryout sehari, ambang batas TWK/TIU/TKP, urutan TKP-TWK-TIU, dan manajemen waktu 100 menit.",
+      "10 strategi SKD CPNS 2026, dari ambang batas KepmenPANRB 674/2026 hingga latihan TWK per submateri, cara membandingkan opsi dan pembagian waktu.",
     path: "/tips",
     imagePath: "/tips/opengraph-image",
     datePublished: CONTENT_DATES.tipsPublished,

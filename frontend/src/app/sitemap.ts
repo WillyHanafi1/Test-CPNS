@@ -18,6 +18,7 @@ const STATIC_ROUTES: {
   { path: "/catalog", lastModified: CONTENT_DATES.catalog, changeFrequency: "daily", priority: 0.95 },
   { path: "/tips", lastModified: CONTENT_DATES.tipsModified, changeFrequency: "monthly", priority: 0.9 },
   { path: "/panduan/cara-cepat-twk", lastModified: twkGuide.published, changeFrequency: "monthly", priority: 0.85 },
+  { path: "/panduan/latihan-twk", lastModified: twkGuide.published, changeFrequency: "monthly", priority: 0.85 },
   { path: "/panduan/cara-cepat-tiu", lastModified: tiuGuide.published, changeFrequency: "monthly", priority: 0.85 },
   { path: "/panduan/cara-cepat-tkp", lastModified: tkpGuide.published, changeFrequency: "monthly", priority: 0.85 },
   {

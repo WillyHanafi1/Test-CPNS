@@ -12,9 +12,9 @@ export default function TipsOpenGraphImage() {
   return createOgCard({
     badge: "Panduan SKD 2026",
     headline: "10 Strategi Lulus SKD CPNS.",
-    accentLine: "TKP → TWK → TIU & Aturan 54 Detik.",
+    accentLine: "Latihan TWK & Manajemen Waktu.",
     subtitle:
-      "Panduan ringkas passing grade KepmenPANRB 674/2026 (TWK 65, TIU 80, TKP 166), manajemen waktu 100 menit, dan kebiasaan 1 tryout sehari.",
+      "Panduan ringkas passing grade KepmenPANRB 674/2026 (TWK 65, TIU 80, TKP 166), latihan per submateri dan simulasi 100 menit.",
     pills: ["TWK ≥ 65", "TIU ≥ 80", "TKP ≥ 166", "100 Menit"],
   });
 }

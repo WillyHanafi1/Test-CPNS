@@ -7,8 +7,8 @@ export function renderTwkDiagram(kind, colors) {
         x: 6,
         y: 8,
         title: "Nasionalisme",
-        sub: "Identitas & persatuan",
-        cue: "Bangga produk/budaya · tolak SARA",
+        sub: "Identitas &amp; persatuan",
+        cue: "Jati diri dan kepentingan bersama",
         fill: "#FFF1F2",
         stroke: colors.accent,
       },
@@ -16,8 +16,8 @@ export function renderTwkDiagram(kind, colors) {
         x: 234,
         y: 8,
         title: "Bela Negara",
-        sub: "Ancaman & peran profesi",
-        cue: "Hoaks, siber, kedaulatan · UU 23/2019",
+        sub: "Nilai &amp; peran",
+        cue: "Bentuk keikutsertaan atau nilai dasar?",
         fill: "#FEF3C7",
         stroke: "#B45309",
       },
@@ -26,7 +26,7 @@ export function renderTwkDiagram(kind, colors) {
         y: 66,
         title: "Integritas",
         sub: "Jujur saat ada celah",
-        cue: "Tolak suap/gratifikasi · anti loyalitas buta",
+        cue: "Akui kesalahan dan perbaiki dampaknya",
         fill: "#ECFDF5",
         stroke: "#0F766E",
       },
@@ -34,7 +34,7 @@ export function renderTwkDiagram(kind, colors) {
         x: 234,
         y: 66,
         title: "4 Konsensus",
-        sub: "Ideologi & konstitusi",
+        sub: "Dasar negara",
         cue: "Pancasila · UUD 1945 · NKRI · Bhinneka",
         fill: "#EEF2FF",
         stroke: "#4033A0",
@@ -51,7 +51,7 @@ export function renderTwkDiagram(kind, colors) {
       .join("");
     return `
       <div class="diagram">
-        <svg viewBox="0 0 460 124" width="460" height="118" aria-label="Matriks pembeda empat dimensi TWK">
+        <svg viewBox="0 0 460 124" width="460" height="118" aria-label="Empat bidang kebangsaan selain Bahasa Indonesia">
           ${markup}
         </svg>
       </div>`;
@@ -60,8 +60,8 @@ export function renderTwkDiagram(kind, colors) {
   if (kind === "pancasila-sila-map") {
     const items = [
       { n: "1", title: "Ketuhanan", l1: "Ibadah &", l2: "toleransi agama", col: "#9F1239", bg: "#FFF1F2" },
-      { n: "2", title: "Kemanusiaan", l1: "Martabat, HAM,", l2: "anti-bully", col: "#B45309", bg: "#FFFBEB" },
-      { n: "3", title: "Persatuan", l1: "Kepentingan RI,", l2: "anti-SARA", col: "#0F766E", bg: "#F0FDFA" },
+      { n: "2", title: "Kemanusiaan", l1: "Martabat, HAM,", l2: "antiperundungan", col: "#B45309", bg: "#FFFBEB" },
+      { n: "3", title: "Persatuan", l1: "Kepentingan RI,", l2: "kerja lintas budaya", col: "#0F766E", bg: "#F0FDFA" },
       { n: "4", title: "Kerakyatan", l1: "Musyawarah &", l2: "terima putusan", col: "#4033A0", bg: "#EEF2FF" },
       { n: "5", title: "Keadilan", l1: "Hak-kewajiban", l2: "& pemerataan", col: "#1D4ED8", bg: "#EFF6FF" },
     ];
@@ -85,7 +85,7 @@ export function renderTwkDiagram(kind, colors) {
         <svg viewBox="0 0 460 94" width="460" height="90" aria-label="Peta kunci 5 sila Pancasila">
           ${boxes}
           <rect x="${startX}" y="75" width="${5 * w + 4 * gap}" height="15" rx="4" fill="#F8FAFC" stroke="${colors.line}" stroke-width="0.8"/>
-          <text x="230" y="85.5" text-anchor="middle" font-size="8.2" font-weight="600" fill="${colors.ink}">Jebakan utama: Sila 2 = martabat &amp; empati individu · Sila 5 = pemerataan publik &amp; hak-kewajiban</text>
+          <text x="230" y="85.5" text-anchor="middle" font-size="8.2" font-weight="600" fill="${colors.ink}">Fokus sila kedua pada martabat manusia dan sila kelima pada keadilan sosial</text>
         </svg>
       </div>`;
   }
@@ -105,20 +105,20 @@ export function renderTwkDiagram(kind, colors) {
           <line x1="400" y1="36" x2="400" y2="44" stroke="${colors.muted}" stroke-width="1"/>
 
           <rect x="6" y="44" width="108" height="62" rx="6" fill="#FFFFFF" stroke="${colors.accent}" stroke-width="1.1"/>
-          <text x="60" y="59" text-anchor="middle" font-size="9.2" font-weight="700" fill="${colors.accent}">Legislatif</text>
-          <text x="60" y="72" text-anchor="middle" font-size="8.2" font-weight="600" fill="${colors.ink}">MPR · DPR · DPD</text>
-          <text x="60" y="84" text-anchor="middle" font-size="7.6" fill="${colors.muted}">Ubah UUD (Psl 3, 37)</text>
-          <text x="60" y="96" text-anchor="middle" font-size="7.6" fill="${colors.muted}">Bentuk UU &amp; APBN</text>
+          <text x="60" y="59" text-anchor="middle" font-size="9.2" font-weight="700" fill="${colors.accent}">Perwakilan</text>
+          <text x="60" y="72" text-anchor="middle" font-size="8.2" font-weight="600" fill="${colors.ink}">MPR mengubah UUD</text>
+          <text x="60" y="84" text-anchor="middle" font-size="7.6" fill="${colors.muted}">DPR membentuk UU</text>
+          <text x="60" y="96" text-anchor="middle" font-size="7.6" fill="${colors.muted}">DPD ikut bahas RUU tertentu</text>
 
           <rect x="119" y="44" width="108" height="62" rx="6" fill="#FFFFFF" stroke="#B45309" stroke-width="1.1"/>
           <text x="173" y="59" text-anchor="middle" font-size="9.2" font-weight="700" fill="#B45309">Eksekutif</text>
-          <text x="173" y="72" text-anchor="middle" font-size="8.2" font-weight="600" fill="${colors.ink}">Presiden &amp; Wapres</text>
+          <text x="173" y="72" text-anchor="middle" font-size="8.2" font-weight="600" fill="${colors.ink}">Presiden menimbang</text>
           <text x="173" y="84" text-anchor="middle" font-size="7.6" fill="${colors.muted}">Grasi/Rehab → MA</text>
           <text x="173" y="96" text-anchor="middle" font-size="7.6" fill="${colors.muted}">Amnesti/Abolisi → DPR</text>
 
           <rect x="233" y="44" width="108" height="62" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.1"/>
           <text x="287" y="59" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0F766E">Yudikatif</text>
-          <text x="287" y="72" text-anchor="middle" font-size="8.2" font-weight="600" fill="${colors.ink}">MA · MK · KY</text>
+          <text x="287" y="72" text-anchor="middle" font-size="8.2" font-weight="600" fill="${colors.ink}">MA dan MK</text>
           <text x="287" y="84" text-anchor="middle" font-size="7.6" fill="${colors.muted}">MA: uji di bawah UU</text>
           <text x="287" y="96" text-anchor="middle" font-size="7.6" fill="${colors.muted}">MK: uji UU vs UUD</text>
 
@@ -133,7 +133,7 @@ export function renderTwkDiagram(kind, colors) {
 
   if (kind === "kalimat-efektif-check") {
     const checks = [
-      { n: "1", t: "S-P Jelas", d: "Tak ada 'bagi/dalam' di S" },
+      { n: "1", t: "S-P Jelas", d: "Siapa melakukan apa?" },
       { n: "2", t: "Paralel", d: "me-... dan me-..." },
       { n: "3", t: "Hemat", d: "Coret pleonasme" },
       { n: "4", t: "Koma EYD V", d: ", melainkan / , sedangkan" },

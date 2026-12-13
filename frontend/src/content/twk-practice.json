@@ -1,0 +1,1670 @@
+[
+  {
+    "id": "nasionalisme",
+    "name": "Nasionalisme",
+    "description": "Jati diri, kerja sama lintas daerah, sejarah dan kepentingan bersama.",
+    "chapter": "nasionalisme",
+    "questions": [
+      {
+        "prompt": "Dua kampung ingin memasarkan tenun ke luar negeri. Syarat bersama mereka ialah asal motif tetap dikenali dan perajin ikut menentukan desain. Usulan mana yang memenuhi keduanya?",
+        "options": [
+          {
+            "text": "Gunakan merek nasional dan beri perajin wewenang memilih desain.",
+            "why": "Merek nasional belum menjelaskan asal tiap motif."
+          },
+          {
+            "text": "Tetapkan motif terlaris dan bagi royalti menurut produksi.",
+            "why": "Royalti tidak menjawab kedua syarat."
+          },
+          {
+            "text": "Tampilkan asal motif, ajak perajin memilih desain.",
+            "why": "Asal motif terlihat dan perajin ikut mengambil keputusan."
+          },
+          {
+            "text": "Cantumkan kampung asal lalu serahkan desain kepada distributor.",
+            "why": "Identitas tercatat, tetapi perajin kehilangan peran desain."
+          },
+          {
+            "text": "Pakai label asal negara dan pilih rancangan lewat jajak pendapat.",
+            "why": "Asal kampung dan suara perajin tidak dijamin."
+          }
+        ],
+        "answer": 2,
+        "near": 3
+      },
+      {
+        "prompt": "Peserta kongres pemuda dari beberapa pulau ingin menjaga bahasa ibu sekaligus saling memahami. Pilihan mana paling sejalan dengan ikrar bahasa pada Sumpah Pemuda?",
+        "options": [
+          {
+            "text": "Pakai bahasa Indonesia saat sidang dan pamerkan karya dalam bahasa daerah.",
+            "why": "Bahasa persatuan menghubungkan peserta sambil merawat bahasa ibu."
+          },
+          {
+            "text": "Pisahkan sidang menurut bahasa ibu dan bagikan hasil dalam bahasa masing-masing.",
+            "why": "Peserta belum memiliki bahasa kerja bersama."
+          },
+          {
+            "text": "Pilih bahasa daerah dengan penutur terbanyak sebagai bahasa sidang.",
+            "why": "Jumlah penutur tidak menentukan bahasa persatuan."
+          },
+          {
+            "text": "Gunakan bahasa asing untuk sidang dan bahasa daerah untuk karya.",
+            "why": "Peran bahasa Indonesia sebagai pemersatu terlewat."
+          },
+          {
+            "text": "Pakai bahasa Indonesia saat sidang dan wajibkan terjemahan tunggal untuk setiap karya.",
+            "why": "Sidang terhubung, tetapi bahasa ibu kehilangan ruang ekspresi."
+          }
+        ],
+        "answer": 0,
+        "near": 4
+      },
+      {
+        "prompt": "Pemerintah daerah bermitra dengan kampus luar negeri untuk memetakan kekeringan. Indikator mana paling langsung menunjukkan kemandirian teknologi nasional setelah kontrak berakhir?",
+        "options": [
+          {
+            "text": "Tim lokal dicantumkan sebagai penulis utama publikasi internasional.",
+            "why": "Pengakuan ilmiah belum membuktikan kemandirian teknis."
+          },
+          {
+            "text": "Peta tersedia dalam bahasa Indonesia bagi petani.",
+            "why": "Bahasa memperluas akses pengguna."
+          },
+          {
+            "text": "Tim lokal mendapat akses permanen ke hasil pemetaan mitra.",
+            "why": "Akses hasil berbeda dari kemampuan memperbarui model."
+          },
+          {
+            "text": "Biaya berlangganan data menurun selama kerja sama.",
+            "why": "Penghematan saat kontrak belum menjawab kondisi setelahnya."
+          },
+          {
+            "text": "Tim lokal mampu menguji dan memperbarui model sendiri.",
+            "why": "Kemampuan mengelola teknologi tetap ada setelah kontrak."
+          }
+        ],
+        "answer": 4,
+        "near": 2
+      },
+      {
+        "prompt": "Dekrit Presiden 5 Juli 1959 menandai perubahan dasar konstitusional. Pasangan perubahan mana yang tepat?",
+        "options": [
+          {
+            "text": "UUD 1945 berhenti berlaku dan UUDS 1950 mulai berlaku.",
+            "why": "Arah perubahan terbalik."
+          },
+          {
+            "text": "UUDS 1950 berhenti berlaku dan UUD 1945 berlaku kembali.",
+            "why": "Dekrit mengakhiri berlakunya UUDS 1950."
+          },
+          {
+            "text": "Konstitusi RIS berhenti berlaku dan UUDS 1950 mulai berlaku.",
+            "why": "Peralihan ini terjadi pada 1950."
+          },
+          {
+            "text": "Konstitusi RIS berhenti berlaku dan UUD 1945 berlaku kembali.",
+            "why": "Hasil akhirnya tepat, tetapi yang berlaku menjelang dekrit ialah UUDS 1950."
+          },
+          {
+            "text": "UUDS 1950 berlaku sampai MPRS menyusun UUD baru.",
+            "why": "Dekrit memberlakukan kembali UUD 1945."
+          }
+        ],
+        "answer": 1,
+        "near": 3
+      },
+      {
+        "prompt": "Sebuah provinsi menilai keberhasilan program pertukaran pelajar dari tumbuhnya solidaritas lintas daerah. Bukti paling langsung ialah ...",
+        "options": [
+          {
+            "text": "Peserta mampu menyebutkan lagu daerah mitranya.",
+            "why": "Ini mengukur pengetahuan budaya."
+          },
+          {
+            "text": "Sekolah mencatat peningkatan peminat pertukaran tahun depan.",
+            "why": "Minat mengikuti program belum menunjukkan solidaritas."
+          },
+          {
+            "text": "Kunjungan ke museum daerah meningkat selama pertukaran.",
+            "why": "Kunjungan mengukur partisipasi."
+          },
+          {
+            "text": "Alumni dua daerah bersama-sama mengelola kelas pendampingan lintas sekolah.",
+            "why": "Tindakan bersama berlanjut dan manfaatnya melintasi asal daerah."
+          },
+          {
+            "text": "Alumni dua daerah mengadakan pameran budaya di sekolah asal masing-masing.",
+            "why": "Apresiasi budaya tampak, kerja lintas daerah belum terlihat."
+          }
+        ],
+        "answer": 3,
+        "near": 4
+      },
+      {
+        "prompt": "Produsen lokal menerima keluhan alat belajar cepat rusak. Konsumen ingin mendukung industri nasional sekaligus menjaga mutu. Langkah mana paling tepat?",
+        "options": [
+          {
+            "text": "Kirim catatan kerusakan dan terima produk perbaikan berdasarkan janji produsen.",
+            "why": "Masukan sudah ada, mutu hasil perbaikan belum diperiksa."
+          },
+          {
+            "text": "Laporkan kerusakan, lalu uji perbaikannya dengan standar semula.",
+            "why": "Dukungan memberi ruang perbaikan tanpa menurunkan tolok ukur."
+          },
+          {
+            "text": "Tambah volume pembelian agar produsen punya dana untuk mengganti alat.",
+            "why": "Penambahan pesanan tidak menguji mutu."
+          },
+          {
+            "text": "Bandingkan produk berdasarkan persentase bahan lokal saja.",
+            "why": "Asal bahan belum membuktikan ketahanan."
+          },
+          {
+            "text": "Ganti pemasok berdasarkan reputasi negara pembuat.",
+            "why": "Reputasi negara tidak mengukur produk yang diuji."
+          }
+        ],
+        "answer": 1,
+        "near": 0
+      },
+      {
+        "prompt": "Daerah penghasil pangan mengalami surplus sementara pulau tetangga kekurangan pasokan. Persediaan minimum warga setempat harus terjaga. Kebijakan mana paling sesuai semangat persatuan?",
+        "options": [
+          {
+            "text": "Bagi seluruh stok rata per pulau sebelum menghitung kebutuhan minimum.",
+            "why": "Porsi sama dapat mengabaikan kebutuhan serta cadangan."
+          },
+          {
+            "text": "Jual stok kepada penawar tertinggi untuk membiayai produksi lokal.",
+            "why": "Daya beli menggantikan ukuran kekurangan."
+          },
+          {
+            "text": "Penuhi cadangan lokal, salurkan surplus menurut kebutuhan.",
+            "why": "Ada perlindungan minimum dan solidaritas berbasis kebutuhan."
+          },
+          {
+            "text": "Simpan seluruh surplus sampai musim panen berikutnya.",
+            "why": "Kebutuhan pulau lain tidak tertangani."
+          },
+          {
+            "text": "Berikan surplus hanya kepada pulau yang pernah memasok balik.",
+            "why": "Syarat timbal balik dapat mengabaikan kebutuhan mendesak."
+          }
+        ],
+        "answer": 2,
+        "near": 0
+      },
+      {
+        "prompt": "Dalam forum internasional, seorang mahasiswa menunjukkan pencapaian Indonesia, mengakui keterbatasan datanya, lalu mempelajari praktik negara lain. Bagian mana yang paling jelas membedakan kebanggaannya dari sikap merasa bangsa sendiri lebih unggul?",
+        "options": [
+          {
+            "text": "Penggunaan nama Indonesia pada seluruh bahan presentasi.",
+            "why": "Atribut tidak menunjukkan sikap terhadap perbedaan."
+          },
+          {
+            "text": "Kesediaan memaparkan keberhasilan pembangunan Indonesia di forum dunia.",
+            "why": "Kebanggaan saja belum menunjukkan sikap terhadap bangsa lain."
+          },
+          {
+            "text": "Pemilihan forum dengan peserta dari berbagai negara.",
+            "why": "Jenis forum tidak menentukan sikap pembicara."
+          },
+          {
+            "text": "Pemilihan contoh program yang dilaksanakan di Indonesia.",
+            "why": "Asal contoh belum menjawab sikap terhadap pihak lain."
+          },
+          {
+            "text": "Kesediaan mengakui keterbatasan dan belajar dari capaian negara lain.",
+            "why": "Ada keterbukaan terhadap kelebihan pihak lain."
+          }
+        ],
+        "answer": 4,
+        "near": 1
+      },
+      {
+        "prompt": "Museum ingin menerangkan arti Sumpah Pemuda bagi persatuan tanpa menghapus identitas organisasi daerah. Narasi yang paling akurat ialah ...",
+        "options": [
+          {
+            "text": "Ikrar 1928 menyatukan pemuda lintas organisasi dalam satu bangsa.",
+            "why": "Ikrar menegaskan kesatuan tanah air, bangsa dan bahasa persatuan."
+          },
+          {
+            "text": "Organisasi berbeda melebur menjadi satu organisasi melalui ikrar tahun 1928.",
+            "why": "Kesatuan identitas kebangsaan tidak berarti peleburan organisasi."
+          },
+          {
+            "text": "Kongres 1928 membentuk pemerintahan pertama yang mewakili organisasi daerah.",
+            "why": "Kongres pemuda tidak membentuk pemerintahan."
+          },
+          {
+            "text": "Ikrar mengesahkan bahasa negara melalui pasal konstitusi.",
+            "why": "Kedudukan konstitusional diatur kemudian dalam UUD."
+          },
+          {
+            "text": "Ikrar menyeragamkan adat untuk membangun satu kebangsaan.",
+            "why": "Kebangsaan bersama dapat memuat adat yang beragam."
+          }
+        ],
+        "answer": 0,
+        "near": 1
+      },
+      {
+        "prompt": "Pusat pelatihan ingin mengurangi kesenjangan kesempatan antarpulau. Kuota tersedia, tetapi peserta di pulau terluar terkendala ongkos dan jadwal kapal. Tindakan mana paling langsung menjawab hambatan itu?",
+        "options": [
+          {
+            "text": "Perluas pengumuman ke pulau terluar lewat radio komunitas.",
+            "why": "Hambatannya akses perjalanan, bukan informasi."
+          },
+          {
+            "text": "Samakan batas pendaftaran seluruh wilayah.",
+            "why": "Kesamaan tanggal tidak memudahkan perjalanan."
+          },
+          {
+            "text": "Tambah kuota pulau terluar dan pertahankan jadwal pelatihan.",
+            "why": "Kursi tambahan belum mengatasi ongkos atau kapal."
+          },
+          {
+            "text": "Bantu ongkos dan sesuaikan jadwal dengan kapal.",
+            "why": "Biaya dan jadwal ditangani sekaligus."
+          },
+          {
+            "text": "Prioritaskan peserta dengan nilai tes awal tertinggi.",
+            "why": "Pemeringkatan tidak menyelesaikan hambatan geografis."
+          }
+        ],
+        "answer": 3,
+        "near": 2
+      }
+    ]
+  },
+  {
+    "id": "integritas",
+    "name": "Integritas",
+    "description": "Kejujuran, tanggung jawab, gratifikasi dan konflik kepentingan.",
+    "chapter": "integritas",
+    "questions": [
+      {
+        "prompt": "Analis menemukan rumus keliru setelah laporan dikirim kepada rapat anggaran. Angka itu belum digunakan. Tindakan paling lengkap untuk menjaga akurasi sekaligus jejak perubahan ialah ...",
+        "options": [
+          {
+            "text": "Hubungi penerima agar menghapus seluruh angka dari bagian yang salah.",
+            "why": "Penerima belum memperoleh angka pengganti."
+          },
+          {
+            "text": "Kirim ralat dan tandai salinan lama dalam arsip revisi.",
+            "why": "Rapat menerima angka benar dan perubahan dapat ditelusuri."
+          },
+          {
+            "text": "Sertakan angka yang benar pada laporan periode berikutnya.",
+            "why": "Rapat terdekat masih berisiko memakai angka lama."
+          },
+          {
+            "text": "Ganti berkas pada folder bersama dan simpan catatan revisi internal.",
+            "why": "Riwayat ada, penerima salinan lama belum diberi tahu."
+          },
+          {
+            "text": "Catat kesalahan sebagai bahan evaluasi penyusun laporan.",
+            "why": "Evaluasi belum memperbaiki informasi yang sudah beredar."
+          }
+        ],
+        "answer": 1,
+        "near": 3
+      },
+      {
+        "prompt": "Penilai hibah mendapati kakaknya memimpin salah satu pengusul. Ada konflik kepentingan aktual dan tidak ada layanan mendesak. Langkah pertama menurut PermenPANRB 17/2024 ialah ...",
+        "options": [
+          {
+            "text": "Gugurkan usulan keluarga untuk mencegah kecurigaan.",
+            "why": "Penilai masih mengambil keputusan sepihak."
+          },
+          {
+            "text": "Tunjuk pengganti atas keputusan pribadi tanpa deklarasi.",
+            "why": "Pengendalian perlu ditentukan oleh atasan."
+          },
+          {
+            "text": "Serahkan skor kepada rekan dan tetap putuskan hasil akhir.",
+            "why": "Kewenangan akhir masih terpengaruh konflik."
+          },
+          {
+            "text": "Deklarasikan kepada atasan dan hentikan sementara penilaian terkait.",
+            "why": "Pasal 23 mengatur jeda keputusan sampai atasan menetapkan pengendalian."
+          },
+          {
+            "text": "Deklarasikan kepada atasan dan teruskan penilaian sampai ada keberatan.",
+            "why": "Deklarasi saja belum mengatasi pengaruh atas keputusan."
+          }
+        ],
+        "answer": 3,
+        "near": 4
+      },
+      {
+        "prompt": "Pejabat menerima jam tangan dari rekanan melalui kurir dan hendak melaporkan gratifikasi wajib lapor melalui UPG. Berapa tenggat bagi penerima?",
+        "options": [
+          {
+            "text": "10 hari kerja sejak tanggal penerimaan hadiah.",
+            "why": "PerKPK 2/2019 Pasal 3 ayat (1) huruf a mengatur jalur UPG."
+          },
+          {
+            "text": "10 hari kalender sejak tanggal penerimaan hadiah.",
+            "why": "Satuannya hari kerja."
+          },
+          {
+            "text": "30 hari kerja sejak mengetahui harga hadiah.",
+            "why": "Harga tidak menentukan awal hitungan."
+          },
+          {
+            "text": "10 hari kerja sejak UPG menerima laporan.",
+            "why": "Ini awal penghitungan tugas penerusan oleh UPG."
+          },
+          {
+            "text": "30 hari kerja sejak tanggal penerimaan hadiah.",
+            "why": "Tenggat ini berlaku jika langsung ke KPK."
+          }
+        ],
+        "answer": 0,
+        "near": 4
+      },
+      {
+        "prompt": "Parsel buah segar terkait jabatan sudah diterima dan wajib dilaporkan. Buah akan rusak hari ini. Menurut perubahan Pasal 5 dalam PerKPK 1/2026, apa yang dapat dilakukan?",
+        "options": [
+          {
+            "text": "Tunggu keputusan kepemilikan sebelum menyalurkan buah kepada penerima.",
+            "why": "Penyaluran langsung diperbolehkan untuk kategori ini."
+          },
+          {
+            "text": "Simpan sendiri buah tersebut setelah mengirimkan laporan.",
+            "why": "Laporan tidak otomatis memberi hak milik pribadi."
+          },
+          {
+            "text": "Salurkan buah untuk manfaat sosial dan cukup simpan bukti penyerahan.",
+            "why": "Bukti penyaluran tidak menggantikan laporan yang diwajibkan."
+          },
+          {
+            "text": "Ganti buah dengan uang lalu laporkan sebagai pemberian tunai.",
+            "why": "Jenis objek dalam laporan harus sesuai fakta."
+          },
+          {
+            "text": "Salurkan buah untuk manfaat sosial dan tetap laporkan penerimaannya.",
+            "why": "Benda mudah rusak boleh disalurkan langsung. Pelaporan tetap berjalan."
+          }
+        ],
+        "answer": 4,
+        "near": 2
+      },
+      {
+        "prompt": "Atasan meminta petugas memundurkan tanggal penerimaan berkas kerabatnya. Berkasnya lengkap tetapi terlambat sehari. Apa tindakan paling adil?",
+        "options": [
+          {
+            "text": "Catat tanggal sesuai arahan dan simpan bukti perintah.",
+            "why": "Bukti perintah tidak membuat tanggal itu benar."
+          },
+          {
+            "text": "Minta rekan mencatat berkas dengan tanggal yang diminta.",
+            "why": "Mengalihkan pelaksana tidak mengatasi pelanggaran."
+          },
+          {
+            "text": "Catat tanggal sebenarnya dan terapkan ketentuan keterlambatan yang sama.",
+            "why": "Fakta tercatat dan aturan berlaku konsisten."
+          },
+          {
+            "text": "Hilangkan tanggal dari seluruh berkas agar perlakuannya seragam.",
+            "why": "Keseragaman ini menghapus informasi penting."
+          },
+          {
+            "text": "Catat tanggal sebenarnya dan beri dispensasi pribadi karena berkas lengkap.",
+            "why": "Pencatatan jujur belum meniadakan perlakuan istimewa."
+          }
+        ],
+        "answer": 2,
+        "near": 4
+      },
+      {
+        "prompt": "Ketua tim mengakui hasil kerjanya salah. Perilaku tambahan mana yang khusus menunjukkan tanggung jawab atas dampak kesalahan itu?",
+        "options": [
+          {
+            "text": "Memastikan semua pihak terdampak memperoleh revisi.",
+            "why": "Ia menuntaskan pemulihan akibat kesalahan."
+          },
+          {
+            "text": "Menjelaskan kepada rekan bagaimana kekeliruan itu terjadi.",
+            "why": "Keterbukaan menjelaskan penyebab belum memperbaiki dampak."
+          },
+          {
+            "text": "Menyatakan kesiapan untuk diperiksa oleh tim pengawasan internal.",
+            "why": "Kesiapan diperiksa belum menuntaskan perbaikan."
+          },
+          {
+            "text": "Mengikuti pelatihan penyusunan laporan berikutnya.",
+            "why": "Berguna untuk pencegahan di masa depan."
+          },
+          {
+            "text": "Mencatat kejadian dalam agenda rapat evaluasi bulanan.",
+            "why": "Pencatatan belum menjangkau pihak terdampak."
+          }
+        ],
+        "answer": 0,
+        "near": 1
+      },
+      {
+        "prompt": "Sisa uang muka kegiatan harus dikembalikan melalui bendahara sesuai prosedur kantor. Rekan mengusulkan memakainya untuk acara sosial. Pilihan mana paling tepat?",
+        "options": [
+          {
+            "text": "Titipkan sisa kepada ketua tim untuk menutup kebutuhan bulan depan.",
+            "why": "Penitipan tidak menyelesaikan pertanggungjawaban."
+          },
+          {
+            "text": "Catat sisa di laporan lalu gunakan untuk acara sosial atas kesepakatan tim.",
+            "why": "Persetujuan tim tidak mengganti prosedur pengembalian."
+          },
+          {
+            "text": "Setor sisa ke bendahara, ajukan acara sosial secara terpisah.",
+            "why": "Sisa dipertanggungjawabkan sesuai mandat awal."
+          },
+          {
+            "text": "Bagi rata sisa kepada anggota yang bekerja lembur.",
+            "why": "Lembur memerlukan dasar pembayaran tersendiri."
+          },
+          {
+            "text": "Belikan perlengkapan agar nilai pengeluaran sesuai anggaran.",
+            "why": "Serapan bukan dasar kebutuhan belanja."
+          }
+        ],
+        "answer": 2,
+        "near": 1
+      },
+      {
+        "prompt": "Dua pemohon memenuhi syarat yang sama. Aturan antrean mengutamakan waktu masuk dan tidak ada kategori prioritas yang berlaku. Pemohon kedua adalah sahabat petugas. Apa wujud keadilan?",
+        "options": [
+          {
+            "text": "Dahulukan pemeriksaan sahabat lalu umumkan hasilnya belakangan.",
+            "why": "Pemeriksaan tetap mendahului giliran."
+          },
+          {
+            "text": "Pindahkan sahabat ke urutan terakhir seluruh antrean demi menjaga citra.",
+            "why": "Menghukum karena hubungan pribadi juga menyimpang dari aturan."
+          },
+          {
+            "text": "Tentukan urutan lewat undian yang disaksikan kedua pemohon.",
+            "why": "Undian mengganti aturan waktu masuk."
+          },
+          {
+            "text": "Pertahankan urutan masuk dan gunakan standar pemeriksaan yang sama.",
+            "why": "Kedua pemohon mendapat prosedur yang berlaku."
+          },
+          {
+            "text": "Izinkan pemohon kedua memilih petugas dan waktu sendiri.",
+            "why": "Pilihan khusus hanya diberikan pada satu orang."
+          }
+        ],
+        "answer": 3,
+        "near": 1
+      },
+      {
+        "prompt": "Pegawai menemukan duplikasi pembayaran pada laporan tim. Ia sudah memeriksa bukti dan diminta mengabaikannya demi reputasi unit. Perilaku mana paling menunjukkan keberanian yang bertanggung jawab?",
+        "options": [
+          {
+            "text": "Hubungi rekan satu unit untuk membicarakan kekhawatiran tanpa data.",
+            "why": "Pihak yang bisa memeriksa belum menerima bukti."
+          },
+          {
+            "text": "Unggah bukti lengkap beserta identitas penerima ke forum terbuka.",
+            "why": "Keberanian mengungkap masalah tidak menghapus batas kerahasiaan."
+          },
+          {
+            "text": "Hapus satu entri agar laporan akhir tampak seimbang.",
+            "why": "Perubahan ini menghilangkan jejak pemeriksaan."
+          },
+          {
+            "text": "Tunda tindak lanjut sampai anggota tim menyetujui laporan.",
+            "why": "Tekanan tim justru menjadi penghalang pemeriksaan."
+          },
+          {
+            "text": "Sampaikan bukti melalui saluran pengawasan yang berwenang.",
+            "why": "Ia menghadapi tekanan sambil menjaga prosedur dan bukti."
+          }
+        ],
+        "answer": 4,
+        "near": 1
+      },
+      {
+        "prompt": "Pejabat melaporkan gratifikasi wajib lapor langsung kepada KPK. Peristiwa mana yang memulai tenggat pelaporan bagi penerima?",
+        "options": [
+          {
+            "text": "Tanggal harga barang dikonfirmasi oleh penyedia.",
+            "why": "Penilaian harga tidak memulai tenggat laporan."
+          },
+          {
+            "text": "Tanggal gratifikasi diterima oleh pejabat.",
+            "why": "Penerima memiliki waktu maksimal 30 hari kerja sejak menerima gratifikasi."
+          },
+          {
+            "text": "Tanggal laporan diterima oleh KPK.",
+            "why": "Ini berkaitan dengan proses KPK setelah laporan masuk."
+          },
+          {
+            "text": "Tanggal atasan mengizinkan pengajuan laporan.",
+            "why": "Persetujuan atasan bukan titik awal hitungan."
+          },
+          {
+            "text": "Tanggal pemeriksaan internal selesai dilakukan.",
+            "why": "Pemeriksaan internal tidak menggeser awal tenggat."
+          }
+        ],
+        "answer": 1,
+        "near": 2
+      }
+    ]
+  },
+  {
+    "id": "bela-negara",
+    "name": "Bela Negara",
+    "description": "Bedakan jalur keikutsertaan, nilai dasar dan tindakan sesuai peran.",
+    "chapter": "bela-negara",
+    "questions": [
+      {
+        "prompt": "Petugas puskesmas rutin melatih kebugaran dan mengikuti simulasi evakuasi warga. Soal menyoroti kesiapan yang dibangun sebelum keadaan darurat. Nilai dasar apa yang paling tampak?",
+        "options": [
+          {
+            "text": "Kerelaan berkorban.",
+            "why": "Kasus tidak menekankan pelepasan kepentingan pribadi."
+          },
+          {
+            "text": "Kesetiaan kepada Pancasila.",
+            "why": "Tidak ada persoalan prinsip ideologi dalam narasi."
+          },
+          {
+            "text": "Pengabdian sesuai dengan profesi.",
+            "why": "Ini jalur keikutsertaan, sedangkan soal meminta nilai dasar."
+          },
+          {
+            "text": "Cinta tanah air.",
+            "why": "Kecintaan bersifat lebih umum dari kesiapan yang dilatih."
+          },
+          {
+            "text": "Kemampuan awal bela negara.",
+            "why": "Latihan membentuk kesiapan fisik dan keterampilan."
+          }
+        ],
+        "answer": 4,
+        "near": 2
+      },
+      {
+        "prompt": "Seorang ahli hidrologi menggunakan keahliannya memetakan wilayah rawan banjir untuk membantu keselamatan penduduk. Menurut Pasal 6 ayat (2) UU 23/2019, apa jalur keikutsertaannya?",
+        "options": [
+          {
+            "text": "Pendidikan kewarganegaraan.",
+            "why": "Aktivitas utama berupa penerapan ilmu hidrologi."
+          },
+          {
+            "text": "Kesadaran berbangsa dan bernegara.",
+            "why": "Ini nilai, bukan jalur yang diminta."
+          },
+          {
+            "text": "Pengabdian sesuai dengan profesi.",
+            "why": "Keahlian hidrologi dipakai langsung untuk kepentingan masyarakat."
+          },
+          {
+            "text": "Kerelaan berkorban untuk bangsa.",
+            "why": "Tidak menjawab bentuk keikutsertaan menurut Pasal 6."
+          },
+          {
+            "text": "Kemampuan awal bela negara.",
+            "why": "Kemampuan awal termasuk nilai dasar pada Pasal 7."
+          }
+        ],
+        "answer": 2,
+        "near": 4
+      },
+      {
+        "prompt": "Seorang penerjemah sukarela membatalkan perjalanan libur dengan biaya sendiri agar informasi darurat tersedia dalam bahasa yang dipahami warga. Apa bukti paling spesifik dari kerelaan berkorban?",
+        "options": [
+          {
+            "text": "Ia memilih padanan istilah sesuai penggunaan bahasa setempat.",
+            "why": "Menunjukkan penyesuaian komunikasi."
+          },
+          {
+            "text": "Ia menanggung biaya pembatalan libur pribadi.",
+            "why": "Ada kepentingan pribadi nyata yang dilepas."
+          },
+          {
+            "text": "Ia menggunakan keterampilan bahasa untuk melayani warga.",
+            "why": "Keahlian menjelaskan kontribusi profesi, bukan pengorbanannya."
+          },
+          {
+            "text": "Ia memeriksa makna istilah dengan penutur lokal.",
+            "why": "Menunjukkan ketelitian."
+          },
+          {
+            "text": "Ia mengikuti perkembangan pengumuman resmi.",
+            "why": "Menunjukkan kesiagaan informasi."
+          }
+        ],
+        "answer": 1,
+        "near": 2
+      },
+      {
+        "prompt": "Warga menerima pesan anonim yang menyebut satu kelompok sebagai penyebab kelangkaan pangan. Informasi belum terverifikasi. Langkah awal paling tepat untuk menjaga persatuan ialah ...",
+        "options": [
+          {
+            "text": "Mintalah warga menentukan kebenarannya lewat pemungutan suara.",
+            "why": "Jumlah suara bukan bukti."
+          },
+          {
+            "text": "Umumkan bahwa pesan itu palsu sebelum memeriksa sumbernya.",
+            "why": "Bantahan juga membutuhkan dasar."
+          },
+          {
+            "text": "Teruskan pesan ke grup warga dengan catatan bahwa isinya belum pasti.",
+            "why": "Catatan keraguan tetap menyebarkan tuduhan."
+          },
+          {
+            "text": "Tahan penyebaran dan cocokkan klaim dengan keterangan lembaga terkait.",
+            "why": "Verifikasi dilakukan tanpa memperluas tuduhan."
+          },
+          {
+            "text": "Sebarkan bagian tuduhan tanpa menyebut nama pengirim.",
+            "why": "Tuduhan terhadap kelompok masih beredar."
+          }
+        ],
+        "answer": 3,
+        "near": 2
+      },
+      {
+        "prompt": "Dalam latihan kesiapsiagaan, petugas pendataan menemukan dua daftar pengungsi berbeda. Ia ditugaskan menjaga akurasi data, sedangkan koordinator berwenang menentukan distribusi. Apa kontribusi terbaik?",
+        "options": [
+          {
+            "text": "Verifikasi selisih bersama pencatat, laporkan kepada koordinator.",
+            "why": "Ia memenuhi tugas data dan batas kewenangannya."
+          },
+          {
+            "text": "Ajukan daftar yang lebih panjang sebagai dasar untuk mencadangkan bantuan.",
+            "why": "Panjang daftar tidak menjamin akurasi."
+          },
+          {
+            "text": "Gabungkan kedua daftar tanpa pemeriksaan identitas.",
+            "why": "Catatan ganda dapat bertambah."
+          },
+          {
+            "text": "Periksa selisih bersama pencatat dan tetapkan sendiri jatah tiap keluarga.",
+            "why": "Verifikasi tepat, keputusan pembagian di luar perannya."
+          },
+          {
+            "text": "Serahkan dua daftar kepada warga untuk memilih yang berlaku.",
+            "why": "Tanggung jawab verifikasi terabaikan."
+          }
+        ],
+        "answer": 0,
+        "near": 3
+      },
+      {
+        "prompt": "Relawan menjaga keberlanjutan mata air di daerahnya karena menganggap lingkungan tempat tinggal sebagai warisan bangsa. Nilai dasar yang paling langsung ditunjukkan oleh alasan itu ialah ...",
+        "options": [
+          {
+            "text": "Kemampuan awal bela negara.",
+            "why": "Soal tidak menekankan proses latihan kesiapan."
+          },
+          {
+            "text": "Cinta tanah air.",
+            "why": "Motif yang dinyatakan adalah keterikatan dan kepedulian terhadap wilayah."
+          },
+          {
+            "text": "Pengabdian sesuai profesi.",
+            "why": "Pekerjaan relawan tidak disebutkan dan ini kategori jalur."
+          },
+          {
+            "text": "Rela berkorban.",
+            "why": "Belum disebutkan kepentingan pribadi yang dilepas."
+          },
+          {
+            "text": "Pendidikan kewarganegaraan.",
+            "why": "Kegiatan tidak digambarkan sebagai proses pendidikan."
+          }
+        ],
+        "answer": 1,
+        "near": 3
+      },
+      {
+        "prompt": "Pelajar mengikuti kelas kewarganegaraan yang membahas hak dan kewajiban warga serta tanggung jawab pada bangsa. Jika yang ditanya bentuk keikutsertaan dalam Pasal 6, pilih ...",
+        "options": [
+          {
+            "text": "Kesadaran berbangsa dan bernegara.",
+            "why": "Itu salah satu nilai yang hendak ditumbuhkan lewat kegiatan."
+          },
+          {
+            "text": "Kesetiaan kepada Pancasila.",
+            "why": "Ini nilai dasar yang bisa dipelajari."
+          },
+          {
+            "text": "Kerelaan berkorban.",
+            "why": "Ini sikap, sedangkan pertanyaan meminta bentuk kegiatan."
+          },
+          {
+            "text": "Pengabdian sesuai profesi.",
+            "why": "Pelajar mengikuti kelas, tidak sedang menerapkan keahlian profesi."
+          },
+          {
+            "text": "Pendidikan kewarganegaraan.",
+            "why": "Bentuk kegiatannya ialah pembelajaran kewarganegaraan."
+          }
+        ],
+        "answer": 4,
+        "near": 0
+      },
+      {
+        "prompt": "Saat terjadi gangguan informasi layanan publik, juru bicara sudah memiliki data terverifikasi mengenai tiga kecamatan. Wilayah lain masih diperiksa. Pernyataan apa yang menjaga keselamatan dan akurasi?",
+        "options": [
+          {
+            "text": "Umumkan tiga wilayah terkonfirmasi dan jadwal pembaruan.",
+            "why": "Warga mendapat kepastian terbatas beserta tindak lanjut."
+          },
+          {
+            "text": "Tunda pengumuman sampai seluruh kabupaten melengkapi data layanan.",
+            "why": "Informasi penting yang siap dipakai ikut tertunda."
+          },
+          {
+            "text": "Sampaikan semua laporan masuk dengan status yang sama.",
+            "why": "Perbedaan tingkat kepastian hilang."
+          },
+          {
+            "text": "Umumkan perkiraan cakupan tanpa menunjukkan sumber.",
+            "why": "Warga tidak dapat membedakan hasil cek dari dugaan."
+          },
+          {
+            "text": "Sebut tiga kecamatan yang terkonfirmasi dan nyatakan wilayah lain aman.",
+            "why": "Belum ada bukti mengenai wilayah lain."
+          }
+        ],
+        "answer": 0,
+        "near": 4
+      },
+      {
+        "prompt": "Dalam forum warga, peserta menolak usulan mengganti dasar negara dengan ideologi organisasi. Ia menjelaskan alasan penolakannya berdasarkan kedudukan Pancasila. Nilai bela negara yang secara khusus ditanyakan adalah ...",
+        "options": [
+          {
+            "text": "Kemampuan awal bela negara.",
+            "why": "Kesiapan fisik atau keterampilan tidak menjadi pokok kasus."
+          },
+          {
+            "text": "Kesadaran berbangsa dan bernegara.",
+            "why": "Keikutsertaan dalam forum relevan, tetapi kurang spesifik untuk isu ideologi."
+          },
+          {
+            "text": "Pengabdian sesuai profesi.",
+            "why": "Narasi tidak bertumpu pada keahlian pekerjaan."
+          },
+          {
+            "text": "Kesetiaan kepada Pancasila sebagai ideologi negara.",
+            "why": "Objek yang dipertahankan secara eksplisit ialah ideologi negara."
+          },
+          {
+            "text": "Kerelaan berkorban.",
+            "why": "Tidak ada kepentingan pribadi yang dikorbankan dalam narasi."
+          }
+        ],
+        "answer": 3,
+        "near": 1
+      },
+      {
+        "prompt": "Seorang guru ingin mengukur kemampuan awal warga setelah pelatihan kesiapsiagaan. Indikator mana yang paling langsung mengukur keterampilan hasil latihan?",
+        "options": [
+          {
+            "text": "Kehadiran peserta meningkat setiap kali simulasi dilaksanakan.",
+            "why": "Kehadiran mengukur partisipasi."
+          },
+          {
+            "text": "Warga menilai pelatih menjelaskan materi dengan baik.",
+            "why": "Penilaian pelatih berbeda dari kemampuan peserta."
+          },
+          {
+            "text": "Peserta memperagakan prosedur dengan benar.",
+            "why": "Keterampilan ditunjukkan lewat kinerja yang dapat diamati."
+          },
+          {
+            "text": "Peserta menyatakan bersedia bergabung dalam kegiatan berikutnya.",
+            "why": "Minat masa depan tidak mengukur kinerja sekarang."
+          },
+          {
+            "text": "Peserta dapat menyebutkan urutan prosedur saat wawancara.",
+            "why": "Mengingat urutan belum membuktikan kemampuan mempraktikkannya."
+          }
+        ],
+        "answer": 2,
+        "near": 4
+      }
+    ]
+  },
+  {
+    "id": "konsensus",
+    "name": "Empat Konsensus Kebangsaan",
+    "description": "Pancasila, UUD NRI 1945, NKRI dan Bhinneka Tunggal Ika.",
+    "chapter": "uud-lembaga",
+    "questions": [
+      {
+        "prompt": "Pedagang menilai sebuah Perda bertentangan dengan undang-undang yang mengatur retribusi. Kepada siapa permohonan pengujian peraturan itu terhadap UU diajukan?",
+        "options": [
+          {
+            "text": "Komisi Yudisial.",
+            "why": "KY tidak menguji peraturan."
+          },
+          {
+            "text": "Dewan Perwakilan Daerah.",
+            "why": "DPD memiliki fungsi tertentu terkait legislasi, bukan pengujian yudisial."
+          },
+          {
+            "text": "Mahkamah Konstitusi.",
+            "why": "Pasal 24C menempatkan pengujian UU terhadap UUD pada MK."
+          },
+          {
+            "text": "Mahkamah Agung.",
+            "why": "Pasal 24A ayat (1) mengatur pengujian peraturan di bawah UU terhadap UU."
+          },
+          {
+            "text": "Badan Pemeriksa Keuangan.",
+            "why": "Objeknya norma hukum, bukan pemeriksaan keuangan negara."
+          }
+        ],
+        "answer": 3,
+        "near": 2
+      },
+      {
+        "prompt": "Seorang warga mempersoalkan pasal dalam undang-undang karena dinilai melanggar hak konstitusionalnya. Pasangan lembaga dan batu uji mana yang tepat?",
+        "options": [
+          {
+            "text": "MK menggunakan peraturan pemerintah.",
+            "why": "Peraturan pemerintah bukan batu uji konstitusionalitas UU."
+          },
+          {
+            "text": "MA menggunakan undang-undang lain.",
+            "why": "Objek yang dipersoalkan bukan peraturan di bawah UU."
+          },
+          {
+            "text": "MA menggunakan UUD NRI 1945.",
+            "why": "Batu ujinya tepat, kewenangan untuk menguji UU ada di MK."
+          },
+          {
+            "text": "KY menggunakan UUD NRI 1945.",
+            "why": "KY tidak memutus pengujian undang-undang."
+          },
+          {
+            "text": "MK menggunakan UUD NRI 1945.",
+            "why": "Objek UU dan batu uji UUD menunjuk ke Pasal 24C ayat (1)."
+          }
+        ],
+        "answer": 4,
+        "near": 2
+      },
+      {
+        "prompt": "Presiden akan memberikan amnesti. Apa peran DPR menurut Pasal 14 ayat (2) UUD NRI 1945?",
+        "options": [
+          {
+            "text": "Menetapkan keputusan pemberian amnesti.",
+            "why": "Kewenangan memberi amnesti ada pada Presiden."
+          },
+          {
+            "text": "Mengusulkan putusan amnesti kepada MA.",
+            "why": "MA memberi pertimbangan untuk grasi dan rehabilitasi."
+          },
+          {
+            "text": "Memberikan pertimbangan kepada Presiden.",
+            "why": "Amnesti dan abolisi menggunakan pertimbangan DPR."
+          },
+          {
+            "text": "Menguji keputusan tersebut terhadap UUD.",
+            "why": "DPR tidak menjalankan pengujian yudisial."
+          },
+          {
+            "text": "Memberikan persetujuan kepada Presiden.",
+            "why": "Lembaganya tepat, tetapi Pasal 14 memakai pertimbangan."
+          }
+        ],
+        "answer": 2,
+        "near": 4
+      },
+      {
+        "prompt": "RUU mengatur pengelolaan sumber daya alam antardaerah. Menurut Pasal 22D ayat (2), apa peran DPD dalam pembahasannya?",
+        "options": [
+          {
+            "text": "Ikut membahas RUU pengelolaan sumber daya alam itu.",
+            "why": "Pengelolaan sumber daya alam termasuk ruang lingkup pembahasan DPD."
+          },
+          {
+            "text": "Memberi pertimbangan seperti pada RUU pendidikan.",
+            "why": "Peran pertimbangan untuk pendidikan berbeda dari pembahasan RUU ini."
+          },
+          {
+            "text": "Memberi persetujuan akhir bersama Presiden menggantikan DPR.",
+            "why": "DPD tidak menggantikan DPR dalam persetujuan bersama."
+          },
+          {
+            "text": "Menetapkan UU setelah rancangan diterima pemerintah.",
+            "why": "DPD tidak menetapkan UU sendiri."
+          },
+          {
+            "text": "Mengesahkan anggaran pelaksanaan RUU lebih dahulu.",
+            "why": "Pertanyaan menyangkut pembahasan norma."
+          }
+        ],
+        "answer": 0,
+        "near": 1
+      },
+      {
+        "prompt": "Forum desa menyepakati alokasi kios melalui musyawarah. Setelah itu, tarif bertingkat diterapkan agar pedagang kecil tetap memperoleh akses. Jika yang ditanya khusus proses pengambilan keputusan, sila mana yang paling tampak?",
+        "options": [
+          {
+            "text": "Sila kelima.",
+            "why": "Tarif berkeadilan menggambarkan hasil distribusi, bukan proses rapat."
+          },
+          {
+            "text": "Sila keempat.",
+            "why": "Kata proses menunjuk pelibatan warga dalam musyawarah."
+          },
+          {
+            "text": "Sila ketiga.",
+            "why": "Persatuan bisa terjaga, tetapi prosedur yang dijelaskan lebih spesifik."
+          },
+          {
+            "text": "Sila kedua.",
+            "why": "Tidak ada fokus khusus pada perlakuan terhadap martabat pribadi."
+          },
+          {
+            "text": "Sila pertama.",
+            "why": "Pertanyaan tidak membahas keyakinan atau ibadah."
+          }
+        ],
+        "answer": 1,
+        "near": 0
+      },
+      {
+        "prompt": "Di loket bantuan, petugas menghentikan ejekan terhadap seorang pemohon dan menjamin ia didengar dengan hormat. Besaran dan pembagian bantuan tidak dibicarakan. Sila mana paling langsung tercermin?",
+        "options": [
+          {
+            "text": "Sila keempat.",
+            "why": "Mendengar pemohon belum menggambarkan musyawarah perwakilan."
+          },
+          {
+            "text": "Sila ketiga.",
+            "why": "Tidak ada persoalan perpecahan antarkelompok dalam cerita."
+          },
+          {
+            "text": "Sila kelima.",
+            "why": "Konteks bantuan tidak otomatis berarti ada pembagian sumber daya."
+          },
+          {
+            "text": "Sila pertama.",
+            "why": "Tidak terdapat isu kebebasan beragama."
+          },
+          {
+            "text": "Sila kedua.",
+            "why": "Perlindungan martabat manusia merupakan tindakan inti."
+          }
+        ],
+        "answer": 4,
+        "near": 2
+      },
+      {
+        "prompt": "Panitia seni hendak mempertemukan komunitas yang selama ini terpisah dan mempertahankan ciri budaya masing-masing. Pilihan mana paling memenuhi semangat Bhinneka Tunggal Ika?",
+        "options": [
+          {
+            "text": "Sepakati satu bentuk pertunjukan yang meniadakan identitas asal.",
+            "why": "Perbedaan budaya menjadi tidak terlihat."
+          },
+          {
+            "text": "Tampilkan asal tiap karya dalam pertunjukan bersama.",
+            "why": "Ada perjumpaan lintas kelompok dan pengakuan ciri budaya."
+          },
+          {
+            "text": "Pilih bentuk budaya komunitas dengan anggota terbanyak.",
+            "why": "Kelompok lain kehilangan representasi."
+          },
+          {
+            "text": "Sediakan panggung terpisah per komunitas tanpa acara bersama.",
+            "why": "Ciri budaya terawat tetapi interaksi yang dituju belum terjadi."
+          },
+          {
+            "text": "Undang satu komunitas berbeda setiap tahun tanpa kolaborasi.",
+            "why": "Pergiliran belum mempertemukan komunitas."
+          }
+        ],
+        "answer": 1,
+        "near": 3
+      },
+      {
+        "prompt": "Sebuah provinsi akan menerbitkan mata uang sendiri untuk mengembangkan perdagangan lokal. Apa alasan pokok rencana itu melampaui otonomi daerah?",
+        "options": [
+          {
+            "text": "Setiap provinsi baru dapat menetapkan peraturan setelah UUD diubah.",
+            "why": "Daerah berwenang membentuk Perda sesuai lingkup urusannya."
+          },
+          {
+            "text": "Mata uang ditetapkan melalui keputusan masing-masing DPRD.",
+            "why": "Kewenangan moneter nasional tidak dipegang DPRD."
+          },
+          {
+            "text": "Kebijakan moneter nasional termasuk urusan absolut Pemerintah Pusat.",
+            "why": "Pasal 10 UU 23/2014 menempatkan urusan moneter nasional pada pusat."
+          },
+          {
+            "text": "Seluruh kebijakan ekonomi di wilayah provinsi menjadi urusan absolut pusat.",
+            "why": "Alasannya terlalu luas. Kewenangan daerah tetap ada."
+          },
+          {
+            "text": "Otonomi hanya berlaku pada tingkat kabupaten dan kota.",
+            "why": "Provinsi juga menjalankan otonomi."
+          }
+        ],
+        "answer": 2,
+        "near": 3
+      },
+      {
+        "prompt": "DPR tidak menyetujui rancangan APBN yang diajukan Presiden. Menurut Pasal 23 ayat (3), anggaran apa yang dijalankan pemerintah?",
+        "options": [
+          {
+            "text": "Rancangan APBN terbaru yang diajukan Presiden.",
+            "why": "Rancangan ini belum disetujui."
+          },
+          {
+            "text": "Anggaran sementara yang disahkan oleh DPD.",
+            "why": "DPD memberi pertimbangan atas RUU APBN."
+          },
+          {
+            "text": "Rancangan APBN baru sebesar pagu tahun lalu.",
+            "why": "Pagu sama tidak menjadikan rancangan baru sebagai APBN yang sah."
+          },
+          {
+            "text": "APBN tahun yang lalu.",
+            "why": "Pasal 23 ayat (3) menunjuk APBN tahun sebelumnya."
+          },
+          {
+            "text": "Rata-rata APBN tiga tahun terakhir.",
+            "why": "Tidak ada ketentuan rata-rata semacam ini."
+          }
+        ],
+        "answer": 3,
+        "near": 2
+      },
+      {
+        "prompt": "Usul perubahan UUD telah memenuhi persyaratan jumlah pengusul. Bagian mana yang secara tegas dikecualikan dari perubahan menurut Pasal 37 ayat (5)?",
+        "options": [
+          {
+            "text": "Bentuk Negara Kesatuan Republik Indonesia.",
+            "why": "Larangan menyangkut bentuk NKRI."
+          },
+          {
+            "text": "Jumlah anggota Dewan Perwakilan Daerah.",
+            "why": "Jumlah anggota bukan objek larangan tersebut."
+          },
+          {
+            "text": "Mekanisme pembahasan anggaran negara.",
+            "why": "Ketentuan ini tidak disebut pada ayat tersebut."
+          },
+          {
+            "text": "Seluruh pengaturan hubungan pemerintah pusat dan daerah.",
+            "why": "Rincian pembagian urusan berbeda dari bentuk negara."
+          },
+          {
+            "text": "Susunan kementerian dalam pemerintahan pusat.",
+            "why": "Ini menyangkut organisasi pemerintahan."
+          }
+        ],
+        "answer": 0,
+        "near": 3
+      }
+    ]
+  },
+  {
+    "id": "bahasa",
+    "name": "Bahasa Indonesia",
+    "description": "Ide pokok, simpulan, kalimat efektif, kata baku dan EYD V.",
+    "chapter": "bi-bacaan",
+    "questions": [
+      {
+        "prompt": "Perahu pustaka memperluas akses bacaan di pesisir. Warga meminjam buku saat perahu singgah. Di pulau kecil, guru menitipkan permintaan bacaan untuk kunjungan berikutnya. Apa ide pokok paragraf ini?",
+        "options": [
+          {
+            "text": "Perluasan akses bacaan pesisir lewat perahu pustaka.",
+            "why": "Gagasan ini menaungi peminjaman maupun permintaan guru."
+          },
+          {
+            "text": "Peran guru dalam menentukan koleksi perahu pustaka.",
+            "why": "Permintaan guru hanya satu rincian pendukung."
+          },
+          {
+            "text": "Penambahan frekuensi kunjungan perahu ke pulau berpenduduk sedikit.",
+            "why": "Teks tidak menyebut penambahan jadwal."
+          },
+          {
+            "text": "Kesulitan membawa buku melalui jalur laut.",
+            "why": "Kesulitan transportasi tidak dibahas."
+          },
+          {
+            "text": "Perbedaan minat baca guru dan warga pesisir.",
+            "why": "Tidak ada perbandingan minat baca."
+          }
+        ],
+        "answer": 0,
+        "near": 1
+      },
+      {
+        "prompt": "(1) Warga sulit datang saat jam kerja. (2) Pelajar juga masih di sekolah. (3) Jam buka perpustakaan perlu disesuaikan dengan waktu luang warga. (4) Salah satu pilihannya ialah menambah layanan sore. Kalimat utama terdapat pada nomor berapa?",
+        "options": [
+          {
+            "text": "Kalimat (1).",
+            "why": "Ini satu kendala, belum mencakup pelajar dan usulan."
+          },
+          {
+            "text": "Kalimat (2).",
+            "why": "Ini alasan tambahan."
+          },
+          {
+            "text": "Kalimat (4).",
+            "why": "Layanan sore hanya satu cara menjalankan usulan umum."
+          },
+          {
+            "text": "Kalimat (3).",
+            "why": "Usulan umum ini dijelaskan oleh dua alasan dan satu contoh."
+          },
+          {
+            "text": "Kalimat (1) dan (4).",
+            "why": "Keduanya tidak mengulang satu gagasan utama yang sama."
+          }
+        ],
+        "answer": 3,
+        "near": 2
+      },
+      {
+        "prompt": "“Pada awal pekan, tim arsip yang ditunjuk kepala dinas memindai naskah agar peneliti mudah mengaksesnya.” Pilih inti kalimat.",
+        "options": [
+          {
+            "text": "Peneliti mengakses naskah.",
+            "why": "Ini isi anak kalimat tujuan."
+          },
+          {
+            "text": "Tim arsip memindai naskah.",
+            "why": "Predikat utama memindai menghubungkan pelaku dan objek."
+          },
+          {
+            "text": "Tim arsip ditunjuk kepala dinas.",
+            "why": "Predikat ini hanya menerangkan tim yang dimaksud."
+          },
+          {
+            "text": "Tim arsip memudahkan peneliti.",
+            "why": "Kalimat ini mengganti predikat utama dengan tafsiran tujuan."
+          },
+          {
+            "text": "Kepala dinas menunjuk tim arsip.",
+            "why": "Ini informasi dalam klausa pewatas subjek."
+          }
+        ],
+        "answer": 1,
+        "near": 4
+      },
+      {
+        "prompt": "Redaksi ingin mempertahankan makna bahwa pengelola yang memeriksa dan mencatat berkas. Kalimat mana paling efektif?",
+        "options": [
+          {
+            "text": "Bagi pengelola memeriksa berkas dan mencatat hasilnya.",
+            "why": "Preposisi menghilangkan subjek yang diperlukan."
+          },
+          {
+            "text": "Pengelola memeriksa berkas dan pencatatan hasilnya.",
+            "why": "Kegiatan kedua berubah menjadi frasa nomina."
+          },
+          {
+            "text": "Pengelola memeriksa berkas dan mencatat hasilnya.",
+            "why": "Dua predikat aktif sejajar dengan satu subjek."
+          },
+          {
+            "text": "Pengelola memeriksa berkas agar supaya hasilnya tercatat.",
+            "why": "Konjungsi berlebih dan pelaku pencatatan tidak jelas."
+          },
+          {
+            "text": "Pengelola memeriksa berkas dan hasilnya dicatat.",
+            "why": "Predikat kedua pasif dan pelakunya tidak tegas."
+          }
+        ],
+        "answer": 2,
+        "near": 4
+      },
+      {
+        "prompt": "Pilih penulisan unsur geografi dan nama jenis yang tepat menurut EYD V.",
+        "options": [
+          {
+            "text": "Ia membawa jeruk bali saat menyeberangi selat Lombok.",
+            "why": "Kata Selat termasuk unsur nama diri."
+          },
+          {
+            "text": "Ia membawa jeruk Bali saat menyeberangi Selat Lombok.",
+            "why": "Bali pada nama jenis jeruk ditulis nonkapital."
+          },
+          {
+            "text": "Ia membawa Jeruk bali saat menyeberangi Selat Lombok.",
+            "why": "Nama buah di tengah kalimat tidak memerlukan kapital awal."
+          },
+          {
+            "text": "Ia membawa jeruk bali saat menyeberangi Selat lombok.",
+            "why": "Lombok merupakan nama diri."
+          },
+          {
+            "text": "Ia membawa jeruk bali saat menyeberangi Selat Lombok.",
+            "why": "Jeruk bali nama jenis. Selat Lombok nama diri geografi."
+          }
+        ],
+        "answer": 4,
+        "near": 0
+      },
+      {
+        "prompt": "Pilih tanda baca yang tepat untuk perincian yang menjadi bagian langsung dari kalimat.",
+        "options": [
+          {
+            "text": "Panitia menyiapkan meja, kursi dan papan tulis.",
+            "why": "Koma sebelum dan dalam perincian tiga unsur hilang."
+          },
+          {
+            "text": "Panitia menyiapkan: meja, kursi, dan papan tulis.",
+            "why": "Titik dua memisahkan predikat dari objek langsungnya."
+          },
+          {
+            "text": "Panitia menyiapkan meja, kursi, dan papan tulis.",
+            "why": "Perincian melengkapi predikat dan tiap unsur dipisahkan koma."
+          },
+          {
+            "text": "Panitia, menyiapkan meja, kursi, dan papan tulis.",
+            "why": "Koma memisahkan subjek dari predikat."
+          },
+          {
+            "text": "Panitia menyiapkan meja kursi, dan papan tulis.",
+            "why": "Batas dua unsur pertama hilang."
+          }
+        ],
+        "answer": 2,
+        "near": 1
+      },
+      {
+        "prompt": "Manakah kalimat yang tepat dalam penggunaan kata depan dan imbuhan?",
+        "options": [
+          {
+            "text": "Berkas disimpan di lemari dan dikirim ke kantor pusat.",
+            "why": "Awalan pasif dirangkai, kata depan tempat dan tujuan dipisah."
+          },
+          {
+            "text": "Berkas di simpan di lemari dan dikirim ke kantor pusat.",
+            "why": "Disimpan merupakan verba pasif."
+          },
+          {
+            "text": "Berkas disimpan di lemari dan di kirim ke kantor pusat.",
+            "why": "Dikirim merupakan verba pasif."
+          },
+          {
+            "text": "Berkas disimpan dilemari dan dikirim ke kantor pusat.",
+            "why": "Lemari menunjukkan tempat sehingga di ditulis terpisah."
+          },
+          {
+            "text": "Berkas disimpan di lemari dan dikirim kekantor pusat.",
+            "why": "Ke yang menyatakan tujuan harus terpisah."
+          }
+        ],
+        "answer": 0,
+        "near": 3
+      },
+      {
+        "prompt": "Kalimat manakah yang seluruh katanya baku?",
+        "options": [
+          {
+            "text": "Petugas menilai resiko kerusakan dan memeriksa meterai.",
+            "why": "Bentuk bakunya risiko."
+          },
+          {
+            "text": "Petugas menilai risiko kerusakan dan memeriksa materai.",
+            "why": "Bentuk bakunya meterai."
+          },
+          {
+            "text": "Petugas menganalisa risiko kerusakan dan memeriksa meterai.",
+            "why": "Gunakan menganalisis."
+          },
+          {
+            "text": "Petugas menilai risiko kerusakan dan memeriksa kwitansi.",
+            "why": "Bentuk bakunya kuitansi."
+          },
+          {
+            "text": "Petugas menilai risiko kerusakan dan memeriksa meterai.",
+            "why": "Risiko dan meterai adalah bentuk baku."
+          }
+        ],
+        "answer": 4,
+        "near": 1
+      },
+      {
+        "prompt": "Pengumuman menyatakan bahwa warga yang belum menerima undangan cetak tetap boleh mengambil kartu pada Jumat dengan menunjukkan KTP asli. Kalimat mana yang menjaga seluruh syarat?",
+        "options": [
+          {
+            "text": "Silakan ambil kartu pada Jumat dengan salinan KTP jika undangan belum diterima.",
+            "why": "Salinan mengganti syarat asli."
+          },
+          {
+            "text": "Silakan ambil kartu pada Jumat dengan KTP asli meski undangan cetak belum diterima.",
+            "why": "Waktu, syarat identitas dan pengecualian undangan tetap sama."
+          },
+          {
+            "text": "Silakan ambil kartu mulai Jumat dengan KTP asli meski undangan cetak belum diterima.",
+            "why": "Mulai Jumat memperluas waktu hingga hari berikutnya."
+          },
+          {
+            "text": "Silakan tunjukkan KTP asli dan undangan cetak saat mengambil kartu pada Jumat.",
+            "why": "Undangan berubah menjadi syarat wajib."
+          },
+          {
+            "text": "Silakan ambil kartu pada Jumat dengan undangan sebagai pengganti KTP.",
+            "why": "Penggantian KTP tidak diizinkan teks."
+          }
+        ],
+        "answer": 1,
+        "near": 2
+      },
+      {
+        "prompt": "“Dua dari empat desa telah membuka layanan sore. Desa ketiga baru menyiapkan petugas. Desa keempat masih menentukan jadwal.” Simpulan paling tepat ialah ...",
+        "options": [
+          {
+            "text": "Tiga desa sudah menjalankan layanan sore.",
+            "why": "Menyiapkan petugas berbeda dari membuka layanan."
+          },
+          {
+            "text": "Keempat desa mulai melayani warga pada sore hari yang sama.",
+            "why": "Pernyataan ini melampaui isi teks."
+          },
+          {
+            "text": "Setengah dari empat desa sudah menetapkan jadwal layanan sore secara tertulis.",
+            "why": "Teks menjelaskan operasi, bukan dokumen penetapan jadwal."
+          },
+          {
+            "text": "Setengah dari empat desa sudah menjalankan layanan sore.",
+            "why": "Dua desa beroperasi, dua lainnya masih dalam persiapan."
+          },
+          {
+            "text": "Desa keempat menolak rencana layanan sore.",
+            "why": "Menentukan jadwal tidak menunjukkan penolakan."
+          }
+        ],
+        "answer": 3,
+        "near": 2
+      }
+    ]
+  },
+  {
+    "id": "argumen",
+    "name": "Evaluasi argumen",
+    "description": "Pendalaman Bahasa Indonesia untuk menguji klaim, cakupan data dan hubungan sebab akibat.",
+    "chapter": "bi-argumen",
+    "questions": [
+      {
+        "prompt": "Dua sensor di taman pusat kota mencatat udara lebih bersih pada Minggu pagi. Dinas menyatakan kualitas udara seluruh kota membaik setiap hari. Apa kritik paling tepat?",
+        "options": [
+          {
+            "text": "Keterbatasan waktu membuat pengukuran di kedua taman tidak sah.",
+            "why": "Keterbatasan cakupan tidak membatalkan pengamatan lokal."
+          },
+          {
+            "text": "Perbaikan hanya mungkin terjadi di taman pusat kota.",
+            "why": "Tidak ada bukti untuk membatasi perbaikan hanya di taman."
+          },
+          {
+            "text": "Waktu dan lokasi belum mewakili cakupan klaim.",
+            "why": "Klaim memperluas cakupan tempat sekaligus waktu."
+          },
+          {
+            "text": "Survei pendapat warga cukup menggantikan pengukuran udara.",
+            "why": "Persepsi tidak sama dengan hasil pengukuran."
+          },
+          {
+            "text": "Jumlah sensor di dua taman itu perlu ditambah pada Minggu pagi.",
+            "why": "Lebih banyak sensor di tempat dan waktu yang sama belum mengatasi cakupan."
+          }
+        ],
+        "answer": 2,
+        "near": 4
+      },
+      {
+        "prompt": "Setelah ruang baca dicat, kunjungan anak naik. Pada pekan yang sama sekolah mulai mewajibkan peminjaman buku. Pengelola menyebut cat baru sebagai penyebab kenaikan. Apa kelemahan utamanya?",
+        "options": [
+          {
+            "text": "Kenaikan kunjungan lebih tepat dianggap sepenuhnya akibat tugas sekolah.",
+            "why": "Ini mengganti satu klaim sebab tunggal dengan klaim lain tanpa pengujian."
+          },
+          {
+            "text": "Warna cat belum pernah digunakan di ruang baca lain.",
+            "why": "Kebaruan warna tidak menentukan sebab."
+          },
+          {
+            "text": "Data kunjungan anak tidak mengukur jumlah buku yang tersedia.",
+            "why": "Stok bukan hasil yang sedang dinilai."
+          },
+          {
+            "text": "Sekolah tidak menjelaskan isi setiap buku tugas.",
+            "why": "Isi buku tidak diperlukan untuk melihat faktor pembanding."
+          },
+          {
+            "text": "Pengaruh tugas sekolah belum dipisahkan dari perubahan ruang.",
+            "why": "Dua perubahan bersamaan memberi penjelasan alternatif."
+          }
+        ],
+        "answer": 4,
+        "near": 0
+      },
+      {
+        "prompt": "Dinas menyimpulkan kemacetan berkurang karena 90% penumpang bus merasa kursinya nyaman. Data tambahan mana yang paling langsung menguji klaim kemacetan?",
+        "options": [
+          {
+            "text": "Perubahan jumlah kursi nyaman yang tersedia di setiap rute sesudah program.",
+            "why": "Mengukur fasilitas."
+          },
+          {
+            "text": "Jumlah unduhan aplikasi pemesanan tiket.",
+            "why": "Mengukur penggunaan aplikasi."
+          },
+          {
+            "text": "Persentase penumpang yang puas dengan lama perjalanan bus sesudah program.",
+            "why": "Lebih dekat pada waktu, tetapi masih persepsi tanpa pembanding awal."
+          },
+          {
+            "text": "Waktu tempuh pada ruas dan jam setara sebelum dan sesudah program.",
+            "why": "Durasi perjalanan sebanding mengukur kondisi lalu lintas."
+          },
+          {
+            "text": "Biaya operasional setiap bus per bulan.",
+            "why": "Mengukur efisiensi biaya."
+          }
+        ],
+        "answer": 3,
+        "near": 2
+      },
+      {
+        "prompt": "Loket A menerima 20 keluhan dari 1.000 transaksi. Loket B menerima 12 dari 300. Keduanya memakai definisi keluhan dan periode yang sama. Pernyataan terkuat ialah ...",
+        "options": [
+          {
+            "text": "Proporsi keluhan B dua kali proporsi A.",
+            "why": "A sebesar 2% dan B sebesar 4%."
+          },
+          {
+            "text": "Proporsi keluhan kedua loket sama.",
+            "why": "Membagi dengan jumlah transaksi memberi hasil berbeda."
+          },
+          {
+            "text": "Seluruh petugas B kurang cakap daripada petugas A.",
+            "why": "Data tidak mengukur kemampuan individu."
+          },
+          {
+            "text": "Keluhan A lebih banyak sehingga proporsinya lebih tinggi.",
+            "why": "Jumlah mutlak lebih tinggi, tetapi penyebutnya juga lebih besar."
+          },
+          {
+            "text": "Memindahkan petugas A pasti menurunkan keluhan B.",
+            "why": "Tidak ada uji dampak pemindahan."
+          }
+        ],
+        "answer": 0,
+        "near": 3
+      },
+      {
+        "prompt": "Survei kemudahan layanan digital dikirim hanya kepada pengguna yang berhasil menyelesaikan pendaftaran daring. Apa perbaikan paling tepat untuk menilai pengalaman semua pendaftar?",
+        "options": [
+          {
+            "text": "Hapus semua jawaban pengguna yang berhasil.",
+            "why": "Satu kelompok lain justru akan hilang."
+          },
+          {
+            "text": "Jangkau juga pendaftar yang gagal melalui saluran lain.",
+            "why": "Kelompok yang terlewat bisa mengalami hambatan paling besar."
+          },
+          {
+            "text": "Batasi survei pada pengguna yang paling sering masuk.",
+            "why": "Pilihan ini makin mempersempit keterwakilan."
+          },
+          {
+            "text": "Tambah jumlah responden dari pengguna yang berhasil mendaftar.",
+            "why": "Sampel lebih besar tetap mengecualikan pengguna yang gagal."
+          },
+          {
+            "text": "Ringkas jumlah pertanyaan untuk responden yang sama.",
+            "why": "Beban menjawab menurun, cakupan tidak berubah."
+          }
+        ],
+        "answer": 1,
+        "near": 3
+      },
+      {
+        "prompt": "Tim menyatakan akan memperpanjang jam layanan jika jumlah kunjungan malam melampaui 100 selama dua pekan berturut-turut. Pekan pertama tercatat 110, pekan kedua 100. Apa simpulan yang didukung?",
+        "options": [
+          {
+            "text": "Syarat tercapai dengan jumlah rata-rata 105 kunjungan per pekan.",
+            "why": "Syarat berlaku per pekan."
+          },
+          {
+            "text": "Layanan malam akan dihentikan pada pekan ketiga.",
+            "why": "Tidak ada aturan penghentian."
+          },
+          {
+            "text": "Jumlah kunjungan pekan berikutnya pasti kurang dari 100.",
+            "why": "Dua angka belum memastikan pola masa depan."
+          },
+          {
+            "text": "Syarat belum tercapai pada pekan kedua.",
+            "why": "Melampaui 100 mensyaratkan lebih dari 100."
+          },
+          {
+            "text": "Syarat terpenuhi karena kedua angka setidaknya 100.",
+            "why": "Setidaknya mengizinkan angka 100 dan mengubah syarat."
+          }
+        ],
+        "answer": 3,
+        "near": 4
+      },
+      {
+        "prompt": "Waktu tunggu rata-rata turun dari 30 menjadi 24 menit dalam uji coba dua hari di satu cabang. Judul yang paling sesuai dengan bukti ialah ...",
+        "options": [
+          {
+            "text": "Setiap warga di cabang uji menghemat enam menit selama percobaan.",
+            "why": "Rata-rata tidak menjelaskan perubahan tiap orang."
+          },
+          {
+            "text": "Rata-rata waktu tunggu cabang uji turun enam menit selama percobaan.",
+            "why": "Besaran, lokasi dan durasi sesuai data."
+          },
+          {
+            "text": "Uji coba memangkas waktu tunggu rata-rata di seluruh cabang.",
+            "why": "Lokasi pengamatan diperluas tanpa data."
+          },
+          {
+            "text": "Waktu tunggu terlama di cabang uji turun enam menit.",
+            "why": "Nilai maksimum tidak dilaporkan."
+          },
+          {
+            "text": "Waktu tunggu akan terus menurun setelah uji coba.",
+            "why": "Prediksi berkelanjutan belum diuji."
+          }
+        ],
+        "answer": 1,
+        "near": 0
+      },
+      {
+        "prompt": "Kota membandingkan penumpang saat tiket gratis pada hari libur dengan penumpang bertarif normal pada hari kerja. Jumlah penumpang lebih tinggi ketika gratis. Apa alasan terkuat untuk berhati-hati menyimpulkan pengaruh tarif?",
+        "options": [
+          {
+            "text": "Jenis hari berbeda sehingga pengaruh tarif dan pola perjalanan bercampur.",
+            "why": "Dua faktor berubah bersamaan."
+          },
+          {
+            "text": "Kenaikan penumpang membuktikan tarif satu-satunya penyebab.",
+            "why": "Klaim ini mengabaikan perbedaan jenis hari."
+          },
+          {
+            "text": "Hari kerja pasti selalu lebih sepi daripada hari libur.",
+            "why": "Tidak ada dasar untuk generalisasi tersebut."
+          },
+          {
+            "text": "Perbandingan perlu lebih banyak hari libur gratis dan hari kerja berbayar.",
+            "why": "Pengulangan dengan pasangan yang sama mempertahankan faktor pembaur."
+          },
+          {
+            "text": "Pendapatan tiket diperlukan untuk menghitung jumlah penumpang gratis.",
+            "why": "Jumlah penumpang dapat dicatat secara langsung."
+          }
+        ],
+        "answer": 0,
+        "near": 3
+      },
+      {
+        "prompt": "Sekolah menyebut seluruh peserta pelatihan lulus. Di daftar resmi ditemukan satu peserta yang mengikuti ujian dan dinyatakan belum lulus. Apa akibat temuan itu bagi klaim?",
+        "options": [
+          {
+            "text": "Satu kegagalan menunjukkan mayoritas peserta belum lulus.",
+            "why": "Satu peserta belum menunjukkan mayoritas."
+          },
+          {
+            "text": "Klaim masih tepat bila persentase kelulusan mendekati 100%.",
+            "why": "Hampir seluruh berbeda dari seluruh."
+          },
+          {
+            "text": "Hasil ujian peserta lain menjadi tidak sah.",
+            "why": "Tidak ada informasi tentang keabsahan hasil lain."
+          },
+          {
+            "text": "Pelatihan tidak memberi manfaat kepada siapa pun.",
+            "why": "Manfaat pelatihan tidak hanya ditentukan oleh satu hasil."
+          },
+          {
+            "text": "Satu hasil gagal menggugurkan klaim itu.",
+            "why": "Kata seluruh mensyaratkan tidak ada pengecualian."
+          }
+        ],
+        "answer": 4,
+        "near": 1
+      },
+      {
+        "prompt": "Sebuah desa akan meniru program perpustakaan keliling desa tetangga. Di desa tetangga, warga memanfaatkannya setelah jadwal disesuaikan dengan waktu pulang kerja. Desa penerima memiliki jam kerja yang berbeda. Penerapan informasi paling masuk akal ialah ...",
+        "options": [
+          {
+            "text": "Batalkan program karena kondisi kedua desa berbeda.",
+            "why": "Perbedaan dapat diuji melalui penyesuaian."
+          },
+          {
+            "text": "Anggap tingkat kunjungan kedua desa akan sama.",
+            "why": "Hasil desa pertama belum menjamin hasil di desa lain."
+          },
+          {
+            "text": "Petakan waktu luang warga setempat lalu uji jadwal yang sesuai.",
+            "why": "Yang dapat dipindahkan adalah prinsip penyesuaian jadwal."
+          },
+          {
+            "text": "Gunakan jam kunjungan persis seperti desa tetangga untuk menjaga kesamaan program.",
+            "why": "Jam yang sama bisa tidak cocok dengan waktu kerja yang berbeda."
+          },
+          {
+            "text": "Samakan koleksi buku tanpa meninjau jam layanan.",
+            "why": "Data awal menyoroti waktu kunjungan."
+          }
+        ],
+        "answer": 2,
+        "near": 3
+      }
+    ]
+  }
+]

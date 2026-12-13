@@ -164,6 +164,9 @@ function renderCoverPage(data, config) {
       <td class="toc-page">${chapters.length + 2}</td>
     </tr>`;
 
+  const index = data.sessions?.map((session, i) =>
+    `<a href="#latihan-${escapeHtml(session.id)}-0">${escapeHtml(session.name)}<span>${chapters.length + 3 + i * SESSION_PAGES}</span></a>`
+  ).join("");
   const lead = data.coverLead || config.coverLead;
   const body = `
     <h1 id="daftar-isi" class="cover-title">${escapeHtml(data.title)}</h1>
@@ -179,7 +182,8 @@ function renderCoverPage(data, config) {
       <tbody>
         ${rowsHtml}
       </tbody>
-    </table>`;
+    </table>
+    ${index ? `<div class="session-index"><strong>Latihan per submateri · 10 soal dan pembahasan tiap sesi</strong>${index}</div>` : ""}`;
   return pageShell(1, body, { docTag: config.docTag, extraClass: "sheet-cover" });
 }
 
@@ -355,6 +359,7 @@ function renderKeysPage(data, pageNumber, config) {
     )
     .join("");
 
+  const ctaPath = escapeHtml(config.ctaPath ?? "tocpns.my.id/catalog");
   const ctaHead = config.ctaHead || "Uji kecepatanmu di simulasi CAT asli.";
   const ctaBody =
     config.ctaBody ||
@@ -363,19 +368,56 @@ function renderKeysPage(data, pageNumber, config) {
   const body = `
     <h1 id="kunci" class="chapter-title keys-title">Kunci latihan</h1>
     <div class="keys-list">${sectionsHtml}</div>
+    ${config.reviewTip ? `<div class="cta-card"><strong>Cara meninjau hasil.</strong> ${escapeHtml(config.reviewTip)}</div>` : ""}
     <div class="cta-card">
       <span class="cta-strong">${escapeHtml(ctaHead)}</span>
       ${escapeHtml(ctaBody)}
-      <a href="https://tocpns.my.id/catalog"><strong>tocpns.my.id/catalog</strong></a>.
+      <a href="https://${ctaPath}"><strong>${ctaPath}</strong></a>.
     </div>
     <div class="sources-block">
       <div class="sources-head">Acuan</div>
-      <ul>${sourcesHtml}</ul>
+      <ul class="${data.sessions ? "session-sources" : ""}">${sourcesHtml}</ul>
     </div>`;
   return pageShell(pageNumber, body, {
     docTag: config.docTag,
     extraClass: "sheet-keys",
   });
+}
+
+const SESSION_PAGES = 3;
+
+function renderSessionPages(session, firstPage, config) {
+  const title = escapeHtml(session.name);
+  const anchor = "latihan-" + escapeHtml(session.id);
+  const shell = { docTag: config.docTag, extraClass: "sheet-session" };
+  const pages = [0, 5].map((start) => {
+    const questions = session.questions.slice(start, start + 5).map((question, i) => `
+      <article class="session-item">
+        <strong>${start + i + 1}. ${escapeHtml(question.prompt)}</strong>
+        <ol type="A">${question.options.map((option) => `<li>${escapeHtml(option.text)}</li>`).join("")}</ol>
+      </article>`).join("");
+    const link = start ? `<a href="#${anchor}-kunci">Bandingkan jawaban · hal. ${firstPage + 2} →</a>`
+      : `<a href="#${anchor}-5">Lanjut ke soal 6–10 →</a>`;
+    return pageShell(firstPage + start / 5, `
+      <div class="section-eyebrow">Latihan mandiri · Soal ${start + 1}–${start + 5} dari 10</div>
+      <h1 class="chapter-title" id="${anchor}-${start}">${title}</h1>
+      <p class="session-tip">Pilih satu jawaban. Catat juga pilihan kedua dan satu fakta yang membedakan keduanya.</p>
+      <div class="session-list">${questions}</div>
+      <div class="session-nav"><a href="#daftar-isi">← Daftar isi</a>${link}</div>`, shell);
+  });
+  const letter = (index) => String.fromCharCode(65 + index);
+  const keys = session.questions.map(({ options, answer, near }, i) => `
+    <article class="session-item">
+      <strong>${i + 1}. Jawaban ${letter(answer)}</strong> · ${escapeHtml(options[answer].why)}
+      <div><b>Mengapa pilihan ${letter(near)} kurang tepat?</b> ${escapeHtml(options[near].why)}</div>
+    </article>`).join("");
+  pages.push(pageShell(firstPage + 2, `
+    <div class="section-eyebrow">Kunci dan pembahasan · Soal 1–10</div>
+    <h1 class="chapter-title" id="${anchor}-kunci">${title}</h1>
+    <p class="session-tip">Periksa alasanmu meskipun jawabannya benar. Fakta apa yang perlu berubah agar opsi lain tepat?</p>
+    <div class="session-list">${keys}</div>
+    <div class="session-nav"><a href="#${anchor}-0">← Ulangi soal</a><a href="#${escapeHtml(session.chapter)}">Baca materi</a><a href="#daftar-isi">Pilih sesi lain →</a></div>`, shell));
+  return pages;
 }
 
 export function buildHtmlDocument(data, config) {
@@ -386,6 +428,10 @@ export function buildHtmlDocument(data, config) {
     sheets.push(renderChapterPage(chapter, idx + 2, config));
   });
   sheets.push(renderKeysPage(data, data.chapters.length + 2, config));
+
+  for (const session of data.sessions ?? []) {
+    sheets.push(...renderSessionPages(session, sheets.length + 1, config));
+  }
 
   return `<!DOCTYPE html>
 <html lang="id">
@@ -1025,9 +1071,44 @@ export function buildHtmlDocument(data, config) {
       font-size: 10.2px;
       line-height: 1.45;
     }
+    .workbook .toc-table { font-size: 12.5px; }
+    .workbook .key-row, .workbook .cta-card { font-size: 12px; }
+    .workbook .sources-block li { font-size: 11.5px; }
+    .workbook .chapter-dense { gap: 8px; }
+    .workbook .chapter-dense .chapter-lead { font-size: 13px; }
+    .workbook .chapter-dense :is(.formula-list li, .method-item, .example-title, .example-question, .tier-option, .practice-question) { font-size: 12.3px; }
+    .workbook .chapter-dense :is(.formula-grid td, .tier-why, .example-answer, .pitfall) { font-size: 11.7px; }
+    .session-index {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 20px;
+      margin-top: 14px;
+      padding: 12px;
+      background: ${colors.pale};
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .session-index strong { grid-column: 1 / -1; }
+    .session-index a, .session-nav { display: flex; justify-content: space-between; }
+    .sheet-session .page-body { display: flex; flex-direction: column; }
+    .session-tip { margin: 3px 0 6px; font-size: 12px; color: ${colors.muted}; }
+    .session-list { display: flex; flex-direction: column; flex: 1; justify-content: space-evenly; }
+    .session-item {
+      border-top: 1px solid ${colors.line};
+      padding: 7px 0;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+    .session-item ol { padding-left: 26px; margin: 5px 0 0; }
+    .session-item li { padding-left: 3px; }
+    .session-item li::marker, .session-item strong { color: ${colors.accent}; font-weight: 700; }
+    .session-item div { margin-top: 3px; }
+    .session-nav { background: ${colors.pale}; font-weight: 600; padding: 8px 12px; font-size: 12px; }
+    .session-sources { columns: 2; column-gap: 15px; }
+    .session-sources li { break-inside: avoid; }
   </style>
 </head>
-<body>
+<body class="${data.sessions ? "workbook" : ""}">
   ${sheets.join("\n")}
 </body>
 </html>`;
@@ -1036,7 +1117,13 @@ export function buildHtmlDocument(data, config) {
 export async function renderGuidePdf(config, { output = config.defaultOutput } = {}) {
   const rawJson = fs.readFileSync(config.sourcePath, "utf8");
   const data = JSON.parse(rawJson);
-  const expectedPages = data.chapters.length + 2;
+  if (config.practicePath) {
+    data.sessions = JSON.parse(fs.readFileSync(config.practicePath, "utf8"));
+    if (data.sessions.some((session) => session.questions.length !== 10)) {
+      throw new Error("Each PDF practice session must contain 10 questions.");
+    }
+  }
+  const expectedPages = data.chapters.length + 2 + (data.sessions?.length ?? 0) * SESSION_PAGES;
   const usesMath = rawJson.includes("$");
   const html = buildHtmlDocument(data, config);
 

@@ -33,6 +33,8 @@ export interface GuideChapter {
   cue: string;
   formula_label?: string;
   formula?: string[];
+  formula_grid_headers?: string[];
+  formula_grid?: string[][];
   methods: string[][];
   examples: GuideExample[];
   pitfall: string;
@@ -62,7 +64,7 @@ export const ALL_SKD_GUIDES: SiblingGuideLink[] = [
     badge: "TWK · 30 Soal",
     title: "Cara Cepat TWK CPNS",
     description:
-      "Peta pembeda 4 dimensi kebangsaan, pasal kunci UUD 1945, dan trik cepat 6 tipe Bahasa Indonesia.",
+      "Bedakan dua opsi yang mirip, uji argumen dalam bacaan dan latih lima bidang TWK melalui 60 soal.",
     href: "/panduan/cara-cepat-twk",
     cta: "Buka panduan TWK",
   },
@@ -97,6 +99,145 @@ function tierBadgeClass(tone?: GuideTier["tone"]): string {
   return "badge badge-neutral";
 }
 
+function ChapterExample({
+  chapter,
+  formulaLabel,
+  example,
+}: {
+  chapter: GuideChapter;
+  formulaLabel?: string;
+  example: GuideExample;
+}) {
+  return (
+    <>
+      {chapter.formula && chapter.formula.length > 0 && (
+        <div className={styles.formula}>
+          <strong>{formulaLabel}</strong>
+          <ul>
+            {chapter.formula.map((line) => (
+              <li key={line}>
+                <MarkdownRenderer>{line}</MarkdownRenderer>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <div className={styles.mathBlock}>
+        <MarkdownRenderer>
+          {`**${example.questionLabel ?? "Soal"}:** ${example.question}`}
+        </MarkdownRenderer>
+      </div>
+      {example.tiers && example.tiers.length > 0 && (
+        <div className={styles.tiers}>
+          {example.tiers.map((tier) => (
+            <div
+              key={`${tier.badge}-${tier.option}`}
+              className={`${styles.tierCard} ${tier.tone === "best" ? styles.tierBest : ""}`}
+            >
+              <div className={styles.tierHead}>
+                <span className={tierBadgeClass(tier.tone)}>{tier.badge}</span>
+              </div>
+              <div className={styles.tierOption}>
+                <MarkdownRenderer>{tier.option}</MarkdownRenderer>
+              </div>
+              {tier.why && (
+                <div className={`muted ${styles.tierWhy}`}>
+                  <MarkdownRenderer>{tier.why}</MarkdownRenderer>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+      {example.solution && example.solution.length > 0 && (
+        <ol className={styles.steps}>
+          {example.solution.map((step) => (
+            <li key={step}>
+              <MarkdownRenderer>{preserveBreaks(step)}</MarkdownRenderer>
+            </li>
+          ))}
+        </ol>
+      )}
+      {example.answer && (
+        <div className={styles.answer}>
+          <MarkdownRenderer>
+            {`**${example.answerLabel ?? "Jawaban"}:** ${example.answer}`}
+          </MarkdownRenderer>
+        </div>
+      )}
+    </>
+  );
+}
+
+function ChapterDetails({
+  chapter,
+  featured,
+}: {
+  chapter: GuideChapter;
+  featured: boolean;
+}) {
+  const [prompt, answer, why] = chapter.practice;
+  return (
+    <details className={styles.details}>
+      <summary aria-label={`Baca materi dan latihan ${chapter.title}`}>
+        Baca materi dan latihan
+      </summary>
+      <div className={styles.lesson}>
+        <p>{chapter.lead}</p>
+        {chapter.formula_grid && (
+          <div className={styles.tableWrap}>
+            <table>
+              <thead>
+                <tr>
+                  {chapter.formula_grid_headers?.map((header, i) => (
+                    <th key={i} scope="col">
+                      {header}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {chapter.formula_grid.map((row) => (
+                  <tr key={row[0]}>
+                    {row.map((cell, i) => (
+                      <td key={i}>
+                        <MarkdownRenderer>{cell}</MarkdownRenderer>
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        {chapter.methods.map(([label, text]) => (
+          <MarkdownRenderer
+            key={label}
+          >{`**${label}.** ${text}`}</MarkdownRenderer>
+        ))}
+        {!featured &&
+          chapter.examples.map((example) => (
+            <ChapterExample
+              key={example.title}
+              chapter={chapter}
+              formulaLabel={chapter.formula_label}
+              example={example}
+            />
+          ))}
+        <MarkdownRenderer>{`**Jebakan.** ${chapter.pitfall}`}</MarkdownRenderer>
+        <div className={styles.formula}>
+          <strong>Coba sendiri</strong>
+          <MarkdownRenderer>{prompt}</MarkdownRenderer>
+          <details>
+            <summary>Lihat jawaban dan alasan</summary>
+            <MarkdownRenderer>{`**${answer}.** ${why}`}</MarkdownRenderer>
+          </details>
+        </div>
+      </div>
+    </details>
+  );
+}
+
 interface GuidePageViewProps {
   guideId: "twk" | "tiu" | "tkp";
   guide: GuideData;
@@ -111,6 +252,7 @@ interface GuidePageViewProps {
   featuredFormulaLabel?: string;
   featuredFootnote?: string;
   mapHeading?: string;
+  practiceHref?: string;
 }
 
 export default function GuidePageView({
@@ -127,6 +269,7 @@ export default function GuidePageView({
   featuredFormulaLabel,
   featuredFootnote,
   mapHeading,
+  practiceHref,
 }: GuidePageViewProps) {
   const featuredChapter =
     guide.chapters.find((chapter) => chapter.id === featuredChapterId) ??
@@ -189,6 +332,12 @@ export default function GuidePageView({
               />
             </a>
           </p>
+          {practiceHref && (
+            <Link className="button" href={practiceHref}>
+              Latihan TWK per submateri{" "}
+              <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          )}
           <nav className={styles.tocNav} aria-label="Daftar isi panduan">
             <a className={styles.tocLink} href={`#${guideId}-materi`}>
               Materi PDF
@@ -197,7 +346,7 @@ export default function GuidePageView({
               Contoh bedah
             </a>
             <a className={styles.tocLink} href="#peta-cara-cepat">
-              Peta cara cepat
+              {practiceHref ? "Baca per bab" : "Peta cara cepat"}
             </a>
             {guide.sources?.length > 0 && (
               <a className={styles.tocLink} href="#sumber-referensi">
@@ -207,16 +356,32 @@ export default function GuidePageView({
           </nav>
         </div>
 
-        <section aria-labelledby={`${guideId}-materi`} className={styles.outline}>
+        <section
+          aria-labelledby={`${guideId}-materi`}
+          className={styles.outline}
+        >
           <h2 id={`${guideId}-materi`}>Materi dalam PDF</h2>
           <div className={styles.groups}>
             {guide.sections.map((section) => (
               <div className="panel" key={section.name}>
                 <h3>{section.name}</h3>
                 <ul>
-                  {section.topics.map((topic) => (
-                    <li key={topic}>{topic}</li>
-                  ))}
+                  {practiceHref
+                    ? guide.chapters
+                        .filter((chapter) => chapter.section === section.name)
+                        .map((chapter) => (
+                          <li key={chapter.id}>
+                            <a
+                              className="markdown-link"
+                              href={`#bab-${chapter.id}`}
+                            >
+                              {chapter.title}
+                            </a>
+                          </li>
+                        ))
+                    : section.topics.map((topic) => (
+                        <li key={topic}>{topic}</li>
+                      ))}
                 </ul>
               </div>
             ))}
@@ -228,63 +393,11 @@ export default function GuidePageView({
           aria-labelledby={featuredHeadingId}
         >
           <h2 id={featuredHeadingId}>{featuredHeading}</h2>
-          {featuredChapter.formula && featuredChapter.formula.length > 0 && (
-            <div className={styles.formula}>
-              <strong>{resolvedFormulaLabel}</strong>
-              <ul>
-                {featuredChapter.formula.map((line) => (
-                  <li key={line}>
-                    <MarkdownRenderer>{line}</MarkdownRenderer>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          <div className={styles.mathBlock}>
-            <MarkdownRenderer>
-              {`**${featuredExample.questionLabel ?? "Soal"}:** ${featuredExample.question}`}
-            </MarkdownRenderer>
-          </div>
-          {featuredExample.tiers && featuredExample.tiers.length > 0 && (
-            <div className={styles.tiers}>
-              {featuredExample.tiers.map((tier) => (
-                <div
-                  key={`${tier.badge}-${tier.option}`}
-                  className={`${styles.tierCard} ${tier.tone === "best" ? styles.tierBest : ""}`}
-                >
-                  <div className={styles.tierHead}>
-                    <span className={tierBadgeClass(tier.tone)}>
-                      {tier.badge}
-                    </span>
-                  </div>
-                  <div className={styles.tierOption}>
-                    <MarkdownRenderer>{tier.option}</MarkdownRenderer>
-                  </div>
-                  {tier.why && (
-                    <div className={`muted ${styles.tierWhy}`}>
-                      <MarkdownRenderer>{tier.why}</MarkdownRenderer>
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          )}
-          {featuredExample.solution && featuredExample.solution.length > 0 && (
-            <ol className={styles.steps}>
-              {featuredExample.solution.map((step) => (
-                <li key={step}>
-                  <MarkdownRenderer>{preserveBreaks(step)}</MarkdownRenderer>
-                </li>
-              ))}
-            </ol>
-          )}
-          {featuredExample.answer && (
-            <div className={styles.answer}>
-              <MarkdownRenderer>
-                {`**${featuredExample.answerLabel ?? "Jawaban"}:** ${featuredExample.answer}`}
-              </MarkdownRenderer>
-            </div>
-          )}
+          <ChapterExample
+            chapter={featuredChapter}
+            formulaLabel={resolvedFormulaLabel}
+            example={featuredExample}
+          />
           {featuredFootnote && <p className="muted">{featuredFootnote}</p>}
         </section>
 
@@ -298,7 +411,11 @@ export default function GuidePageView({
                   {guide.chapters
                     .filter((chapter) => chapter.section === section.name)
                     .map((chapter) => (
-                      <li key={chapter.id} className={styles.cueItem}>
+                      <li
+                        key={chapter.id}
+                        id={`bab-${chapter.id}`}
+                        className={styles.cueItem}
+                      >
                         <div className={styles.cueHead}>
                           <strong>{chapter.title}</strong>
                           <span className="muted">
@@ -306,6 +423,12 @@ export default function GuidePageView({
                           </span>
                         </div>
                         <p className="muted">{chapter.cue}</p>
+                        {practiceHref && (
+                          <ChapterDetails
+                            chapter={chapter}
+                            featured={chapter === featuredChapter}
+                          />
+                        )}
                       </li>
                     ))}
                 </ul>
@@ -386,9 +509,13 @@ export default function GuidePageView({
             </p>
           </div>
           <div className="inline">
+            {practiceHref && (
+              <Link className="button button-secondary" href={practiceHref}>
+                Pilih sesi TWK
+              </Link>
+            )}
             <Link className="button" href="/catalog">
-              Latihan di Paket Soal{" "}
-              <ArrowRight size={16} aria-hidden="true" />
+              Latihan di Paket Soal <ArrowRight size={16} aria-hidden="true" />
             </Link>
             <a className="button button-secondary" href={pdfPath} download>
               <Download size={16} aria-hidden="true" /> Unduh salinan PDF
