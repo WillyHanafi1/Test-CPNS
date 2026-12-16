@@ -17,6 +17,7 @@ from backend.core.rate_limiter import limiter, authenticated_limit_key
 from backend.schemas.exam import ExamSessionListItem, ExamSubmission
 from backend.core.tasks import calculate_exam_score, async_run_scoring
 from backend.services import exams as durable
+from backend.services import exam_activity
 from backend.services.referrals import record_referral_identity, unlocked_package_ids
 from backend.models.models import PackageRevision, ExamResponse
 from pydantic import Field
@@ -56,6 +57,7 @@ class PackageResponse(BaseModel):
 
 class StartExamResponse(BaseModel):
     session_id: uuid.UUID
+    start_time: Optional[datetime] = None
     package: PackageResponse
     end_time: datetime
     server_now: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
@@ -122,6 +124,30 @@ async def start_exam(
         await redis_service.redis.expire(f"valid_options:{legacy.id}", 10800)
     await db.commit()
     return response
+
+@router.post("/session/{session_id}/activity")
+@limiter.limit("15/minute", key_func=authenticated_limit_key)
+async def save_activity(
+    request: Request, response: Response, session_id: uuid.UUID,
+    db: AsyncSession = Depends(get_async_session), current_user: User = Depends(get_current_user),
+):
+    payload = await exam_activity.read_batch(request)
+    attempt = await durable.owned_session(db, session_id, current_user.id)
+    return await exam_activity.checkpoint(db, attempt, payload)
+
+
+@router.get("/session/{session_id}/analysis")
+@limiter.limit("30/minute", key_func=authenticated_limit_key)
+async def get_analysis(
+    request: Request, response: Response, session_id: uuid.UUID,
+    db: AsyncSession = Depends(get_async_session), current_user: User = Depends(get_current_user),
+):
+    response.headers["Cache-Control"] = "private, no-store"
+    attempt = await durable.owned_session(db, session_id, current_user.id)
+    if attempt.status != "finished":
+        raise HTTPException(403, "Analisis tersedia setelah penilaian selesai.")
+    return {"analysis": await exam_activity.report(db, attempt)}
+
 
 @router.post("/autosave/{session_id}")
 @limiter.limit("240/minute", key_func=authenticated_limit_key)

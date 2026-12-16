@@ -38,7 +38,7 @@ const STATIC_ROUTES: {
   { path: "/donasi", lastModified: CONTENT_DATES.donasi, changeFrequency: "weekly", priority: 0.7 },
   { path: "/support", lastModified: CONTENT_DATES.support, changeFrequency: "monthly", priority: 0.6 },
   { path: "/terms", lastModified: CONTENT_DATES.legal, changeFrequency: "yearly", priority: 0.4 },
-  { path: "/privacy", lastModified: CONTENT_DATES.legal, changeFrequency: "yearly", priority: 0.4 },
+  { path: "/privacy", lastModified: CONTENT_DATES.privacy, changeFrequency: "yearly", priority: 0.4 },
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

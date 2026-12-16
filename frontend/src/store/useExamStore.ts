@@ -22,6 +22,7 @@ export interface Attempt {
   session_id: string;
   package: { id: string; title: string; questions: Question[] };
   server_now: string;
+  start_time?: string | null;
   end_time: string;
   status: string;
   writer_epoch: number;
@@ -42,6 +43,7 @@ export type ExamState = {
   currentIndex: number;
   timeLeft: number;
   clockDeadline: number | null;
+  durationMs: number;
   isStarted: boolean;
   isFinished: boolean;
   writerEpoch: number;
@@ -82,6 +84,7 @@ const initial = {
   currentIndex: 0,
   timeLeft: 0,
   clockDeadline: null,
+  durationMs: 0,
   isStarted: false,
   isFinished: false,
   writerEpoch: 1,
@@ -125,6 +128,9 @@ export const useExamStore = create<ExamState>()(
             ? Math.min(previous.currentIndex, data.package.questions.length - 1)
             : 0,
           clockDeadline: performance.now() + remainingMs,
+          durationMs: data.start_time
+            ? Date.parse(data.end_time) - Date.parse(data.start_time)
+            : 0,
           timeLeft: remaining,
           isStarted: data.status === "ongoing",
           isFinished: data.status !== "ongoing" || remaining === 0,

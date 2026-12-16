@@ -46,6 +46,7 @@ export const CONTENT_DATES = {
   donasi: "2026-11-25T12:00:00+07:00",
   support: "2026-11-25T12:00:00+07:00",
   legal: "2026-11-25T12:00:00+07:00",
+  privacy: "2026-12-16T23:00:00+07:00",
   packagesRevision: "2026-12-02T12:00:00+07:00",
 } as const;
 

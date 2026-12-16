@@ -107,6 +107,7 @@ async def session_payload(db, session):
     rows = (await db.scalars(select(ExamResponse).where(ExamResponse.session_id == session.id))).all()
     return {
         "session_id": session.id, "package": public_payload(revision.payload),
+        "start_time": utc(session.start_time) if not session.is_preview else None,
         "end_time": utc(session.end_time), "server_now": datetime.now(timezone.utc),
         "status": session.status, "writer_epoch": session.writer_epoch,
         "writer_id": session.writer_id,

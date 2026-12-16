@@ -47,8 +47,13 @@ async def verify():
         assert await conn.fetchval("SELECT count(*) FROM users") == 1
         payment = await conn.fetchrow('SELECT amount,payment_status,paid_at FROM user_transactions')
         assert dict(payment) == {'amount': 3000, 'payment_status': 'success', 'paid_at': None}
-        for table in ["package_revisions", "exam_responses", "exam_jobs", "payment_events", "audit_events"]:
+        for table in ["package_revisions", "exam_responses", "exam_jobs", "payment_events", "audit_events",
+                      "exam_session_analytics", "exam_question_analytics"]:
             assert await conn.fetchval(f"SELECT count(*) FROM {table}") == 0
+        assert await conn.fetchval("""
+            SELECT count(*) FROM pg_class WHERE relrowsecurity
+            AND relname IN ('exam_session_analytics', 'exam_question_analytics')
+        """) == 2
         columns = await conn.fetch("SELECT column_name FROM information_schema.columns WHERE table_schema='public' AND table_name='exam_sessions'")
         assert {"revision_id", "writer_id", "writer_epoch", "submitted_at"}.issubset({r[0] for r in columns})
         payment_columns = await conn.fetch("SELECT column_name FROM information_schema.columns WHERE table_schema='public' AND table_name='user_transactions'")

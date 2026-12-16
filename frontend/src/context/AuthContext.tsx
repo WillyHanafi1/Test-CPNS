@@ -135,6 +135,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return;
     await api("/auth/logout", { method: "POST" });
     useExamStore.getState().resetExam();
+    if (user) {
+      void import("@/features/exam/activity")
+        .then(({ clearActivity }) => clearActivity(user.id))
+        .catch(() => {});
+    }
     tabKeys.forEach((k) => {
       try {
         if (

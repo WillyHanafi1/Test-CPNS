@@ -203,6 +203,33 @@ class ExamResponse(Base):
     __table_args__ = (UniqueConstraint("session_id", "question_id", name="uq_response_session_question"),)
 
 
+class ExamSessionAnalytics(Base):
+    """Best-effort activity, isolated from the authoritative answer rows."""
+    __tablename__ = "exam_session_analytics"
+    session_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("exam_sessions.id", ondelete="CASCADE"), primary_key=True)
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    events: Mapped[list] = mapped_column(JSON, default=list)
+    cursors: Mapped[dict] = mapped_column(JSON, default=dict)
+    complete: Mapped[bool] = mapped_column(Boolean, default=False)
+    summary: Mapped[Optional[dict]] = mapped_column(JSON(none_as_null=True), nullable=True)
+
+
+class ExamQuestionAnalytics(Base):
+    __tablename__ = "exam_question_analytics"
+    session_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("exam_session_analytics.session_id", ondelete="CASCADE"), primary_key=True)
+    # Both IDs refer to the immutable revision, never to editable draft questions.
+    question_id: Mapped[uuid.UUID] = mapped_column(primary_key=True)
+    revision_id: Mapped[uuid.UUID] = mapped_column()
+    active_ms: Mapped[int] = mapped_column(Integer)
+    visits: Mapped[int] = mapped_column(Integer)
+    changes: Mapped[int] = mapped_column(Integer)
+    points: Mapped[int] = mapped_column(Integer)
+    metrics: Mapped[dict] = mapped_column(JSON)
+    __table_args__ = (Index("ix_exam_activity_revision_question", "revision_id", "question_id"),)
+
+
 class ReferralIdentity(Base):
     """Recent server-observed login/signup fingerprints, distinct per browser and network."""
     __tablename__ = "referral_identities"

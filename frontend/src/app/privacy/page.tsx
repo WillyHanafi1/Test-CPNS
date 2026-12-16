@@ -49,7 +49,7 @@ export default function PrivacyPage() {
         ]}
       />
       <p className="muted" style={{ fontSize: 13, marginBottom: 18 }}>
-        Terakhir diperbarui: {dateLabel(CONTENT_DATES.legal)}
+        Terakhir diperbarui: {dateLabel(CONTENT_DATES.privacy)}
       </p>
       <div className="stack" style={{ maxWidth: 820 }}>
         <section className="panel stack">
@@ -66,9 +66,10 @@ export default function PrivacyPage() {
               Akun.
             </li>
             <li>
-              <strong>Data latihan:</strong> waktu mulai dan selesai sesi,
-              pilihan jawaban, skor TWK/TIU/TKP, serta laporan koreksi soal atau
-              masukan yang kamu kirimkan.
+              <strong>Data latihan</strong> mencakup waktu mulai dan selesai sesi,
+              durasi soal tampil di tab yang terlihat, urutan kunjungan,
+              pilihan dan perubahan jawaban, tanda ragu, skor TWK/TIU/TKP,
+              serta laporan koreksi soal atau masukan yang kamu kirimkan.
             </li>
             <li>
               <strong>Data transaksi:</strong> ID pesanan (
@@ -89,6 +90,8 @@ export default function PrivacyPage() {
             menampilkan hasil dan pembahasan, menyajikan analisis perkembangan
             topik belajarmu, memverifikasi masa aktif keanggotaan Pro, serta
             mengirimkan tautan pemulihan password saat kamu memintanya.
+            Analisis cara mengerjakan soal hanya ditampilkan di akunmu dan
+            tidak memengaruhi nilai atau peringkat.
           </p>
         </section>
 
@@ -134,6 +137,8 @@ export default function PrivacyPage() {
             <code>localStorage</code> dan <code>sessionStorage</code>) untuk
             menyimpan pilihan tema tampilan (Terang / Gelap / Sistem) dan
             cadangan sementara antrean jawaban ujian ketika koneksi terputus.
+            Catatan aktivitas soal yang menunggu sinkronisasi disimpan
+            sementara di tab ujian.
             Cadangan jawaban lokal otomatis dibersihkan saat kamu keluar dari
             akun.
           </p>

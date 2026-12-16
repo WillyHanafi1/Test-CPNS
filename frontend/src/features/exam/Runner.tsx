@@ -32,6 +32,7 @@ import {
   type NavigatorItem,
 } from "./ExamLayout";
 import { resolveExamShortcut } from "./shortcuts";
+import { useExamActivity } from "./useExamActivity";
 import styles from "./exam.module.css";
 export default function Runner({ id }: { id: string }) {
   const { user, loading: authLoading } = useAuth();
@@ -143,6 +144,15 @@ export default function Runner({ id }: { id: string }) {
   }, [ownerId, loading, refreshAttempt]);
   const conflict =
     !loading && !!state.writerId && state.writerId !== writerId();
+  useExamActivity(
+    id,
+    ownerId,
+    state.writerEpoch,
+    !loading && !authLoading && !conflict && state.sessionId === id &&
+      state.ownerId === ownerId && state.isStarted && !state.isFinished &&
+      state.durationMs > 0,
+    nav || confirm || busy,
+  );
   const finish = useCallback(
     async (mode: "manual" | "deadline", submitSavedOnly = false) => {
       if (submitting.current) return;

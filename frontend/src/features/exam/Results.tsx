@@ -17,6 +17,7 @@ import AppShell, { Loading, ErrorPanel } from "@/components/AppShell";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { ResultReferralOffer } from "@/components/ReferralOffers";
 import { ResultRanking } from "./ResultRanking";
+import { AnalysisPanel, longest, QuestionActivity, useExamAnalysis } from "./ExamAnalysis";
 import { useResource } from "@/lib/useResource";
 import { useAuth } from "@/context/AuthContext";
 import { api } from "@/lib/api";
@@ -60,24 +61,23 @@ type Review = {
   questions: ReviewQuestion[];
 };
 
-const filters = [
+const statusFilters = [
   ["all", "Semua"],
   ["needs-review", "Perlu Ditinjau"],
   ["wrong", "Salah"],
   ["blank", "Kosong"],
   ["partial", "TKP < 5"],
 ] as const;
+const activityFilters = [
+  ["longest", "Paling lama"],
+  ["changed", "Direvisi"],
+  ["doubted", "Pernah ragu"],
+  ["skipped", "Sempat dilewati"],
+] as const;
+const filters = [...statusFilters, ...activityFilters] as const;
 type ReviewFilter = (typeof filters)[number][0];
 type SegmentFilter = "ALL" | (typeof segments)[number];
 const segmentOptions: readonly SegmentFilter[] = ["ALL", ...segments];
-
-function matchFilter(question: ReviewQuestion, filter: ReviewFilter) {
-  const { status } = reviewOutcome(question);
-  return (
-    filter === "all" ||
-    (filter === "needs-review" ? status !== "best" : status === filter)
-  );
-}
 
 export function ResultView({ id }: { id: string }) {
   const { user, loading: authLoading } = useAuth();
@@ -286,6 +286,7 @@ export function ResultView({ id }: { id: string }) {
                 </Link>
               )}
             </div>
+            <AnalysisPanel session={id} owner={ownerId} />
             {data.ranking_available && data.revision_id && (
               <ResultRanking
                 packageId={data.package_id}
@@ -359,6 +360,7 @@ export function ReviewView({
     `/exam/session/${id}/review`,
     !!user,
   );
+  const analysis = useExamAnalysis(id, data ? user?.id : undefined);
   const [filter, setFilter] = useState<ReviewFilter>(
     () => filters.find(([key]) => key === initialFilter)?.[0] ?? "all",
   );
@@ -389,21 +391,20 @@ export function ReviewView({
     segmentFilter === "ALL"
       ? questions
       : questions.filter((question) => question.segment === segmentFilter);
-  const counts: Record<ReviewFilter, number> = {
-    all: segmentScoped.length,
-    "needs-review": 0,
-    wrong: 0,
-    blank: 0,
-    partial: 0,
-  };
-  for (const question of segmentScoped) {
+  const slowest = longest(analysis).map(([id]) => id);
+  function matches(question: ReviewQuestion, key: ReviewFilter) {
+    const metrics = analysis?.questions[question.id];
+    if (key === "longest") return slowest.includes(question.id);
+    if (key === "changed") return !!metrics?.changes;
+    if (key === "doubted") return !!metrics?.doubted;
+    if (key === "skipped") return !!metrics?.skipped;
     const { status: outcome } = reviewOutcome(question);
-    if (outcome !== "best") counts["needs-review"] += 1;
-    if (outcome === "wrong") counts.wrong += 1;
-    else if (outcome === "blank") counts.blank += 1;
-    else if (outcome === "partial") counts.partial += 1;
+    return key === "all" || (key === "needs-review" ? outcome !== "best" : outcome === key);
   }
-  const items = segmentScoped.filter((question) => matchFilter(question, filter));
+  const visibleFilters = analysis ? filters : statusFilters;
+  const items = segmentScoped.filter((question) => matches(question, filter));
+  if (filter === "longest")
+    items.sort((a, b) => slowest.indexOf(a.id) - slowest.indexOf(b.id));
   const q = items.find((question) => question.id === active) ?? items[0];
   const index = items.findIndex((question) => question.id === q?.id);
   const status = q && reviewOutcome(q);
@@ -513,8 +514,8 @@ export function ReviewView({
               role="group"
               aria-label="Filter status pembahasan"
             >
-              {filters.map(([key, name]) => {
-                const count = counts[key];
+              {visibleFilters.map(([key, name]) => {
+                const count = segmentScoped.filter((question) => matches(question, key)).length;
                 const isDisabled =
                   key !== "all" && count === 0 && filter !== key;
                 return (
@@ -524,7 +525,10 @@ export function ReviewView({
                     key={key}
                     disabled={isDisabled}
                     aria-pressed={filter === key}
-                    onClick={() => setFilter(key)}
+                    onClick={() => {
+                      setFilter(key);
+                      if (key === "longest") setActive(undefined);
+                    }}
                   >
                     {name}
                     <span className={styles.filterCount}>{count}</span>
@@ -581,6 +585,7 @@ export function ReviewView({
                     {status.selected?.score ?? 0} / {status.max} poin
                   </span>
                 </header>
+                <QuestionActivity data={analysis} id={q.id} />
                 <div className={styles.prompt}>
                   <ExamText>{q.content}</ExamText>
                   {q.image_url && (
