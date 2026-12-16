@@ -1,5 +1,122 @@
 import { expect, test } from "@playwright/test";
 
+test("recover a save after 503 and reload without overwriting an edit from another tab", async ({
+  page,
+}) => {
+  const now = new Date("2026-12-01T01:00:00Z");
+  await page.clock.install({ time: now });
+  await page.clock.pauseAt(new Date(now.getTime() + 1000));
+  await page.addInitScript(() =>
+    sessionStorage.setItem("exam_writer", "tab-a"),
+  );
+  const writes: {
+    mutation_id: string;
+    option_id: string;
+    writer_epoch: number;
+    expected_revision: number;
+  }[] = [];
+  const state = {
+    session_id: "resume",
+    package: {
+      id: "pkg",
+      title: "Simulasi",
+      questions: [
+        {
+          id: "q",
+          number: 1,
+          segment: "TWK",
+          content: "Soal uji",
+          options: ["A", "B"].map((label) => ({
+            id: label,
+            label,
+            content: "Pilihan " + label,
+          })),
+        },
+      ],
+    },
+    server_now: now.toISOString(),
+    start_time: now.toISOString(),
+    end_time: new Date(now.getTime() + 6000000).toISOString(),
+    status: "ongoing",
+    writer_epoch: 1,
+    writer_id: "tab-a",
+    answers: {},
+    revisions: {},
+  };
+  let available = false;
+  await page.route("**/api/v1/**", async (route) => {
+    const request = route.request();
+    const url = new URL(request.url());
+    const headers = {
+      "access-control-allow-origin": request.headers().origin || url.origin,
+      "access-control-allow-credentials": "true",
+      "access-control-allow-headers": "*",
+      "access-control-allow-methods": "GET,POST,OPTIONS",
+    };
+    if (request.method() === "OPTIONS")
+      return route.fulfill({ status: 204, headers });
+    let json: unknown = {};
+    if (url.pathname.endsWith("/auth/me"))
+      json = { id: "u", email: "exam@example.test", role: "participant" };
+    if (url.pathname.endsWith("/state")) json = state;
+    if (url.pathname.endsWith("/claim")) {
+      state.writer_id = request.postDataJSON().writer_id;
+      state.writer_epoch++;
+      json = state;
+    }
+    if (url.pathname.endsWith("/autosave/resume")) {
+      const write = request.postDataJSON();
+      writes.push(write);
+      if (!available)
+        return route.fulfill({
+          status: 503,
+          headers,
+          json: { detail: "Coba lagi sebentar." },
+        });
+      state.answers = { q: write.option_id };
+      state.revisions = { q: write.expected_revision + 1 };
+      json = { revision: write.expected_revision + 1 };
+    }
+    return route.fulfill({ headers, json });
+  });
+
+  await page.goto("/session/resume");
+  const options = page.getByRole("radio");
+  await options.first().check();
+  await expect(page.getByText(/Coba lagi sebentar/).first()).toBeVisible();
+  available = true;
+  await page.reload();
+  await expect(page.getByText(/1 dari 1 tersimpan/).first()).toBeVisible();
+  expect(writes).toHaveLength(2);
+  expect(writes[1]).toEqual(writes[0]);
+  await expect(options.first()).toBeChecked();
+
+  available = false;
+  await options.last().check();
+  await expect(page.getByText(/Coba lagi sebentar/).first()).toBeVisible();
+  Object.assign(state, {
+    writer_id: "tab-b",
+    writer_epoch: 2,
+    answers: { q: "A" },
+    revisions: { q: 2 },
+  });
+  available = true;
+  await page.reload();
+  await expect(options.last()).toBeDisabled();
+  await page.getByRole("button", { name: "Lanjutkan di sini" }).click();
+  await expect(options.first()).toBeEnabled();
+  await expect(options.first()).toBeChecked();
+  await page.clock.runFor(3500);
+  expect(writes).toHaveLength(3);
+  await options.last().check();
+  await expect.poll(() => writes.length).toBe(4);
+  expect(writes[3]).toMatchObject({
+    option_id: "B",
+    expected_revision: 2,
+    writer_epoch: 3,
+  });
+});
+
 test("deadline submission retries after reconnect and reports only choices the server missed", async ({
   page,
 }) => {

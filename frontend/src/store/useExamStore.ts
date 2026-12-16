@@ -93,6 +93,36 @@ const initial = {
   saveAuthRequired: false,
   unsubmittedCount: 0,
 };
+// A visibility refresh may arrive after an autosave or a writer takeover.
+// Keep newer ACKs and never replay a stale choice over another tab's edit.
+function mergeAnswers(previous: ExamState | null, data: Attempt) {
+  const answers = { ...data.answers };
+  const revisions = { ...data.revisions };
+  const pending = { ...previous?.pending };
+  if (previous) {
+    const anotherWriter =
+      data.writer_epoch > previous.writerEpoch ||
+      (data.writer_id && data.writer_id !== writerId());
+    for (const [id, revision] of Object.entries(previous.revisions)) {
+      if (revision > (revisions[id] ?? 0)) {
+        revisions[id] = revision;
+        answers[id] = previous.answers[id];
+      }
+    }
+    for (const [id, mutation] of Object.entries(pending)) {
+      if (
+        anotherWriter &&
+        (revisions[id] ?? 0) > (previous.revisions[id] ?? 0)
+      ) {
+        delete pending[id];
+      } else {
+        answers[id] = mutation.optionId;
+      }
+    }
+  }
+  return { answers, revisions, pending };
+}
+
 export const useExamStore = create<ExamState>()(
   persist(
     (set, get) => ({
@@ -102,7 +132,7 @@ export const useExamStore = create<ExamState>()(
         const same =
           previous.ownerId === ownerId &&
           previous.sessionId === data.session_id;
-        const pending = same ? previous.pending : {};
+        if (same && data.writer_epoch < previous.writerEpoch) return;
         const remainingMs =
           Date.parse(data.end_time) - Date.parse(data.server_now);
         const remaining = Math.max(0, Math.ceil(remainingMs / 1000));
@@ -115,14 +145,7 @@ export const useExamStore = create<ExamState>()(
           questions: [...data.package.questions].sort(
             (a, b) => a.number - b.number,
           ),
-          answers: {
-            ...data.answers,
-            ...Object.fromEntries(
-              Object.entries(pending).map(([id, m]) => [id, m.optionId]),
-            ),
-          },
-          revisions: data.revisions,
-          pending,
+          ...mergeAnswers(same ? previous : null, data),
           doubtStatus: same ? previous.doubtStatus : {},
           currentIndex: same
             ? Math.min(previous.currentIndex, data.package.questions.length - 1)
@@ -225,6 +248,7 @@ export const useExamStore = create<ExamState>()(
         ownerId: s.ownerId,
         packageId: s.packageId,
         sessionId: s.sessionId,
+        writerEpoch: s.writerEpoch,
         answers: s.answers,
         pending: s.pending,
         revisions: s.revisions,
@@ -257,11 +281,16 @@ export function flushAnswers(): Promise<void> {
     const original = useExamStore.getState();
     const session = original.sessionId;
     if (!session || !navigator.onLine) return;
+    const sameWriter = (s: ExamState) =>
+      s.ownerId === original.ownerId &&
+      s.sessionId === session &&
+      s.writerEpoch === original.writerEpoch &&
+      s.writerId === original.writerId;
     // One request in flight; newer selections remain pending until the preceding ACK.
     let iterations = 0;
     while (iterations++ < 250) {
       const state = useExamStore.getState();
-      if (state.sessionId !== session) return;
+      if (!sameWriter(state)) return;
       if (
         !state.isStarted ||
         state.isFinished ||
@@ -273,7 +302,7 @@ export function flushAnswers(): Promise<void> {
       if (!next) return;
       const [questionId, mutation] = next;
       try {
-        const result = await api<{ revision?: number }>(
+        const result = await api<{ revision?: number; status?: string }>(
           `/exam/autosave/${session}`,
           {
             method: "POST",
@@ -287,8 +316,19 @@ export function flushAnswers(): Promise<void> {
             }),
           },
         );
+        const revision = result?.revision;
+        const legacyAck =
+          !state.writerId &&
+          !state.durationMs &&
+          result?.status === "saved" &&
+          revision === undefined;
+        if (
+          !legacyAck &&
+          (!Number.isSafeInteger(revision) || (revision ?? 0) < 1)
+        )
+          throw new Error("Server belum mengonfirmasi penyimpanan jawaban.");
         useExamStore.setState((current) => {
-          if (current.sessionId !== session) return {};
+          if (!sameWriter(current)) return {};
           const pending = { ...current.pending };
           if (pending[questionId]?.mutationId === mutation.mutationId)
             delete pending[questionId];
@@ -296,30 +336,36 @@ export function flushAnswers(): Promise<void> {
             pending,
             revisions: {
               ...current.revisions,
-              [questionId]:
-                result.revision || (current.revisions[questionId] || 0) + 1,
+              [questionId]: Math.max(
+                current.revisions[questionId] ?? 0,
+                revision ?? (state.revisions[questionId] ?? 0) + 1,
+              ),
             },
             saveError: "",
             saveAuthRequired: false,
           };
         });
       } catch (error) {
-        if (useExamStore.getState().sessionId !== session) return;
+        if (!sameWriter(useExamStore.getState())) return;
         if (
           error instanceof ApiError &&
           ["revision_conflict", "writer_conflict"].includes(error.code)
         ) {
           try {
             const data = await api<Attempt>(`/exam/session/${session}/state`);
-            useExamStore.setState({
-              revisions: data.revisions,
-              writerId: data.writer_id,
-              writerEpoch: data.writer_epoch,
-            });
+            const current = useExamStore.getState();
+            if (!sameWriter(current) || data.session_id !== session) return;
+            if (data.writer_epoch >= current.writerEpoch)
+              useExamStore.setState({
+                ...mergeAnswers(current, data),
+                writerId: data.writer_id,
+                writerEpoch: data.writer_epoch,
+              });
           } catch {
             /* Keep local pending answers. */
           }
         }
+        if (!sameWriter(useExamStore.getState())) return;
         useExamStore.setState({
           saveAuthRequired: error instanceof ApiError && error.status === 401,
           saveError:

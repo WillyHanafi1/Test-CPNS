@@ -1,12 +1,14 @@
 """Exercise durable state transitions and failures, not just presentation logic."""
 import asyncio
+from collections import OrderedDict
 import uuid
 from datetime import datetime, timedelta, timezone
 
 import pytest
-from sqlalchemy import select
+from sqlalchemy import event, select
 from backend.tests.conftest import login_and_get_cookies, mock_redis
 from backend.models.models import ExamSession, ExamResponse, ExamJob, PackageRevision, QuestionOption, UserTransaction
+from backend.services import exams
 from backend.services.exams import score, owned_session
 
 
@@ -54,17 +56,50 @@ async def test_committed_response_survives_cache_loss_and_snapshot_edit(client, 
 
 
 async def test_retry_and_stale_revision_do_not_overwrite_new_choice(client, test_user, test_package_with_questions):
-    data = await start(client, test_package_with_questions); sid = data["session_id"]
+    data = await start(client, test_package_with_questions)
+    sid = data["session_id"]
     first = mutation(data)
     a = await client.post(f"/api/v1/exam/autosave/{sid}", json=first)
     replay = await client.post(f"/api/v1/exam/autosave/{sid}", json=first)
     assert a.json()["revision"] == replay.json()["revision"] == 1
     second = mutation(data, option=1, expected_revision=1)
+    inconsistent = dict(second, mutation_id=first["mutation_id"])
+    collision = await client.post(f"/api/v1/exam/autosave/{sid}", json=inconsistent)
+    assert collision.status_code == 409 and collision.json()["detail"]["code"] == "mutation_conflict"
     assert (await client.post(f"/api/v1/exam/autosave/{sid}", json=second)).status_code == 200
     stale = await client.post(f"/api/v1/exam/autosave/{sid}", json=first)
     assert stale.status_code == 409
     state = (await client.get(f"/api/v1/exam/session/{sid}/state")).json()
     assert state["answers"][first["question_id"]] == second["option_id"]
+
+
+async def test_warm_autosaves_validate_choices_without_reloading_full_exam(
+    client, test_user, test_package_with_questions, db_session, monkeypatch,
+):
+    data = await start(client, test_package_with_questions)
+    path = f"/api/v1/exam/autosave/{data['session_id']}"
+    assert (await client.post(path, json=mutation(data))).status_code == 200
+    reads = []
+
+    def track_reads(conn, cursor, statement, parameters, context, executemany):
+        if "package_revisions.payload" in statement.lower():
+            reads.append(statement)
+
+    engine = db_session.bind.sync_engine
+    event.listen(engine, "before_cursor_execute", track_reads)
+    try:
+        for index in range(1, 5):
+            assert (await client.post(path, json=mutation(data, question=index))).status_code == 200
+        wrong = mutation(data, question=5, option_id=mutation(data)["option_id"])
+        assert (await client.post(path, json=wrong)).status_code == 400
+        assert not reads, f"Repeated full revision reads on the autosave path: {len(reads)}"
+        # Another process or an evicted revision has no pre-warmed choices.
+        monkeypatch.setattr(exams, "_choice_index", OrderedDict())
+        assert (await client.post(path, json=wrong)).status_code == 400
+        assert (await client.post(path, json=mutation(data, question=5))).status_code == 200
+    finally:
+        event.remove(engine, "before_cursor_execute", track_reads)
+    assert len(reads) == 1
 
 
 async def test_cross_question_option_rejected(client, test_user, test_package_with_questions):
@@ -75,7 +110,8 @@ async def test_cross_question_option_rejected(client, test_user, test_package_wi
 
 
 async def test_claim_invalidates_previous_writer(client, test_user, test_package_with_questions):
-    data = await start(client, test_package_with_questions); sid = data["session_id"]
+    data = await start(client, test_package_with_questions)
+    sid = data["session_id"]
     claim = await client.post(f"/api/v1/exam/session/{sid}/claim", json={"writer_id": "tab-b"})
     assert claim.status_code == 200
     assert claim.json()["writer_epoch"] == 2
@@ -88,7 +124,8 @@ async def test_claim_invalidates_previous_writer(client, test_user, test_package
 
 
 async def test_submit_is_durable_and_late_answers_are_rejected(client, test_user, test_package_with_questions, db_session):
-    data = await start(client, test_package_with_questions); sid = data["session_id"]
+    data = await start(client, test_package_with_questions)
+    sid = data["session_id"]
     for _ in range(2):
         assert (await client.post(f"/api/v1/exam/finish/{sid}", json=submission(data))).status_code == 200
     jobs = (await db_session.scalars(select(ExamJob))).all()
@@ -182,14 +219,16 @@ async def test_payment_replay_and_lifetime_grant(client, test_user, db_session):
     from backend.api.v1.endpoints.transactions_api import fulfill_transaction
     order = UserTransaction(user_id=test_user.id, order_id='test-order', amount=50000,
         duration_days=365, transaction_type='pro_upgrade', payment_status='pending')
-    db_session.add(order); await db_session.commit()
+    db_session.add(order)
+    await db_session.commit()
     await fulfill_transaction(db_session, 'test-order', 'success')
     await db_session.refresh(test_user)
     expiry = test_user.pro_expires_at
     await fulfill_transaction(db_session, 'test-order', 'success')
     await db_session.refresh(test_user)
     assert test_user.pro_expires_at == expiry
-    test_user.is_pro = True; test_user.pro_expires_at = None
+    test_user.is_pro = True
+    test_user.pro_expires_at = None
     db_session.add(UserTransaction(user_id=test_user.id, order_id='lifetime', amount=50000,
         transaction_type='pro_upgrade', payment_status='pending'))
     await db_session.commit()

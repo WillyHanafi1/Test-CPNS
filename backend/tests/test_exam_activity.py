@@ -1,5 +1,6 @@
 """Analytics are best effort and must not become an alternative answer channel."""
 from datetime import datetime, timedelta, timezone
+from random import Random
 from uuid import UUID, uuid4
 
 from sqlalchemy import select
@@ -30,6 +31,11 @@ async def test_idempotent_activity_is_separate_from_accepted_answers(
     body = batch()
     assert (await client.get(url + "analysis")).status_code == 403
     assert (await client.post(post, json=body)).json() == {"offset": 1, "complete": False}
+    for offset, events, status in [
+        (1, [[900, 1100, 1, "A"]], 422),
+        (0, [[0, 1000, 1, "C"], [1000, 1100, 1, "A"]], 409),
+    ]:
+        assert (await client.post(post, json=dict(body, offset=offset, events=events))).status_code == status
     body["events"] += [[1000, 5000, 1, "flag"], [6000, 8000, 2, "view"], [8000, 9000, 1, "A"]]
     assert (await client.post(post, json=body)).json()["offset"] == 4
     assert (await client.post(post, json=body)).json()["offset"] == 4
@@ -105,3 +111,57 @@ def test_pauses_overlaps_deadline_and_unsaved_revisions():
     q = result["questions"]["1"]
     assert q["skipped"] and q["visits"] == 2 and q["changes"] == 1
     assert q["final"] == "A" and q["delta"] is None and not result["losses"]
+
+
+def test_generated_exam_histories_against_independent_totals():
+    """Replayable seeds cover pauses, revisits, repeats, unsent choices and TKP weights."""
+    segments = ["TWK", "TIU", "TKP"]
+    questions = []
+    points = {}
+    for n in range(1, 13):
+        segment = segments[n % 3]
+        scores = [5, 4, 3, 2, 1] if segment == "TKP" else [5, 0, 0, 0, 0]
+        points[str(n)] = dict(zip("ABCDE", scores))
+        questions.append({"number": n, "segment": segment, "id": str(n), "options": [
+            {"label": label, "id": label, "score": weight} for label, weight in points[str(n)].items()
+        ]})
+    for seed in range(1000):
+        rng = Random(seed)
+        clock, moves, last = 0, 0, None
+        active, history, accepted, events = {}, {}, {}, []
+        for _ in range(rng.randrange(1, 160)):
+            n = rng.randrange(1, 13)
+            key = str(n)
+            action = rng.choice(["view", "flag", "clear", *"ABCDE"])
+            clock += rng.choice([0, 0, 100, 90_000])
+            duration = rng.choice([0, 1, 1000, 15_000, 120_000])
+            events.append([clock, clock + duration, n, action])
+            active[key] = active.get(key, 0) + duration
+            clock += duration
+            moves += int(last is not None and last != n)
+            last = n
+            if action in points[key]:
+                choices = history.setdefault(key, [])
+                if not choices or choices[-1] != action:
+                    choices.append(action)
+                if rng.random() < 0.9:
+                    accepted[key] = action
+
+        result = summarize(questions, accepted, events, clock, True)
+        assert result["active_ms"] == sum(active.values()) <= clock, seed
+        assert result["complete"] == all(accepted.get(k) == v[-1] for k, v in history.items()), seed
+        assert sum(b["moves"] for b in result["buckets"]) == moves, seed
+        assert sum(b["first_answers"] for b in result["buckets"]) == len(history), seed
+        assert set(result["questions"]) == set(active), seed
+        gains = losses = 0
+        for key, item in result["questions"].items():
+            choices = history.get(key, [])
+            assert item["history"] == choices and item["active_ms"] == active[key], seed
+            assert item["points"] == points[key].get(accepted.get(key), 0), seed
+            if len(choices) > 1 and choices[-1] == accepted.get(key):
+                delta = points[key][choices[-1]] - points[key][choices[0]]
+                gains += max(0, delta)
+                losses += max(0, -delta)
+            else:
+                assert item["delta"] is None, seed
+        assert (result["gains"], result["losses"]) == (gains, losses), seed

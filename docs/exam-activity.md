@@ -1,5 +1,7 @@
 # Analisis pengerjaan ujian
 
+Lihat [uji gangguan dan beban ujian](exam-scenarios.md) untuk menjalankan simulasi lokal dan membaca metriknya.
+
 Sesi simulasi dengan revisi paket yang tetap memakai format versi 1. Pratinjau dan sesi lama tanpa waktu mulai tetap memakai alur ujian biasa. Laporan tersedia untuk pemilik sesi setelah statusnya `finished`. Data dari browser merupakan estimasi untuk belajar dan tidak menentukan nilai, peringkat, atau kelulusan.
 
 ## Pencatatan dan sinkronisasi

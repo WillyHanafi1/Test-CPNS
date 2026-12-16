@@ -4,12 +4,27 @@ import hashlib
 import hmac
 from pathlib import Path
 import jwt
+from redis.exceptions import ConnectionError as RedisConnectionError, TimeoutError as RedisTimeoutError
 from sqlalchemy import select
 
 from backend.config import Settings, settings
 from backend.models.models import AuditEvent
 from backend.services.visitors import compute_visitor_hash, normalize_visit_path
 from backend.tests.conftest import login_and_get_cookies, mock_redis
+
+
+async def test_redis_outage_never_skips_token_revocation_check(client, test_user, monkeypatch):
+    await login_and_get_cookies(client, test_user.email, "TestPassword123")
+    for error in (RedisConnectionError, RedisTimeoutError):
+        async def unavailable(*args, failure=error):
+            raise failure("synthetic failure")
+
+        monkeypatch.setattr(mock_redis, "exists", unavailable)
+        response = await client.get("/api/v1/auth/me")
+        assert response.status_code == 503 and response.headers["retry-after"] == "3"
+        assert "no-store" in response.headers["cache-control"]
+        assert "synthetic failure" not in response.text
+        assert (await client.get("/api/v1/health/live")).status_code == 200
 
 
 async def test_logout_blocklist_cannot_be_bypassed_with_bearer_cookie_smuggling(client, test_user):

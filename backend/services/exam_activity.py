@@ -95,6 +95,19 @@ async def checkpoint(db, attempt, batch):
         raise HTTPException(409, "Urutan sinkronisasi aktivitas terlewat.")
     # A lost ACK may be replayed with a longer tail. Keep only its new suffix.
     extra = batch.events[cursor - batch.offset:]
+    if not record.complete and cursor and len(record.cursors) == 1:
+        # One stream has an exact offset -> event mapping. After a tab
+        # takeover the log is interleaved and the report is always partial.
+        overlap = min(cursor - batch.offset, len(batch.events))
+        if any(tuple(record.events[batch.offset + i]) != batch.events[i] for i in range(overlap)):
+            raise HTTPException(409, {"code": "activity_conflict",
+                                      "message": "Riwayat aktivitas berbeda dari catatan tersimpan."})
+        if extra and extra[0][0] < record.events[-1][1]:
+            raise HTTPException(422, {"code": "activity_conflict",
+                                      "message": "Urutan waktu aktivitas tidak valid."})
+        if batch.final and batch.offset + len(batch.events) < cursor:
+            raise HTTPException(409, {"code": "activity_conflict",
+                                      "message": "Catatan akhir tertinggal dari catatan tersimpan."})
     if len(record.events) + len(extra) > MAX_EVENTS or (stream not in record.cursors and len(record.cursors) >= 32):
         raise HTTPException(413, "Batas aktivitas sesi tercapai.")
     if not record.complete and (extra or batch.final):

@@ -1,8 +1,9 @@
 """Durable attempts. Redis is not the source of acknowledged answers."""
 import hashlib
 import json
-import uuid
+from collections import OrderedDict
 from datetime import datetime, timedelta, timezone
+from uuid import UUID
 
 from fastapi import HTTPException
 from sqlalchemy import select
@@ -14,6 +15,22 @@ from backend.services import referrals
 from backend.models.models import (
     ExamJob, ExamResponse, ExamSession, Package, PackageRevision, Question, User,
 )
+
+# A revision is immutable. Keep only the valid (question, option) pairs
+# per API process, never scores, answer text or a participant's selections.
+_choice_index: OrderedDict[UUID, frozenset[tuple[str, str]]] = OrderedDict()
+_MAX_INDEXED_REVISIONS = 32
+
+
+def _index_choices(revision):
+    if revision.id not in _choice_index:
+        _choice_index[revision.id] = frozenset(
+            (q["id"], opt["id"]) for q in revision.payload["questions"] for opt in q["options"]
+        )
+        if len(_choice_index) > _MAX_INDEXED_REVISIONS:
+            _choice_index.popitem(last=False)
+    return _choice_index[revision.id]
+
 
 def utc(value):
     return value.replace(tzinfo=timezone.utc) if value and value.tzinfo is None else value
@@ -104,6 +121,7 @@ async def session_payload(db, session):
                 "status": session.status, "answers": answers, "revisions": {},
                 "writer_epoch": 1, "writer_id": None}
     revision = await db.get(PackageRevision, session.revision_id)
+    _index_choices(revision)
     rows = (await db.scalars(select(ExamResponse).where(ExamResponse.session_id == session.id))).all()
     return {
         "session_id": session.id, "package": public_payload(revision.payload),
@@ -140,9 +158,17 @@ async def start(db, package_id, user, writer_id=None, protocol=2):
             # An in-flight pre-migration attempt stays on the legacy engine until completion.
             return None
     require_current_client(protocol)
-    package = await db.scalar(select(Package).where(Package.id == package_id)
-                              .options(selectinload(Package.questions).selectinload(Question.options))
-                              .with_for_update())
+    # Published attempts all use the same immutable revision. A shared lock
+    # allows concurrent starts while still serializing edits to the package.
+    package = await db.scalar(select(Package).where(
+        Package.id == package_id, Package.published_revision_id.is_not(None)
+    ).with_for_update(read=True))
+    if package is None:
+        # Only legacy packages need the mutable draft and an exclusive lock
+        # to publish the first revision. Recheck under lock after waiting.
+        package = await db.scalar(select(Package).where(Package.id == package_id)
+                                  .options(selectinload(Package.questions).selectinload(Question.options))
+                                  .with_for_update())
     if not package:
         raise HTTPException(404, "Paket tidak ditemukan.")
     unlocks = await referrals.unlocked_package_ids(db, user.id) if package.is_premium else ()
@@ -214,9 +240,12 @@ async def publish_revision(db, package):
 
 async def save(db, session, question_id, option_id, mutation_id, expected_revision, writer_epoch, writer_id):
     now = datetime.now(timezone.utc)
-    revision = await db.get(PackageRevision, session.revision_id)
-    question = next((q for q in revision.payload["questions"] if q["id"] == str(question_id)), None)
-    if not question or not any(o["id"] == str(option_id) for o in question["options"]):
+    choices = _choice_index.get(session.revision_id)
+    if choices is None:
+        choices = _index_choices(await db.get(PackageRevision, session.revision_id))
+    else:
+        _choice_index.move_to_end(session.revision_id)
+    if (str(question_id), str(option_id)) not in choices:
         raise HTTPException(400, "Pilihan tidak termasuk dalam soal sesi ini.")
     row = await db.scalar(select(ExamResponse).where(
         ExamResponse.session_id == session.id, ExamResponse.question_id == question_id))
@@ -226,6 +255,9 @@ async def save(db, session, question_id, option_id, mutation_id, expected_revisi
     if session.status != "ongoing" or utc(session.end_time) <= now:
         raise HTTPException(403, "Waktu ujian sudah berakhir atau jawaban sudah dikumpulkan.")
     require_writer(session, writer_epoch, writer_id)
+    if row and mutation_id != "legacy" and row.mutation_id == mutation_id:
+        raise HTTPException(409, {"code": "mutation_conflict",
+                                  "message": "Konfirmasi jawaban berbeda. Pilih ulang jawabanmu."})
     if (row.revision if row else 0) != expected_revision:
         raise HTTPException(409, {"code": "revision_conflict", "message": "Sinkronkan jawaban terlebih dahulu."})
     if row:

@@ -15,15 +15,20 @@ class RedisService:
     @property
     def redis(self):
         if self._redis is None:
-            self._redis = redis.from_url(
-                settings.REDIS_URL, 
+            # Brief bursts of simultaneous logins/autosaves should wait for
+            # a free connection without blocking the event loop. Keep the
+            # per-process connection budget and fail fast on sustained overload.
+            pool = redis.BlockingConnectionPool.from_url(
+                settings.REDIS_URL,
                 decode_responses=True,
-                max_connections=50,           # Tuned untuk 1 vCPU/2GB. Naik ke 200 saat upgrade ke 4+ vCPU
+                max_connections=50,
+                timeout=2,
                 socket_timeout=5,
                 socket_connect_timeout=5,     # Timeout saat membuka koneksi baru
                 retry_on_timeout=True,
                 health_check_interval=30
             )
+            self._redis = redis.Redis.from_pool(pool)
         return self._redis
 
     async def set_cache(self, key: str, value: Any, expire: int = 3600):

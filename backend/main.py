@@ -1,4 +1,6 @@
 from fastapi import FastAPI
+from fastapi.responses import JSONResponse
+from redis.exceptions import ConnectionError as RedisConnectionError, TimeoutError as RedisTimeoutError
 from fastapi.middleware.cors import CORSMiddleware
 from slowapi.errors import RateLimitExceeded
 from slowapi.middleware import SlowAPIMiddleware
@@ -58,6 +60,20 @@ app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, rate_limit_exceeded_handler)
 app.add_middleware(SlowAPIMiddleware)
 
+
+def redis_unavailable(request, exc):
+    # SlowAPI's middleware also calls this handler synchronously. Never skip
+    # the token revocation or rate-limit check on a connection failure.
+    return JSONResponse(
+        status_code=503,
+        content={"detail": "Layanan sementara tidak tersedia. Coba lagi sebentar."},
+        headers={"Retry-After": "3", "Cache-Control": "no-store"},
+    )
+
+
+app.add_exception_handler(RedisConnectionError, redis_unavailable)
+app.add_exception_handler(RedisTimeoutError, redis_unavailable)
+
 CSRF_EXEMPT_PATHS = frozenset({
     "/api/payments/doku/notifications",
     "/api/v1/transactions/webhook",
@@ -76,7 +92,6 @@ def _referer_origin(referer: str) -> str:
 async def log_requests(request, call_next):
     import uuid
     from time import perf_counter
-    from fastapi.responses import JSONResponse
     request_id = uuid.uuid4().hex
     started = perf_counter()
     if (
@@ -131,12 +146,12 @@ async def root():
     return {"message": "CPNS Platform API is running", "version": "1.0.0"}
 
 @app.get("/health")
+@limiter.exempt
 async def health_check():
     """
     Enhanced health check: verifies DB and Redis are reachable.
     Returns 503 if any dependency is down, so load balancers can route traffic away.
     """
-    from fastapi.responses import JSONResponse
     from sqlalchemy import text
     from backend.db.session import get_async_session
     from backend.core.redis_service import redis_service
@@ -176,6 +191,7 @@ async def health_check():
 
 
 @app.get("/api/v1/health/live", include_in_schema=False)
+@limiter.exempt
 async def liveness():
     """Process liveness only. /health separately checks DB and Redis readiness."""
     return {"status": "alive"}

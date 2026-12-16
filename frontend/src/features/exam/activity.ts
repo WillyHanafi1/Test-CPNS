@@ -122,12 +122,13 @@ async function runSync(key: string, session: string, finish: boolean) {
         },
       );
     } catch (error) {
-      // A revoked writer epoch cannot be reclaimed. Other conflicts, e.g.
-      // a not-yet-processed submission, may still succeed on retry.
+      // A revoked writer or a divergent replay cannot be repaired by
+      // resending the same data. A pending submission can still succeed.
       if (
         error instanceof ApiError &&
         (error.status === 410 || error.status === 413 ||
-          (error.status === 409 && error.code === "writer_conflict"))
+          (error.status === 409 && error.code === "writer_conflict") ||
+          error.code === "activity_conflict")
       ) {
         discard(key, buffer);
         return;

@@ -152,3 +152,205 @@ test("expired login pauses retries and keeps pending answers until reauthenticat
   await flushAnswers();
   assert.deepEqual(useExamStore.getState().pending, {});
 });
+
+test("delayed refresh cannot undo a confirmed revision", async () => {
+  const old = attempt();
+  globalThis.fetch = async () => Response.json({ revision: 1 });
+  useExamStore.getState().selectOption("question", "A");
+  await flushAnswers();
+  useExamStore.getState().initialize("owner", old);
+  assert.equal(useExamStore.getState().revisions.question, 1);
+  assert.equal(useExamStore.getState().answers.question, "A");
+  assert.deepEqual(useExamStore.getState().pending, {});
+});
+
+test("an obsolete writer cannot overwrite a newer answer when reclaiming the exam", async () => {
+  let respond!: (r: Response) => void;
+  globalThis.fetch = async () =>
+    new Promise<Response>((resolve) => {
+      respond = resolve;
+    });
+  const stale = attempt();
+  useExamStore.getState().selectOption("question", "A");
+  const saving = flushAnswers();
+  const authoritative = {
+    ...attempt(),
+    writer_epoch: 3,
+    answers: { question: "B" },
+    revisions: { question: 2 },
+  };
+  useExamStore.getState().initialize("owner", authoritative);
+  useExamStore.getState().initialize("owner", stale);
+  respond(Response.json({ revision: 1 }));
+  await saving;
+  const state = useExamStore.getState();
+  assert.equal(state.writerEpoch, 3);
+  assert.equal(state.revisions.question, 2);
+  assert.equal(state.answers.question, "B");
+  assert.deepEqual(state.pending, {});
+});
+
+test("a conflict refresh resolving after account switch cannot change the new session", async () => {
+  let onRefresh!: () => void;
+  const refreshing = new Promise<void>((resolve) => {
+    onRefresh = resolve;
+  });
+  let respond!: (r: Response) => void;
+  globalThis.fetch = async (path) => {
+    if (String(path).endsWith("/state")) {
+      onRefresh();
+      return new Promise<Response>((resolve) => {
+        respond = resolve;
+      });
+    }
+    return Response.json(
+      { detail: { code: "writer_conflict" } },
+      { status: 409 },
+    );
+  };
+  useExamStore.getState().selectOption("question", "A");
+  const saving = flushAnswers();
+  await refreshing;
+  const next = { ...attempt(), session_id: "next" };
+  useExamStore.getState().initialize("other", next);
+  respond(
+    Response.json({
+      ...attempt(),
+      writer_id: "older",
+      writer_epoch: 9,
+      revisions: { question: 10 },
+    }),
+  );
+  await saving;
+  const state = useExamStore.getState();
+  assert.equal(state.writerId, next.writer_id);
+  assert.equal(state.writerEpoch, 1);
+  assert.deepEqual(state.revisions, {});
+  assert.equal(state.saveError, "");
+});
+
+test("repeated refreshes while another tab is active preserve its later edits", () => {
+  useExamStore.getState().selectOption("question", "B");
+  const remote = { ...attempt(), writer_id: "other-tab", writer_epoch: 2 };
+  useExamStore.getState().initialize("owner", remote);
+  const changed = {
+    ...remote,
+    answers: { question: "A" },
+    revisions: { question: 1 },
+  };
+  useExamStore.getState().initialize("owner", changed);
+  useExamStore.getState().initialize("owner", {
+    ...changed,
+    writer_id: writerId(),
+    writer_epoch: 3,
+  });
+  assert.equal(useExamStore.getState().answers.question, "A");
+  assert.deepEqual(useExamStore.getState().pending, {});
+});
+
+test("reclaiming an unchanged question preserves the unsent local choice", async () => {
+  useExamStore.getState().selectOption("question", "B");
+  useExamStore
+    .getState()
+    .initialize("owner", { ...attempt(), writer_epoch: 3 });
+  const writes: { option_id: string; writer_epoch: number }[] = [];
+  globalThis.fetch = async (_path, init) => {
+    writes.push(JSON.parse(init?.body as string));
+    return Response.json({ revision: 1 });
+  };
+  await flushAnswers();
+  assert.equal(writes[0]?.option_id, "B");
+  assert.equal(writes[0]?.writer_epoch, 3);
+  assert.deepEqual(useExamStore.getState().pending, {});
+});
+
+test("a legacy attempt can still save with its explicit saved status", async () => {
+  useExamStore
+    .getState()
+    .initialize("owner", { ...attempt(), writer_id: null });
+  useExamStore.getState().selectOption("question", "B");
+  globalThis.fetch = async () => Response.json({ status: "saved" });
+  await flushAnswers();
+  assert.deepEqual(useExamStore.getState().pending, {});
+});
+
+test("retries preserve the mutation across outage, rate limit and malformed ACKs", async () => {
+  const writes: string[] = [];
+  const replies = [
+    Response.json({}, { status: 503 }),
+    Response.json({}, { status: 429 }),
+    new Response(null, { status: 204 }),
+    Response.json({ revision: -1 }),
+    Response.json({}),
+    Response.json({ revision: 1 }),
+  ];
+  globalThis.fetch = async (_path, init) => {
+    writes.push(init?.body as string);
+    return replies.shift()!;
+  };
+  useExamStore.getState().selectOption("question", "B");
+  while (replies.length) {
+    await flushAnswers();
+    assert.equal(
+      Object.keys(useExamStore.getState().pending).length,
+      replies.length ? 1 : 0,
+    );
+  }
+  assert.equal(new Set(writes).size, 1);
+  assert.equal(useExamStore.getState().revisions.question, 1);
+  assert.equal(useExamStore.getState().saveError, "");
+});
+
+test("110 offline choices and revisions drain once on repeated reconnect events", async () => {
+  const data = attempt();
+  const questions = Array.from({ length: 110 }, (_, index) => ({
+    ...data.package.questions[0],
+    number: index + 1,
+    id: `q${index + 1}`,
+  }));
+  useExamStore.getState().initialize("owner", {
+    ...data,
+    package: { ...data.package, questions },
+  });
+  const received: Record<string, string> = {};
+  let requests = 0;
+  globalThis.fetch = async (_path, init) => {
+    const body = JSON.parse(init?.body as string);
+    received[body.question_id] = body.option_id;
+    requests++;
+    return Response.json({ revision: 1 });
+  };
+  Object.defineProperty(navigator, "onLine", {
+    value: false,
+    configurable: true,
+  });
+  for (const q of questions) {
+    useExamStore.getState().selectOption(q.id, "A");
+    if (q.number % 2) useExamStore.getState().selectOption(q.id, "B");
+  }
+  await flushAnswers();
+  assert.equal(requests, 0);
+  assert.equal(Object.keys(useExamStore.getState().pending).length, 110);
+  Object.defineProperty(navigator, "onLine", {
+    value: true,
+    configurable: true,
+  });
+  await Promise.all(Array.from({ length: 20 }, () => flushAnswers()));
+  assert.equal(requests, 110);
+  assert.deepEqual(received, useExamStore.getState().answers);
+  assert.equal(received.q1, "B");
+  assert.equal(received.q110, "A");
+  assert.deepEqual(useExamStore.getState().pending, {});
+});
+
+test("storage quota exhaustion still permits online saving", async (t) => {
+  t.mock.method(localStorage, "setItem", () => {
+    throw new DOMException("storage full", "QuotaExceededError");
+  });
+  globalThis.fetch = async () => Response.json({ revision: 1 });
+  useExamStore.getState().selectOption("question", "B");
+  await flushAnswers();
+  assert.equal(useExamStore.getState().answers.question, "B");
+  assert.equal(useExamStore.getState().revisions.question, 1);
+  assert.deepEqual(useExamStore.getState().pending, {});
+});

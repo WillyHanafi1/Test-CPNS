@@ -263,3 +263,18 @@ test("a writer takeover discards the old stream, but a temporary conflict keeps 
   await syncActivity(key, "writer-changed", true);
   assert.equal(mock.mock.callCount(), 2);
 });
+
+test("a divergent activity replay cannot block subsequent checkpoint streams", async (t) => {
+  Object.defineProperty(navigator, "onLine", { configurable: true, value: true });
+  t.after(() => { Reflect.deleteProperty(navigator, "onLine"); });
+  const key = activityKey("participant", "divergent");
+  const original = openActivity(key, "writer", 1);
+  original.events.push([0, 10, 1, "A"]);
+  const mock = t.mock.method(globalThis, "fetch", async () =>
+    Response.json({ detail: { code: "activity_conflict" } }, { status: 409 }),
+  );
+  await syncActivity(key, "divergent", false);
+  await syncActivity(key, "divergent", true);
+  assert.equal(mock.mock.callCount(), 1);
+  assert.notEqual(openActivity(key, "writer", 1).stream, original.stream);
+});
