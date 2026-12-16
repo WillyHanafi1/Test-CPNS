@@ -1,13 +1,17 @@
 """Shared per-revision item psychometrics (Stage 8) and privacy-safe peer benchmarks (Stage 7)."""
 from __future__ import annotations
 
-from collections import defaultdict
+import asyncio
 import math
 import statistics
+from collections import defaultdict
+from hashlib import sha256
+from weakref import WeakValueDictionary
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import func, select
+from sqlalchemy import JSON, Uuid, any_, bindparam, func, select
+from sqlalchemy.dialects.postgresql import ARRAY
 
 from backend.core.redis_service import redis_service
 from backend.models.models import (
@@ -20,6 +24,13 @@ from backend.models.models import (
 
 # Minimum completed samples required before exposing peer aggregates to participants.
 MIN_PEER_SAMPLE = 20
+
+
+def _durations(db):
+    # Transfer one array of integers per question, not a UUID pair per visit.
+    if db.get_bind().dialect.name == "sqlite":
+        return func.json_group_array(ExamQuestionAnalytics.active_ms, type_=JSON)
+    return func.array_agg(ExamQuestionAnalytics.active_ms)
 
 
 def _percentile(sorted_vals: list[int], pct: float) -> int:
@@ -39,7 +50,7 @@ async def analyze_revision_items(db, revision_id: UUID, *, use_cache: bool = Tru
     """Compute item difficulty, discrimination, distractor stats (from ExamResponse)
     and timing/revision metrics (from complete ExamQuestionAnalytics) for one PackageRevision.
     """
-    cache_key = f"item_analysis:{revision_id}:v1"
+    cache_key = f"item_analysis:{revision_id}:v2"
     if use_cache:
         cached = await redis_service.get_cache(cache_key)
         if cached is not None:
@@ -50,28 +61,33 @@ async def analyze_revision_items(db, revision_id: UUID, *, use_cache: bool = Tru
         return None
 
     questions = revision.payload.get("questions") or []
-    sessions = (
-        await db.execute(
-            select(ExamSession.id, ExamSession.total_score)
-            .where(
-                ExamSession.revision_id == revision_id,
-                ExamSession.status == "finished",
-                ExamSession.is_preview.is_(False),
-            )
-            .order_by(ExamSession.total_score.desc())
-        )
-    ).all()
-
+    finished = (
+        ExamSession.revision_id == revision_id,
+        ExamSession.status == "finished",
+        ExamSession.is_preview.is_(False),
+    )
+    # Expand tied boundary scores together. Never split an identical score
+    # arbitrarily between the upper and lower groups.
+    sessions = (await db.execute(
+        select(ExamSession.id, ExamSession.total_score).where(*finished).order_by(ExamSession.total_score.desc())
+    )).all()
+    # Fix the denominator across grouped queries when new scores arrive
+    # mid-report. A single PostgreSQL array avoids one bind per session.
+    ids = [row.id for row in sessions]
+    scores = [row.total_score for row in sessions]
+    cohort = (
+        ExamSession.id == any_(bindparam("cohort", ids, type_=ARRAY(Uuid())))
+        if db.get_bind().dialect.name == "postgresql" else ExamSession.id.in_(ids)
+    )
     attempts_count = len(sessions)
-    session_ids = [row.id for row in sessions]
-
-    # Kelley 27% upper/lower groups for discrimination index when attempts >= 10
-    upper_ids: set[UUID] = set()
-    lower_ids: set[UUID] = set()
+    upper_size = lower_size = 0
+    upper_cut = lower_cut = 0
     if attempts_count >= 10:
-        group_size = max(1, round(attempts_count * 0.27))
-        upper_ids = {row.id for row in sessions[:group_size]}
-        lower_ids = {row.id for row in sessions[-group_size:]}
+        size = round(attempts_count * 0.27)
+        upper_cut, lower_cut = scores[size - 1], scores[-size]
+        if upper_cut > lower_cut:
+            upper_size = sum(s >= upper_cut for s in scores)
+            lower_size = sum(s <= lower_cut for s in scores)
 
     # 1. Official responses (never biased by missing telemetry or unopened questions)
     option_counts: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
@@ -91,68 +107,50 @@ async def analyze_revision_items(db, revision_id: UUID, *, use_cache: bool = Tru
         for o in q.get("options", []):
             option_score_map[(qid, str(o["id"]))] = int(o.get("score", 0))
 
-    if session_ids:
-        resp_rows = (
-            await db.execute(
-                select(ExamResponse.session_id, ExamResponse.question_id, ExamResponse.option_id)
-                .where(ExamResponse.session_id.in_(session_ids))
-            )
-        ).all()
-        for sid, qid_uuid, oid_uuid in resp_rows:
-            qid = str(qid_uuid)
-            oid = str(oid_uuid)
+    if attempts_count:
+        # Aggregate in SQL instead of fetching up to 110 answers per session.
+        stmt = (
+            select(
+                ExamResponse.question_id, ExamResponse.option_id, func.count(),
+                func.count().filter(ExamSession.total_score >= upper_cut),
+                func.count().filter(ExamSession.total_score <= lower_cut),
+            ).join(ExamSession, ExamResponse.session_id == ExamSession.id)
+            .where(cohort)
+            .group_by(ExamResponse.question_id, ExamResponse.option_id)
+        )
+        for qid_uuid, oid_uuid, count, upper, lower in (await db.execute(stmt)).all():
+            qid, oid = str(qid_uuid), str(oid_uuid)
             if qid not in question_max_map:
                 continue
-            answered_counts[qid] += 1
-            option_counts[qid][oid] += 1
+            answered_counts[qid] += count
+            option_counts[qid][oid] += count
             pts = option_score_map.get((qid, oid), 0)
-            points_sum[qid] += pts
+            points_sum[qid] += pts * count
             if pts >= question_max_map[qid] and question_max_map[qid] > 0:
-                correct_counts[qid] += 1
-            if sid in upper_ids:
-                upper_points[qid] += pts
-            if sid in lower_ids:
-                lower_points[qid] += pts
+                correct_counts[qid] += count
+            upper_points[qid] += pts * upper
+            lower_points[qid] += pts * lower
 
     # 2. Timing & behavioral stats strictly from complete sessions with active_ms > 0
-    timing_durations: dict[str, list[int]] = defaultdict(list)
-    timing_revisions: dict[str, int] = defaultdict(int)
-    timing_doubts: dict[str, int] = defaultdict(int)
-    timing_skips: dict[str, int] = defaultdict(int)
-    timing_deltas: dict[str, list[int]] = defaultdict(list)
-    complete_timing_sessions: set[UUID] = set()
-
-    if session_ids:
-        qa_rows = (
-            await db.execute(
-                select(
-                    ExamQuestionAnalytics.session_id,
-                    ExamQuestionAnalytics.question_id,
-                    ExamQuestionAnalytics.active_ms,
-                    ExamQuestionAnalytics.changes,
-                    ExamQuestionAnalytics.doubted,
-                    ExamQuestionAnalytics.skipped,
-                    ExamQuestionAnalytics.delta,
-                ).where(
-                    ExamQuestionAnalytics.revision_id == revision_id,
-                    ExamQuestionAnalytics.is_complete.is_(True),
-                    ExamQuestionAnalytics.active_ms > 0,
-                    ExamQuestionAnalytics.session_id.in_(session_ids),
-                )
-            )
-        ).all()
-        for row in qa_rows:
-            complete_timing_sessions.add(row.session_id)
-            qid = str(row.question_id)
-            timing_durations[qid].append(int(row.active_ms))
-            if int(row.changes or 0) > 0:
-                timing_revisions[qid] += 1
-            if row.doubted:
-                timing_doubts[qid] += 1
-            if row.skipped:
-                timing_skips[qid] += 1
-            if row.delta is not None:
-                timing_deltas[qid].append(int(row.delta))
+    timings = {}
+    complete_timing_sessions = 0
+    if attempts_count:
+        qa = ExamQuestionAnalytics
+        eligible = (cohort, qa.revision_id == revision_id, qa.is_complete.is_(True), qa.active_ms > 0)
+        complete_timing_sessions = await db.scalar(
+            select(func.count(func.distinct(qa.session_id)))
+            .join(ExamSession, ExamSession.id == qa.session_id).where(*eligible)
+        )
+        stmt = (
+            select(qa.question_id, _durations(db).label("durations"),
+                   func.count().filter(qa.changes > 0).label("revisions"),
+                   func.count().filter(qa.doubted).label("doubts"),
+                   func.count().filter(qa.skipped).label("skips"),
+                   func.avg(qa.delta).label("avg_delta"))
+            .join(ExamSession, ExamSession.id == qa.session_id)
+            .where(*eligible).group_by(qa.question_id)
+        )
+        timings = {str(row.question_id): row for row in await db.execute(stmt)}
 
     items: list[dict[str, Any]] = []
     flag_counts: dict[str, int] = defaultdict(int)
@@ -178,9 +176,9 @@ async def analyze_revision_items(db, revision_id: UUID, *, use_cache: bool = Tru
             else None
         )
         discrimination = None
-        if upper_ids and lower_ids and max_pts > 0:
-            p_upper = upper_points.get(qid, 0) / (len(upper_ids) * max_pts)
-            p_lower = lower_points.get(qid, 0) / (len(lower_ids) * max_pts)
+        if upper_size and lower_size and max_pts > 0:
+            p_upper = upper_points.get(qid, 0) / (upper_size * max_pts)
+            p_lower = lower_points.get(qid, 0) / (lower_size * max_pts)
             discrimination = round(p_upper - p_lower, 3)
 
         if difficulty is not None:
@@ -196,7 +194,7 @@ async def analyze_revision_items(db, revision_id: UUID, *, use_cache: bool = Tru
             cnt = option_counts[qid].get(oid, 0)
             pct = round((cnt * 100.0) / attempts_count, 1) if attempts_count else 0.0
             is_key = score_val >= max_pts and max_pts > 0
-            weak_dist = segment in ("TWK", "TIU") and score_val == 0 and attempts_count >= 20 and pct < 5.0
+            weak_dist = segment in ("TWK", "TIU") and score_val == 0 and attempts_count >= 20 and cnt * 20 < attempts_count
             if weak_dist:
                 has_weak_distractor = True
             opt_dist.append({
@@ -208,16 +206,16 @@ async def analyze_revision_items(db, revision_id: UUID, *, use_cache: bool = Tru
                 "is_weak_distractor": weak_dist,
             })
 
-        durations = sorted(timing_durations.get(qid, []))
+        timing = timings.get(qid)
+        durations = sorted(timing.durations) if timing else []
         t_n = len(durations)
         median_ms = int(round(statistics.median(durations))) if t_n else None
         p75_ms = _percentile(durations, 0.75) if t_n else None
         avg_ms = int(round(statistics.mean(durations))) if t_n else None
-        revision_rate = round(timing_revisions.get(qid, 0) / t_n, 4) if t_n else None
-        doubt_rate = round(timing_doubts.get(qid, 0) / t_n, 4) if t_n else None
-        skip_rate = round(timing_skips.get(qid, 0) / t_n, 4) if t_n else None
-        deltas = timing_deltas.get(qid, [])
-        avg_rev_delta = round(statistics.mean(deltas), 2) if deltas else None
+        revision_rate = round(timing.revisions / t_n, 4) if t_n else None
+        doubt_rate = round(timing.doubts / t_n, 4) if t_n else None
+        skip_rate = round(timing.skips / t_n, 4) if t_n else None
+        avg_rev_delta = round(float(timing.avg_delta), 2) if timing and timing.avg_delta is not None else None
 
         flags: list[str] = []
         if attempts_count >= 5 and difficulty is not None:
@@ -266,7 +264,7 @@ async def analyze_revision_items(db, revision_id: UUID, *, use_cache: bool = Tru
         "package_id": str(revision.package_id),
         "package_title": revision.payload.get("title") or "Paket Soal",
         "attempts_count": attempts_count,
-        "complete_timing_sessions": len(complete_timing_sessions),
+        "complete_timing_sessions": complete_timing_sessions,
         "summary": {
             "total_questions": len(items),
             "avg_difficulty": round(statistics.mean(difficulties), 3) if difficulties else None,
@@ -281,24 +279,147 @@ async def analyze_revision_items(db, revision_id: UUID, *, use_cache: bool = Tru
     return result
 
 
-async def get_peer_benchmarks(
-    db, revision_id: UUID, *, min_sample: int = MIN_PEER_SAMPLE, use_cache: bool = True
-) -> dict[str, dict[str, Any]]:
-    """Return privacy-safe aggregate peer timing and accuracy per question for Review UI."""
-    analysis = await analyze_revision_items(db, revision_id, use_cache=use_cache)
-    if not analysis:
+# Only one cold-cache computation per revision in each API worker. A second
+# request can still read the personal report while this optional data warms.
+_peer_locks: WeakValueDictionary[str, asyncio.Lock] = WeakValueDictionary()
+
+
+def _middle(durations: list[int]) -> list[int]:
+    """The central 2 or 3 values suffice to remove any one participant."""
+    n = len(durations)
+    if n < 3:
+        return sorted(durations)
+    durations.sort()
+    return durations[n // 2 - 1:n // 2 + 1 + n % 2]
+
+
+def _other_median(middle: list[int], own: int | None) -> int:
+    if own is None:
+        value = middle[len(middle) // 2] if len(middle) % 2 else sum(middle) / 2
+    elif len(middle) == 2:
+        value = middle[1] if own <= middle[0] else middle[0]
+    else:
+        left, center, right = middle
+        if own < center:
+            left = center
+        elif own > center:
+            right = center
+        value = (left + right) / 2
+    return round(value)
+
+
+def _member_key(revision_id: UUID, user_id: UUID) -> str:
+    # Cache no account IDs. The fingerprint differs across package revisions.
+    return sha256(revision_id.bytes + user_id.bytes).hexdigest()[:32]
+
+
+async def _peer_snapshot(db, revision_id: UUID) -> dict:
+    # First finished attempt per person, independent of telemetry availability.
+    ranked = select(
+        ExamSession.id, ExamSession.user_id,
+        func.row_number().over(
+            partition_by=ExamSession.user_id, order_by=(ExamSession.start_time, ExamSession.id)
+        ).label("position"),
+    ).where(
+        ExamSession.revision_id == revision_id, ExamSession.status == "finished",
+        ExamSession.is_preview.is_(False),
+    ).subquery()
+    qa = ExamQuestionAnalytics
+    has_time = select(qa.session_id).where(
+        qa.session_id == ranked.c.id, qa.revision_id == revision_id,
+        qa.is_complete.is_(True), qa.active_ms > 0,
+    ).exists()
+    first = select(ranked.c.id, ranked.c.user_id, has_time).where(ranked.c.position == 1)
+    members = {}
+    ids, timed = [], []
+    for sid, uid, has_timing in await db.execute(first):
+        members[_member_key(revision_id, uid)] = (sid.hex, has_timing)
+        ids.append(sid)
+        if has_timing:
+            timed.append(sid)
+    if len(members) < MIN_PEER_SAMPLE:
         return {}
-    benchmarks: dict[str, dict[str, Any]] = {}
-    for item in analysis["items"]:
-        has_timing = item["timing_sample_size"] >= min_sample and item["median_active_ms"] is not None
-        has_accuracy = item["attempts_count"] >= min_sample and item["correct_rate"] is not None
-        if not has_timing and not has_accuracy:
-            continue
-        benchmarks[item["question_id"]] = {
-            "median_ms": item["median_active_ms"] if has_timing else None,
-            "sample_size": item["timing_sample_size"] if has_timing else 0,
-            "correct_rate": item["correct_rate"] if has_accuracy else None,
-            "attempts": item["attempts_count"] if has_accuracy else 0,
+    revision = await db.get(PackageRevision, revision_id)
+    if not revision:
+        return {}
+    items = {}
+    for q in revision.payload["questions"]:
+        maximum = max(int(o["score"]) for o in q["options"])
+        items[q["id"]] = {
+            "optimal": [o["id"] for o in q["options"] if o["score"] == maximum],
+            "correct": 0, "n": 0, "middle": [],
+        }
+    # Restrict both reads to exactly the same snapshot of session IDs even
+    # when other participants finish during this computation. Bound SQL params.
+    for start in range(0, len(ids), 1000):
+        chunk = ids[start:start + 1000]
+        stmt = select(ExamResponse.question_id, ExamResponse.option_id, func.count()).where(
+            ExamResponse.session_id.in_(chunk)
+        ).group_by(ExamResponse.question_id, ExamResponse.option_id)
+        for qid, option, count in (await db.execute(stmt)).all():
+            item = items.get(str(qid))
+            if item and str(option) in item["optimal"]:
+                item["correct"] += count
+    durations = defaultdict(list)
+    for start in range(0, len(timed), 1000):
+        stmt = (
+            select(qa.question_id, _durations(db))
+            .where(qa.session_id.in_(timed[start:start + 1000]), qa.revision_id == revision_id,
+                   qa.is_complete.is_(True), qa.active_ms > 0)
+            .group_by(qa.question_id)
+        )
+        for qid, times in await db.execute(stmt):
+            durations[str(qid)].extend(times)
+    for qid, item in items.items():
+        n = len(durations[qid])
+        item.update(n=n, middle=_middle(durations[qid]) if n >= MIN_PEER_SAMPLE else [])
+    # Keep membership internal. No individual response history or durations
+    # are returned to a client. Membership is frozen for the cache lifetime.
+    return {"members": members, "items": items}
+
+
+async def get_peer_benchmarks(
+    db, revision_id: UUID, *, viewer_id: UUID, use_cache: bool = True,
+) -> dict[str, dict[str, Any]]:
+    """Exclude the viewer before applying both independent disclosure thresholds."""
+    key = f"peer_snapshot:{revision_id}:v1"
+    snapshot = await redis_service.get_cache(key) if use_cache else None
+    if snapshot is None:
+        lock = _peer_locks.setdefault(key, asyncio.Lock())
+        if lock.locked():
+            return {}
+        async with lock:
+            snapshot = await _peer_snapshot(db, revision_id)
+            if use_cache:
+                await redis_service.set_cache(key, snapshot, expire=300 if snapshot else 60)
+    if not snapshot:
+        return {}
+    member = snapshot["members"].get(_member_key(revision_id, viewer_id))
+    sid, has_timing = member or (None, False)
+    count = len(snapshot["members"]) - int(sid is not None)
+    if count < MIN_PEER_SAMPLE:
+        return {}
+    choices, times = {}, {}
+    if sid:
+        choices = {str(q): str(o) for q, o in (await db.execute(
+            select(ExamResponse.question_id, ExamResponse.option_id).where(ExamResponse.session_id == UUID(sid))
+        )).all()}
+        if has_timing:
+            qa = ExamQuestionAnalytics
+            times = {str(q): ms for q, ms in (await db.execute(
+                select(qa.question_id, qa.active_ms)
+                .where(qa.session_id == UUID(sid), qa.is_complete.is_(True), qa.active_ms > 0)
+            )).all()}
+
+    benchmarks = {}
+    for qid, item in snapshot["items"].items():
+        n = item["n"] - int(qid in times)
+        correct = item["correct"] - int(choices.get(qid) in item["optimal"])
+        benchmarks[qid] = {
+            "median_ms": _other_median(item["middle"], times.get(qid)) if n >= MIN_PEER_SAMPLE else None,
+            "sample_size": n if n >= MIN_PEER_SAMPLE else 0,
+            "correct_rate": round(correct / count, 4),
+            "attempts": count,
         }
     return benchmarks
 

@@ -3,6 +3,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 import uuid
+import asyncio
 import logging
 import traceback
 from datetime import datetime, timezone
@@ -141,14 +142,24 @@ async def save_activity(
 async def get_analysis(
     request: Request, response: Response, session_id: uuid.UUID,
     db: AsyncSession = Depends(get_async_session), current_user: User = Depends(get_current_user),
+    include_peers: bool = True,
 ):
     response.headers["Cache-Control"] = "private, no-store"
     attempt = await durable.owned_session(db, session_id, current_user.id)
     if attempt.status != "finished":
         raise HTTPException(403, "Analisis tersedia setelah penilaian selesai.")
     analysis = await exam_activity.report(db, attempt)
-    if analysis and attempt.revision_id:
-        benchmarks = await item_analytics.get_peer_benchmarks(db, attempt.revision_id)
+    if include_peers and analysis and attempt.revision_id:
+        try:
+            async with asyncio.timeout(3):
+                benchmarks = await item_analytics.get_peer_benchmarks(
+                    db, attempt.revision_id, viewer_id=current_user.id,
+                )
+        except Exception as exc:
+            # The optional benchmark cannot make a private report unavailable.
+            logger.warning("Peer benchmark unavailable: %s", type(exc).__name__)
+            benchmarks = {}
+            await db.rollback()
         if benchmarks:
             analysis = {**analysis, "benchmarks": benchmarks}
     return {"analysis": analysis}
@@ -342,7 +353,7 @@ async def finish_exam(
                 "score_tiu": session.score_tiu or 0,
                 "score_tkp": session.score_tkp or 0
             }
-        except Exception as fallback_error:
+        except Exception:
             # Revert status agar user bisa retry
             try:
                 session.status = "ongoing"

@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 import statistics
 from typing import Any
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 
 from backend.core.redis_service import redis_service
 from backend.models.models import (
@@ -15,7 +15,7 @@ from backend.models.models import (
     ExamSessionAnalytics,
     Package,
 )
-from backend.services import exam_activity, referrals
+from backend.services import referrals
 from backend.services.exams import access_decision
 
 SEGMENTS = ("TWK", "TIU", "TKP")
@@ -51,19 +51,14 @@ def _fmt_sec(ms: int) -> str:
 
 
 async def get_user_behavior_analytics(db, user) -> dict[str, Any]:
-    cache_key = f"behavior_analytics:{user.id}:v1"
+    cache_key = f"behavior_analytics:{user.id}:v2"
     cached = await redis_service.get_cache(cache_key)
     if cached is not None:
         return cached
 
-    # Ensure recent finished sessions for this participant are materialized.
-    await exam_activity.materialize_pending_analytics(
-        db, limit=5, user_id=user.id, include_grace_window=True
-    )
-
     session_rows = (
         await db.execute(
-            select(ExamSession, ExamSessionAnalytics, Package.title)
+            select(ExamSession, ExamSessionAnalytics.summary, Package.title)
             .join(ExamSessionAnalytics, ExamSessionAnalytics.session_id == ExamSession.id)
             .outerjoin(Package, Package.id == ExamSession.package_id)
             .where(
@@ -127,12 +122,10 @@ async def get_user_behavior_analytics(db, user) -> dict[str, Any]:
 
     # 1. Chronological trend (up to 10 most recent analyzed sessions)
     session_trend: list[dict[str, Any]] = []
-    complete_sessions = 0
-    for session, analytics, pkg_title in reversed(session_rows[:10]):
-        summary = analytics.summary or {}
+    complete_ids = {session.id for session, summary, _ in session_rows if summary.get("complete")}
+    complete_sessions = len(complete_ids)
+    for session, summary, pkg_title in reversed(session_rows[:10]):
         is_complete = bool(summary.get("complete", False))
-        if is_complete:
-            complete_sessions += 1
         q_count = len(questions_by_session.get(session.id, []))
         active_ms = int(summary.get("active_ms", 0) or 0)
         elapsed_ms = int(summary.get("elapsed_ms", 0) or 0)
@@ -157,12 +150,8 @@ async def get_user_behavior_analytics(db, user) -> dict[str, Any]:
             "complete": is_complete,
         })
 
-    # Count complete across all up to 20 analyzed sessions
-    complete_sessions = sum(
-        1 for _, analytics, _ in session_rows if bool((analytics.summary or {}).get("complete", False))
-    )
     sessions_analyzed = len(session_rows)
-    confidence = "recurring" if sessions_analyzed >= 3 else "initial"
+    confidence = "recurring" if complete_sessions >= 3 else "initial" if complete_sessions else "none"
 
     # 2. Aggregate per (segment, topic) for 4-Quadrant Speed x Mastery matrix
     topic_buckets: dict[tuple[str, str], dict[str, Any]] = defaultdict(
@@ -180,7 +169,11 @@ async def get_user_behavior_analytics(db, user) -> dict[str, Any]:
     fast_wrong_count = 0
     total_timed_questions = 0
 
+    evidence = defaultdict(set)
+    revision_net = defaultdict(int)
     for qr in q_rows:
+        if qr.session_id not in complete_ids or not qr.is_complete or qr.active_ms <= 0:
+            continue
         metrics = qr.metrics or {}
         seg = qr.segment or metrics.get("segment") or ""
         topic = (qr.topic or metrics.get("topic") or "Umum").strip() or "Umum"
@@ -199,14 +192,17 @@ async def get_user_behavior_analytics(db, user) -> dict[str, Any]:
 
             if active_ms >= 120_000:
                 slow_trap_count += 1
+                evidence["sering_tertahan"].add(qr.session_id)
             if active_ms > 0 and active_ms <= 20_000:
                 is_wrong = pts <= 3 if seg == "TKP" else pts < max_pts
                 if is_wrong and metrics.get("final") is not None:
                     fast_wrong_count += 1
+                    evidence["cepat_kurang_teliti"].add(qr.session_id)
 
         delta = qr.delta if qr.delta is not None else metrics.get("delta")
         if delta is not None:
             d = int(delta)
+            revision_net[qr.session_id] += d
             total_rev["changed"] += 1
             if d > 0:
                 total_rev["improved"] += 1
@@ -235,6 +231,7 @@ async def get_user_behavior_analytics(db, user) -> dict[str, Any]:
                 revisited_skipped += 1
             if metrics.get("final") is not None:
                 answered_skipped += 1
+                evidence["strategis_skip"].add(qr.session_id)
 
     quadrant_topics: list[dict[str, Any]] = []
     for (seg, topic), tb in sorted(topic_buckets.items()):
@@ -279,7 +276,7 @@ async def get_user_behavior_analytics(db, user) -> dict[str, Any]:
             parts.append(f"revisi {best_seg} menambah {_signed(rev_by_seg[best_seg]['net'])} poin")
         if rev_by_seg[worst_seg]["net"] < 0:
             parts.append(f"revisi {worst_seg} mengurangi {abs(rev_by_seg[worst_seg]['net'])} poin")
-        prefix = f"Dalam {sessions_analyzed} tryout teranalisis" if sessions_analyzed > 1 else "Pada tryout teranalisis"
+        prefix = f"Dalam {complete_sessions} sesi lengkap" if complete_sessions > 1 else "Pada sesi lengkap ini"
         if parts:
             rev_note = f"{prefix}, " + " sedangkan ".join(parts) + "."
         else:
@@ -289,13 +286,14 @@ async def get_user_behavior_analytics(db, user) -> dict[str, Any]:
 
     # 3. Cross-session behavioral profiles
     profiles: list[dict[str, Any]] = []
-    is_recurring = confidence == "recurring"
+    for sid, net in revision_net.items():
+        if net:
+            evidence["review_produktif" if net > 0 else "sering_merevisi_rugi"].add(sid)
     if total_rev["changed"] >= 3 and total_rev["net"] >= 5:
         profiles.append({
             "code": "review_produktif",
             "label": "Review produktif",
             "tone": "positive",
-            "is_recurring": is_recurring,
             "detail": f"Perubahan jawaban memberi dampak bersih {_signed(total_rev['net'])} poin ({total_rev['improved']} naik vs {total_rev['worsened']} turun).",
         })
     elif total_rev["changed"] >= 3 and total_rev["net"] <= -5:
@@ -303,7 +301,6 @@ async def get_user_behavior_analytics(db, user) -> dict[str, Any]:
             "code": "sering_merevisi_rugi",
             "label": "Revisi cenderung mengurangi poin",
             "tone": "warning",
-            "is_recurring": is_recurring,
             "detail": f"Dari {total_rev['changed']} revisi, dampak bersihnya {_signed(total_rev['net'])} poin.",
         })
 
@@ -312,51 +309,49 @@ async def get_user_behavior_analytics(db, user) -> dict[str, Any]:
             "code": "strategis_skip",
             "label": "Strategis melewati soal",
             "tone": "positive",
-            "is_recurring": is_recurring,
             "detail": f"{answered_skipped} dari {skipped_count} soal yang dilewati berhasil dijawab kembali ({revisit_rate_pct}% dikunjungi ulang).",
         })
 
-    if slow_trap_count >= max(3, sessions_analyzed * 2):
+    if slow_trap_count >= max(3, complete_sessions * 2):
         profiles.append({
             "code": "sering_tertahan",
             "label": "Sering tertahan di sebagian soal",
             "tone": "warning",
-            "is_recurring": is_recurring,
-            "detail": f"Tercatat {slow_trap_count} kali durasi >2 menit pada satu soal lintas sesi.",
+            "detail": f"Tercatat {slow_trap_count} soal dengan waktu aktif minimal 2 menit.",
         })
 
     if total_timed_questions >= 20 and fast_wrong_count / total_timed_questions >= 0.08:
         profiles.append({
             "code": "cepat_kurang_teliti",
-            "label": "Cepat dengan kesalahan baca",
+            "label": "Jawaban cepat dengan poin rendah",
             "tone": "warning",
-            "is_recurring": is_recurring,
             "detail": f"{fast_wrong_count} soal dijawab ≤20 detik tetapi belum mencapai poin optimal.",
         })
 
     slow_accurate_topics = [t for t in quadrant_topics if t["quadrant"] == "slow_accurate" and t["timed_count"] >= 2]
-    if slow_accurate_topics and not any(p["code"] == "cepat_kurang_teliti" for p in profiles):
+    if slow_accurate_topics:
         profiles.append({
             "code": "teliti_tapi_lambat",
             "label": "Teliti tetapi lambat",
             "tone": "neutral",
-            "is_recurring": is_recurring,
             "detail": f"{len(slow_accurate_topics)} sub-topik berakurasi ≥70% namun median waktunya di atas batas target.",
         })
 
-    if not profiles:
-        profiles.append({
-            "code": "stabil",
-            "label": "Pola pengerjaan stabil",
-            "tone": "positive",
-            "is_recurring": is_recurring,
-            "detail": "Kecepatan dan ketepatan terjaga seimbang pada sesi yang telah dianalisis.",
-        })
+        topics = {(t["segment"], t["topic"]) for t in slow_accurate_topics}
+        for qr in q_rows:
+            if (qr.session_id in complete_ids and qr.is_complete and
+                    (qr.segment, (qr.topic or "Umum").strip() or "Umum") in topics and
+                    qr.active_ms > SPEED_THRESHOLD_MS[qr.segment] and qr.points >= qr.max_points * 0.7):
+                evidence["teliti_tapi_lambat"].add(qr.session_id)
+    profiles = [p for p in profiles if evidence[p["code"]]]
+    for profile in profiles:
+        profile["session_count"] = len(evidence[profile["code"]])
+        profile["is_recurring"] = profile["session_count"] >= 3
 
-    # 4. Stage 9: Personalized Practice Recommendations (grounded in quadrants + catalog)
+    # Never infer stable habits from missing data.
     recommendations = await _build_personal_recommendations(
-        db, user, quadrant_topics, rev_by_seg, session_rows
-    )
+        db, user, quadrant_topics, rev_by_seg
+    ) if total_timed_questions else []
 
     payload = {
         "sessions_analyzed": sessions_analyzed,
@@ -395,7 +390,6 @@ async def _build_personal_recommendations(
     user,
     quadrant_topics: list[dict[str, Any]],
     rev_by_seg: dict[str, dict[str, int]],
-    session_rows: list[Any],
 ) -> list[dict[str, Any]]:
     recs: list[dict[str, Any]] = []
 
@@ -484,7 +478,6 @@ async def _build_personal_recommendations(
             select(Package)
             .where(Package.is_published.is_(True), Package.is_active.is_(True))
             .order_by(Package.is_premium.asc(), Package.title.asc())
-            .limit(40)
         )
     ).all()
     if packages:
@@ -493,13 +486,17 @@ async def _build_personal_recommendations(
             pkg for pkg in packages
             if access_decision(pkg, user, now, unlocks)["has_access"]
         ]
-        attempted_scores: dict[Any, int] = {}
-        for session, _, _ in session_rows:
-            prev = attempted_scores.get(session.package_id)
-            score_val = int(session.total_score or 0)
-            if prev is None or score_val > prev:
-                attempted_scores[session.package_id] = score_val
-
+        # History includes older sessions without telemetry and attempts
+        # outside the 20-session chart window. Weekly attempts cannot repeat.
+        history = (await db.execute(
+            select(ExamSession.package_id, ExamSession.status, func.max(ExamSession.total_score))
+            .where(ExamSession.user_id == user.id, ExamSession.is_preview.is_(False),
+                   ExamSession.status.in_(("ongoing", "processing", "finished")))
+            .group_by(ExamSession.package_id, ExamSession.status)
+        )).all()
+        attempted_scores = {pid: score for pid, status, score in history if status == "finished"}
+        in_progress = {pid for pid, status, _ in history if status != "finished"}
+        accessible = [pkg for pkg in accessible if pkg.id not in in_progress]
         unattempted = [pkg for pkg in accessible if pkg.id not in attempted_scores]
         if unattempted:
             target_pkg = unattempted[0]
@@ -527,4 +524,6 @@ async def _build_personal_recommendations(
                     "href": f"/catalog/{target_pkg.id}",
                 })
 
+    if len(recs) > 4 and recs[-1]["kind"] in {"next_package", "repeat_package"}:
+        return [*recs[:3], recs[-1]]
     return recs[:4]

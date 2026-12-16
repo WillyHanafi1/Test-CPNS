@@ -66,7 +66,9 @@ async def get_my_weak_points(
 
 
 @router.get("/me/behavior-analytics")
+@limiter.limit("30/minute", key_func=authenticated_limit_key)
 async def get_my_behavior_analytics(
+    request: Request,
     response: Response,
     db: AsyncSession = Depends(get_async_session),
     current_user: User = Depends(get_current_user),

@@ -1,5 +1,5 @@
 import uuid
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, Query, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, func, and_, case
 from datetime import datetime, timedelta, timezone
@@ -455,38 +455,40 @@ async def get_visitor_analytics(
 
 @router.get("/item-packages")
 async def get_item_analysis_packages(
+    response: Response,
     db: AsyncSession = Depends(get_async_session),
     admin: User = Depends(get_current_admin),
 ):
     """List packages with modern finished attempts available for item quality analysis."""
     from backend.services.item_analytics import list_packages_for_item_analysis
+    response.headers["Cache-Control"] = "private, no-store"
     return {"packages": await list_packages_for_item_analysis(db)}
 
 
 @router.get("/packages/{package_id}/items")
 async def get_package_item_analysis(
     package_id: uuid.UUID,
+    response: Response,
     revision_id: uuid.UUID | None = Query(None),
     db: AsyncSession = Depends(get_async_session),
     admin: User = Depends(get_current_admin),
 ):
     """Psychometric item analysis (difficulty, discrimination, distractors, timing, revisions) per package revision."""
     from fastapi import HTTPException
-    from backend.services import exam_activity
     from backend.services.item_analytics import (
         analyze_revision_items,
         list_package_revisions_with_attempts,
     )
 
+    response.headers["Cache-Control"] = "private, no-store"
     package = await db.get(Package, package_id)
     if not package:
         raise HTTPException(404, "Paket tidak ditemukan.")
 
-    # Opportunistically materialize a small batch of pending sessions so admin sees fresh data.
-    await exam_activity.materialize_pending_analytics(db, limit=20)
-
     revisions = await list_package_revisions_with_attempts(db, package_id)
     target_rev_id = revision_id
+    if revision_id is not None and not any(r["revision_id"] == str(revision_id) for r in revisions):
+        raise HTTPException(404, "Revisi paket tidak ditemukan.")
     if target_rev_id is None:
         with_attempts = [r for r in revisions if r["attempts_count"] > 0]
         if with_attempts:

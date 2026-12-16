@@ -1,11 +1,12 @@
 """Optional bounded timing data. No answer, scoring or ranking writes."""
+import logging
 from datetime import datetime, timedelta, timezone
 from typing import Annotated, Literal
 from uuid import UUID
 
 from fastapi import HTTPException
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
-from sqlalchemy import delete, insert, select
+from sqlalchemy import delete, insert, or_, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 
@@ -15,6 +16,7 @@ from backend.models.models import (
 from backend.services.exam_insights import build_session_insights
 from backend.services.exams import require_writer, utc
 
+logger = logging.getLogger(__name__)
 WINDOW = 600_000
 MAX_EVENTS = 4096
 MAX_BYTES = 48 * 1024
@@ -149,6 +151,10 @@ def summarize(questions, answers, events, elapsed, complete):
                 item["first_answer_ms"] = item["active_ms"]
                 buckets[min(end // WINDOW, len(buckets) - 1)]["first_answers"] += 1
             if not item["history"] or item["history"][-1] != action:
+                if item["history"]:
+                    # Attribute the net delta once, at the last distinct choice.
+                    item["last_change_ms"] = min(end, elapsed)
+                    item["last_change_visit"] = item["visits"]
                 item["history"].append(action)
 
     segments = {key: 0 for key in ("TWK", "TIU", "TKP")}
@@ -185,26 +191,30 @@ def summarize(questions, answers, events, elapsed, complete):
     return {**summary_payload, "questions": items}
 
 
-async def _load_cached(db, session_id, record):
+async def _load_cached(db, session_id, summary):
     rows = (await db.execute(select(ExamQuestionAnalytics.question_id, ExamQuestionAnalytics.metrics)
                              .where(ExamQuestionAnalytics.session_id == session_id))).all()
     questions = {str(key): metrics for key, metrics in rows}
-    payload = dict(record.summary)
-    if "insights" not in payload:
+    payload = dict(summary)
+    if not (payload.get("insights") or {}).get("version"):
         payload["insights"] = build_session_insights(payload, questions)
     return {**payload, "questions": questions}
 
 
-async def materialize_session(db, attempt):
-    """Materialize summary and structured per-question rows under a row lock."""
+async def materialize_session(db, attempt, *, background=False):
+    """Serialize only writers. Always refresh after waiting on another writer."""
     if not attempt.revision_id or attempt.is_preview or attempt.status != "finished":
         return None
     query = select(ExamSessionAnalytics).where(ExamSessionAnalytics.session_id == attempt.id)
-    record = await db.scalar(query.with_for_update())
+    record = await db.scalar(
+        query.with_for_update(skip_locked=background).execution_options(populate_existing=True)
+    )
     if not record:
         return None
-    if record.summary is not None:
-        return await _load_cached(db, attempt.id, record)
+    if record.summary is not None and record.materialized_at is not None:
+        summary = record.summary
+        await db.commit()
+        return None if background else await _load_cached(db, attempt.id, summary)
 
     revision = await db.get(PackageRevision, attempt.revision_id)
     rows = (await db.execute(select(ExamResponse.question_id, ExamResponse.option_id)
@@ -246,52 +256,47 @@ async def materialize_session(db, attempt):
 async def report(db, attempt):
     if not attempt.revision_id or attempt.is_preview or attempt.status != "finished":
         return None
-    # Lock-free fast path for already materialized reports.
-    record = await db.scalar(
-        select(ExamSessionAnalytics).where(ExamSessionAnalytics.session_id == attempt.id)
+    # Cached reads do not need the raw event log or a row lock.
+    summary = await db.scalar(
+        select(ExamSessionAnalytics.summary).where(
+            ExamSessionAnalytics.session_id == attempt.id,
+            ExamSessionAnalytics.materialized_at.is_not(None),
+        )
     )
-    if not record:
-        return None
-    if record.summary is not None:
-        return await _load_cached(db, attempt.id, record)
+    if summary is not None:
+        return await _load_cached(db, attempt.id, summary)
     return await materialize_session(db, attempt)
 
 
-async def materialize_pending_analytics(db, limit=50, user_id=None, include_grace_window=False):
-    """Materialize finished sessions whose results were never opened by the participant."""
-    now = datetime.now(timezone.utc)
+async def materialize_pending_analytics(db, limit=50, user_id=None):
+    """Apply the grace cutoff before LIMIT so recent partial sessions can't starve ready work."""
+    cutoff = datetime.now(timezone.utc) - timedelta(minutes=10)
     stmt = (
-        select(ExamSession)
+        select(ExamSession.id)
         .join(ExamSessionAnalytics, ExamSessionAnalytics.session_id == ExamSession.id)
         .where(
             ExamSessionAnalytics.materialized_at.is_(None),
             ExamSession.status == "finished",
             ExamSession.is_preview.is_(False),
             ExamSession.revision_id.is_not(None),
+            or_(ExamSessionAnalytics.complete.is_(True), ExamSession.submitted_at < cutoff,
+                ExamSession.end_time < cutoff),
         )
-        .order_by(ExamSession.submitted_at.asc().nullslast(), ExamSession.start_time.asc())
+        .order_by(ExamSession.submitted_at.asc().nullslast(), ExamSession.start_time.asc(), ExamSession.id)
         .limit(limit)
     )
     if user_id is not None:
         stmt = stmt.where(ExamSession.user_id == user_id)
-    sessions = (await db.scalars(stmt)).all()
-    if not sessions:
-        return 0
-    # Fetch complete flags in one query to decide whether to wait for the 10m grace window.
-    session_ids = [s.id for s in sessions]
-    flags = dict(
-        (await db.execute(
-            select(ExamSessionAnalytics.session_id, ExamSessionAnalytics.complete)
-            .where(ExamSessionAnalytics.session_id.in_(session_ids))
-        )).all()
-    )
+    ids = (await db.scalars(stmt)).all()
     materialized = 0
-    for session in sessions:
-        if not include_grace_window and not flags.get(session.id, False):
-            cutoff = min(utc(session.submitted_at) or utc(session.end_time), utc(session.end_time))
-            if cutoff and now <= cutoff + timedelta(minutes=10):
-                continue
-        result = await materialize_session(db, session)
-        if result is not None:
-            materialized += 1
+    for sid in ids:
+        try:
+            attempt = await db.get(ExamSession, sid)
+            if attempt and await materialize_session(db, attempt, background=True) is not None:
+                materialized += 1
+        except Exception:
+            # One malformed historical session must not roll back earlier
+            # reports or stop processing the rest of the batch.
+            await db.rollback()
+            logger.exception("Could not materialize exam analytics for %s", sid)
     return materialized

@@ -59,6 +59,8 @@ type SessionInsights = {
     losses: number;
     net: number;
     by_segment: Record<string, SegmentRevision>;
+    on_revisit?: { count: number; net: number };
+    last_ten_minutes?: { count: number; net: number };
   };
   traits?: { code: string; label: string; tone: string; evidence: string }[];
   highlights?: string[];
@@ -86,7 +88,7 @@ type Analysis = {
   questions: Record<string, Metrics>;
 };
 
-export function useExamAnalysis(session: string, owner?: string) {
+export function useExamAnalysis(session: string, owner?: string, includePeers = true) {
   const [report, setReport] = useState<{ key: string; data: Analysis }>();
   const key = owner && activityKey(owner, session);
   useEffect(() => {
@@ -105,7 +107,7 @@ export function useExamAnalysis(session: string, owner?: string) {
         });
         if (stopped) return;
         const { analysis } = await api<{ analysis?: Analysis }>(
-          "/exam/session/" + session + "/analysis",
+          "/exam/session/" + session + "/analysis" + (includePeers ? "" : "?include_peers=false"),
           { priority: "low" },
         );
         if (!stopped && analysis?.version === 1)
@@ -125,7 +127,7 @@ export function useExamAnalysis(session: string, owner?: string) {
       clearTimeout(retry);
       window.removeEventListener("online", load);
     };
-  }, [key, session]);
+  }, [key, session, includePeers]);
   return report && report.key === key ? report.data : undefined;
 }
 
@@ -151,7 +153,7 @@ function Pace({
   paceInsight,
 }: {
   buckets: Bucket[];
-  paceInsight?: SessionInsights["pace"];
+  paceInsight?: SessionInsights["pace"] | null;
 }) {
   const rate = (b: Bucket) =>
     (b.moves * 60000) / Math.max(1, b.end_ms - b.start_ms);
@@ -164,20 +166,21 @@ function Pace({
       <h3>Ritme pengerjaan</h3>
       {paceInsight?.has_comparison && paceInsight.nav_pct_change !== null ? (
         <p>
-          Menjelang 10 menit penuh terakhir, laju perpindahan
+          Dibandingkan rata-rata interval penuh sebelumnya, laju perpindahan
+          pada 10 menit penuh terakhir
           {paceInsight.nav_pct_change === 0
             ? " stabil"
             : (paceInsight.nav_pct_change > 0 ? " naik " : " turun ") +
               Math.abs(paceInsight.nav_pct_change) +
               "%"}
           {paceInsight.answer_delta_rpm !== null &&
-            paceInsight.answer_delta_rpm !== 0 &&
+            paceInsight.answer_delta_rpm !== 0 ?
             `, sementara jawaban baru ${
               paceInsight.answer_delta_rpm > 0 ? "naik" : "turun"
-            } ${decimal(Math.abs(paceInsight.answer_delta_rpm))} soal/menit.`}
+            } ${decimal(Math.abs(paceInsight.answer_delta_rpm))} soal/menit.` : "."}
         </p>
       ) : (
-        change !== null && (
+        paceInsight === undefined && change !== null && (
           <p>
             Dari 10 menit pertama ke interval 10 menit penuh terakhir, laju
             perpindahan
@@ -288,7 +291,7 @@ export function AnalysisPanel({
   session: string;
   owner?: string;
 }) {
-  const data = useExamAnalysis(session, owner);
+  const data = useExamAnalysis(session, owner, false);
   if (!data || !Object.keys(data.questions).length) return null;
   const questions = Object.values(data.questions);
   const skipped = questions.filter((q) => q.skipped);
@@ -381,6 +384,15 @@ export function AnalysisPanel({
                   ))}
               </div>
             )}
+          {data.complete && !!data.insights?.revisions?.on_revisit?.count && (
+            <p>Revisi terakhir saat kunjungan ulang pada {data.insights.revisions.on_revisit.count} soal
+              {" "}({signed(data.insights.revisions.on_revisit.net)} poin).</p>
+          )}
+          {data.complete && !!data.insights?.revisions?.last_ten_minutes?.count && (
+            <p>Dalam 10 menit terakhir, revisi akhir pada {data.insights.revisions.last_ten_minutes.count} soal
+              {" "}berdampak {signed(data.insights.revisions.last_ten_minutes.net)} poin.
+              {" "}Soal ini juga bisa termasuk kunjungan ulang.</p>
+          )}
         </section>
       </div>
       {data.insights &&
@@ -464,7 +476,7 @@ export function AnalysisPanel({
         dijawab.
       </p>
       <div className={styles.split}>
-        <Pace buckets={data.buckets} paceInsight={data.insights?.pace} />
+        <Pace buckets={data.buckets} paceInsight={data.complete ? data.insights?.pace : null} />
         <section>
           <h3>Soal paling lama</h3>
           <p>Pilih soal untuk melihat riwayat jawaban dan pembahasannya.</p>
@@ -535,7 +547,9 @@ export function QuestionActivity({
   const first = item.first_answer_ms;
   const peer = data.benchmarks?.[id];
   const peerDiffMs =
-    peer && peer.median_ms !== null ? item.active_ms - peer.median_ms : null;
+    data.complete && item.active_ms > 0 && peer && peer.median_ms !== null
+      ? item.active_ms - peer.median_ms
+      : null;
   return (
     <aside className={styles.detail} aria-label="Aktivitas soal">
       <div>
@@ -575,10 +589,11 @@ export function QuestionActivity({
           {peer.correct_rate !== null && (
             <>
               {peer.median_ms !== null ? " · " : ""}
-              {Math.round(peer.correct_rate * 100)}% peserta meraih poin
-              maksimal
+              {Math.round(peer.correct_rate * 100)}% peserta lain meraih poin
+              maksimal (n={peer.attempts})
             </>
           )}
+          {" "}· Percobaan pertama pada versi soal yang sama.
         </p>
       )}
       {!!item.history.length && (

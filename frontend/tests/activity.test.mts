@@ -245,3 +245,21 @@ test("concurrent syncActivity calls are serialized and permanent 410/413 clears 
   await syncActivity(key2, "session", true);
   assert.equal(storage[key2], undefined);
 });
+
+test("a writer takeover discards the old stream, but a temporary conflict keeps its tail", async (t) => {
+  Object.defineProperty(navigator, "onLine", { configurable: true, value: true });
+  t.after(() => { Reflect.deleteProperty(navigator, "onLine"); });
+  const key = activityKey("participant", "writer-changed");
+  const buffer = openActivity(key, "writer", 1);
+  buffer.events.push([0, 10, 1, "B"]);
+  let code = "processing";
+  const mock = t.mock.method(globalThis, "fetch", async () =>
+    Response.json({ detail: { code } }, { status: 409 }),
+  );
+  await assert.rejects(syncActivity(key, "writer-changed", true));
+  assert.equal(openActivity(key, "writer", 1), buffer);
+  code = "writer_conflict";
+  await syncActivity(key, "writer-changed", true);
+  await syncActivity(key, "writer-changed", true);
+  assert.equal(mock.mock.callCount(), 2);
+});

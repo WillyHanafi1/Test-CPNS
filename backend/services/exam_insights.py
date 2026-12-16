@@ -76,7 +76,7 @@ def build_session_insights(summary: dict[str, Any], questions: dict[str, dict[st
             bucket["wrong_ms"] += active_ms
             if active_ms >= SLOW_THRESHOLDS_MS[seg]:
                 bucket["slow_wrong_count"] += 1
-            if active_ms <= 20_000:
+            if 0 < active_ms <= 20_000:
                 bucket["fast_wrong_count"] += 1
                 fast_wrong_questions.append(item)
         if active_ms >= 120_000:
@@ -140,6 +140,8 @@ def build_session_insights(summary: dict[str, Any], questions: dict[str, dict[st
     rev_immediate = {"count": 0, "improved": 0, "worsened": 0, "net": 0}
     rev_on_doubted = {"count": 0, "improved": 0, "worsened": 0, "net": 0}
 
+    rev_last_ten = {"count": 0, "improved": 0, "worsened": 0, "net": 0}
+    elapsed_ms = int(summary.get("elapsed_ms") or 0)
     total_scored_revisions = 0
     total_improved = 0
     total_worsened = 0
@@ -176,21 +178,22 @@ def build_session_insights(summary: dict[str, Any], questions: dict[str, dict[st
                 sb["unchanged"] += 1
             sb["net"] = sb["gains"] - sb["losses"]
 
-        ctx = rev_on_revisit if int(item.get("visits", 1) or 1) > 1 else rev_immediate
-        ctx["count"] += 1
-        ctx["net"] += delta_int
-        if delta_int > 0:
-            ctx["improved"] += 1
-        elif delta_int < 0:
-            ctx["worsened"] += 1
-
+        # A later read-only visit does not change the context of a revision.
+        # Do not guess the context for historical rows with no timestamps.
+        contexts = []
+        visit = item.get("last_change_visit")
+        if visit is not None:
+            contexts.append(rev_on_revisit if visit > 1 else rev_immediate)
+        change_ms = item.get("last_change_ms")
+        if elapsed_ms >= 600_000 and change_ms is not None and change_ms >= elapsed_ms - 600_000:
+            contexts.append(rev_last_ten)
         if item.get("doubted"):
-            rev_on_doubted["count"] += 1
-            rev_on_doubted["net"] += delta_int
-            if delta_int > 0:
-                rev_on_doubted["improved"] += 1
-            elif delta_int < 0:
-                rev_on_doubted["worsened"] += 1
+            contexts.append(rev_on_doubted)
+        for ctx in contexts:
+            ctx["count"] += 1
+            ctx["net"] += delta_int
+            ctx["improved"] += int(delta_int > 0)
+            ctx["worsened"] += int(delta_int < 0)
 
     net_revision = total_gains - total_losses
 
@@ -262,12 +265,12 @@ def build_session_insights(summary: dict[str, Any], questions: dict[str, dict[st
     if len(fast_wrong_questions) >= 3:
         traits.append({
             "code": "cepat_kurang_teliti",
-            "label": "Cepat tetapi kurang teliti",
+            "label": "Jawaban cepat dengan poin rendah",
             "tone": "warning",
             "evidence": f"{len(fast_wrong_questions)} soal dijawab ≤20 detik namun belum meraih poin optimal.",
         })
 
-    if not traits and pace["pattern"] == "steady":
+    if not traits and pace["pattern"] == "steady" and pace["nav_pct_change"] is not None:
         traits.append({
             "code": "ritme_stabil",
             "label": "Ritme stabil",
@@ -360,10 +363,11 @@ def build_session_insights(summary: dict[str, Any], questions: dict[str, dict[st
                 f"belum sempat dibuka ulang. Targetkan menyisakan 10–15 menit akhir untuk menyisir soal ragu."
             ),
             "segment": "ALL",
-            "href": "/panduan/cara-cepat-tiu",
+            "href": "/tips",
         })
 
     return {
+        "version": 1,
         "time_by_segment": time_by_segment,
         "pace": pace,
         "revisions": {
@@ -378,9 +382,10 @@ def build_session_insights(summary: dict[str, Any], questions: dict[str, dict[st
             "on_revisit": rev_on_revisit,
             "immediate": rev_immediate,
             "on_doubted": rev_on_doubted,
+            "last_ten_minutes": rev_last_ten,
         },
         "skip_strategy": skip_strategy,
-        "traits": traits,
-        "highlights": highlights,
-        "priorities": priorities[:3],
+        "traits": traits if summary.get("complete") else [],
+        "highlights": highlights if summary.get("complete") else [],
+        "priorities": priorities[:3] if summary.get("complete") else [],
     }

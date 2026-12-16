@@ -122,11 +122,12 @@ async function runSync(key: string, session: string, finish: boolean) {
         },
       );
     } catch (error) {
-      // Permanent server rejections (sync window closed or session cap reached)
-      // should clear the stale local buffer instead of triggering useless retries.
+      // A revoked writer epoch cannot be reclaimed. Other conflicts, e.g.
+      // a not-yet-processed submission, may still succeed on retry.
       if (
         error instanceof ApiError &&
-        (error.status === 410 || error.status === 413)
+        (error.status === 410 || error.status === 413 ||
+          (error.status === 409 && error.code === "writer_conflict"))
       ) {
         discard(key, buffer);
         return;

@@ -141,7 +141,10 @@ export default function ItemQualityPanel() {
             </h2>
           </div>
           <p className="text-xs text-muted mt-0.5">
-            Tingkat kesukaran, daya pembeda (27% atas vs bawah), efektivitas pengecoh A–E, dan median waktu pengerjaan per revisi paket.
+            Statistik jawaban mencakup semua sesi selesai pada revisi ini, termasuk
+            soal kosong. Median waktu hanya memakai sesi dengan catatan lengkap.
+            Daya pembeda memakai kelompok 27% atas dan bawah dengan skor seri
+            digabungkan. Jika kedua kelompok tumpang tindih, nilainya tidak ditampilkan.
           </p>
         </div>
 
@@ -188,7 +191,15 @@ export default function ItemQualityPanel() {
         </div>
       </div>
 
-      {itemRes.loading ? (
+      {pkgRes.error || itemRes.error ? (
+        <div role="alert" className="flex items-center gap-2 text-sm">
+          <span>Analisis butir soal belum bisa dimuat.</span>
+          <button type="button" className="button button-small button-secondary"
+            onClick={pkgRes.error ? pkgRes.reload : itemRes.reload}>
+            Coba lagi
+          </button>
+        </div>
+      ) : pkgRes.loading || itemRes.loading ? (
         <p className="text-xs text-muted py-6 text-center">
           Memuat analisis butir soal…
         </p>

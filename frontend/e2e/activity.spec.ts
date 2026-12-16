@@ -1,5 +1,76 @@
 import { expect, test } from "@playwright/test";
 
+test("statistics distinguishes partial attempts and recovers from a behavior service error", async ({
+  page,
+}) => {
+  let ready = false;
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route("**/api/v1/**", async (route) => {
+    const request = route.request();
+    const url = new URL(request.url());
+    const headers = {
+      "access-control-allow-origin": request.headers().origin || url.origin,
+      "access-control-allow-credentials": "true",
+      "access-control-allow-headers": "*",
+      "access-control-allow-methods": "GET,POST,OPTIONS",
+    };
+    if (request.method() === "OPTIONS")
+      return route.fulfill({ status: 204, headers });
+    const path = url.pathname;
+    let json: unknown = {};
+    if (path.endsWith("/auth/me"))
+      json = { id: "u", role: "participant", email: "qa@example.test" };
+    if (path.endsWith("/sessions/me"))
+      json = [
+        {
+          id: "test",
+          package_title: "Latihan TIU",
+          status: "finished",
+          total_score: 5,
+          score_tiu: 5,
+          score_twk: 0,
+          score_tkp: 0,
+          start_time: "2026-12-01T00:00:00Z",
+        },
+      ];
+    if (path.endsWith("/mastery") || path.endsWith("/weak-points")) json = [];
+    if (path.endsWith("/behavior-analytics")) {
+      if (!ready) return route.fulfill({ status: 503, headers, json: {} });
+      json = {
+        sessions_analyzed: 3,
+        complete_sessions: 1,
+        confidence: "initial",
+        recommendations: [],
+        profiles: [],
+        session_trend: [],
+        skip_summary: { skipped_count: 0 },
+        revision_summary: { by_segment: {} },
+        quadrant_topics: [
+          {
+            segment: "TIU",
+            topic: "Numerik",
+            timed_count: 4,
+            median_ms: 50000,
+            mastery_percentage: 75,
+            quadrant: "mastered",
+          },
+        ],
+      };
+    }
+    return route.fulfill({ headers, json });
+  });
+  await page.goto("/analytics");
+  await expect(
+    page.getByText("Analisis pola pengerjaan belum bisa dimuat."),
+  ).toBeVisible();
+  ready = true;
+  await page.getByRole("button", { name: /coba lagi/i }).click();
+  await expect(page.getByText(/1 dari 3 sesi memiliki/)).toBeVisible();
+  await expect(page.getByText("Indikasi awal")).toBeVisible();
+  await expect(page.getByText("Numerik", { exact: true })).toBeVisible();
+  await expect(page.getByText("4 soal", { exact: true })).toBeVisible();
+});
+
 test("a failed activity checkpoint never blocks autosave, finish or review", async ({
   page,
 }) => {
@@ -18,6 +89,7 @@ test("a failed activity checkpoint never blocks autosave, finish or review", asy
   const answers: Record<string, string> = {};
   const choices: string[] = [];
   const calls: string[] = [];
+  const analysisQueries: string[] = [];
   let finalEvents: [number, number, number, string][] = [];
   let stream = "";
   let finish = false;
@@ -88,7 +160,8 @@ test("a failed activity checkpoint never blocks autosave, finish or review", asy
         score_tiu: 0,
         score_tkp: 0,
       };
-    if (path.endsWith("/analysis"))
+    if (path.endsWith("/analysis")) {
+      analysisQueries.push(url.search);
       json = {
         analysis: {
           version: 1,
@@ -99,6 +172,23 @@ test("a failed activity checkpoint never blocks autosave, finish or review", asy
           gains: 5,
           losses: 0,
           unchanged: 0,
+          insights: {
+            revisions: {
+              by_segment: { TWK: { changed: 1, net: 5 } },
+              on_revisit: { count: 1, net: 5 },
+            },
+            highlights: ["Revisimu menambah 5 poin."],
+          },
+          benchmarks: url.searchParams.has("include_peers")
+            ? undefined
+            : {
+                q1: {
+                  sample_size: 21,
+                  attempts: 23,
+                  median_ms: 60000,
+                  correct_rate: 0.75,
+                },
+              },
           buckets: [
             { start_ms: 0, end_ms: 200000, moves: 2, first_answers: 1 },
           ],
@@ -117,6 +207,8 @@ test("a failed activity checkpoint never blocks autosave, finish or review", asy
               changes: 1,
               history: ["A", "B"],
               final: "B",
+              points: 5,
+              max_points: 5,
               delta: 5,
               visits: 2,
               doubted: true,
@@ -131,6 +223,8 @@ test("a failed activity checkpoint never blocks autosave, finish or review", asy
               changes: 0,
               history: [],
               final: null,
+              points: 0,
+              max_points: 5,
               delta: null,
               visits: 1,
               doubted: false,
@@ -139,6 +233,7 @@ test("a failed activity checkpoint never blocks autosave, finish or review", asy
           },
         },
       };
+    }
     if (path.endsWith("/review"))
       json = {
         package_title: "Latihan",
@@ -185,6 +280,11 @@ test("a failed activity checkpoint never blocks autosave, finish or review", asy
     page.getByRole("heading", { name: "Pola pengerjaan" }),
   ).toBeVisible();
   expect(calls).toEqual(["checkpoint", "finish", "final"]);
+  expect(analysisQueries).toEqual(["?include_peers=false"]);
+  await expect(page.getByText("Revisimu menambah 5 poin.")).toBeVisible();
+  await expect(
+    page.getByText(/Revisi terakhir saat kunjungan ulang/),
+  ).toBeVisible();
   expect(finalEvents.filter((e) => e[3] !== "view").map((e) => e[3])).toEqual([
     "A",
     "flag",
@@ -206,6 +306,13 @@ test("a failed activity checkpoint never blocks autosave, finish or review", asy
   ).toBeLessThanOrEqual(375);
   await page.getByRole("link", { name: "1 soal direvisi" }).click();
   await expect(page.getByLabel("Aktivitas soal")).toContainText("A → B");
+  await expect(page.getByLabel("Aktivitas soal")).toContainText(
+    "Median peserta lain",
+  );
+  await expect(page.getByLabel("Aktivitas soal")).toContainText(
+    "75% peserta lain",
+  );
+  expect(analysisQueries.at(-1)).toBe("");
   await expect(page.getByLabel("Aktivitas soal")).toContainText("+5 poin");
   await page.getByRole("button", { name: /Sempat dilewati/ }).click();
   await expect(page.getByLabel("Aktivitas soal")).toContainText(

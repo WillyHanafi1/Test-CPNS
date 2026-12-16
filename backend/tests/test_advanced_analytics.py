@@ -4,7 +4,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 from uuid import UUID, uuid4
 
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.orm import selectinload
 
 from backend.models.models import (
@@ -13,11 +13,12 @@ from backend.models.models import (
     ExamSession,
     ExamSessionAnalytics,
     Package,
-    PackageRevision,
     Question,
     User,
 )
 from backend.services.exam_activity import materialize_pending_analytics, summarize
+from backend.services.behavior_analytics import get_user_behavior_analytics
+from backend.services import item_analytics
 from backend.services.exams import freeze_revision, score
 from backend.services.item_analytics import analyze_revision_items, get_peer_benchmarks
 from backend.tests.conftest import login_and_get_cookies
@@ -71,6 +72,8 @@ def test_stage5_strategy_insights_computes_time_on_wrong_pace_and_revisions():
     assert insights["revisions"]["total"] == 2
     assert insights["revisions"]["worsened"] == 2
     assert insights["revisions"]["net"] == -10
+    assert insights["revisions"]["last_ten_minutes"]["net"] == -10
+    assert insights["revisions"]["on_revisit"]["count"] == 2
     assert insights["revisions"]["by_segment"]["TWK"]["net"] == -5
     assert insights["revisions"]["by_segment"]["TIU"]["net"] == -5
     assert insights["pace"]["has_comparison"] is True
@@ -85,7 +88,7 @@ def test_stage5_strategy_insights_computes_time_on_wrong_pace_and_revisions():
 
 
 async def test_background_materialization_and_stage6_stage9_behavior_analytics(
-    client, test_user, test_package_with_questions, db_session
+    client, test_user, test_package_with_questions, db_session, monkeypatch
 ):
     # Complete a modern session with activity synced as final, WITHOUT calling GET /analysis.
     data = await start(client, test_package_with_questions)
@@ -155,6 +158,19 @@ async def test_background_materialization_and_stage6_stage9_behavior_analytics(
     # Personalized recommendations must exist and point to TIU priority
     assert len(body["recommendations"]) >= 1
     assert any(r["kind"] == "priority_focus" and "TIU" in r["badge"] for r in body["recommendations"])
+
+    calls = []
+
+    async def offline(*args, **kwargs):
+        calls.append(kwargs["viewer_id"])
+        raise TimeoutError
+
+    monkeypatch.setattr(item_analytics, "get_peer_benchmarks", offline)
+    report_url = f"/api/v1/exam/session/{sid}/analysis"
+    own = (await client.get(report_url + "?include_peers=false")).json()["analysis"]
+    assert not calls and own["complete"]
+    assert (await client.get(report_url)).json()["analysis"] == own
+    assert calls == [test_user.id]
 
 
 async def test_stage7_peer_benchmarks_and_stage8_admin_item_analysis(
@@ -253,6 +269,9 @@ async def test_stage7_peer_benchmarks_and_stage8_admin_item_analysis(
                 materialized_at=now,
             )
         )
+        # There is no ORM relationship between these two mappers. Persist the
+        # parent before attaching question rows, as required by PostgreSQL.
+        await db_session.flush()
         db_session.add(
             ExamQuestionAnalytics(
                 session_id=sess.id,
@@ -320,7 +339,7 @@ async def test_stage7_peer_benchmarks_and_stage8_admin_item_analysis(
     await db_session.commit()
 
     # Check Stage 7 privacy-gated peer benchmarks
-    peers = await get_peer_benchmarks(db_session, rev.id, use_cache=False)
+    peers = await get_peer_benchmarks(db_session, rev.id, viewer_id=test_user.id, use_cache=False)
     assert q1["id"] in peers and peers[q1["id"]]["sample_size"] == 20
     assert peers[q1["id"]]["median_ms"] == 39_500
     assert peers[q1["id"]]["correct_rate"] == 0.5
@@ -329,6 +348,9 @@ async def test_stage7_peer_benchmarks_and_stage8_admin_item_analysis(
     assert q3["id"] in peers
     assert peers[q3["id"]]["median_ms"] is None
     assert peers[q3["id"]]["correct_rate"] == 0.75
+    # Exactly 20 accounts means only 19 other people for a participant.
+    assert await get_peer_benchmarks(db_session, rev.id, viewer_id=u.id) == {}
+    assert await get_peer_benchmarks(db_session, rev.id, viewer_id=test_user.id) == peers
 
     # Check Stage 8 psychometrics directly
     report = await analyze_revision_items(db_session, rev.id, use_cache=False)
@@ -360,3 +382,123 @@ async def test_stage7_peer_benchmarks_and_stage8_admin_item_analysis(
     payload = admin_items.json()
     assert payload["analysis"]["attempts_count"] == 20
     assert payload["analysis"]["summary"]["flagged_questions"] >= 1
+
+    # Additional attempts by an existing member cannot cross the threshold.
+    db_session.add(ExamSession(user_id=u.id, package_id=pkg.id, revision_id=rev.id,
+                               status="finished", start_time=now, submitted_at=now))
+    await db_session.commit()
+    assert await get_peer_benchmarks(db_session, rev.id, viewer_id=u.id, use_cache=False) == {}
+    assert await get_peer_benchmarks(db_session, rev.id, viewer_id=test_user.id, use_cache=False) == peers
+
+    # The viewer and their timing must both be removed, even after a cache hit.
+    extra = ExamSession(user_id=test_user.id, package_id=pkg.id, revision_id=rev.id,
+                        status="finished", start_time=now, submitted_at=now)
+    db_session.add(extra)
+    await db_session.flush()
+    db_session.add(ExamSessionAnalytics(session_id=extra.id, complete=True, summary={"complete": True},
+                                       materialized_at=now))
+    await db_session.flush()
+    db_session.add(ExamQuestionAnalytics(session_id=extra.id, question_id=UUID(q1["id"]),
+                                        revision_id=rev.id, active_ms=1000, visits=1, changes=0,
+                                        points=0, is_complete=True, metrics={}))
+    await db_session.commit()
+    own = await get_peer_benchmarks(db_session, rev.id, viewer_id=test_user.id, use_cache=False)
+    assert own == peers
+    other = await get_peer_benchmarks(db_session, rev.id, viewer_id=u.id, use_cache=False)
+    assert other[q1["id"]]["median_ms"] == 38_500
+    assert other[q1["id"]]["sample_size"] == 20
+    await db_session.execute(update(ExamSession).where(ExamSession.revision_id == rev.id).values(total_score=5))
+    tied = await analyze_revision_items(db_session, rev.id, use_cache=False)
+    assert tied["attempts_count"] == 22
+    assert all(item["discrimination_index"] is None for item in tied["items"])
+
+
+def test_reading_again_does_not_reclassify_an_early_revision():
+    options = [{"id": "a", "label": "A", "score": 5}, {"id": "b", "label": "B", "score": 0}]
+    questions = [{"id": str(i), "number": i, "segment": "TIU", "options": options} for i in (1, 2)]
+    events = [[0, 1000, 1, "A"], [1000, 2000, 1, "B"],
+              [2000, 3000, 2, "view"], [700000, 800000, 1, "view"]]
+    report = summarize(questions, {"1": "b"}, events, 1_200_000, True)
+    revisions = report["insights"]["revisions"]
+    assert revisions["immediate"]["net"] == -5
+    assert revisions["on_revisit"]["count"] == revisions["last_ten_minutes"]["count"] == 0
+    partial = summarize(questions, {"1": "b"}, events, 1_200_000, False)
+    assert partial["insights"]["traits"] == partial["insights"]["priorities"] == []
+
+
+def test_remove_one_from_peer_median_including_ties():
+    import statistics
+    for sample in ([1, 2, 3], [1, 3, 5, 6], [1, 3, 3, 3, 4], [1, 2, 2, 4, 9], list(range(20, 41))):
+        middle = item_analytics._middle(sample.copy())
+        assert item_analytics._other_median(middle, None) == round(statistics.median(sample))
+        for i, value in enumerate(sample):
+            expected = round(statistics.median(sample[:i] + sample[i+1:]))
+            assert item_analytics._other_median(middle, value) == expected
+
+
+async def test_materializer_filters_grace_before_limit_and_reloads_locked_row(
+    client, test_user, test_package_with_questions, db_session,
+):
+    data = await start(client, test_package_with_questions)
+    session = await db_session.get(ExamSession, UUID(data["session_id"]))
+    now = datetime.now(timezone.utc)
+    session.status = "finished"
+    session.start_time = now - timedelta(minutes=9)
+    session.submitted_at = now - timedelta(minutes=8)
+    ready = ExamSession(user_id=test_user.id, package_id=session.package_id, revision_id=session.revision_id,
+                        start_time=now - timedelta(minutes=7), end_time=now + timedelta(minutes=93),
+                        submitted_at=now, status="finished")
+    db_session.add(ready)
+    await db_session.flush()
+    stale = ExamSessionAnalytics(session_id=ready.id, complete=True, cursors={"stream": 1}, events=[])
+    db_session.add_all([ExamSessionAnalytics(session_id=session.id, complete=False), stale])
+    await db_session.commit()
+    # Keep the empty record in the ORM identity map while simulating a later checkpoint.
+    await db_session.execute(update(ExamSessionAnalytics).where(ExamSessionAnalytics.session_id == ready.id)
+                             .values(events=[[0, 5000, 1, "view"]]).execution_options(synchronize_session=False))
+    assert not stale.events
+    assert await materialize_pending_analytics(db_session, limit=1) == 1
+    assert stale.summary["active_ms"] == 5000
+    assert await materialize_pending_analytics(db_session, limit=1) == 0
+
+
+async def test_behavior_excludes_partial_and_does_not_recommend_used_weekly_package(
+    db_session, test_user, test_package_with_questions,
+):
+    pkg = await db_session.scalar(
+        select(Package)
+        .where(Package.id == test_package_with_questions.id)
+        .options(selectinload(Package.questions).selectinload(Question.options))
+    )
+    old = Package(title="A weekly", description="Test", category="Mix", is_published=True, is_weekly=True)
+    db_session.add(old)
+    await db_session.flush()
+    now = datetime.now(timezone.utc)
+    db_session.add(ExamSession(user_id=test_user.id, package_id=old.id, status="finished",
+                               start_time=now - timedelta(days=60), total_score=400))
+    revision = await freeze_revision(db_session, pkg)
+    for index in range(3):
+        complete = index == 0
+        session = ExamSession(user_id=test_user.id, package_id=pkg.id, revision_id=revision.id,
+                              start_time=now - timedelta(days=index), status="finished")
+        db_session.add(session)
+        await db_session.flush()
+        db_session.add(ExamSessionAnalytics(session_id=session.id, complete=complete,
+                                           summary={"complete": complete}, materialized_at=now))
+        await db_session.flush()
+        for question in revision.payload["questions"][:3]:
+            db_session.add(ExamQuestionAnalytics(
+                session_id=session.id, question_id=UUID(question["id"]), revision_id=revision.id,
+                segment="TIU", topic="Numerik", points=5 if complete else 0,
+                delta=5 if complete else -5, changes=1, visits=1, active_ms=60000 if complete else 250000,
+                metrics={"final": "B"}, is_complete=complete,
+            ))
+    await db_session.commit()
+    payload = await get_user_behavior_analytics(db_session, test_user)
+    assert payload["sessions_analyzed"] == 3 and payload["complete_sessions"] == 1
+    assert payload["confidence"] == "initial"
+    assert payload["revision_summary"]["net"] == 15
+    assert payload["quadrant_topics"][0]["mastery_percentage"] == 100
+    assert payload["quadrant_topics"][0]["median_ms"] == 60000
+    assert payload["profiles"] and not any(p["is_recurring"] for p in payload["profiles"])
+    assert all(str(old.id) not in rec["href"] for rec in payload["recommendations"])

@@ -85,6 +85,7 @@ type BehaviorAnalytics = {
     label: string;
     tone: string;
     is_recurring: boolean;
+    session_count: number;
     detail: string;
   }[];
   recommendations: {
@@ -425,8 +426,17 @@ export default function Progress() {
             )}
           </section>
 
+          {behavior.error && (
+            <ErrorPanel message="Analisis pola pengerjaan belum bisa dimuat." retry={behavior.reload} />
+          )}
           {bData && bData.sessions_analyzed > 0 && (
             <>
+              {bData.complete_sessions < bData.sessions_analyzed && (
+                <p className="muted">
+                  {bData.complete_sessions} dari {bData.sessions_analyzed} sesi memiliki
+                  catatan lengkap. Sesi parsial hanya muncul di tabel perkembangan.
+                </p>
+              )}
               {bData.recommendations.length > 0 && (
                 <section className="panel stack" aria-label="Rencana latihan personal">
                   <div className="between" style={{ flexWrap: "wrap", gap: 8 }}>
@@ -438,7 +448,7 @@ export default function Progress() {
                       </p>
                     </div>
                     <span className="badge badge-neutral">
-                      Berbasis {bData.sessions_analyzed} sesi teranalisis
+                      Berbasis {bData.complete_sessions} sesi lengkap
                     </span>
                   </div>
                   <div className={styles.recGrid}>
@@ -456,13 +466,14 @@ export default function Progress() {
                 </section>
               )}
 
-              <section className="panel stack" aria-label="Matriks kecepatan dan penguasaan">
+              {bData.quadrant_topics.length > 0 && <section className="panel stack" aria-label="Matriks kecepatan dan penguasaan">
                 <div className="between" style={{ flexWrap: "wrap", gap: 8 }}>
                   <div>
                     <p className="eyebrow">KUADRAN KECEPATAN × AKURASI</p>
                     <h2>Peta efisiensi per sub-topik</h2>
                     <p className="muted" style={{ fontSize: 13, marginTop: 4 }}>
-                      Target median waktu: TWK ≤45 dtk · TIU ≤65 dtk · TKP ≤45 dtk · Penguasaan ≥70%.
+                      Patokan latihan menggunakan median waktu TWK ≤45 dtk, TIU ≤65 dtk,
+                      TKP ≤45 dtk dan minimal 70% poin pada soal dengan waktu tercatat.
                     </p>
                   </div>
                   <div className="filters" style={{ margin: 0 }}>
@@ -511,6 +522,7 @@ export default function Progress() {
                                     {t.segment}
                                   </span>
                                   <span>{t.topic}</span>
+                                  <small className="muted">{t.timed_count} soal</small>
                                 </div>
                                 <div className={styles.topicNumbers}>
                                   <span>{formatDurationMs(t.median_ms)}</span>
@@ -524,7 +536,7 @@ export default function Progress() {
                     );
                   })}
                 </div>
-              </section>
+              </section>}
 
               <div className={styles.gridTwo}>
                 <section className="panel stack">
@@ -537,11 +549,14 @@ export default function Progress() {
                       className={`badge ${bData.confidence === "recurring" ? "badge-green" : "badge-amber"}`}
                     >
                       {bData.confidence === "recurring"
-                        ? `Kebiasaan berulang (${bData.sessions_analyzed} sesi)`
-                        : `Indikasi awal (${bData.sessions_analyzed} sesi)`}
+                        ? `${bData.complete_sessions} sesi lengkap`
+                        : bData.complete_sessions ? "Indikasi awal" : "Data belum lengkap"}
                     </span>
                   </div>
                   <div className={styles.profileList}>
+                    {!bData.profiles.length && (
+                      <p className="muted">Belum ada pola yang cukup kuat. Kebiasaan berulang ditampilkan jika pola yang sama muncul pada minimal tiga sesi lengkap.</p>
+                    )}
                     {bData.profiles.map((p) => (
                       <div
                         key={p.code}
@@ -549,6 +564,7 @@ export default function Progress() {
                         data-tone={p.tone}
                       >
                         <strong>{p.label}</strong>
+                        <small>{p.is_recurring ? "Berulang" : "Indikasi awal"} · {p.session_count} sesi</small>
                         <p>{p.detail}</p>
                       </div>
                     ))}
