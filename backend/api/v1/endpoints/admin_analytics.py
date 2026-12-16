@@ -452,3 +452,66 @@ async def get_visitor_analytics(
     from backend.services.visitors import get_admin_visitor_analytics
     return await get_admin_visitor_analytics(db, days=days)
 
+
+@router.get("/item-packages")
+async def get_item_analysis_packages(
+    db: AsyncSession = Depends(get_async_session),
+    admin: User = Depends(get_current_admin),
+):
+    """List packages with modern finished attempts available for item quality analysis."""
+    from backend.services.item_analytics import list_packages_for_item_analysis
+    return {"packages": await list_packages_for_item_analysis(db)}
+
+
+@router.get("/packages/{package_id}/items")
+async def get_package_item_analysis(
+    package_id: uuid.UUID,
+    revision_id: uuid.UUID | None = Query(None),
+    db: AsyncSession = Depends(get_async_session),
+    admin: User = Depends(get_current_admin),
+):
+    """Psychometric item analysis (difficulty, discrimination, distractors, timing, revisions) per package revision."""
+    from fastapi import HTTPException
+    from backend.services import exam_activity
+    from backend.services.item_analytics import (
+        analyze_revision_items,
+        list_package_revisions_with_attempts,
+    )
+
+    package = await db.get(Package, package_id)
+    if not package:
+        raise HTTPException(404, "Paket tidak ditemukan.")
+
+    # Opportunistically materialize a small batch of pending sessions so admin sees fresh data.
+    await exam_activity.materialize_pending_analytics(db, limit=20)
+
+    revisions = await list_package_revisions_with_attempts(db, package_id)
+    target_rev_id = revision_id
+    if target_rev_id is None:
+        with_attempts = [r for r in revisions if r["attempts_count"] > 0]
+        if with_attempts:
+            target_rev_id = uuid.UUID(with_attempts[0]["revision_id"])
+        elif package.published_revision_id:
+            target_rev_id = package.published_revision_id
+        elif revisions:
+            target_rev_id = uuid.UUID(revisions[0]["revision_id"])
+
+    if target_rev_id is None:
+        return {
+            "package_id": str(package_id),
+            "package_title": package.title,
+            "revisions": revisions,
+            "analysis": None,
+        }
+
+    analysis = await analyze_revision_items(db, target_rev_id)
+    if analysis is None or analysis["package_id"] != str(package_id):
+        raise HTTPException(404, "Revisi paket tidak ditemukan.")
+
+    return {
+        "package_id": str(package_id),
+        "package_title": package.title,
+        "revisions": revisions,
+        "analysis": analysis,
+    }
+

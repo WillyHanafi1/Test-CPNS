@@ -213,6 +213,15 @@ class ExamSessionAnalytics(Base):
     cursors: Mapped[dict] = mapped_column(JSON, default=dict)
     complete: Mapped[bool] = mapped_column(Boolean, default=False)
     summary: Mapped[Optional[dict]] = mapped_column(JSON(none_as_null=True), nullable=True)
+    materialized_at: Mapped[Optional[datetime]] = mapped_column(DateTime(timezone=True), nullable=True)
+    __table_args__ = (
+        Index(
+            "ix_exam_session_analytics_pending",
+            "session_id",
+            postgresql_where=(materialized_at.is_(None)),
+            sqlite_where=(materialized_at.is_(None)),
+        ),
+    )
 
 
 class ExamQuestionAnalytics(Base):
@@ -222,12 +231,24 @@ class ExamQuestionAnalytics(Base):
     # Both IDs refer to the immutable revision, never to editable draft questions.
     question_id: Mapped[uuid.UUID] = mapped_column(primary_key=True)
     revision_id: Mapped[uuid.UUID] = mapped_column()
+    segment: Mapped[str] = mapped_column(String(16), default="", server_default="")
+    topic: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
     active_ms: Mapped[int] = mapped_column(Integer)
     visits: Mapped[int] = mapped_column(Integer)
     changes: Mapped[int] = mapped_column(Integer)
     points: Mapped[int] = mapped_column(Integer)
+    max_points: Mapped[int] = mapped_column(Integer, default=5, server_default="5")
+    delta: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
+    skipped: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    doubted: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
+    first_answer_ms: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
+    review_ms: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    is_complete: Mapped[bool] = mapped_column(Boolean, default=False, server_default="false")
     metrics: Mapped[dict] = mapped_column(JSON)
-    __table_args__ = (Index("ix_exam_activity_revision_question", "revision_id", "question_id"),)
+    __table_args__ = (
+        Index("ix_exam_activity_revision_question", "revision_id", "question_id"),
+        Index("ix_exam_q_analytics_rev_complete", "revision_id", "is_complete", "question_id"),
+    )
 
 
 class ReferralIdentity(Base):

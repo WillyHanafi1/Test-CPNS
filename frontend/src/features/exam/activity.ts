@@ -1,4 +1,4 @@
-import { api } from "@/lib/api";
+import { api, ApiError } from "@/lib/api";
 import type { ExamState } from "@/store/useExamStore";
 
 type Event = [start: number, end: number, question: number, action: string];
@@ -14,6 +14,7 @@ type Buffer = {
 };
 const limit = 4096;
 const memory = new Map<string, Buffer>();
+const inflight = new Map<string, { finish: boolean; promise: Promise<void> }>();
 export const activityKey = (user: string, session: string) =>
   "exam-activity:v1:" + user + ":" + session;
 
@@ -92,11 +93,7 @@ function discard(key: string, buffer: Buffer) {
 }
 
 // The cursor makes a retry after an interrupted request or a reload idempotent.
-export async function syncActivity(
-  key: string,
-  session: string,
-  finish: boolean,
-) {
+async function runSync(key: string, session: string, finish: boolean) {
   const buffer = read(key);
   if (!buffer || !navigator.onLine) return;
   const { stream, writer_id, writer_epoch, version } = buffer;
@@ -105,23 +102,37 @@ export async function syncActivity(
     const events = buffer.events.slice(0, 512);
     if (!events.length && (!finish || !offset)) return;
     const last = finish && events.length === buffer.events.length;
-    const response = await api<{ offset: number; complete: boolean }>(
-      "/exam/session/" + session + "/activity",
-      {
-        method: "POST",
-        priority: "low",
-        signal: AbortSignal.timeout(5000),
-        body: JSON.stringify({
-          version,
-          writer_id,
-          writer_epoch,
-          stream,
-          offset,
-          events,
-          final: last && !buffer.truncated,
-        }),
-      },
-    );
+    let response: { offset: number; complete: boolean };
+    try {
+      response = await api<{ offset: number; complete: boolean }>(
+        "/exam/session/" + session + "/activity",
+        {
+          method: "POST",
+          priority: "low",
+          signal: AbortSignal.timeout(5000),
+          body: JSON.stringify({
+            version,
+            writer_id,
+            writer_epoch,
+            stream,
+            offset,
+            events,
+            final: last && !buffer.truncated,
+          }),
+        },
+      );
+    } catch (error) {
+      // Permanent server rejections (sync window closed or session cap reached)
+      // should clear the stale local buffer instead of triggering useless retries.
+      if (
+        error instanceof ApiError &&
+        (error.status === 410 || error.status === 413)
+      ) {
+        discard(key, buffer);
+        return;
+      }
+      throw error;
+    }
     if (memory.get(key) !== buffer) return;
     if (response.complete) return discard(key, buffer);
     if (
@@ -137,6 +148,31 @@ export async function syncActivity(
     }
     if (last) return discard(key, buffer);
   }
+}
+
+export function syncActivity(
+  key: string,
+  session: string,
+  finish: boolean,
+): Promise<void> {
+  const track = (entry: { finish: boolean; promise: Promise<void> }) => {
+    const cleanup = () => {
+      if (inflight.get(key) === entry) inflight.delete(key);
+    };
+    inflight.set(key, entry);
+    // Attach both fulfillment and rejection handlers so cleanup never triggers unhandledRejection.
+    entry.promise.then(cleanup, cleanup);
+    return entry.promise;
+  };
+  const active = inflight.get(key);
+  if (active) {
+    if (!finish || active.finish) return active.promise;
+    const chained = active.promise
+      .catch(() => {})
+      .then(() => runSync(key, session, true));
+    return track({ finish: true, promise: chained });
+  }
+  return track({ finish, promise: runSync(key, session, finish) });
 }
 
 // This observer has no React state, storage writes or I/O on the answer path.

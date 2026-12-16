@@ -49,5 +49,10 @@ celery_app.conf.update(
             "task": "backend.core.tasks.auto_finish_expired_sessions",
             "schedule": 120.0,  # every 2 minutes
         },
+        "materialize-exam-analytics": {
+            "task": "backend.core.tasks.materialize_exam_analytics",
+            "schedule": 180.0,  # every 3 minutes
+            "options": {"expires": 180},
+        },
     },
 )

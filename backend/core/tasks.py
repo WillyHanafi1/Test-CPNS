@@ -460,3 +460,25 @@ async def async_process_payment_events():
 @celery_app.task(name="backend.core.tasks.process_payment_events", soft_time_limit=30, time_limit=45)
 def process_payment_events():
     return run_async_task(async_process_payment_events)()
+
+
+async def async_materialize_exam_analytics():
+    from backend.services.exam_activity import materialize_pending_analytics
+    engine = create_async_engine(
+        settings.DATABASE_URL, poolclass=NullPool,
+        connect_args={"statement_cache_size": 0} if settings.DATABASE_URL.startswith("postgresql") else {},
+    )
+    factory = async_sessionmaker(engine, expire_on_commit=False)
+    try:
+        async with factory() as db:
+            count = await materialize_pending_analytics(db, limit=50)
+            if count:
+                logger_beat.info(f"Materialized {count} pending exam analytics sessions")
+            return {"materialized": count}
+    finally:
+        await engine.dispose()
+
+
+@celery_app.task(name="backend.core.tasks.materialize_exam_analytics", soft_time_limit=60, time_limit=90)
+def materialize_exam_analytics():
+    return run_async_task(async_materialize_exam_analytics)()

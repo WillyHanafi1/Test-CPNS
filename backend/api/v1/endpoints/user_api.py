@@ -7,6 +7,7 @@ from backend.models.models import User, UserProfile, Feedback
 from backend.api.v1.endpoints.auth import get_current_user
 from backend.core.analytics_service import analytics_service
 from backend.core.rate_limiter import authenticated_limit_key, limiter
+from backend.services.behavior_analytics import get_user_behavior_analytics
 from backend.schemas.feedback import FeedbackCreate
 from backend.schemas.user import UserProfile as UserProfileSchema, UserProfileUpdate
 
@@ -62,6 +63,17 @@ async def get_my_weak_points(
     Identify weak sub-categories for the current user.
     """
     return await analytics_service.get_weak_points(db, current_user.id)
+
+
+@router.get("/me/behavior-analytics")
+async def get_my_behavior_analytics(
+    response: Response,
+    db: AsyncSession = Depends(get_async_session),
+    current_user: User = Depends(get_current_user),
+):
+    """Cross-session speed/accuracy quadrants, revision trends, profiles, and personalized recommendations."""
+    response.headers["Cache-Control"] = "private, no-store"
+    return await get_user_behavior_analytics(db, current_user)
 
 @router.post("/feedback")
 @limiter.limit("10/minute", key_func=authenticated_limit_key)

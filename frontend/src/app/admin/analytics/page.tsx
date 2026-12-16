@@ -33,6 +33,7 @@ import {
 import RevenueChart from "@/components/admin/charts/RevenueChart";
 import ScoreDistributionChart from "@/components/admin/charts/ScoreDistributionChart";
 import ReferralMetrics from "@/components/admin/ReferralMetrics";
+import ItemQualityPanel from "@/components/admin/ItemQualityPanel";
 import VisitorTrendChart from "@/components/admin/charts/VisitorTrendChart";
 import { formatRupiah } from "@/lib/admin-format";
 import type {
@@ -589,6 +590,8 @@ export default function AnalyticsAdmin() {
         </section>
         )}
       </div>
+
+      <ItemQualityPanel />
     </div>
   );
 }

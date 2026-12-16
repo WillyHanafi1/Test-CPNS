@@ -161,6 +161,109 @@
   margin-block: 0.85rem;
   overflow-wrap: anywhere;
 }
+.segRevisions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+}
+.pill {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+.insightsBox {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  display: grid;
+  gap: 0.75rem;
+}
+.insightsHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.traitList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.traitBadge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--ink);
+}
+.traitBadge[data-tone="positive"] {
+  background: color-mix(in srgb, var(--success) 14%, transparent);
+  color: var(--success);
+}
+.traitBadge[data-tone="warning"] {
+  background: color-mix(in srgb, var(--warning) 16%, transparent);
+  color: var(--warning);
+}
+.highlightList {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  color: var(--ink);
+  line-height: 1.55;
+}
+.priorityGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem;
+}
+.priorityCard {
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 0.8rem 0.95rem;
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+}
+.priorityCard strong {
+  font-size: 0.88rem;
+  color: var(--ink);
+}
+.priorityLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 0.25rem;
+}
+.priorityLink:hover {
+  text-decoration: underline;
+}
+.outcomeTag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.14rem 0.45rem;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--muted);
+}
+.outcomeTag[data-outcome="good"] {
+  background: color-mix(in srgb, var(--success) 14%, transparent);
+  color: var(--success);
+}
+.outcomeTag[data-outcome="bad"] {
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
+  color: var(--danger);
+}
 @media (max-width: 800px) {
   .split {
     grid-template-columns: minmax(0, 1fr);

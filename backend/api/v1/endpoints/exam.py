@@ -17,7 +17,7 @@ from backend.core.rate_limiter import limiter, authenticated_limit_key
 from backend.schemas.exam import ExamSessionListItem, ExamSubmission
 from backend.core.tasks import calculate_exam_score, async_run_scoring
 from backend.services import exams as durable
-from backend.services import exam_activity
+from backend.services import exam_activity, item_analytics
 from backend.services.referrals import record_referral_identity, unlocked_package_ids
 from backend.models.models import PackageRevision, ExamResponse
 from pydantic import Field
@@ -146,7 +146,12 @@ async def get_analysis(
     attempt = await durable.owned_session(db, session_id, current_user.id)
     if attempt.status != "finished":
         raise HTTPException(403, "Analisis tersedia setelah penilaian selesai.")
-    return {"analysis": await exam_activity.report(db, attempt)}
+    analysis = await exam_activity.report(db, attempt)
+    if analysis and attempt.revision_id:
+        benchmarks = await item_analytics.get_peer_benchmarks(db, attempt.revision_id)
+        if benchmarks:
+            analysis = {**analysis, "benchmarks": benchmarks}
+    return {"analysis": analysis}
 
 
 @router.post("/autosave/{session_id}")

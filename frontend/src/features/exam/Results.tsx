@@ -18,6 +18,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { ResultReferralOffer } from "@/components/ReferralOffers";
 import { ResultRanking } from "./ResultRanking";
 import { AnalysisPanel, longest, QuestionActivity, useExamAnalysis } from "./ExamAnalysis";
+import { activityKey, syncActivity } from "./activity";
 import { useResource } from "@/lib/useResource";
 import { useAuth } from "@/context/AuthContext";
 import { api } from "@/lib/api";
@@ -113,6 +114,17 @@ export function ResultView({ id }: { id: string }) {
         `/login?next=${encodeURIComponent(`/session/${id}/result`)}`,
       );
   }, [user, authLoading, id, router]);
+  useEffect(() => {
+    if (
+      !ownerId ||
+      !data?.status ||
+      data.status === "ongoing"
+    )
+      return;
+    // Flush the final activity tail as soon as submission is accepted (including
+    // while scoring is still processing) so navigating away never drops it.
+    void syncActivity(activityKey(ownerId, id), id, true).catch(() => {});
+  }, [ownerId, id, data?.status]);
   useEffect(() => {
     if (data?.status !== "processing" || slow) return;
     const started = Date.now();

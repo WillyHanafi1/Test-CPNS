@@ -10,6 +10,7 @@ import AppShell, {
 import { useAuth } from "@/context/AuthContext";
 import { useResource } from "@/lib/useResource";
 import { SessionInfo, dateLabel } from "@/lib/api";
+import styles from "./analytics.module.css";
 
 type TopicMastery = {
   segment: string;
@@ -20,6 +21,116 @@ type TopicMastery = {
   correct_count: number;
   mastery_percentage: number;
 };
+
+type QuadrantTopic = {
+  segment: string;
+  topic: string;
+  question_count: number;
+  timed_count: number;
+  points: number;
+  maximum: number;
+  mastery_percentage: number;
+  median_ms: number;
+  avg_ms: number;
+  threshold_ms: number;
+  quadrant: "mastered" | "slow_accurate" | "fast_inaccurate" | "priority_focus";
+  quadrant_label: string;
+};
+
+type BehaviorTrendItem = {
+  session_id: string;
+  package_title: string;
+  date: string | null;
+  total_score: number;
+  is_passed: boolean;
+  avg_sec_per_question: number;
+  net_revision_delta: number;
+  complete: boolean;
+};
+
+type SegmentRevStat = {
+  changed: number;
+  improved: number;
+  worsened: number;
+  gains: number;
+  losses: number;
+  net: number;
+};
+
+type BehaviorAnalytics = {
+  sessions_analyzed: number;
+  complete_sessions: number;
+  confidence: "none" | "initial" | "recurring";
+  session_trend: BehaviorTrendItem[];
+  quadrant_topics: QuadrantTopic[];
+  revision_summary: {
+    total_changed: number;
+    improved: number;
+    worsened: number;
+    unchanged: number;
+    gains: number;
+    losses: number;
+    net: number;
+    by_segment: Record<string, SegmentRevStat>;
+    note: string | null;
+  };
+  skip_summary: {
+    skipped_count: number;
+    revisited_count: number;
+    answered_count: number;
+    revisit_rate_pct: number;
+  };
+  profiles: {
+    code: string;
+    label: string;
+    tone: string;
+    is_recurring: boolean;
+    detail: string;
+  }[];
+  recommendations: {
+    kind: string;
+    badge: string;
+    title: string;
+    reason: string;
+    action_label: string;
+    href: string;
+  }[];
+};
+
+const QUADRANT_META = [
+  {
+    key: "priority_focus" as const,
+    title: "Lambat & Belum Optimal",
+    hint: "Prioritas utama: perkuat konsep sekaligus latih batas waktu.",
+  },
+  {
+    key: "slow_accurate" as const,
+    title: "Paham tapi Lambat",
+    hint: "Penguasaan ≥70%, tetapi median waktu di atas target segmen — latih cara cepat.",
+  },
+  {
+    key: "fast_inaccurate" as const,
+    title: "Cepat tapi Kurang Teliti",
+    hint: "Waktu cepat, namun perolehan poin <70% — waspadai kata kunci pengecoh.",
+  },
+  {
+    key: "mastered" as const,
+    title: "Cepat & Tepat",
+    hint: "Penguasaan ≥70% dengan waktu efisien — pertahankan ritme ini.",
+  },
+];
+
+function formatDurationMs(ms: number) {
+  const sec = Math.round(ms / 1000);
+  if (sec < 60) return `${sec} dtk`;
+  return `${Math.floor(sec / 60)}m ${sec % 60}d`;
+}
+
+function signedPoints(n: number) {
+  if (n > 0) return `+${n}`;
+  if (n < 0) return `−${Math.abs(n)}`;
+  return "0";
+}
 
 export default function Progress() {
   const { user, loading: authLoading } = useAuth();
@@ -33,6 +144,10 @@ export default function Progress() {
   const mastery = useResource<TopicMastery[]>("/user/me/mastery", !!user);
   const weakPoints = useResource<TopicMastery[]>(
     "/user/me/weak-points",
+    !!user,
+  );
+  const behavior = useResource<BehaviorAnalytics>(
+    "/user/me/behavior-analytics",
     !!user,
   );
 
@@ -69,6 +184,10 @@ export default function Progress() {
   const passedCount = finished.filter((s) => s.is_passed).length;
 
   const topics = (mastery.data || []).filter(
+    (t) => segmentFilter === "Semua" || t.segment === segmentFilter,
+  );
+  const bData = behavior.data;
+  const quadrantTopics = (bData?.quadrant_topics || []).filter(
     (t) => segmentFilter === "Semua" || t.segment === segmentFilter,
   );
 
@@ -305,6 +424,209 @@ export default function Progress() {
               </div>
             )}
           </section>
+
+          {bData && bData.sessions_analyzed > 0 && (
+            <>
+              {bData.recommendations.length > 0 && (
+                <section className="panel stack" aria-label="Rencana latihan personal">
+                  <div className="between" style={{ flexWrap: "wrap", gap: 8 }}>
+                    <div>
+                      <p className="eyebrow">RENCANA LATIHAN PERSONAL</p>
+                      <h2>Prioritas latihan berikutnya</h2>
+                      <p className="muted" style={{ fontSize: 13, marginTop: 4 }}>
+                        Disusun otomatis dari kombinasi kecepatan, akurasi sub-topik, dan kebiasaan revisimu.
+                      </p>
+                    </div>
+                    <span className="badge badge-neutral">
+                      Berbasis {bData.sessions_analyzed} sesi teranalisis
+                    </span>
+                  </div>
+                  <div className={styles.recGrid}>
+                    {bData.recommendations.map((rec, idx) => (
+                      <article key={`${rec.kind}-${idx}`} className={styles.recCard}>
+                        <span className="badge">{rec.badge}</span>
+                        <h3>{rec.title}</h3>
+                        <p>{rec.reason}</p>
+                        <Link href={rec.href} className={styles.recAction}>
+                          {rec.action_label} →
+                        </Link>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              <section className="panel stack" aria-label="Matriks kecepatan dan penguasaan">
+                <div className="between" style={{ flexWrap: "wrap", gap: 8 }}>
+                  <div>
+                    <p className="eyebrow">KUADRAN KECEPATAN × AKURASI</p>
+                    <h2>Peta efisiensi per sub-topik</h2>
+                    <p className="muted" style={{ fontSize: 13, marginTop: 4 }}>
+                      Target median waktu: TWK ≤45 dtk · TIU ≤65 dtk · TKP ≤45 dtk · Penguasaan ≥70%.
+                    </p>
+                  </div>
+                  <div className="filters" style={{ margin: 0 }}>
+                    {["Semua", "TWK", "TIU", "TKP"].map((seg) => (
+                      <button
+                        type="button"
+                        key={seg}
+                        className="filter"
+                        aria-pressed={segmentFilter === seg}
+                        onClick={() => setSegmentFilter(seg)}
+                      >
+                        {seg}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className={styles.quadrantGrid}>
+                  {QUADRANT_META.map((meta) => {
+                    const list = quadrantTopics.filter(
+                      (t) => t.quadrant === meta.key,
+                    );
+                    return (
+                      <div
+                        key={meta.key}
+                        className={styles.quadrantCard}
+                        data-quadrant={meta.key}
+                      >
+                        <div className={styles.quadrantHeader}>
+                          <h3>{meta.title}</h3>
+                          <span className="badge badge-neutral">{list.length}</span>
+                        </div>
+                        <p className={styles.quadrantHint}>{meta.hint}</p>
+                        {list.length === 0 ? (
+                          <p className="muted" style={{ fontSize: 12, margin: 0 }}>
+                            Belum ada sub-topik pada kuadran ini.
+                          </p>
+                        ) : (
+                          <div className={styles.topicList}>
+                            {list.slice(0, 6).map((t) => (
+                              <div
+                                key={`${t.segment}:${t.topic}`}
+                                className={styles.topicRow}
+                              >
+                                <div className={styles.topicMeta}>
+                                  <span className="badge badge-neutral">
+                                    {t.segment}
+                                  </span>
+                                  <span>{t.topic}</span>
+                                </div>
+                                <div className={styles.topicNumbers}>
+                                  <span>{formatDurationMs(t.median_ms)}</span>
+                                  <span>{t.mastery_percentage}%</span>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+
+              <div className={styles.gridTwo}>
+                <section className="panel stack">
+                  <div className="between" style={{ flexWrap: "wrap", gap: 8 }}>
+                    <div>
+                      <p className="eyebrow">KARAKTERISTIK PENGERJAAN</p>
+                      <h2>Profil perilaku lintas tryout</h2>
+                    </div>
+                    <span
+                      className={`badge ${bData.confidence === "recurring" ? "badge-green" : "badge-amber"}`}
+                    >
+                      {bData.confidence === "recurring"
+                        ? `Kebiasaan berulang (${bData.sessions_analyzed} sesi)`
+                        : `Indikasi awal (${bData.sessions_analyzed} sesi)`}
+                    </span>
+                  </div>
+                  <div className={styles.profileList}>
+                    {bData.profiles.map((p) => (
+                      <div
+                        key={p.code}
+                        className={styles.profileItem}
+                        data-tone={p.tone}
+                      >
+                        <strong>{p.label}</strong>
+                        <p>{p.detail}</p>
+                      </div>
+                    ))}
+                  </div>
+                  {bData.revision_summary.note && (
+                    <p className="muted" style={{ fontSize: 13 }}>
+                      {bData.revision_summary.note}
+                    </p>
+                  )}
+                  <div className={styles.segRow}>
+                    {(["TWK", "TIU", "TKP"] as const).map((seg) => {
+                      const st = bData.revision_summary.by_segment[seg];
+                      if (!st || st.changed === 0) return null;
+                      return (
+                        <span
+                          key={seg}
+                          className={styles.segChip}
+                          data-sign={Math.sign(st.net)}
+                        >
+                          Revisi {seg}: {signedPoints(st.net)} poin ({st.changed}×)
+                        </span>
+                      );
+                    })}
+                  </div>
+                  {bData.skip_summary.skipped_count > 0 && (
+                    <p className="muted" style={{ fontSize: 13 }}>
+                      Strategi melewati soal: {bData.skip_summary.revisited_count} dari{" "}
+                      {bData.skip_summary.skipped_count} soal dilewati berhasil dibuka kembali (
+                      {bData.skip_summary.revisit_rate_pct}%), {bData.skip_summary.answered_count}{" "}
+                      akhirnya dijawab.
+                    </p>
+                  )}
+                </section>
+
+                <section className="panel stack">
+                  <div>
+                    <p className="eyebrow">TREN KECEPATAN & REVISI</p>
+                    <h2>Perkembangan {bData.session_trend.length} sesi teranalisis</h2>
+                    <p className="muted" style={{ fontSize: 13, marginTop: 4 }}>
+                      Rata-rata durasi aktif per soal dan dampak bersih perubahan jawaban.
+                    </p>
+                  </div>
+                  <div className={styles.trendTableWrap}>
+                    <table className={styles.trendTable}>
+                      <thead>
+                        <tr>
+                          <th>Sesi</th>
+                          <th>Skor</th>
+                          <th>Rata-rata/soal</th>
+                          <th>Revisi</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {bData.session_trend.map((item) => (
+                          <tr key={item.session_id}>
+                            <td>
+                              <Link href={`/session/${item.session_id}/result`}>
+                                <strong>{item.package_title}</strong>
+                              </Link>
+                              {item.date && (
+                                <div className="muted" style={{ fontSize: 11 }}>
+                                  {dateLabel(item.date)}
+                                  {!item.complete ? " · parsial" : ""}
+                                </div>
+                              )}
+                            </td>
+                            <td>{item.total_score}</td>
+                            <td>{item.avg_sec_per_question} dtk</td>
+                            <td>{signedPoints(item.net_revision_delta)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              </div>
+            </>
+          )}
         </div>
       )}
     </AppShell>

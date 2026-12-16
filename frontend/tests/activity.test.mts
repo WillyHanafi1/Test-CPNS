@@ -152,3 +152,96 @@ test("rapid navigation is bounded with zero requests or storage writes on each m
   assert.equal(fetch.mock.callCount(), 0);
   assert.equal(count, 0);
 });
+
+test("concurrent syncActivity calls are serialized and permanent 410/413 clears stale buffer", async (t) => {
+  const storage: Record<string, string> = {};
+  Object.defineProperty(navigator, "onLine", {
+    configurable: true,
+    value: true,
+  });
+  t.after(() => {
+    Reflect.deleteProperty(navigator, "onLine");
+  });
+  Object.defineProperty(globalThis, "sessionStorage", {
+    configurable: true,
+    value: {
+      getItem: (key: string) => storage[key],
+      setItem: (key: string, value: string) => {
+        storage[key] = value;
+      },
+      removeItem: (key: string) => {
+        delete storage[key];
+      },
+    },
+  });
+  t.after(() => {
+    Reflect.deleteProperty(globalThis, "sessionStorage");
+  });
+
+  const key = activityKey("participant", "concurrent");
+  const buffer = openActivity(key, "writer", 1);
+  buffer.events.push([0, 1000, 1, "A"]);
+  buffer.lastMs = 1000;
+  persistActivity(key, buffer);
+
+  let releaseFirst!: () => void;
+  const firstGate = new Promise<void>((resolve) => {
+    releaseFirst = resolve;
+  });
+  const calls: { offset: number; final: boolean; count: number }[] = [];
+  let inFlightNow = 0;
+  let maxConcurrent = 0;
+
+  const fetchMock = t.mock.method(
+    globalThis,
+    "fetch",
+    async (_url: string, init: RequestInit) => {
+      inFlightNow += 1;
+      maxConcurrent = Math.max(maxConcurrent, inFlightNow);
+      const body = JSON.parse(String(init.body));
+      calls.push({
+        offset: body.offset,
+        final: body.final,
+        count: body.events.length,
+      });
+      if (calls.length === 1) {
+        await firstGate;
+        // Another event arrives while checkpoint is in flight
+        buffer.events.push([1000, 2000, 1, "B"]);
+      }
+      inFlightNow -= 1;
+      return Response.json({
+        offset: body.offset + body.events.length,
+        complete: body.final,
+      });
+    },
+  );
+
+  const p1 = syncActivity(key, "session", false);
+  const p2 = syncActivity(key, "session", true);
+  const p3 = syncActivity(key, "session", true);
+  releaseFirst();
+  await Promise.all([p1, p2, p3]);
+
+  assert.equal(maxConcurrent, 1);
+  assert.deepEqual(calls, [
+    { offset: 0, final: false, count: 1 },
+    { offset: 1, final: true, count: 1 },
+  ]);
+  assert.equal(storage[key], undefined);
+  fetchMock.mock.restore();
+
+  // Permanent 410 should clear stale buffer without throwing
+  const key2 = activityKey("participant", "expired-window");
+  const buf2 = openActivity(key2, "writer", 1);
+  buf2.events.push([0, 1000, 1, "A"]);
+  persistActivity(key2, buf2);
+  t.mock.method(globalThis, "fetch", async () =>
+    Response.json(
+      { detail: "Masa sinkronisasi aktivitas telah habis." },
+      { status: 410 },
+    ),
+  );
+  await syncActivity(key2, "session", true);
+  assert.equal(storage[key2], undefined);
+});

@@ -58,6 +58,10 @@ async def verify():
         assert {"revision_id", "writer_id", "writer_epoch", "submitted_at"}.issubset({r[0] for r in columns})
         payment_columns = await conn.fetch("SELECT column_name FROM information_schema.columns WHERE table_schema='public' AND table_name='user_transactions'")
         assert {"payment_environment", "payment_client_id", "payment_request_body", "payment_expires_at", "payment_checked_at", "paid_at"}.issubset({r[0] for r in payment_columns})
+        q_analytics_columns = await conn.fetch("SELECT column_name FROM information_schema.columns WHERE table_schema='public' AND table_name='exam_question_analytics'")
+        assert {"segment", "topic", "max_points", "delta", "skipped", "doubted", "first_answer_ms", "review_ms", "is_complete"}.issubset({r[0] for r in q_analytics_columns})
+        s_analytics_columns = await conn.fetch("SELECT column_name FROM information_schema.columns WHERE table_schema='public' AND table_name='exam_session_analytics'")
+        assert {"materialized_at"}.issubset({r[0] for r in s_analytics_columns})
         return {"revision": revision, "legacy_user_preserved": True,
                 "legacy_success_preserved_without_invented_date": True, "new_tables_empty": True}
     finally:

@@ -1,0 +1,217 @@
+.gridTwo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.recGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.9rem;
+}
+
+.recCard {
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.recCard h3 {
+  font-size: 0.95rem;
+  margin: 0;
+  color: var(--ink);
+}
+
+.recCard p {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.5;
+  flex: 1;
+}
+
+.recAction {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 0.3rem;
+}
+
+.recAction:hover {
+  text-decoration: underline;
+}
+
+.profileList {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.profileItem {
+  padding: 0.8rem 0.95rem;
+  border-radius: 0.75rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  display: grid;
+  gap: 0.25rem;
+}
+
+.profileItem[data-tone="positive"] {
+  border-left: 3px solid var(--success);
+}
+
+.profileItem[data-tone="warning"] {
+  border-left: 3px solid var(--warning);
+}
+
+.profileItem p {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.quadrantGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.quadrantCard {
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  padding: 1rem;
+  background: var(--surface-subtle);
+  display: grid;
+  gap: 0.65rem;
+  align-content: start;
+}
+
+.quadrantCard[data-quadrant="mastered"] {
+  border-top: 3px solid var(--success);
+}
+
+.quadrantCard[data-quadrant="slow_accurate"] {
+  border-top: 3px solid var(--accent);
+}
+
+.quadrantCard[data-quadrant="fast_inaccurate"] {
+  border-top: 3px solid var(--warning);
+}
+
+.quadrantCard[data-quadrant="priority_focus"] {
+  border-top: 3px solid var(--danger);
+}
+
+.quadrantHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.quadrantHeader h3 {
+  font-size: 0.92rem;
+  margin: 0;
+}
+
+.quadrantHint {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.topicList {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.topicRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 0.55rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 0.83rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.topicMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.topicNumbers {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.segRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.segChip {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+
+.segChip[data-sign="1"] {
+  color: var(--success);
+}
+
+.segChip[data-sign="-1"] {
+  color: var(--danger);
+}
+
+.trendTableWrap {
+  overflow-x: auto;
+}
+
+.trendTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.trendTable th,
+.trendTable td {
+  padding: 0.55rem 0.45rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.trendTable th:not(:first-child),
+.trendTable td:not(:first-child) {
+  text-align: right;
+}
+
+.trendTable th {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+@media (max-width: 820px) {
+  .gridTwo,
+  .quadrantGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
