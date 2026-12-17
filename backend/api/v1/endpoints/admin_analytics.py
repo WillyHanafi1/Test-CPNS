@@ -453,6 +453,37 @@ async def get_visitor_analytics(
     return await get_admin_visitor_analytics(db, days=days)
 
 
+@router.get("/exam-navigation")
+async def get_exam_navigation(
+    response: Response,
+    db: AsyncSession = Depends(get_async_session),
+    admin: User = Depends(get_current_admin),
+):
+    from backend.models.models import ExamSessionAnalytics as Activity
+    from backend.services.exam_navigation import navigation_stats
+    from backend.services.exams import utc
+
+    response.headers["Cache-Control"] = "private, no-store"
+    now = datetime.now(timezone.utc)
+    waiting = Activity.session_id.is_not(None) & Activity.materialized_at.is_(None)
+    stop = func.coalesce(ExamSession.submitted_at, ExamSession.end_time, ExamSession.start_time)
+    recent = stop >= now - timedelta(days=7)
+    row = (await db.execute(select(
+        func.count().filter(waiting),
+        func.min(stop).filter(waiting),
+        func.count().filter(recent & Activity.session_id.is_(None)),
+        func.count().filter(recent & Activity.materialized_at.is_not(None)),
+        func.count().filter(recent & Activity.materialized_at.is_not(None)
+                            & func.coalesce(Activity.summary["quality"]["usable"].as_boolean(),
+                                            Activity.summary["complete"].as_boolean()).is_(True)),
+    ).select_from(ExamSession).outerjoin(Activity, Activity.session_id == ExamSession.id)
+      .where(ExamSession.is_preview.is_(False), ExamSession.status == "finished",
+             ExamSession.revision_id.is_not(None), recent | waiting))).one()
+    return {"pending": row[0], "oldest_seconds": max(0, int((now - utc(row[1])).total_seconds())) if row[1] else None,
+            "absent": row[2], "complete": row[4], "partial": row[3] - row[4],
+            **await navigation_stats()}
+
+
 @router.get("/item-packages")
 async def get_item_analysis_packages(
     response: Response,

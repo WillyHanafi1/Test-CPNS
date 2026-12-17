@@ -33,6 +33,7 @@ import {
 } from "./ExamLayout";
 import { resolveExamShortcut } from "./shortcuts";
 import { useExamActivity } from "./useExamActivity";
+import type { Route } from "./navigation";
 import styles from "./exam.module.css";
 export default function Runner({ id }: { id: string }) {
   const { user, loading: authLoading } = useAuth();
@@ -144,7 +145,7 @@ export default function Runner({ id }: { id: string }) {
   }, [ownerId, loading, refreshAttempt]);
   const conflict =
     !loading && !!state.writerId && state.writerId !== writerId();
-  useExamActivity(
+  const measureNavigation = useExamActivity(
     id,
     ownerId,
     state.writerEpoch,
@@ -152,6 +153,8 @@ export default function Runner({ id }: { id: string }) {
       state.ownerId === ownerId && state.isStarted && !state.isFinished &&
       state.durationMs > 0,
     nav || confirm || busy,
+    nav,
+    state.activityVersion,
   );
   const finish = useCallback(
     async (mode: "manual" | "deadline", submitSavedOnly = false) => {
@@ -239,11 +242,14 @@ export default function Runner({ id }: { id: string }) {
     id,
     finish,
   ]);
-  const goTo = useCallback((index: number) => {
-    useExamStore.getState().setCurrentIndex(index);
+  const goTo = useCallback((index: number, route: Route = "button") => {
+    const current = useExamStore.getState();
+    if (current.currentIndex !== index && current.questions[index])
+      measureNavigation(route, current.questions[index].id);
+    current.setCurrentIndex(index);
     setNav(false);
     requestAnimationFrame(() => questionHeading.current?.focus());
-  }, []);
+  }, [measureNavigation]);
   useEffect(() => {
     if (loading || authLoading || nav || confirm || !!zoom) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -262,14 +268,14 @@ export default function Runner({ id }: { id: string }) {
       if (action.type === "prev") {
         if (current.currentIndex > 0) {
           event.preventDefault();
-          goTo(current.currentIndex - 1);
+          goTo(current.currentIndex - 1, "keyboard");
         }
         return;
       }
       if (action.type === "next") {
         if (current.currentIndex < current.questions.length - 1) {
           event.preventDefault();
-          goTo(current.currentIndex + 1);
+          goTo(current.currentIndex + 1, "keyboard");
         }
         return;
       }
@@ -345,7 +351,7 @@ export default function Runner({ id }: { id: string }) {
       active={question.id}
       current={progress}
       onSelect={(questionId) =>
-        goTo(state.questions.findIndex((item) => item.id === questionId))
+        goTo(state.questions.findIndex((item) => item.id === questionId), nav ? "map" : "sidebar")
       }
       action={action}
     />
@@ -483,7 +489,7 @@ export default function Runner({ id }: { id: string }) {
               </button>
             </div>
           )}
-          <article className={styles.question} aria-labelledby="exam-question">
+          <article className={styles.question} aria-labelledby="exam-question" data-question-id={question.id}>
             <header className={styles.questionMeta}>
               <h2
                 className={styles.questionLabel}
@@ -628,7 +634,7 @@ export default function Runner({ id }: { id: string }) {
                   className="button button-small button-secondary"
                   onClick={() => {
                     setConfirm(false);
-                    goTo(firstUnansweredIndex);
+                    goTo(firstUnansweredIndex, "dialog");
                   }}
                 >
                   Cek soal kosong (#{state.questions[firstUnansweredIndex].number})
@@ -641,7 +647,7 @@ export default function Runner({ id }: { id: string }) {
                   className="button button-small button-secondary"
                   onClick={() => {
                     setConfirm(false);
-                    goTo(firstDoubtIndex);
+                    goTo(firstDoubtIndex, "dialog");
                   }}
                 >
                   Cek soal ragu (#{state.questions[firstDoubtIndex].number})

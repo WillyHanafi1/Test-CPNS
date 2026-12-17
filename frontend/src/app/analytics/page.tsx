@@ -197,7 +197,7 @@ function ProgressContent() {
     (t) => segmentFilter === "Semua" || t.segment === segmentFilter,
   );
   const bData = behavior.data;
-  const focused = bData?.session_trend.find(row => row.session_id === session);
+  const focused = bData?.session_trend?.find(row => row.session_id === session);
   const linked = session && finished.find(item => item.id === session);
   const pending = bData?.freshness?.pending ?? 0;
   const reloadBehavior = behavior.reload;

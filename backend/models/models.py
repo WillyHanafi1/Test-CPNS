@@ -209,7 +209,8 @@ class ExamSessionAnalytics(Base):
     session_id: Mapped[uuid.UUID] = mapped_column(
         ForeignKey("exam_sessions.id", ondelete="CASCADE"), primary_key=True)
     version: Mapped[int] = mapped_column(Integer, default=1)
-    events: Mapped[list] = mapped_column(JSON, default=list)
+    # v1 intervals or a sealed v2 envelope with visible menu totals.
+    events: Mapped[list | dict] = mapped_column(JSON, default=list)
     cursors: Mapped[dict] = mapped_column(JSON, default=dict)
     complete: Mapped[bool] = mapped_column(Boolean, default=False)
     summary: Mapped[Optional[dict]] = mapped_column(JSON(none_as_null=True), nullable=True)

@@ -19,6 +19,7 @@ export type Question = {
 };
 type Pending = { optionId: string; mutationId: string };
 export interface Attempt {
+  activity_version?: number;
   session_id: string;
   package: { id: string; title: string; questions: Question[] };
   server_now: string;
@@ -31,6 +32,7 @@ export interface Attempt {
   revisions: Record<string, number>;
 }
 export type ExamState = {
+  activityVersion: number;
   ownerId: string | null;
   packageId: string | null;
   sessionId: string | null;
@@ -72,6 +74,7 @@ export type ExamState = {
   resetExam: () => void;
 };
 const initial = {
+  activityVersion: 1,
   ownerId: null,
   packageId: null,
   sessionId: null,
@@ -138,6 +141,7 @@ export const useExamStore = create<ExamState>()(
         const remaining = Math.max(0, Math.ceil(remainingMs / 1000));
         set({
           ...initial,
+          activityVersion: data.activity_version ?? 1,
           ownerId,
           packageId: data.package.id,
           sessionId: data.session_id,

@@ -13,6 +13,7 @@ DOKU_SUPPORTED_METHODS = frozenset({
 
 class Settings(BaseSettings):
     PROJECT_NAME: str = "CPNS Platform"
+    EXAM_ANALYTICS_V2_ENABLED: bool = True
     
     # These will be automatically loaded from .env if present
     DATABASE_URL: str

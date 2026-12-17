@@ -1,4 +1,5 @@
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
+import { NavigationRecorder, navigationTotals, type Route } from "./navigation";
 import { useExamStore, writerId } from "@/store/useExamStore";
 import {
   ActivityRecorder,
@@ -15,13 +16,18 @@ export function useExamActivity(
   epoch: number,
   enabled: boolean,
   paused: boolean,
+  menuOpen: boolean,
+  version: number,
 ) {
+  const navigation = useRef<NavigationRecorder | null>(null);
+  const menu = useRef(menuOpen);
   const overlay = useRef(paused);
   const refresh = useRef<(() => void) | null>(null);
   useEffect(() => {
     overlay.current = paused;
+    menu.current = menuOpen;
     refresh.current?.();
-  }, [paused]);
+  }, [paused, menuOpen]);
 
   useEffect(() => {
     if (!enabled || !owner) return;
@@ -34,17 +40,35 @@ export function useExamActivity(
       timer = undefined;
       persistActivity(key, buffer);
     };
-    const recorder = new ActivityRecorder(buffer, () => {
+    const dirty = () => {
       timer ??= setTimeout(save, 500);
-    });
+    };
+    const recorder = new ActivityRecorder(buffer, dirty);
+    if (version >= 2) {
+      buffer.navigation ??= navigationTotals();
+      navigation.current = new NavigationRecorder(buffer.navigation, dirty);
+    }
+    const updateMenu = (visible: boolean) => {
+      const state = current();
+      navigation.current?.menu(
+        menu.current,
+        state.currentIndex,
+        visible,
+        Math.min(performance.now(), state.clockDeadline ?? Infinity),
+      );
+    };
     const hide = () => {
+      updateMenu(false);
       recorder.pause(current());
       save();
     };
     const visibility = () => {
       if (document.hidden) hide();
-      else if (overlay.current) recorder.pause(current());
-      else recorder.resume(current());
+      else {
+        updateMenu(true);
+        if (overlay.current) recorder.pause(current());
+        else recorder.resume(current());
+      }
     };
     refresh.current = visibility;
     visibility();
@@ -83,7 +107,17 @@ export function useExamActivity(
       document.removeEventListener("visibilitychange", visibility);
       window.removeEventListener("pagehide", hide);
       window.removeEventListener("pageshow", visibility);
+      navigation.current?.dispose();
       hide();
+      navigation.current = null;
     };
-  }, [session, owner, epoch, enabled]);
+  }, [session, owner, epoch, enabled, version]);
+
+  return useCallback((route: Route, target: string) => {
+    try {
+      navigation.current?.start(route, target);
+    } catch {
+      // Diagnostics are optional. A browser API failure must not block goTo.
+    }
+  }, []);
 }

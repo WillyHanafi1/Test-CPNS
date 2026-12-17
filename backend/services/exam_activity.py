@@ -5,7 +5,7 @@ from typing import Annotated, Literal
 from uuid import UUID
 
 from fastapi import HTTPException
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 from sqlalchemy import delete, insert, or_, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
@@ -15,6 +15,7 @@ from backend.models.models import (
 )
 from backend.services.exam_insights import INSIGHT_VERSION, build_session_insights
 from backend.services.exams import require_writer, utc
+from backend.services.exam_navigation import Navigation, record_samples
 
 logger = logging.getLogger(__name__)
 WINDOW = 600_000
@@ -28,13 +29,26 @@ Event = tuple[Millis, Millis, Number, Literal["view", "flag", "clear", "A", "B",
 
 class ActivityBatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    version: Literal[1]
+    version: Literal[1, 2]
+    navigation: Navigation | None = None
     writer_id: str = Field(min_length=1, max_length=100)
     writer_epoch: int = Field(ge=1)
     stream: UUID
     offset: int = Field(ge=0, le=MAX_EVENTS)
     final: bool = False
     events: list[Event] = Field(max_length=512)
+
+    @model_validator(mode="after")
+    def validate_navigation(self):
+        if self.navigation and (self.version != 2 or not self.final):
+            raise ValueError("Navigation totals require a final v2 batch")
+        return self
+
+
+def _seal(events, navigation):
+    if navigation is None:
+        return events
+    return {"intervals": events, "menu": navigation.menu()}
 
 
 async def read_batch(request):
@@ -54,7 +68,7 @@ def elapsed_ms(attempt, now):
     return max(0, int((stop - utc(attempt.start_time)).total_seconds() * 1000))
 
 
-async def checkpoint(db, attempt, batch):
+async def checkpoint(db, attempt, batch, *, background_tasks=None):
     now = datetime.now(timezone.utc)
     if not attempt.revision_id or attempt.is_preview or not attempt.end_time:
         raise HTTPException(409, "Sesi ini tidak mendukung pencatatan aktivitas.")
@@ -65,6 +79,9 @@ async def checkpoint(db, attempt, batch):
     if batch.final and attempt.status == "ongoing":
         raise HTTPException(409, "Ujian masih berjalan.")
     limit = elapsed_ms(attempt, now)
+    navigation = batch.navigation
+    if navigation and navigation.map_ms > limit + 3000:
+        navigation = None  # Keep valid question history even if menu timing is invalid.
     previous = 0
     for start, end, _, _ in batch.events:
         if not previous <= start <= end <= limit + 3000:
@@ -82,15 +99,20 @@ async def checkpoint(db, attempt, batch):
         # Finish the first insert immediately to release the FK check as soon
         # as possible. Only a concurrent first checkpoint needs another read.
         created = await db.scalar(dialect_insert(ExamSessionAnalytics).values(
-            session_id=attempt.id, events=batch.events,
+            session_id=attempt.id, events=_seal(batch.events, navigation), version=2 if navigation else 1,
             cursors={stream: len(batch.events)}, complete=batch.final,
         ).on_conflict_do_nothing(index_elements=["session_id"]).returning(ExamSessionAnalytics.session_id))
         if created:
             await db.commit()
+            if navigation and background_tasks is not None:
+                background_tasks.add_task(record_samples, navigation.samples)
             return {"offset": len(batch.events), "complete": batch.final}
         record = await db.scalar(query)
 
     cursor = record.cursors.get(stream, 0)
+    if record.complete:
+        await db.commit()
+        return {"offset": cursor, "complete": True}
     if batch.offset > cursor:
         raise HTTPException(409, "Urutan sinkronisasi aktivitas terlewat.")
     # A lost ACK may be replayed with a longer tail. Keep only its new suffix.
@@ -112,13 +134,16 @@ async def checkpoint(db, attempt, batch):
         raise HTTPException(413, "Batas aktivitas sesi tercapai.")
     if not record.complete and (extra or batch.final):
         cursor += len(extra)
-        record.events = [*record.events, *extra]
+        record.events = _seal([*record.events, *extra], navigation)
+        record.version = 2 if navigation else 1
         record.cursors = {**record.cursors, stream: cursor}
         record.complete = batch.final
         record.summary = None
         record.materialized_at = None
     complete = record.complete
     await db.commit()
+    if navigation and background_tasks is not None:
+        background_tasks.add_task(record_samples, navigation.samples)
     return {"offset": cursor, "complete": complete}
 
 
@@ -129,7 +154,7 @@ def summarize(questions, answers, events, elapsed, complete, *, passing_grades=N
     visits = []
     buckets = [{"start_ms": start, "end_ms": min(start + WINDOW, elapsed), "moves": 0, "first_answers": 0}
                for start in range(0, max(1, elapsed), WINDOW)]
-    previous, last_end = None, 0
+    previous, last_end, detail = None, 0, None
     for start, end, number, action in sorted(events, key=lambda event: event[0]):
         q = by_number.get(number)
         if not q or start > elapsed:
@@ -142,17 +167,27 @@ def summarize(questions, answers, events, elapsed, complete, *, passing_grades=N
         item = items.setdefault(q["id"], {
             "number": number, "segment": q["segment"], "topic": q.get("sub_category"),
             "active_ms": 0, "first_open_ms": start, "first_visit_ms": 0, "first_answer_ms": None,
-            "visits": 0, "skipped": False, "doubted": False, "history": [],
+            "visits": 0, "skipped": False, "doubted": False, "history": [], "visit_details": [],
         })
         if previous != number:
             if previous is not None:
+                detail["next"] = number
                 buckets[min(start // WINDOW, len(buckets) - 1)]["moves"] += 1
                 prior = items[by_number[previous]["id"]]
                 if not prior["history"]:
                     prior["skipped"] = True
             item["visits"] += 1
             visits.append([number, start, 0])
+            detail = {"start_ms": start, "end_ms": end, "active_ms": 0,
+                      "after_last_choice_ms": None, "next": None, "actions": []}
+            item["visit_details"].append(detail)
             previous = number
+        detail["end_ms"] = end
+        detail["active_ms"] += end - start
+        if detail["after_last_choice_ms"] is not None:
+            detail["after_last_choice_ms"] += end - start
+        if action != "view":
+            detail["actions"].append([detail["active_ms"], action])
         visits[-1][2] += end - start
         item["active_ms"] += end - start
         if item["visits"] == 1:
@@ -160,6 +195,7 @@ def summarize(questions, answers, events, elapsed, complete, *, passing_grades=N
         if action == "flag":
             item["doubted"] = True
         if action in ("A", "B", "C", "D", "E"):
+            detail["after_last_choice_ms"] = 0
             if not item["history"]:
                 item["first_answer_ms"] = item["active_ms"]
                 buckets[min(end // WINDOW, len(buckets) - 1)]["first_answers"] += 1
@@ -258,11 +294,14 @@ async def materialize_session(db, attempt, *, background=False):
                              .where(ExamResponse.session_id == attempt.id))).all()
     now = datetime.now(timezone.utc)
     single_writer = attempt.writer_epoch == 1 and len(record.cursors) == 1
+    events = record.events if record.version == 1 else record.events["intervals"]
     result = summarize(revision.payload["questions"], {str(q): str(o) for q, o in rows},
-                       record.events, elapsed_ms(attempt, now), record.complete and single_writer,
+                       events, elapsed_ms(attempt, now), record.complete and single_writer,
                        passing_grades=revision.payload.get("passing_grades"),
                        partial_reason="writer_changed" if not single_writer else "sync_incomplete")
     result["quality"]["synced"] = record.complete
+    if record.version == 2:
+        result["menu"] = record.events["menu"]
     record.summary = {key: value for key, value in result.items() if key != "questions"}
     record.materialized_at = now
     is_complete = result["quality"]["usable"]

@@ -48,3 +48,21 @@ def test_thin_or_incomplete_evidence_only_offers_official_blanks():
         assert not data["quality"]["usable"]
         assert [g["code"] for g in data["insights"]["review_groups"]] == ["blank"]
         assert not data["insights"]["priorities"]
+
+
+def test_78_second_example_excludes_pauses_and_counts_only_active_time_after_choice():
+    questions = [
+        dict(id=f"q{i}", number=i, segment="TWK", options=[
+            dict(id="a", label="A", score=5), dict(id="b", label="B", score=0),
+        ]) for i in [1, 2]
+    ]
+    report = summarize(questions, {"q1": "b"}, [
+        [0, 20000, 1, "A"], [20000, 30000, 1, "view"],
+        [60000, 70000, 2, "view"], [70000, 78000, 1, "B"],
+    ], 78000, True)
+    one = report["questions"]["q1"]
+    assert one["active_ms"] == 38000 and one["after_answer_ms"] == 18000
+    assert one["visit_details"][0]["after_last_choice_ms"] == 10000
+    assert one["delta"] == -5 and report["buckets"][0]["moves"] == 2
+    assert report["active_ms"] == sum(report["segments"].values()) == 48000
+    assert sum(v[2] for v in report["visits"]) == report["active_ms"]

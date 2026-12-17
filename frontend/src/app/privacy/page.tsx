@@ -67,7 +67,7 @@ export default function PrivacyPage() {
             </li>
             <li>
               <strong>Data latihan</strong> mencakup waktu mulai dan selesai sesi,
-              durasi soal tampil di tab yang terlihat, urutan kunjungan,
+              durasi soal dan daftar soal tampil di tab yang terlihat, urutan kunjungan,
               pilihan dan perubahan jawaban, tanda ragu, skor TWK/TIU/TKP,
               serta laporan koreksi soal atau masukan yang kamu kirimkan.
             </li>
@@ -92,6 +92,15 @@ export default function PrivacyPage() {
             mengirimkan tautan pemulihan password saat kamu memintanya.
             Analisis cara mengerjakan soal hanya ditampilkan di akunmu dan
             tidak memengaruhi nilai atau peringkat.
+          </p>
+          <p className="muted">
+            Statistik gabungan membantu pengelola menilai kualitas soal.
+            Pembanding di pembahasan memakai minimal 20 peserta lain pada versi paket yang sama.
+            Untuk memeriksa kecepatan tampilan, kami menghitung waktu perpindahan
+            menurut cara navigasi dan waktu hingga skor tampil. Kami menghitung
+            tampilan prioritas serta pembukaan pembahasan biasa dan prioritas.
+            Server menyimpan hitungan gabungan ini tanpa
+            identitas, nomor soal atau jawaban selama tujuh hari sejak pembaruan terakhir.
           </p>
         </section>
 
@@ -148,7 +157,9 @@ export default function PrivacyPage() {
           <h2>5. Penyimpanan &amp; pengelolaan data</h2>
           <p className="muted">
             Kami menyimpan profil dan riwayat latihan agar kamu bisa memakai
-            akun dan melihat perkembanganmu. Kami menyimpan cadangan data
+            akun dan melihat perkembanganmu. Durasi, urutan aksi dan pilihan
+            disimpan bersama riwayat sesi sampai riwayat tersebut dihapus.
+            Kami menyimpan cadangan data
             terenkripsi untuk memulihkan layanan jika perlu. Setelah akun
             ditutup, kami mungkin masih menyimpan catatan transaksi untuk
             pembukuan atau penyelesaian sengketa.

@@ -17,6 +17,7 @@ import AppShell, { Loading, ErrorPanel } from "@/components/AppShell";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { ResultReferralOffer } from "@/components/ReferralOffers";
 import { ResultRanking } from "./ResultRanking";
+import { useReportUsage } from "./useReportUsage";
 import { AnalysisPanel, AnalysisStatus, groupLabel, longest, QuestionActivity, useExamAnalysis } from "./ExamAnalysis";
 import { activityKey, syncActivity } from "./activity";
 import { useResource } from "@/lib/useResource";
@@ -141,6 +142,7 @@ export function ResultView({ id }: { id: string }) {
   const done =
     data?.status === "finished" || data?.status === "already finished";
   const reviewUrl = `/session/${id}/review`;
+  useReportUsage(done && !waiting && !error, reviewUrl);
   const title = data?.package_title || attemptTitle;
   const leaderboardUrl =
     data?.ranking_available && data.revision_id

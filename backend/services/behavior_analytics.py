@@ -16,7 +16,7 @@ from backend.models.models import (
     Package,
 )
 from backend.services import referrals
-from backend.services.exams import access_decision
+from backend.services.exams import access_decision, utc
 
 SEGMENTS = ("TWK", "TIU", "TKP")
 SPEED_THRESHOLD_MS = {"TWK": 45_000, "TIU": 65_000, "TKP": 45_000}
@@ -152,7 +152,8 @@ async def get_user_behavior_analytics(db, user) -> dict[str, Any]:
         losses = int(summary.get("losses", 0) or 0)
         avg_sec = round((active_ms / 1000) / q_count, 1) if q_count else None
         session_trend.append({
-            "repeat": session.start_time > first_attempts[session.package_id],
+            "repeat": bool(session.start_time and first_attempts.get(session.package_id)
+                           and utc(session.start_time) > utc(first_attempts[session.package_id])),
             "session_id": str(session.id),
             "package_id": str(session.package_id),
             "package_title": pkg_title or "Paket Latihan",

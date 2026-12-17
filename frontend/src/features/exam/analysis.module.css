@@ -49,6 +49,12 @@
 .panel .segmentDetail { margin-top: .65rem; }
 .notice { color: var(--warning); font-size: .86rem; margin-block: .45rem; }
 .visits .row { flex-wrap: wrap; }
+.history {
+  padding-inline-start: 1.4rem;
+  font-size: .85rem;
+}
+.history li { padding-block: .5rem; }
+.history li + li { border-top: 1px solid var(--line); }
 .visits .row strong { white-space: nowrap; }
 .fold .links { margin: .85rem 0; }
 .fold .split { border: none; padding: 0; }

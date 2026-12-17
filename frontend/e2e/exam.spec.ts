@@ -452,11 +452,9 @@ test("structured discussion renders steps, display math, and zoomable diagram im
   await expect(page.locator("#review-question")).toContainText("Berhitung");
   await expect(section.locator("ol li")).toHaveCount(2);
   // Ensure list items containing inline KaTeX do not clip outside decimal markers via overflow-x: auto
-  const firstLiOverflowX = await section
-    .locator("ol li")
-    .first()
-    .evaluate((el) => getComputedStyle(el).overflowX);
-  expect(firstLiOverflowX).toBe("visible");
+  // Analysis can finish while the question is rendering. Resolve the current
+  // element again on a rerender instead of reading a detached list item.
+  await expect(section.locator("ol li").first()).toHaveCSS("overflow-x", "visible");
   await expect(section.locator(".katex-display")).toBeVisible();
 
   const zoomBtn = section.getByRole("button", {

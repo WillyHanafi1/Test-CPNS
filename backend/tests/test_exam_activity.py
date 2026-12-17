@@ -5,7 +5,7 @@ from uuid import UUID, uuid4
 
 from sqlalchemy import select
 
-from backend.models.models import ExamQuestionAnalytics, ExamResponse, ExamSession
+from backend.models.models import ExamQuestionAnalytics, ExamResponse, ExamSession, ExamSessionAnalytics
 from backend.services.exam_activity import summarize
 from backend.services.exams import score
 from backend.tests.conftest import login_and_get_cookies
@@ -24,6 +24,7 @@ async def test_idempotent_activity_is_separate_from_accepted_answers(
     sid = data["session_id"]
     url = f"/api/v1/exam/session/{sid}/"
     assert data["start_time"] and (await client.get(url + "state")).json()["start_time"]
+    assert data["activity_version"] == (await client.get(url + "state")).json()["activity_version"] == 2
     attempt = await db_session.get(ExamSession, UUID(sid))
     attempt.start_time = datetime.now(timezone.utc) - timedelta(seconds=90)
     await db_session.commit()
@@ -54,6 +55,10 @@ async def test_idempotent_activity_is_separate_from_accepted_answers(
     assert response.headers["cache-control"] == "private, no-store"
     analysis = response.json()["analysis"]
     assert analysis == (await client.get(url + "analysis")).json()["analysis"]
+    old = await db_session.get(ExamSessionAnalytics, UUID(sid), populate_existing=True)
+    old.summary = {"version": 1, "insights": {"version": 1}, "active_ms": 0}
+    await db_session.commit()
+    assert (await client.get(url + "analysis")).json()["analysis"] == analysis
     assert analysis["complete"] and analysis["active_ms"] == 11000
     assert analysis["gains"] == 5 and analysis["losses"] == 3
     assert analysis["segments"] == {"TWK": 6000, "TIU": 2000, "TKP": 3000}
@@ -64,6 +69,12 @@ async def test_idempotent_activity_is_separate_from_accepted_answers(
     assert one["history"] == ["B", "A"] and one["visits"] == 2 and one["doubted"]
     assert one["first_visit_ms"] == 5000 and one["first_answer_ms"] == 1000
     assert one["review_ms"] == 1000 and one["after_answer_ms"] == 5000
+    assert one["visit_details"] == [
+        {"start_ms": 0, "end_ms": 5000, "active_ms": 5000, "after_last_choice_ms": 4000,
+         "actions": [[1000, "B"], [5000, "flag"]], "next": 2},
+        {"start_ms": 8000, "end_ms": 9000, "active_ms": 1000, "after_last_choice_ms": 0,
+         "actions": [[1000, "A"]], "next": 3},
+    ]
     assert two["skipped"] and two["first_answer_ms"] is None and two["points"] == 0
     assert three["delta"] == -3 and three["points"] == 2
     assert len((await db_session.scalars(select(ExamQuestionAnalytics))).all()) == 3
@@ -98,6 +109,68 @@ async def test_invalid_telemetry_does_not_block_autosave_or_submission(
     attempt.submitted_at = datetime.now(timezone.utc) - timedelta(minutes=11)
     await db_session.commit()
     assert (await client.post(url + "activity", json=batch())).status_code == 410
+
+
+async def test_v2_menu_and_navigation_without_duplicate_replays(
+    client, test_user, test_package_with_questions, db_session, admin_user, monkeypatch,
+):
+    from backend.config import settings
+    from backend.services import exam_activity, exam_navigation
+    from backend.services.exam_navigation import summarize_navigation
+    calls = []
+
+    async def record(samples):
+        calls.append(samples)
+    monkeypatch.setattr(exam_activity, "record_samples", record)
+    data = await start(client, test_package_with_questions)
+    sid = data["session_id"]
+    url = f"/api/v1/exam/session/{sid}/"
+    assert data["activity_version"] == 2
+    attempt = await db_session.get(ExamSession, UUID(sid))
+    attempt.start_time = datetime.now(timezone.utc) - timedelta(seconds=90)
+    await db_session.commit()
+    first = batch(events=[[0, 5000, 1, "view"]])
+    menu = dict(map_ms=3000, same=1, changed=1)
+    nav = dict(**menu, samples=[["keyboard", 40], ["button", None]])
+    assert (await client.post(url + "activity", json=dict(first, navigation=nav))).status_code == 422
+    assert (await client.post(url + "activity", json=first)).status_code == 200
+    await client.post(f"/api/v1/exam/finish/{sid}", json=submission(data))
+    await db_session.refresh(attempt)
+    await score(db_session, attempt)
+    final = dict(first, version=2, navigation=nav, final=True, offset=1, events=[])
+    for _ in range(2):
+        assert (await client.post(url + "activity", json=final)).json()["complete"]
+    assert calls == [[("keyboard", 40), ("button", None)]]
+    analysis = (await client.get(url + "analysis?include_peers=false")).json()["analysis"]
+    assert analysis["menu"] == menu and analysis["active_ms"] == 5000
+    usage = []
+
+    async def increment(namespace, counts):
+        usage.append((namespace, dict(counts)))
+    monkeypatch.setattr(exam_navigation, "_increment", increment)
+    payload = {"priority_visible": True, "destination": "priority", "score_ms": 1234}
+    path = "/api/v1/exam/report-usage"
+    assert (await client.post(path, json=dict(payload, question_id="private"))).status_code == 422
+    assert (await client.post(path, json=payload)).status_code == 204
+    assert usage == [("report", {"views": 1, "priority": 1, "exposed": 1, "opened": 1, "score:1300": 1})]
+    assert exam_navigation.summarize_usage([usage[0][1]] * 20) == {
+        "views": 20, "ordinary": 0, "exposed": 20, "opened": 20, "score_p95_ms": 1300}
+    with monkeypatch.context() as flag:
+        flag.setattr(settings, "EXAM_ANALYTICS_V2_ENABLED", False)
+        legacy = (await client.get(url + "analysis?include_peers=false")).json()["analysis"]
+        assert legacy["insights"]["version"] == 1 and not legacy["insights"]["review_groups"]
+        assert "menu" not in legacy and legacy["active_ms"] == 5000
+        assert (await client.post(path, json=payload)).status_code == 204
+        assert len(usage) == 1
+    assert (await client.get(url + "analysis?include_peers=false")).json()["analysis"] == analysis
+    row = await db_session.get(ExamSessionAnalytics, attempt.id)
+    assert "samples" not in str(row.events)
+    assert summarize_navigation([{"map:30": 18, "map:90": 2, "map:-1": 1}]) == [
+        dict(route="map", count=20, canceled=1, median_ms=30, p95_ms=90)]
+    assert (await client.get("/api/v1/admin/analytics/exam-navigation")).status_code == 403
+    await login_and_get_cookies(client, "admin@example.com", "AdminPassword123")
+    stats = (await client.get("/api/v1/admin/analytics/exam-navigation")).json()
+    assert stats["complete"] == 1 and stats["pending"] == 0
 
 
 def test_pauses_overlaps_deadline_and_unsaved_revisions():

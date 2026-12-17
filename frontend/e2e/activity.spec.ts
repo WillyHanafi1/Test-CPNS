@@ -91,6 +91,9 @@ test("a failed activity checkpoint never blocks autosave, finish or review", asy
   const calls: string[] = [];
   const analysisQueries: string[] = [];
   let finalEvents: [number, number, number, string][] = [];
+  let finalNavigation:
+    | { map_ms: number; same: number; samples: [string, number | null][] }
+    | undefined;
   let stream = "";
   let finish = false;
   let releaseSave!: () => void;
@@ -117,6 +120,7 @@ test("a failed activity checkpoint never blocks autosave, finish or review", asy
     if (path.endsWith("/state"))
       json = {
         session_id: "activity-test",
+        activity_version: 2,
         package: { id: "p", title: "Latihan", questions },
         server_now: start.toISOString(),
         start_time: start.toISOString(),
@@ -138,11 +142,15 @@ test("a failed activity checkpoint never blocks autosave, finish or review", asy
       const body = request.postDataJSON();
       calls.push(body.final ? "final" : "checkpoint");
       if (!body.final) {
+        expect(body.version).toBe(1);
+        expect(body.navigation).toBeUndefined();
         stream = body.stream;
         return route.fulfill({ status: 503, headers, json: {} });
       }
-      if (finish && body.stream === stream && body.offset === 0)
+      if (finish && body.stream === stream && body.offset === 0) {
         finalEvents = body.events;
+        if (body.version === 2) finalNavigation = body.navigation;
+      }
       json = { offset: body.events.length, complete: true };
     }
     if (path.endsWith("/finish/activity-test")) {
@@ -263,8 +271,15 @@ test("a failed activity checkpoint never blocks autosave, finish or review", asy
   await page.clock.fastForward(90000);
   await expect.poll(() => calls).toEqual(["checkpoint"]);
   await page.keyboard.press("r");
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.getByRole("button", { name: "Daftar soal" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.clock.fastForward(8000);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.setViewportSize({ width: 1280, height: 820 });
   await page.getByRole("button", { name: "Berikutnya" }).click();
-  await page.clock.fastForward(5000);
+  await page.clock.runFor(5000);
   await page.getByRole("button", { name: "Sebelumnya" }).click();
   await page.keyboard.press("b");
   await expect.poll(() => choices.at(-1)).toBe("B1");
@@ -280,6 +295,8 @@ test("a failed activity checkpoint never blocks autosave, finish or review", asy
     page.getByRole("heading", { name: "Pola pengerjaan" }),
   ).toBeVisible({ timeout: 15000 });
   expect(calls).toEqual(["checkpoint", "finish", "final"]);
+  expect(finalNavigation).toMatchObject({ map_ms: 8000, same: 1 });
+  expect(finalNavigation?.samples[0]).toEqual(["button", expect.any(Number)]);
   expect(analysisQueries).toEqual(["?include_peers=false"]);
   await expect(page.getByText("Revisimu menambah 5 poin.")).toBeVisible();
   await expect(
@@ -300,7 +317,9 @@ test("a failed activity checkpoint never blocks autosave, finish or review", asy
   );
   await page.setViewportSize({ width: 375, height: 812 });
   await page.getByText(/Urutan pengerjaan/).click();
-  await expect(page.locator('details[data-section="visits"] li')).toHaveCount(3);
+  await expect(page.locator('details[data-section="visits"] li')).toHaveCount(
+    3,
+  );
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(375);

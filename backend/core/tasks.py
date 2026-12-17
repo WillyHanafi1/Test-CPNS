@@ -468,10 +468,17 @@ async def async_materialize_exam_analytics():
         settings.DATABASE_URL, poolclass=NullPool,
         connect_args={"statement_cache_size": 0} if settings.DATABASE_URL.startswith("postgresql") else {},
     )
-    factory = async_sessionmaker(engine, expire_on_commit=False)
     try:
-        async with factory() as db:
-            count = await materialize_pending_analytics(db, limit=50)
+        # Reuse one connection for short independent per-session transactions.
+        # Only drain extra full batches if the worker still has time to spare.
+        async with engine.connect() as connection, async_sessionmaker(connection, expire_on_commit=False)() as db:
+            count = 0
+            deadline = asyncio.get_running_loop().time() + 8
+            for _ in range(4):
+                batch = await materialize_pending_analytics(db, limit=50)
+                count += batch
+                if batch < 50 or asyncio.get_running_loop().time() >= deadline:
+                    break
             if count:
                 logger_beat.info(f"Materialized {count} pending exam analytics sessions")
             return {"materialized": count}

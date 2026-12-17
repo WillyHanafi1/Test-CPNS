@@ -1,8 +1,10 @@
 import { api, ApiError } from "@/lib/api";
 import type { ExamState } from "@/store/useExamStore";
+import type { Navigation } from "./navigation";
 
 type Event = [start: number, end: number, question: number, action: string];
 type Buffer = {
+  navigation?: Navigation;
   version: 1;
   writer_id: string;
   writer_epoch: number;
@@ -43,6 +45,17 @@ function read(key: string): Buffer | undefined {
       Number.isSafeInteger(saved.offset) &&
       Number.isFinite(saved.lastMs)
     ) {
+      if (
+        saved.navigation &&
+        (!Array.isArray(saved.navigation.samples) ||
+          saved.navigation.samples.length > 512 ||
+          ![
+            saved.navigation.map_ms,
+            saved.navigation.same,
+            saved.navigation.changed,
+          ].every(Number.isSafeInteger))
+      )
+        delete saved.navigation;
       memory.set(key, saved);
       return saved;
     }
@@ -102,6 +115,8 @@ async function runSync(key: string, session: string, finish: boolean) {
     const events = buffer.events.slice(0, 512);
     if (!events.length && (!finish || !offset)) return;
     const last = finish && events.length === buffer.events.length;
+    const navigation =
+      last && !buffer.truncated ? buffer.navigation : undefined;
     let response: { offset: number; complete: boolean };
     try {
       response = await api<{ offset: number; complete: boolean }>(
@@ -111,7 +126,8 @@ async function runSync(key: string, session: string, finish: boolean) {
           priority: "low",
           signal: AbortSignal.timeout(5000),
           body: JSON.stringify({
-            version,
+            version: navigation ? 2 : version,
+            navigation,
             writer_id,
             writer_epoch,
             stream,
@@ -122,11 +138,23 @@ async function runSync(key: string, session: string, finish: boolean) {
         },
       );
     } catch (error) {
+      // A server rollback or invalid diagnostic data must not lose v1 history.
+      if (
+        navigation &&
+        error instanceof ApiError &&
+        error.status === 422 &&
+        !error.code
+      ) {
+        delete buffer.navigation;
+        part--;
+        continue;
+      }
       // A revoked writer or a divergent replay cannot be repaired by
       // resending the same data. A pending submission can still succeed.
       if (
         error instanceof ApiError &&
-        (error.status === 410 || error.status === 413 ||
+        (error.status === 410 ||
+          error.status === 413 ||
           (error.status === 409 && error.code === "writer_conflict") ||
           error.code === "activity_conflict")
       ) {

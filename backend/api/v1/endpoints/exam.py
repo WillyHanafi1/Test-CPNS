@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, Body, Query, Request, Response
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Body, Query, Request, Response
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict
 from typing import List, Optional
 
 from backend.db.session import get_async_session
+from backend.config import settings
 from backend.models.models import Package, Question, QuestionOption, ExamSession, User
 from backend.api.v1.endpoints.auth import get_current_user
 from backend.core.redis_service import redis_service
@@ -18,7 +19,7 @@ from backend.core.rate_limiter import limiter, authenticated_limit_key
 from backend.schemas.exam import ExamSessionListItem, ExamSubmission
 from backend.core.tasks import calculate_exam_score, async_run_scoring
 from backend.services import exams as durable
-from backend.services import exam_activity, item_analytics
+from backend.services import exam_activity, exam_navigation, item_analytics
 from backend.services.referrals import record_referral_identity, unlocked_package_ids
 from backend.models.models import PackageRevision, ExamResponse
 from pydantic import Field
@@ -57,6 +58,7 @@ class PackageResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 class StartExamResponse(BaseModel):
+    activity_version: int = Field(default_factory=lambda: 2 if settings.EXAM_ANALYTICS_V2_ENABLED else 1)
     session_id: uuid.UUID
     start_time: Optional[datetime] = None
     package: PackageResponse
@@ -129,12 +131,14 @@ async def start_exam(
 @router.post("/session/{session_id}/activity")
 @limiter.limit("15/minute", key_func=authenticated_limit_key)
 async def save_activity(
-    request: Request, response: Response, session_id: uuid.UUID,
+    request: Request, response: Response, session_id: uuid.UUID, background_tasks: BackgroundTasks,
     db: AsyncSession = Depends(get_async_session), current_user: User = Depends(get_current_user),
 ):
     payload = await exam_activity.read_batch(request)
+    if not settings.EXAM_ANALYTICS_V2_ENABLED:
+        payload.navigation = None
     attempt = await durable.owned_session(db, session_id, current_user.id)
-    return await exam_activity.checkpoint(db, attempt, payload)
+    return await exam_activity.checkpoint(db, attempt, payload, background_tasks=background_tasks)
 
 
 @router.get("/session/{session_id}/analysis")
@@ -162,7 +166,23 @@ async def get_analysis(
             await db.rollback()
         if benchmarks:
             analysis = {**analysis, "benchmarks": benchmarks}
+    if analysis and not settings.EXAM_ANALYTICS_V2_ENABLED:
+        # Present the expanded report without destroying the current cached format.
+        analysis = {**analysis, "insights": {**analysis["insights"], "version": 1, "review_groups": []},
+                    "questions": {key: {**item, "visit_details": []}
+                                  for key, item in analysis["questions"].items()}}
+        analysis.pop("menu", None)
     return {"analysis": analysis}
+
+
+@router.post("/report-usage", status_code=204)
+@limiter.limit("20/minute", key_func=authenticated_limit_key)
+async def report_usage(
+    request: Request, response: Response, payload: exam_navigation.ReportUsage,
+    background_tasks: BackgroundTasks, current_user: User = Depends(get_current_user),
+):
+    if settings.EXAM_ANALYTICS_V2_ENABLED:
+        background_tasks.add_task(exam_navigation.record_usage, payload)
 
 
 @router.post("/autosave/{session_id}")
