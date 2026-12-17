@@ -5,7 +5,8 @@ WORKDIR /build
 RUN apt-get update && apt-get install -y --no-install-recommends gcc libpq-dev \
     && rm -rf /var/lib/apt/lists/*
 COPY requirements.txt build_requirements.py ./
-RUN python build_requirements.py > requirements.production.txt \
+RUN --mount=type=cache,target=/root/.cache/pip \
+    python build_requirements.py > requirements.production.txt \
     && pip wheel --wheel-dir /wheels -r requirements.production.txt
 
 FROM ${PYTHON_IMAGE} AS runtime

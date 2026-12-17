@@ -210,14 +210,33 @@ mock_redis = MockRedisService()
 # 3. Core Fixtures
 # ====================================================================
 
+_schema_ready = False
+_TEST_USER_PASSWORD_HASH = get_password_hash("TestPassword123")
+_ADMIN_USER_PASSWORD_HASH = get_password_hash("AdminPassword123")
+
+
 @pytest_asyncio.fixture(autouse=True)
 async def setup_database():
-    """Create all tables before each test, drop after."""
-    async with test_engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
+    """Create schema once per test session, then reset all table rows cleanly between tests."""
+    global _schema_ready
+    if not _schema_ready:
+        async with test_engine.begin() as conn:
+            await conn.run_sync(Base.metadata.drop_all)
+            await conn.run_sync(Base.metadata.create_all)
+        _schema_ready = True
     yield
-    async with test_engine.begin() as conn:
-        await conn.run_sync(Base.metadata.drop_all)
+    from sqlalchemy import text
+    table_names = [table.name for table in reversed(Base.metadata.sorted_tables)]
+    if table_names:
+        async with test_engine.begin() as conn:
+            if TEST_DATABASE_URL.startswith("sqlite"):
+                await conn.execute(text("PRAGMA foreign_keys = OFF"))
+                for name in table_names:
+                    await conn.execute(text(f'DELETE FROM "{name}"'))
+                await conn.execute(text("PRAGMA foreign_keys = ON"))
+            else:
+                quoted = ", ".join(f'"{name}"' for name in table_names)
+                await conn.execute(text(f"TRUNCATE TABLE {quoted} RESTART IDENTITY CASCADE"))
     mock_redis.clear()
 
 
@@ -273,7 +292,7 @@ async def test_user(db_session: AsyncSession) -> User:
     user = User(
         id=uuid.uuid4(),
         email="testuser@example.com",
-        hashed_password=get_password_hash("TestPassword123"),
+        hashed_password=_TEST_USER_PASSWORD_HASH,
         role="participant",
         is_active=True,
         auth_provider="local",
@@ -295,7 +314,7 @@ async def admin_user(db_session: AsyncSession) -> User:
     user = User(
         id=uuid.uuid4(),
         email="admin@example.com",
-        hashed_password=get_password_hash("AdminPassword123"),
+        hashed_password=_ADMIN_USER_PASSWORD_HASH,
         role="admin",
         is_active=True,
         auth_provider="local",
@@ -366,14 +385,22 @@ async def test_package_with_questions(db_session: AsyncSession) -> Package:
         ))
 
     remaining = ["TWK"] * 29 + ["TIU"] * 34 + ["TKP"] * 44
+    extra_questions = []
+    extra_options = []
     for number, segment in enumerate(remaining, 4):
-        q = Question(id=uuid.uuid4(), package_id=pkg.id, content=f"Soal {number}",
-                     discussion="Pembahasan contoh.", sub_category="Contoh", segment=segment, number=number)
-        db_session.add(q)
-        await db_session.flush()
+        qid = uuid.uuid4()
+        extra_questions.append(Question(
+            id=qid, package_id=pkg.id, content=f"Soal {number}",
+            discussion="Pembahasan contoh.", sub_category="Contoh", segment=segment, number=number,
+        ))
         for i, label in enumerate("ABCDE"):
-            db_session.add(QuestionOption(id=uuid.uuid4(), question_id=q.id, label=label,
-                content=f"Opsi {label}", score=(i + 1 if segment == "TKP" else (5 if i == 0 else 0))))
+            extra_options.append(QuestionOption(
+                id=uuid.uuid4(), question_id=qid, label=label,
+                content=f"Opsi {label}", score=(i + 1 if segment == "TKP" else (5 if i == 0 else 0)),
+            ))
+    db_session.add_all(extra_questions)
+    await db_session.flush()
+    db_session.add_all(extra_options)
     await db_session.commit()
     return pkg
 

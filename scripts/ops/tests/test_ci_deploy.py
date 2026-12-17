@@ -24,8 +24,11 @@ case "$name" in
       'scripts/ops/preflight.py app') [[ "${FAIL_MODE:-}" != preflight ]] ;;
       scripts/ops/check-release-schema.py) [[ "${FAIL_MODE:-}" != schema-early ]] ;;
       scripts/ops/release-tag.py)
-        sed -i '/^RELEASE_TAG=/d' .server-notes/images.env
-        printf 'RELEASE_TAG=candidate\n' >> .server-notes/images.env ;;
+        sed -i '/^RELEASE_TAG=/d;/^BACKEND_DIGEST=/d;/^FRONTEND_DIGEST=/d;/^GATEWAY_DIGEST=/d' .server-notes/images.env
+        printf 'RELEASE_TAG=candidate\n' >> .server-notes/images.env
+        if [[ "${FAIL_MODE:-}" == reuse-frontend-gateway ]]; then
+          printf 'BACKEND_DIGEST=new-backend\nFRONTEND_DIGEST=same-frontend\nGATEWAY_DIGEST=same-gateway\n' >> .server-notes/images.env
+        fi ;;
       *) exit 2 ;;
     esac ;;
   docker)
@@ -99,10 +102,26 @@ class ReleaseTests(unittest.TestCase):
         self.assertIn("RELEASE_TAG=previous", (self.root / ".server-notes/images.previous.env").read_text())
         removed = [line for line in trace.splitlines() if line.startswith("docker image rm")]
         self.assertEqual(removed, [f"docker image rm ujian-{name}:oldest" for name in ("backend", "frontend", "gateway")])
-        self.assertIn("--builder ujian-ci --all --force --reserved-space 0 --max-used-space 512MB", trace)
+        self.assertIn("--builder ujian-ci --all --force --reserved-space 0 --max-used-space 1536MB", trace)
         self.assertIn("docker buildx stop ujian-ci", trace)
         self.assertNotIn("system prune", trace)
         self.assertNotIn("volume", trace)
+
+    def test_reuses_unchanged_service_images_without_rebuilding_them(self):
+        self.manifest.write_text(
+            "PYTHON_IMAGE=python@sha256:example\n"
+            "RELEASE_TAG=previous\n"
+            "BACKEND_DIGEST=old-backend\n"
+            "FRONTEND_DIGEST=same-frontend\n"
+            "GATEWAY_DIGEST=same-gateway\n"
+        )
+        result, trace = self.release("reuse-frontend-gateway")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("docker tag ujian-frontend:previous ujian-frontend:candidate", trace)
+        self.assertIn("docker tag ujian-gateway:previous ujian-gateway:candidate", trace)
+        self.assertIn("compose@candidate build --builder ujian-ci backend", trace)
+        self.assertNotIn("compose@candidate build --builder ujian-ci frontend", trace)
+        self.assertNotIn("compose@candidate build --builder ujian-ci gateway", trace)
 
     def test_build_or_schema_failure_leaves_running_application_alone(self):
         for mode in ("build", "schema"):
@@ -149,7 +168,8 @@ class ReleaseTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("RELEASE_TAG=previous", self.manifest.read_text())
         self.assertNotIn("buildx prune --builder", trace)
-        self.assertNotIn("compose@", trace)
+        self.assertNotIn("compose@candidate build", trace)
+        self.assertNotIn("compose@candidate up", trace)
 
 
 if __name__ == "__main__":

@@ -7,7 +7,8 @@ RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
 COPY package.json package-lock.json* ./
-RUN npm ci --legacy-peer-deps
+RUN --mount=type=cache,target=/root/.npm \
+    npm ci --legacy-peer-deps
 
 # Local design studio. Only the requested preview route is compiled on startup.
 FROM deps AS studio
@@ -39,7 +40,8 @@ ENV NEXT_PUBLIC_DOKU_ENVIRONMENT=$NEXT_PUBLIC_DOKU_ENVIRONMENT
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_OPTIONS=--max-old-space-size=1024
 
-RUN node scripts/check-math.mjs && npm run build
+RUN --mount=type=cache,target=/app/.next/cache \
+    node scripts/check-math.mjs && npm run build
 
 # ==========================================
 # Tahap 3: Runner Server Production (runner)

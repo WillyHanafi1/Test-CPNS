@@ -6,6 +6,7 @@ function selectCachesToDelete(caches) {
   const families = [
     { current: 'cpns-pip-', legacy: 'setup-python-' },
     { current: 'cpns-npm-', legacy: 'node-cache-' },
+    { current: 'cpns-pw-', legacy: 'playwright-' },
   ];
   const deleted = [];
   for (const family of families) {

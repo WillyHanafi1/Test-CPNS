@@ -13,10 +13,20 @@ start_app() {
     compose exec -T gateway wget -q -O /dev/null --header 'Host: tocpns.my.id' http://127.0.0.1:8080/health || return
     compose exec -T gateway wget -q -O /dev/null --header 'Host: tocpns.my.id' http://127.0.0.1:8080/ || return
 }
+manifest_value() {
+    sed -n "s/^$2=//p" "$1" | tail -n 1
+}
 release_tag() {
     local tag
-    tag="$(sed -n 's/^RELEASE_TAG=//p' "$1")"
+    tag="$(manifest_value "$1" RELEASE_TAG)"
     printf '%s' "${tag:-prepared}"
+}
+service_digest_key() {
+    case "$1" in
+        backend) printf 'BACKEND_DIGEST' ;;
+        frontend) printf 'FRONTEND_DIGEST' ;;
+        gateway) printf 'GATEWAY_DIGEST' ;;
+    esac
 }
 cleanup_images() {
     local current previous repository images image tag
@@ -38,9 +48,9 @@ prune_build_cache() {
     local help
     help="$(docker buildx prune --help)" || return
     if [[ "$help" == *--max-used-space* ]]; then
-        docker buildx prune --builder ujian-ci --all --force --reserved-space 0 --max-used-space 512MB
+        docker buildx prune --builder ujian-ci --all --force --reserved-space 0 --max-used-space 1536MB
     else
-        docker buildx prune --builder ujian-ci --all --force --keep-storage 512MB
+        docker buildx prune --builder ujian-ci --all --force --keep-storage 1536MB
     fi
 }
 finish_release() {
@@ -89,21 +99,39 @@ case "${1:-help}" in
         release_switched=0
         release_builder_ready=0
         release_candidate=''
+        previous_tag="$(manifest_value "$release_snapshot" RELEASE_TAG)"
         trap finish_release EXIT
-        if ! builder_info="$(docker buildx inspect ujian-ci 2>/dev/null)"; then
-            docker buildx create --name ujian-ci --driver docker-container \
-                --driver-opt default-load=true,memory=1536m \
-                --buildkitd-config infra/buildkit/ujian-ci.toml
-            builder_info="$(docker buildx inspect ujian-ci)"
-        fi
-        [[ "$builder_info" =~ Driver:[[:space:]]+docker-container($|[[:space:]]) ]] || {
-            printf 'ujian-ci must be a dedicated docker-container builder.\n' >&2; exit 1;
-        }
-        release_builder_ready=1
         python3 scripts/ops/release-tag.py
         release_candidate="$(release_tag .server-notes/images.env)"
         compose config --quiet
-        for service in backend frontend gateway; do compose build --builder ujian-ci "$service"; done
+        services_to_build=()
+        for service in backend frontend gateway; do
+            digest_key="$(service_digest_key "$service")"
+            prev_digest="$(manifest_value "$release_snapshot" "$digest_key")"
+            next_digest="$(manifest_value .server-notes/images.env "$digest_key")"
+            if [[ -n "$previous_tag" && -n "$prev_digest" && "$prev_digest" == "$next_digest" ]] \
+                && docker image inspect "ujian-$service:$previous_tag" >/dev/null 2>&1; then
+                docker tag "ujian-$service:$previous_tag" "ujian-$service:$release_candidate"
+                printf 'Reused unchanged %s image from %s\n' "$service" "$previous_tag"
+            else
+                services_to_build+=("$service")
+            fi
+        done
+        if (( ${#services_to_build[@]} > 0 )); then
+            if ! builder_info="$(docker buildx inspect ujian-ci 2>/dev/null)"; then
+                docker buildx create --name ujian-ci --driver docker-container \
+                    --driver-opt default-load=true,memory=1536m \
+                    --buildkitd-config infra/buildkit/ujian-ci.toml
+                builder_info="$(docker buildx inspect ujian-ci)"
+            fi
+            [[ "$builder_info" =~ Driver:[[:space:]]+docker-container($|[[:space:]]) ]] || {
+                printf 'ujian-ci must be a dedicated docker-container builder.\n' >&2; exit 1;
+            }
+            release_builder_ready=1
+            for service in "${services_to_build[@]}"; do
+                compose build --builder ujian-ci "$service"
+            done
+        fi
         # Check the candidate before replacing any running application container.
         compose run --rm --no-deps backend python -m backend.ops.check_schema
         release_switched=1

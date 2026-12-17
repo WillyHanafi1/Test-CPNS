@@ -13,8 +13,9 @@ test('keeps the newest main cache per manager and ignores unrelated keys', () =>
     cache(1, 'cpns-pip-v1-old'), cache(2, 'cpns-pip-v1-new'),
     cache(3, 'cpns-npm-v1-new'), cache(4, 'unrelated-cache'),
     cache(5, 'cpns-npm-v1-pr', 'refs/pull/1/merge'),
+    cache(6, 'cpns-pw-v1-old'), cache(7, 'cpns-pw-v1-new'),
   ];
-  assert.deepEqual(selectCachesToDelete(caches).map(c => c.id), [1, 5]);
+  assert.deepEqual(selectCachesToDelete(caches).map(c => c.id), [1, 5, 6]);
 });
 
 test('removes legacy caches only after a main replacement exists', () => {

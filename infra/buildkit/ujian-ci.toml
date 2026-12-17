@@ -3,5 +3,5 @@
   max-parallelism = 1
   gc = true
   reservedSpace = "0MB"
-  maxUsedSpace = "512MB"
+  maxUsedSpace = "1536MB"
   minFreeSpace = "1GB"
