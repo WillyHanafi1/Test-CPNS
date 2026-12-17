@@ -3,10 +3,12 @@ import assert from "node:assert/strict";
 const {
   activityKey,
   ActivityRecorder,
+  activityRetryDelay,
   clearActivity,
   maySync,
   openActivity,
   persistActivity,
+  processingActivityDelay,
   syncActivity,
 } = await import("../src/features/exam/activity");
 const { useExamStore } = await import("../src/store/useExamStore");
@@ -277,4 +279,46 @@ test("a divergent activity replay cannot block subsequent checkpoint streams", a
   await syncActivity(key, "divergent", true);
   assert.equal(mock.mock.callCount(), 1);
   assert.notEqual(openActivity(key, "writer", 1).stream, original.stream);
+});
+
+test("checkpoint uses 8s timeout, final sync uses 12s timeout, and transient errors preserve retry tail", async (t) => {
+  Object.defineProperty(navigator, "onLine", { configurable: true, value: true });
+  t.after(() => { Reflect.deleteProperty(navigator, "onLine"); });
+  const timeouts: number[] = [];
+  const originalTimeout = AbortSignal.timeout.bind(AbortSignal);
+  t.mock.method(AbortSignal, "timeout", (ms: number) => {
+    timeouts.push(ms);
+    return originalTimeout(ms);
+  });
+  const key = activityKey("participant", "timeouts");
+  const buffer = openActivity(key, "writer", 1);
+  buffer.events.push([0, 1000, 1, "A"]);
+  let attempt = 0;
+  t.mock.method(
+    globalThis,
+    "fetch",
+    async (_url: string, init: RequestInit) => {
+      attempt += 1;
+      const body = JSON.parse(String(init.body));
+      if (attempt === 2) {
+        return Response.json({ detail: "busy" }, { status: 503 });
+      }
+      return Response.json({
+        offset: body.offset + body.events.length,
+        complete: body.final,
+      });
+    },
+  );
+  await syncActivity(key, "timeouts", false);
+  buffer.events.push([1000, 2000, 2, "B"]);
+  await assert.rejects(syncActivity(key, "timeouts", true));
+  assert.equal(buffer.events.length, 1);
+  await syncActivity(key, "timeouts", true);
+  assert.deepEqual(timeouts, [8000, 12000, 12000]);
+  assert.equal(activityRetryDelay(1, () => 0), 1500);
+  assert.equal(activityRetryDelay(1, () => 0.999), 1999);
+  assert.equal(activityRetryDelay(2, () => 0), 3500);
+  assert.equal(activityRetryDelay(2, () => 0.999), 4499);
+  assert.equal(processingActivityDelay(() => 0), 4000);
+  assert.equal(processingActivityDelay(() => 0.999), 7996);
 });

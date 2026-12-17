@@ -13,7 +13,7 @@ from typing import List, Optional
 from backend.db.session import get_async_session
 from backend.config import settings
 from backend.models.models import Package, Question, QuestionOption, ExamSession, User
-from backend.api.v1.endpoints.auth import get_current_user
+from backend.api.v1.endpoints.auth import AuthPrincipal, get_current_user, get_exam_user
 from backend.core.redis_service import redis_service
 from backend.core.rate_limiter import limiter, authenticated_limit_key
 from backend.schemas.exam import ExamSessionListItem, ExamSubmission
@@ -132,7 +132,7 @@ async def start_exam(
 @limiter.limit("15/minute", key_func=authenticated_limit_key)
 async def save_activity(
     request: Request, response: Response, session_id: uuid.UUID, background_tasks: BackgroundTasks,
-    db: AsyncSession = Depends(get_async_session), current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_async_session), current_user: AuthPrincipal = Depends(get_exam_user),
 ):
     payload = await exam_activity.read_batch(request)
     if not settings.EXAM_ANALYTICS_V2_ENABLED:
@@ -145,7 +145,7 @@ async def save_activity(
 @limiter.limit("30/minute", key_func=authenticated_limit_key)
 async def get_analysis(
     request: Request, response: Response, session_id: uuid.UUID,
-    db: AsyncSession = Depends(get_async_session), current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_async_session), current_user: AuthPrincipal = Depends(get_exam_user),
     include_peers: bool = True,
 ):
     response.headers["Cache-Control"] = "private, no-store"
@@ -179,7 +179,7 @@ async def get_analysis(
 @limiter.limit("20/minute", key_func=authenticated_limit_key)
 async def report_usage(
     request: Request, response: Response, payload: exam_navigation.ReportUsage,
-    background_tasks: BackgroundTasks, current_user: User = Depends(get_current_user),
+    background_tasks: BackgroundTasks, current_user: AuthPrincipal = Depends(get_exam_user),
 ):
     if settings.EXAM_ANALYTICS_V2_ENABLED:
         background_tasks.add_task(exam_navigation.record_usage, payload)
@@ -198,7 +198,7 @@ async def autosave_answer(
     writer_epoch: int = Body(default=1, ge=1),
     writer_id: Optional[str] = Body(default=None, max_length=100),
     db: AsyncSession = Depends(get_async_session),
-    current_user: User = Depends(get_current_user)
+    current_user: AuthPrincipal = Depends(get_exam_user)
 ):
     attempt = await durable.owned_session(db, session_id, current_user.id, lock=True)
     if attempt.revision_id:
@@ -306,7 +306,7 @@ async def finish_exam(
     session_id: uuid.UUID,
     submission: ExamSubmission | None = None,
     db: AsyncSession = Depends(get_async_session),
-    current_user: User = Depends(get_current_user)
+    current_user: AuthPrincipal = Depends(get_exam_user)
 ):
     attempt = await durable.owned_session(db, session_id, current_user.id, lock=True)
     if submission is None and attempt.revision_id and attempt.writer_id and attempt.status == "ongoing":
@@ -392,14 +392,14 @@ async def get_exam_result(
     session_id: uuid.UUID,
     include_answers: bool = False,
     db: AsyncSession = Depends(get_async_session),
-    current_user: User = Depends(get_current_user)
+    current_user: AuthPrincipal = Depends(get_exam_user)
 ):
     # Fetch session without locking (pure read-only for polling)
     result = await db.execute(
         select(ExamSession, Package)
         .outerjoin(Package, Package.id == ExamSession.package_id)
         .where(
-            ExamSession.id == session_id, 
+            ExamSession.id == session_id,
             ExamSession.user_id == current_user.id
         )
     )
@@ -407,56 +407,80 @@ async def get_exam_result(
     if not row:
         raise HTTPException(status_code=404, detail="Session not found")
     session, package = row
-    
-    revision = await db.get(PackageRevision, session.revision_id) if session.revision_id else None
-    package_title = package.title if package else None
-    if revision:
-        package_title = revision.payload.get("title") or package_title
+
+    # Fast polling path: skip PackageRevision JSONB, unlocked_package_ids, and validation_errors.
+    if session.status == "processing":
+        answers = None
+        if include_answers and session.revision_id:
+            rows = await db.execute(
+                select(ExamResponse.question_id, ExamResponse.option_id)
+                .where(ExamResponse.session_id == session.id)
+            )
+            answers = {str(question_id): str(option_id) for question_id, option_id in rows}
+        return {
+            **({"answers": answers} if answers is not None else {}),
+            "passing_grades": dict(durable.PASSING_GRADE),
+            "revision_id": session.revision_id,
+            "status": session.status,
+            "package_id": str(session.package_id),
+            "package_title": package.title if package else None,
+            "referral_tier": package.referral_tier if package else None,
+            "can_repeat": False,
+            "ranking_available": False,
+            "total_score": 0,
+            "score_twk": 0,
+            "score_tiu": 0,
+            "score_tkp": 0,
+            "is_passed": None,
+        }
+
+    meta = await durable.get_revision_meta(db, session.revision_id) if session.revision_id else None
+    package_title = (meta["title"] if meta and meta.get("title") else None) or (package.title if package else None)
     can_repeat = False
-    if (
-        session.status == "finished" and not session.is_preview
-        and package and not package.is_weekly
-        and durable.access_decision(package, current_user, unlocked_package_ids=
-            await unlocked_package_ids(db, current_user.id))["has_access"]
-    ):
-        published = revision
-        if not revision or revision.id != package.published_revision_id:
-            published = (
-                await db.get(PackageRevision, package.published_revision_id)
-                if package.published_revision_id else None
-            )
-        if published:
-            can_repeat = not durable.validation_errors(published.payload)
-        else:
-            # Older packages can still start from their live questions until their first revision is published.
-            current_package = await db.scalar(
-                select(Package).where(Package.id == session.package_id)
-                .options(selectinload(Package.questions).selectinload(Question.options))
-            )
-            can_repeat = current_package is not None and not durable.validation_errors(
-                durable.snapshot(current_package)
-            )
+    if session.status == "finished" and not session.is_preview and package and not package.is_weekly:
+        unlocked = (
+            await unlocked_package_ids(db, current_user.id)
+            if (package.is_premium and not current_user.is_pro_active)
+            else ()
+        )
+        if durable.access_decision(package, current_user, unlocked_package_ids=unlocked)["has_access"]:
+            if package.published_revision_id:
+                pub_meta = (
+                    meta
+                    if (meta and session.revision_id == package.published_revision_id)
+                    else await durable.get_revision_meta(db, package.published_revision_id)
+                )
+                can_repeat = bool(pub_meta and pub_meta["is_valid"])
+            else:
+                # Older packages can still start from their live questions until their first revision is published.
+                current_package = await db.scalar(
+                    select(Package).where(Package.id == session.package_id)
+                    .options(selectinload(Package.questions).selectinload(Question.options))
+                )
+                can_repeat = current_package is not None and not durable.validation_errors(
+                    durable.snapshot(current_package)
+                )
     answers = None
-    if include_answers and session.status in {"processing", "finished"}:
-        if revision:
+    if include_answers and session.status == "finished":
+        if meta:
             rows = await db.execute(select(ExamResponse.question_id, ExamResponse.option_id)
                                     .where(ExamResponse.session_id == session.id))
             answers = {str(question_id): str(option_id) for question_id, option_id in rows}
-        elif session.status == "finished":
+        else:
             from backend.models.models import Answer
             rows = await db.execute(select(Answer.question_id, Answer.option_id)
                                     .where(Answer.session_id == session.id, Answer.option_id.is_not(None)))
             answers = {str(question_id): str(option_id) for question_id, option_id in rows}
     return {
         **({"answers": answers} if answers is not None else {}),
-        "passing_grades": revision.payload["passing_grades"] if revision else dict(durable.PASSING_GRADE),
+        "passing_grades": meta["passing_grades"] if meta else dict(durable.PASSING_GRADE),
         "revision_id": session.revision_id,
         "status": session.status,
         "package_id": str(session.package_id),
         "package_title": package_title,
         "referral_tier": package.referral_tier if package else None,
         "can_repeat": can_repeat,
-        "ranking_available": bool(session.status == "finished" and not session.is_preview and revision
+        "ranking_available": bool(session.status == "finished" and not session.is_preview and meta
                                   and package and package.is_active and package.is_published),
         "total_score": getattr(session, 'total_score', 0) or 0,
         "score_twk": getattr(session, 'score_twk', 0) or 0,
@@ -469,7 +493,7 @@ async def get_exam_result(
 async def get_exam_review(
     session_id: uuid.UUID,
     db: AsyncSession = Depends(get_async_session),
-    current_user: User = Depends(get_current_user)
+    current_user: AuthPrincipal = Depends(get_exam_user)
 ):
     # 1. Fetch session with package and answers
     result = await db.execute(
@@ -628,14 +652,14 @@ async def get_my_sessions(
 @router.get("/session/{session_id}/state", response_model=StartExamResponse)
 @limiter.limit("120/minute", key_func=authenticated_limit_key)
 async def get_session_state(request: Request, response: Response, session_id: uuid.UUID, db: AsyncSession = Depends(get_async_session),
-                            current_user: User = Depends(get_current_user)):
+                            current_user: AuthPrincipal = Depends(get_exam_user)):
     attempt = await durable.owned_session(db, session_id, current_user.id)
     return await durable.session_payload(db, attempt)
 
 
 @router.post("/session/{session_id}/claim", response_model=StartExamResponse)
 async def claim_session(session_id: uuid.UUID, writer_id: str = Body(..., embed=True, min_length=1, max_length=100),
-                        db: AsyncSession = Depends(get_async_session), current_user: User = Depends(get_current_user)):
+                        db: AsyncSession = Depends(get_async_session), current_user: AuthPrincipal = Depends(get_exam_user)):
     attempt = await durable.owned_session(db, session_id, current_user.id, lock=True)
     if not attempt.revision_id or attempt.status != "ongoing" or durable.utc(attempt.end_time) <= datetime.now(timezone.utc):
         raise HTTPException(409, "Sesi tidak dapat dilanjutkan.")
@@ -650,6 +674,6 @@ async def claim_session(session_id: uuid.UUID, writer_id: str = Body(..., embed=
 async def revision_ranking(package_id: uuid.UUID, revision_id: Optional[uuid.UUID] = None,
                            limit: int = Query(50, ge=1, le=50),
                            db: AsyncSession = Depends(get_async_session),
-                           user: User = Depends(get_current_user)):
+                           user: AuthPrincipal = Depends(get_exam_user)):
     from backend.services.rankings import ranking
     return await ranking(db, package_id, user.id, revision_id, limit=limit)

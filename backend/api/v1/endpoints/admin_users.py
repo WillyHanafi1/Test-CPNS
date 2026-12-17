@@ -9,7 +9,7 @@ from datetime import datetime
 
 from backend.db.session import get_async_session
 from backend.models.models import User, UserProfile, ExamSession, Package, UserTransaction, AuditEvent
-from backend.api.v1.endpoints.auth import get_current_admin
+from backend.api.v1.endpoints.auth import get_current_admin, invalidate_auth_principal_cache
 from backend.core.utils import sanitize_search
 import logging
 
@@ -346,6 +346,7 @@ async def update_user_admin(
     
     await db.commit()
     await db.refresh(user)
+    await invalidate_auth_principal_cache(user.email)
     
     logger.info(
         f"ADMIN_ACTION: User {user_id} updated. Fields: {list(update_data.keys())} by Admin {admin.email} (ID: {admin.id})"
@@ -383,6 +384,7 @@ async def delete_user_admin(
             details={'before': {'is_active': True}, 'after': {'is_active': False}},
         ))
     await db.commit()
+    await invalidate_auth_principal_cache(user.email)
     
     logger.info(
         f"ADMIN_ACTION: User {user_id} (Email: {user.email}) DEACTIVATED (soft-deleted) by Admin {admin.email} (ID: {admin.id})"

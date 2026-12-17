@@ -28,7 +28,9 @@ celery_app.conf.update(
     # Celery Beat — periodic tasks
     beat_schedule={
         "worker-and-scheduler-heartbeat": {
-            "task": "backend.core.tasks.operational_heartbeat", "schedule": 30.0,
+            "task": "backend.core.tasks.operational_heartbeat",
+            "schedule": 30.0,
+            "options": {"expires": 30},
         },
         "retry-recorded-payment-events": {
             "task": "backend.core.tasks.process_payment_events", "schedule": 15.0,
@@ -43,11 +45,14 @@ celery_app.conf.update(
             "options": {"expires": 30},
         },
         "reconcile-durable-scoring": {
-            "task": "backend.core.tasks.reconcile_exam_jobs", "schedule": 10.0,
+            "task": "backend.core.tasks.reconcile_exam_jobs",
+            "schedule": 10.0,
+            "options": {"expires": 10},
         },
         "auto-finish-expired-sessions": {
             "task": "backend.core.tasks.auto_finish_expired_sessions",
             "schedule": 120.0,  # every 2 minutes
+            "options": {"expires": 120},
         },
         "materialize-exam-analytics": {
             "task": "backend.core.tasks.materialize_exam_analytics",

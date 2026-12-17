@@ -15,6 +15,8 @@ import { api, ApiError } from "@/lib/api";
 import {
   useExamStore,
   Attempt,
+  autosaveRetryDelay,
+  deadlineSubmitDelay,
   flushAnswers,
   writerId,
 } from "@/store/useExamStore";
@@ -50,6 +52,8 @@ export default function Runner({ id }: { id: string }) {
   const [storageWarning, setStorageWarning] = useState(false);
   const [zoom, setZoom] = useState<ExamImage | null>(null);
   const submitting = useRef(false);
+  const autosaveFailures = useRef(0);
+  const rescheduleAutosave = useRef<(() => void) | null>(null);
   const questionHeading = useRef<HTMLHeadingElement>(null);
   const cancelFinishRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -113,22 +117,57 @@ export default function Runner({ id }: { id: string }) {
       state.sessionId !== id
     )
       return;
-    const sync = () => {
-      setOnline(navigator.onLine);
-      void flushAnswers();
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let runId = 0;
+    const schedule = () => {
+      if (cancelled) return;
+      clearTimeout(timer);
+      const delay = autosaveRetryDelay(autosaveFailures.current);
+      timer = setTimeout(() => {
+        if (cancelled) return;
+        run(false);
+      }, delay);
     };
-    sync();
-    window.addEventListener("online", sync);
-    window.addEventListener("offline", sync);
-    const t = setInterval(sync, 3000);
+    const run = (resetBackoff: boolean) => {
+      if (cancelled) return;
+      clearTimeout(timer);
+      const currentRun = ++runId;
+      setOnline(navigator.onLine);
+      if (resetBackoff) autosaveFailures.current = 0;
+      void flushAnswers().finally(() => {
+        if (cancelled || currentRun !== runId) return;
+        const current = useExamStore.getState();
+        const stillPending = Object.keys(current.pending).length > 0;
+        if (!stillPending || !current.saveError) {
+          autosaveFailures.current = 0;
+        } else {
+          autosaveFailures.current += 1;
+        }
+        schedule();
+      });
+    };
+    const onOnline = () => run(true);
+    const onOffline = () => setOnline(false);
+    rescheduleAutosave.current = () => run(true);
+    run(true);
+    window.addEventListener("online", onOnline);
+    window.addEventListener("offline", onOffline);
     return () => {
-      clearInterval(t);
-      window.removeEventListener("online", sync);
-      window.removeEventListener("offline", sync);
+      cancelled = true;
+      rescheduleAutosave.current = null;
+      clearTimeout(timer);
+      window.removeEventListener("online", onOnline);
+      window.removeEventListener("offline", onOffline);
     };
   }, [loading, ownerId, state.ownerId, state.sessionId, id]);
   useEffect(() => {
-    if (!loading) void flushAnswers();
+    if (loading) return;
+    if (Object.keys(state.pending).length > 0 && rescheduleAutosave.current) {
+      rescheduleAutosave.current();
+    } else {
+      void flushAnswers();
+    }
   }, [state.pending, loading]);
   useEffect(() => {
     if (loading || !ownerId) return;
@@ -157,8 +196,11 @@ export default function Runner({ id }: { id: string }) {
     state.activityVersion,
   );
   const finish = useCallback(
-    async (mode: "manual" | "deadline", submitSavedOnly = false) => {
-      if (submitting.current) return;
+    async (
+      mode: "manual" | "deadline",
+      submitSavedOnly = false,
+    ): Promise<boolean> => {
+      if (submitting.current) return false;
       submitting.current = true;
       setBusy(true);
       setError("");
@@ -167,7 +209,7 @@ export default function Runner({ id }: { id: string }) {
       try {
         if (mode === "manual" && !submitSavedOnly) await flushAnswers();
         const current = useExamStore.getState();
-        if (current.sessionId !== id || current.ownerId !== ownerId) return;
+        if (current.sessionId !== id || current.ownerId !== ownerId) return false;
         if (
           mode === "manual" &&
           !submitSavedOnly &&
@@ -176,7 +218,7 @@ export default function Runner({ id }: { id: string }) {
           setError(
             "Ada jawaban yang belum terkirim. Cek koneksimu sebelum waktu habis.",
           );
-          return;
+          return false;
         }
         await api(`/exam/finish/${id}`, {
           method: "POST",
@@ -193,6 +235,7 @@ export default function Runner({ id }: { id: string }) {
           isFinished: true,
         });
         router.replace(`/session/${id}/result`);
+        return true;
       } catch (e) {
         needsRefresh =
           e instanceof ApiError &&
@@ -203,6 +246,7 @@ export default function Runner({ id }: { id: string }) {
               ? e.message
               : "Gagal mengirim jawaban. Coba kumpulkan lagi.",
           );
+        return false;
       } finally {
         if (!submitted) {
           submitting.current = false;
@@ -223,14 +267,30 @@ export default function Runner({ id }: { id: string }) {
       state.timeLeft !== 0
     )
       return;
-    const submitExpired = () => {
-      if (navigator.onLine) void finish("deadline");
+    let cancelled = false;
+    let attempt = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const schedule = () => {
+      if (cancelled) return;
+      const delay = deadlineSubmitDelay(attempt);
+      timer = setTimeout(() => {
+        if (cancelled) return;
+        if (!navigator.onLine) {
+          attempt += 1;
+          schedule();
+          return;
+        }
+        void finish("deadline").then((submitted) => {
+          if (cancelled || submitted) return;
+          attempt += 1;
+          schedule();
+        });
+      }, delay);
     };
-    const first = setTimeout(submitExpired, 0);
-    const retry = setInterval(submitExpired, 5000);
+    schedule();
     return () => {
-      clearTimeout(first);
-      clearInterval(retry);
+      cancelled = true;
+      clearTimeout(timer);
     };
   }, [
     loading,

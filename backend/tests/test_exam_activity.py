@@ -238,3 +238,133 @@ def test_generated_exam_histories_against_independent_totals():
             else:
                 assert item["delta"] is None, seed
         assert (result["gains"], result["losses"]) == (gains, losses), seed
+
+
+async def test_read_batch_handles_client_disconnect_cleanly():
+    import pytest
+    from fastapi import HTTPException
+    from starlette.requests import ClientDisconnect
+    from backend.services.exam_activity import read_batch
+
+    class DisconnectingRequest:
+        async def stream(self):
+            yield b'{"version": 2'
+            raise ClientDisconnect()
+
+    with pytest.raises(HTTPException) as exc_info:
+        await read_batch(DisconnectingRequest())
+    assert exc_info.value.status_code == 499
+
+
+async def test_processing_result_poll_skips_package_revision_and_validation(
+    client, test_user, test_package_with_questions, monkeypatch,
+):
+    from sqlalchemy.ext.asyncio import AsyncSession
+    from backend.api.v1.endpoints import exam as exam_endpoint
+    from backend.models.models import PackageRevision
+    from backend.services import exams as durable
+
+    data = await start(client, test_package_with_questions)
+    sid = data["session_id"]
+    mut = mutation(data, 0, 0)
+    assert (await client.post(f"/api/v1/exam/autosave/{sid}", json=mut)).status_code == 200
+    assert (await client.post(f"/api/v1/exam/finish/{sid}", json=submission(data))).status_code == 200
+
+    orig_get = AsyncSession.get
+
+    async def guard_get(self, entity, ident, *args, **kwargs):
+        if entity is PackageRevision:
+            raise AssertionError("PackageRevision must not be read on processing poll")
+        return await orig_get(self, entity, ident, *args, **kwargs)
+
+    async def fail_unlocked(*args, **kwargs):
+        raise AssertionError("unlocked_package_ids must not be called on processing poll")
+
+    async def fail_revision_meta(*args, **kwargs):
+        raise AssertionError("get_revision_meta must not be called on processing poll")
+
+    def fail_validation(*args, **kwargs):
+        raise AssertionError("validation_errors must not be called on processing poll")
+
+    monkeypatch.setattr(AsyncSession, "get", guard_get)
+    monkeypatch.setattr(exam_endpoint, "unlocked_package_ids", fail_unlocked)
+    monkeypatch.setattr(durable, "get_revision_meta", fail_revision_meta, raising=False)
+    monkeypatch.setattr(durable, "validation_errors", fail_validation)
+
+    resp = await client.get(f"/api/v1/exam/result/{sid}")
+    assert resp.status_code == 200, resp.text
+    body = resp.json()
+    assert body["status"] == "processing"
+    assert body["package_id"] == str(test_package_with_questions.id)
+    assert body["package_title"] == test_package_with_questions.title
+    assert body["revision_id"] is not None
+    assert body["can_repeat"] is False
+    assert body["ranking_available"] is False
+    assert body["total_score"] == 0
+    assert body["score_twk"] == 0
+    assert body["score_tiu"] == 0
+    assert body["score_tkp"] == 0
+    assert body["is_passed"] is None
+    assert "answers" not in body
+
+    resp_with_answers = await client.get(f"/api/v1/exam/result/{sid}?include_answers=true")
+    assert resp_with_answers.status_code == 200, resp_with_answers.text
+    body_answers = resp_with_answers.json()
+    assert body_answers["answers"] == {mut["question_id"]: mut["option_id"]}
+
+
+async def test_exam_user_principal_cache_and_invalidation(
+    client, test_user, admin_user, db_session,
+):
+    from backend.api.v1.endpoints.auth import (
+        AUTH_PRINCIPAL_KEY_PREFIX,
+        invalidate_auth_principal_cache,
+    )
+    from backend.models.models import UserTransaction
+    from backend.services.payments import fulfill_transaction
+    from backend.tests.conftest import mock_redis
+
+    user_cookies = await login_and_get_cookies(client, test_user.email, "TestPassword123")
+    cache_key = f"{AUTH_PRINCIPAL_KEY_PREFIX}{test_user.email.lower()}"
+    usage_payload = {"priority_visible": True, "destination": "priority", "score_ms": 500}
+
+    # First hot-path exam call populates the short-TTL principal cache.
+    resp = await client.post("/api/v1/exam/report-usage", json=usage_payload, cookies=user_cookies)
+    assert resp.status_code == 204
+    assert cache_key in mock_redis._store
+
+    # Explicit invalidation clears the cached principal cleanly.
+    await invalidate_auth_principal_cache(test_user.email)
+    assert cache_key not in mock_redis._store
+
+    # Fulfilling a Pro transaction invalidates the cached principal immediately.
+    resp = await client.post("/api/v1/exam/report-usage", json=usage_payload, cookies=user_cookies)
+    assert resp.status_code == 204
+    assert cache_key in mock_redis._store
+
+    order = UserTransaction(
+        user_id=test_user.id,
+        order_id="PRO-CACHE-TEST",
+        transaction_type="pro_upgrade",
+        amount=50000,
+        payment_status="pending",
+        duration_days=365,
+    )
+    db_session.add(order)
+    await db_session.commit()
+    await fulfill_transaction(db_session, "PRO-CACHE-TEST", "success")
+    assert cache_key not in mock_redis._store
+
+    # Re-populate cache, then deactivate user via admin API -> cache evicted & token rejected immediately.
+    resp = await client.post("/api/v1/exam/report-usage", json=usage_payload, cookies=user_cookies)
+    assert resp.status_code == 204
+    assert cache_key in mock_redis._store
+
+    admin_cookies = await login_and_get_cookies(client, admin_user.email, "AdminPassword123")
+    del_resp = await client.delete(f"/api/v1/admin/users/{test_user.id}", cookies=admin_cookies)
+    assert del_resp.status_code == 200
+    assert cache_key not in mock_redis._store
+
+    client.cookies.clear()
+    rejected = await client.post("/api/v1/exam/report-usage", json=usage_payload, cookies=user_cookies)
+    assert rejected.status_code in (401, 403)

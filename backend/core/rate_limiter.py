@@ -83,6 +83,11 @@ def authenticated_limit_key(request: Request) -> str:
 limiter = Limiter(
     key_func=_get_client_ip,
     storage_uri=settings.REDIS_URL,
+    storage_options={
+        "max_connections": 100,
+        "socket_timeout": 5,
+        "socket_connect_timeout": 3,
+    },
     # Default limit for all endpoints (generous baseline)
     default_limits=["60/minute"],
     # Enable headers so clients know their remaining quota

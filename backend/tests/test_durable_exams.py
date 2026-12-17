@@ -244,3 +244,74 @@ async def test_concurrent_start_returns_one_session_on_postgres(client, test_use
     results = await asyncio.gather(*[client.post(f'/api/v1/exam/start/{test_package_with_questions.id}?writer_id=tab-a') for _ in range(4)])
     assert all(r.status_code == 200 for r in results), [r.text for r in results]
     assert len({r.json()['session_id'] for r in results}) == 1
+
+
+async def test_warm_score_uses_score_index_without_reloading_revision_payload(
+    client, test_user, test_package_with_questions, db_session, monkeypatch,
+):
+    monkeypatch.setattr(exams, "_score_index", OrderedDict())
+    first = await start(client, test_package_with_questions)
+    sid1 = first["session_id"]
+    assert (await client.post(f"/api/v1/exam/autosave/{sid1}", json=mutation(first))).status_code == 200
+    assert (await client.post(f"/api/v1/exam/finish/{sid1}", json=submission(first))).status_code == 200
+    attempt1 = await owned_session(db_session, uuid.UUID(sid1), test_user.id, lock=True)
+    await score(db_session, attempt1)
+    assert attempt1.total_score == 5 and attempt1.revision_id in exams._score_index
+
+    second = await start(client, test_package_with_questions)
+    sid2 = second["session_id"]
+    assert (await client.post(f"/api/v1/exam/autosave/{sid2}", json=mutation(second))).status_code == 200
+    assert (await client.post(f"/api/v1/exam/finish/{sid2}", json=submission(second))).status_code == 200
+    attempt2 = await owned_session(db_session, uuid.UUID(sid2), test_user.id, lock=True)
+
+    reads = []
+
+    def track_reads(conn, cursor, statement, parameters, context, executemany):
+        if "package_revisions.payload" in statement.lower():
+            reads.append(statement)
+
+    engine = db_session.bind.sync_engine
+    event.listen(engine, "before_cursor_execute", track_reads)
+    try:
+        await score(db_session, attempt2)
+    finally:
+        event.remove(engine, "before_cursor_execute", track_reads)
+
+    assert attempt2.status == "finished"
+    assert attempt2.score_twk == 5 and attempt2.total_score == 5
+    assert not reads, f"Warm score() should not re-read package_revisions.payload: {len(reads)}"
+
+
+async def test_get_revision_meta_caches_metadata_without_reloading_revision_payload(
+    client, test_user, test_package_with_questions, db_session, monkeypatch,
+):
+    from backend.core.constants import PASSING_GRADE
+
+    monkeypatch.setattr(exams, "_revision_meta", OrderedDict())
+    data = await start(client, test_package_with_questions)
+    attempt = await owned_session(db_session, uuid.UUID(data["session_id"]), test_user.id)
+    revision_id = attempt.revision_id
+
+    assert await exams.get_revision_meta(db_session, None) is None
+
+    reads = []
+
+    def track_reads(conn, cursor, statement, parameters, context, executemany):
+        if "package_revisions.payload" in statement.lower():
+            reads.append(statement)
+
+    engine = db_session.bind.sync_engine
+    event.listen(engine, "before_cursor_execute", track_reads)
+    try:
+        meta1 = await exams.get_revision_meta(db_session, revision_id)
+        meta2 = await exams.get_revision_meta(db_session, revision_id)
+    finally:
+        event.remove(engine, "before_cursor_execute", track_reads)
+
+    assert meta1 == {
+        "title": test_package_with_questions.title,
+        "passing_grades": dict(PASSING_GRADE),
+        "is_valid": True,
+    }
+    assert meta2 == meta1
+    assert len(reads) == 1, f"Expected 1 cold read for revision metadata, got {len(reads)}"

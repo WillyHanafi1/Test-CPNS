@@ -136,6 +136,9 @@ async def fulfill_transaction(db, order_id, status, expected_amount=None, *, env
             details={'before': previous, 'requested': requested, 'after': status,
                      'reason': (reason or '').strip()}))
     await db.commit()
+    if user is not None:
+        from backend.api.v1.endpoints.auth import invalidate_auth_principal_cache
+        await invalidate_auth_principal_cache(user.email)
 
 
 async def apply_provider_status(db, payload):

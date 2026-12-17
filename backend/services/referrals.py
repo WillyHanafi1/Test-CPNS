@@ -251,6 +251,8 @@ async def evaluate_referral_on_exam_finish(db, session, answered_count=None):
         finish = min(finish, _utc(session.end_time))
     if finish - _utc(session.start_time) < timedelta(minutes=10):
         return
+    if answered_count is not None and answered_count < 55:
+        return
     if await db.scalar(select(Package.referral_tier).where(Package.id == session.package_id)) != 1:
         return
     if answered_count is None:
@@ -293,6 +295,14 @@ async def evaluate_referral_on_exam_finish(db, session, answered_count=None):
             inviter.is_pro = True
             row.pro_reward_days = 30
             _audit(db, "pro_bonus", inviter.id, row.id, days=30, year=now.astimezone(WIB).year)
+            try:
+                import inspect
+                from backend.api.v1.endpoints.auth import invalidate_auth_principal_cache
+                result = invalidate_auth_principal_cache(inviter.email)
+                if inspect.isawaitable(result):
+                    await result
+            except Exception:
+                pass
     _audit(db, "qualified", row.referee_id, row.id, session_id=str(session.id))
 
 

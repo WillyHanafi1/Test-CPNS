@@ -29,9 +29,13 @@ Object.defineProperty(globalThis, "navigator", {
 });
 if (!globalThis.crypto)
   Object.defineProperty(globalThis, "crypto", { value: { randomUUID } });
-const { useExamStore, flushAnswers, writerId } = await import(
-  "../src/store/useExamStore"
-);
+const {
+  useExamStore,
+  autosaveRetryDelay,
+  deadlineSubmitDelay,
+  flushAnswers,
+  writerId,
+} = await import("../src/store/useExamStore");
 const attempt = (now = Date.now()) => ({
   session_id: "session",
   package: {
@@ -353,4 +357,25 @@ test("storage quota exhaustion still permits online saving", async (t) => {
   assert.equal(useExamStore.getState().answers.question, "B");
   assert.equal(useExamStore.getState().revisions.question, 1);
   assert.deepEqual(useExamStore.getState().pending, {});
+});
+
+test("deadline submit and autosave backoff delays apply progressive jitter with caps", () => {
+  assert.equal(deadlineSubmitDelay(0, () => 0), 200);
+  assert.equal(deadlineSubmitDelay(0, () => 0.999), 2497);
+  assert.equal(deadlineSubmitDelay(1, () => 0), 4000);
+  assert.equal(deadlineSubmitDelay(1, () => 0.999), 4999);
+  assert.equal(deadlineSubmitDelay(2, () => 0), 6000);
+  assert.equal(deadlineSubmitDelay(2, () => 0.999), 7498);
+  assert.equal(deadlineSubmitDelay(3, () => 0), 10000);
+  assert.equal(deadlineSubmitDelay(5, () => 0.999), 11998);
+
+  assert.equal(autosaveRetryDelay(0, () => 0.5), 3000);
+  assert.equal(autosaveRetryDelay(1, () => 0), 3000);
+  assert.equal(autosaveRetryDelay(1, () => 0.999), 3199);
+  assert.equal(autosaveRetryDelay(2, () => 0), 6000);
+  assert.equal(autosaveRetryDelay(2, () => 0.999), 6999);
+  assert.equal(autosaveRetryDelay(3, () => 0), 10000);
+  assert.equal(autosaveRetryDelay(3, () => 0.999), 11998);
+  assert.equal(autosaveRetryDelay(4, () => 0), 13000);
+  assert.equal(autosaveRetryDelay(8, () => 0.999), 14998);
 });

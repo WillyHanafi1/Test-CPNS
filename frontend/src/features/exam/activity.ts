@@ -124,7 +124,7 @@ async function runSync(key: string, session: string, finish: boolean) {
         {
           method: "POST",
           priority: "low",
-          signal: AbortSignal.timeout(5000),
+          signal: AbortSignal.timeout(finish ? 12000 : 8000),
           body: JSON.stringify({
             version: navigation ? 2 : version,
             navigation,
@@ -281,6 +281,18 @@ export class ActivityRecorder {
     if (!!state.doubtStatus[id] !== !!previous.doubtStatus[id])
       this.sample(state, state.doubtStatus[id] ? "flag" : "clear");
   }
+}
+
+export function activityRetryDelay(
+  attempt: number,
+  random = Math.random,
+): number {
+  if (attempt <= 1) return 1500 + Math.floor(random() * 500);
+  return 3500 + Math.floor(random() * 1000);
+}
+
+export function processingActivityDelay(random = Math.random): number {
+  return 4000 + Math.floor(random() * 4000);
 }
 
 export function maySync(state: ExamState) {

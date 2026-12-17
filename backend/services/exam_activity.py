@@ -5,6 +5,7 @@ from typing import Annotated, Literal
 from uuid import UUID
 
 from fastapi import HTTPException
+from starlette.requests import ClientDisconnect
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 from sqlalchemy import delete, insert, or_, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
@@ -53,10 +54,13 @@ def _seal(events, navigation):
 
 async def read_batch(request):
     body = bytearray()
-    async for chunk in request.stream():
-        if len(body) + len(chunk) > MAX_BYTES:
-            raise HTTPException(413, "Catatan aktivitas terlalu besar.")
-        body.extend(chunk)
+    try:
+        async for chunk in request.stream():
+            if len(body) + len(chunk) > MAX_BYTES:
+                raise HTTPException(413, "Catatan aktivitas terlalu besar.")
+            body.extend(chunk)
+    except ClientDisconnect:
+        raise HTTPException(499, "Koneksi terputus sebelum data aktivitas selesai dikirim.") from None
     try:
         return ActivityBatch.model_validate_json(body)
     except ValidationError:

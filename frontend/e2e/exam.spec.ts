@@ -208,8 +208,9 @@ test("deadline submission retries after reconnect and reports only choices the s
   expect(submissions).toBe(0);
 
   await page.context().setOffline(false);
-  await page.clock.runFor(100);
+  await page.clock.runFor(2600);
   await expect.poll(() => submissions).toBe(1);
+  await expect(page.locator('.notice-error[role="alert"]').first()).toBeVisible();
   await page.clock.runFor(5100);
   await expect(page).toHaveURL(/\/session\/sample\/result$/);
   expect(requestMode).toBe("deadline");

@@ -19,6 +19,12 @@ class Settings(BaseSettings):
     DATABASE_URL: str
     REDIS_URL: str = "redis://localhost:6379/0"
     REDIS_PASSWORD: str = ""
+
+    # Connection pool tuning (matched to VPS & PgBouncer capacity)
+    DB_POOL_SIZE: int = Field(default=10, ge=1, le=50)
+    DB_MAX_OVERFLOW: int = Field(default=15, ge=0, le=100)
+    REDIS_MAX_CONNECTIONS: int = Field(default=120, ge=20, le=1000)
+    REDIS_POOL_TIMEOUT: float = Field(default=15.0, ge=1.0, le=30.0)
     
     # Security
     SECRET_KEY: str = "your-secret-key-keep-it-secret"

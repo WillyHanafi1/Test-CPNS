@@ -19,7 +19,12 @@ import { ResultReferralOffer } from "@/components/ReferralOffers";
 import { ResultRanking } from "./ResultRanking";
 import { useReportUsage } from "./useReportUsage";
 import { AnalysisPanel, AnalysisStatus, groupLabel, longest, QuestionActivity, useExamAnalysis } from "./ExamAnalysis";
-import { activityKey, syncActivity } from "./activity";
+import {
+  activityKey,
+  activityRetryDelay,
+  processingActivityDelay,
+  syncActivity,
+} from "./activity";
 import { useResource } from "@/lib/useResource";
 import { useAuth } from "@/context/AuthContext";
 import { api } from "@/lib/api";
@@ -80,6 +85,15 @@ const filters = [...statusFilters, ...activityFilters] as const;
 type ReviewFilter = (typeof filters)[number][0];
 type SegmentFilter = "ALL" | (typeof segments)[number];
 const segmentOptions: readonly SegmentFilter[] = ["ALL", ...segments];
+const RESULT_POLL_SLOW_MS = 60000;
+const FINAL_ACTIVITY_MAX_ATTEMPTS = 3;
+
+export function resultPollDelay(attempt: number, random = Math.random): number {
+  if (attempt <= 0) return 1000 + Math.floor(random() * 200);
+  if (attempt === 1) return 2000 + Math.floor(random() * 300);
+  if (attempt === 2) return 3000 + Math.floor(random() * 400);
+  return 4500 + Math.floor(random() * 500);
+}
 
 export function ResultView({ id }: { id: string }) {
   const { user, loading: authLoading } = useAuth();
@@ -99,11 +113,30 @@ export function ResultView({ id }: { id: string }) {
   const attemptTitle = useExamStore((state) =>
     state.ownerId === ownerId && state.sessionId === id ? state.title : "",
   );
-  const { data, error, loading, reload } = useResource<Result>(
+  const { data, error, loading, refreshing, reload } = useResource<Result>(
     `/exam/result/${id}${pending ? "?include_answers=true" : ""}`,
     !!user,
   );
-  const [slow, setSlow] = useState(false);
+  const [slowId, setSlowId] = useState<string | null>(null);
+  const slow = slowId === id;
+  const processingStartedAt = useRef<number | null>(null);
+  const processingSessionId = useRef<string | null>(null);
+  const pollAttempt = useRef(0);
+  const retryResult = useCallback(() => {
+    processingStartedAt.current = null;
+    processingSessionId.current = null;
+    pollAttempt.current = 0;
+    setSlowId(null);
+    reload();
+  }, [reload]);
+
+  const done =
+    data?.status === "finished" || data?.status === "already finished";
+  const activityPhase = done
+    ? "done"
+    : data?.status === "processing"
+      ? "processing"
+      : null;
 
   useEffect(() => {
     if (ownerId && data?.answers)
@@ -116,31 +149,84 @@ export function ResultView({ id }: { id: string }) {
       );
   }, [user, authLoading, id, router]);
   useEffect(() => {
-    if (
-      !ownerId ||
-      !data?.status ||
-      data.status === "ongoing"
-    )
-      return;
-    // Flush the final activity tail as soon as submission is accepted (including
-    // while scoring is still processing) so navigating away never drops it.
-    void syncActivity(activityKey(ownerId, id), id, true).catch(() => {});
-  }, [ownerId, id, data?.status]);
+    if (!ownerId || !activityPhase) return;
+    const key = activityKey(ownerId, id);
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const flushOnLeave = () => {
+      clearTimeout(timer);
+      window.removeEventListener("pagehide", flushOnLeave);
+      void syncActivity(key, id, true).catch(() => {});
+    };
+    const attemptSync = (attempt: number) => {
+      if (cancelled) return;
+      void syncActivity(key, id, true)
+        .then(() => {
+          window.removeEventListener("pagehide", flushOnLeave);
+        })
+        .catch(() => {
+          if (cancelled || attempt >= FINAL_ACTIVITY_MAX_ATTEMPTS) return;
+          timer = setTimeout(
+            () => attemptSync(attempt + 1),
+            activityRetryDelay(attempt),
+          );
+        });
+    };
+    if (activityPhase === "done") {
+      attemptSync(1);
+    } else {
+      window.addEventListener("pagehide", flushOnLeave);
+      timer = setTimeout(() => attemptSync(1), processingActivityDelay());
+    }
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+      window.removeEventListener("pagehide", flushOnLeave);
+    };
+  }, [ownerId, id, activityPhase]);
   useEffect(() => {
-    if (data?.status !== "processing" || slow) return;
-    const started = Date.now();
-    const timer = setInterval(() => {
-      if (Date.now() - started > 60000) {
-        setSlow(true);
-        clearInterval(timer);
-      } else reload();
-    }, 2500);
-    return () => clearInterval(timer);
-  }, [data?.status, reload, slow]);
+    if (data?.status !== "processing") {
+      processingStartedAt.current = null;
+      processingSessionId.current = null;
+      pollAttempt.current = 0;
+      return;
+    }
+    if (processingSessionId.current !== id) {
+      processingSessionId.current = id;
+      processingStartedAt.current = null;
+      pollAttempt.current = 0;
+    }
+    if (slow || loading || refreshing) return;
+    if (processingStartedAt.current === null) {
+      processingStartedAt.current = Date.now();
+      pollAttempt.current = 0;
+    }
+    const elapsed = Date.now() - processingStartedAt.current;
+    const remaining = RESULT_POLL_SLOW_MS - elapsed;
+    if (remaining <= 0) {
+      const timer = setTimeout(() => setSlowId(id), 0);
+      return () => clearTimeout(timer);
+    }
+    const delay = resultPollDelay(pollAttempt.current);
+    if (delay >= remaining) {
+      const timer = setTimeout(() => setSlowId(id), remaining);
+      return () => clearTimeout(timer);
+    }
+    const timer = setTimeout(() => {
+      if (
+        processingStartedAt.current !== null &&
+        Date.now() - processingStartedAt.current >= RESULT_POLL_SLOW_MS
+      ) {
+        setSlowId(id);
+        return;
+      }
+      pollAttempt.current += 1;
+      reload();
+    }, delay);
+    return () => clearTimeout(timer);
+  }, [data?.status, id, loading, refreshing, reload, slow]);
 
   const waiting = authLoading || !user || (!data && loading);
-  const done =
-    data?.status === "finished" || data?.status === "already finished";
   const reviewUrl = `/session/${id}/review`;
   useReportUsage(done && !waiting && !error, reviewUrl);
   const title = data?.package_title || attemptTitle;
@@ -177,7 +263,7 @@ export function ResultView({ id }: { id: string }) {
         {waiting ? (
           <Loading label="Memuat hasil latihan…" />
         ) : error ? (
-          <ErrorPanel message={error} retry={reload} />
+          <ErrorPanel message={error} retry={retryResult} />
         ) : done && data ? (
           <>
             <section className={styles.resultHero} aria-label="Ringkasan nilai">
@@ -344,10 +430,7 @@ export function ResultView({ id }: { id: string }) {
                 <button
                   type="button"
                   className="button button-secondary"
-                  onClick={() => {
-                    setSlow(false);
-                    reload();
-                  }}
+                  onClick={retryResult}
                 >
                   Periksa Hasil
                 </button>

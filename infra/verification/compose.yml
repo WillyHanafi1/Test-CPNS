@@ -15,6 +15,10 @@ x-test-backend: &backend
   cap_drop: [ALL]
   security_opt: [no-new-privileges:true]
   mem_limit: 512m
+  ulimits:
+    nofile:
+      soft: 65536
+      hard: 65536
   networks: [application]
   depends_on:
     postgres:
@@ -41,6 +45,10 @@ services:
     image: ${REDIS_IMAGE:?Pinned Redis image is required}
     networks: [application]
     mem_limit: 128m
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
     healthcheck:
       test: [CMD, redis-cli, ping]
       interval: 3s
@@ -61,7 +69,7 @@ services:
       retries: 15
   worker:
     <<: *backend
-    command: [celery, -A, backend.core.celery_app.celery_app, worker, --queues=celery, --loglevel=WARNING, --concurrency=1]
+    command: [celery, -A, backend.core.celery_app.celery_app, worker, --queues=celery, --loglevel=WARNING, --concurrency=2]
     mem_limit: 384m
   payment-worker:
     <<: *backend
@@ -109,6 +117,10 @@ services:
       edge:
         ipv4_address: 172.31.143.2
     mem_limit: 64m
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     healthcheck:

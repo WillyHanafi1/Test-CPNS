@@ -11,6 +11,7 @@ Ranking policy (CAT BKN best practice):
 import hashlib
 import logging
 import re
+import time
 import redis.asyncio as aioredis
 from fastapi import HTTPException
 from sqlalchemy import case, func, or_, select
@@ -23,6 +24,8 @@ logger = logging.getLogger(__name__)
 RANKING_CACHE_PREFIX = "ranking:v2"
 RANKING_CACHE_TTL = 45
 MAX_RANKING_LIMIT = 50
+RANKING_INVALIDATE_DEBOUNCE_SECONDS = 3.0
+_last_ranking_invalidation: dict[tuple[str, str], float] = {}
 RANKING_NOTICE = (
     "Peringkat dihitung dari percobaan pertama setiap peserta pada versi paket yang sama. "
     "Peserta yang lulus Passing Grade diurutkan lebih dahulu. Bukan peringkat seleksi resmi."
@@ -53,6 +56,15 @@ async def invalidate_ranking_cache(package_id, revision_id=None) -> None:
     """
     if not package_id or not revision_id:
         return
+    if settings.ENV == "production":
+        debounce_key = (str(package_id), str(revision_id))
+        now = time.monotonic()
+        last = _last_ranking_invalidation.get(debounce_key)
+        if last is not None and (now - last) < RANKING_INVALIDATE_DEBOUNCE_SECONDS:
+            return
+        if len(_last_ranking_invalidation) >= 256:
+            _last_ranking_invalidation.clear()
+        _last_ranking_invalidation[debounce_key] = now
     key = ranking_cache_key(package_id, revision_id)
     try:
         await redis_service.delete_cache(key)

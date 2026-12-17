@@ -19,7 +19,10 @@ from backend.models.models import (
 # A revision is immutable. Keep only the valid (question, option) pairs
 # per API process, never scores, answer text or a participant's selections.
 _choice_index: OrderedDict[UUID, frozenset[tuple[str, str]]] = OrderedDict()
+_score_index: OrderedDict[UUID, dict] = OrderedDict()
+_revision_meta: OrderedDict[UUID, dict] = OrderedDict()
 _MAX_INDEXED_REVISIONS = 32
+_MAX_REVISION_META = 64
 
 
 def _index_choices(revision):
@@ -29,7 +32,59 @@ def _index_choices(revision):
         )
         if len(_choice_index) > _MAX_INDEXED_REVISIONS:
             _choice_index.popitem(last=False)
+    else:
+        _choice_index.move_to_end(revision.id)
     return _choice_index[revision.id]
+
+
+def _index_scores(revision) -> dict:
+    if revision.id not in _score_index:
+        payload = revision.payload
+        _score_index[revision.id] = {
+            "questions": {
+                q["id"]: (q["segment"], {o["id"]: o["score"] for o in q["options"]})
+                for q in payload["questions"]
+            },
+            "passing_grades": dict(payload["passing_grades"]),
+        }
+        if len(_score_index) > _MAX_INDEXED_REVISIONS:
+            _score_index.popitem(last=False)
+    else:
+        _score_index.move_to_end(revision.id)
+    return _score_index[revision.id]
+
+
+async def _get_score_index(db, revision_id) -> dict:
+    index = _score_index.get(revision_id)
+    if index is not None:
+        _score_index.move_to_end(revision_id)
+        return index
+    revision = await db.get(PackageRevision, revision_id)
+    if revision is None:
+        raise ValueError(f"PackageRevision {revision_id} not found")
+    return _index_scores(revision)
+
+
+async def get_revision_meta(db, revision_id) -> dict | None:
+    if revision_id is None:
+        return None
+    meta = _revision_meta.get(revision_id)
+    if meta is not None:
+        _revision_meta.move_to_end(revision_id)
+        return meta
+    revision = await db.get(PackageRevision, revision_id)
+    if revision is None:
+        return None
+    payload = revision.payload
+    meta = {
+        "title": payload.get("title"),
+        "passing_grades": dict(payload["passing_grades"]),
+        "is_valid": not validation_errors(payload),
+    }
+    _revision_meta[revision_id] = meta
+    if len(_revision_meta) > _MAX_REVISION_META:
+        _revision_meta.popitem(last=False)
+    return meta
 
 
 def utc(value):
@@ -310,19 +365,23 @@ async def score(db, session):
         return
     if session.status == "ongoing" and utc(session.end_time) > datetime.now(timezone.utc):
         raise ValueError("Cannot score a live, unsubmitted session")
-    revision = await db.get(PackageRevision, session.revision_id)
+    index = await _get_score_index(db, session.revision_id)
     rows = (await db.scalars(select(ExamResponse).where(ExamResponse.session_id == session.id))).all()
     answers = {str(r.question_id): str(r.option_id) for r in rows}
     totals = {"TWK": 0, "TIU": 0, "TKP": 0}
     answered_count = 0
-    for q in revision.payload["questions"]:
-        option = next((o for o in q["options"] if o["id"] == answers.get(q["id"])), None)
-        if option:
+    questions = index["questions"]
+    for qid, opt_id in answers.items():
+        q_entry = questions.get(qid)
+        if not q_entry:
+            continue
+        pts = q_entry[1].get(opt_id)
+        if pts is not None:
             answered_count += 1
-            totals[q["segment"]] += option["score"]
+            totals[q_entry[0]] += pts
     session.score_twk, session.score_tiu, session.score_tkp = totals["TWK"], totals["TIU"], totals["TKP"]
     session.total_score = sum(totals.values())
-    session.is_passed = all(totals[key] >= value for key, value in revision.payload["passing_grades"].items())
+    session.is_passed = all(totals[key] >= value for key, value in index["passing_grades"].items())
     session.status = "finished"
     await referrals.evaluate_referral_on_exam_finish(db, session, answered_count=answered_count)
     job = await db.scalar(select(ExamJob).where(ExamJob.session_id == session.id))

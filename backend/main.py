@@ -1,10 +1,17 @@
+from time import perf_counter
+from urllib.parse import urlsplit
+import uuid
+
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 from redis.exceptions import ConnectionError as RedisConnectionError, TimeoutError as RedisTimeoutError
+from sqlalchemy.exc import TimeoutError as SQLAlchemyTimeoutError
 from fastapi.middleware.cors import CORSMiddleware
 from slowapi.errors import RateLimitExceeded
-from slowapi.middleware import SlowAPIMiddleware
+from slowapi.middleware import SlowAPIASGIMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
+from starlette.datastructures import Headers, MutableHeaders
+from starlette.requests import cookie_parser
 
 from backend.api.v1.endpoints.auth import router as auth_router
 from backend.api.v1.endpoints.package_api import router as package_router
@@ -55,10 +62,10 @@ app.add_middleware(
 # GZIP Compression for payload efficiency
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 
-# Rate Limiting — slowapi backed by Redis
+# Rate Limiting — slowapi backed by Redis (pure ASGI, no BaseHTTPMiddleware overhead)
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, rate_limit_exceeded_handler)
-app.add_middleware(SlowAPIMiddleware)
+app.add_middleware(SlowAPIASGIMiddleware)
 
 
 def redis_unavailable(request, exc):
@@ -73,55 +80,116 @@ def redis_unavailable(request, exc):
 
 app.add_exception_handler(RedisConnectionError, redis_unavailable)
 app.add_exception_handler(RedisTimeoutError, redis_unavailable)
+app.add_exception_handler(SQLAlchemyTimeoutError, redis_unavailable)
 
 CSRF_EXEMPT_PATHS = frozenset({
     "/api/payments/doku/notifications",
     "/api/v1/transactions/webhook",
 })
+CSRF_METHODS = frozenset({"POST", "PUT", "PATCH", "DELETE"})
 
 
 def _referer_origin(referer: str) -> str:
-    from urllib.parse import urlsplit
     parsed = urlsplit(referer)
     if not parsed.scheme or not parsed.netloc:
         return ""
     return f"{parsed.scheme}://{parsed.netloc}"
 
 
-@app.middleware("http")
-async def log_requests(request, call_next):
-    import uuid
-    from time import perf_counter
-    request_id = uuid.uuid4().hex
-    started = perf_counter()
-    if (
-        request.method in {"POST", "PUT", "PATCH", "DELETE"}
-        and request.cookies.get("access_token")
-        and request.url.path not in CSRF_EXEMPT_PATHS
-    ):
-        allowed_origins = set(settings.cors_origins_list)
-        origin = request.headers.get("origin")
-        if origin is not None:
-            if origin not in allowed_origins:
-                return JSONResponse(status_code=403, content={"detail": "Asal permintaan tidak diizinkan."})
-        else:
-            referer = request.headers.get("referer")
-            if referer:
-                if _referer_origin(referer) not in allowed_origins:
-                    return JSONResponse(status_code=403, content={"detail": "Asal permintaan tidak diizinkan."})
-            elif not (request.headers.get("x-exam-protocol") or request.headers.get("x-requested-with")):
-                return JSONResponse(status_code=403, content={"detail": "Asal permintaan tidak dapat diverifikasi."})
-    # Password-reset tokens and payment callbacks may appear in query strings.
-    logger.info("Incoming request: %s %s", request.method, request.url.path)
-    # NOTE: Cookies and Authorization headers are NOT logged for security
-    response = await call_next(request)
-    response.headers["X-Request-ID"] = request_id
-    if request.url.path.startswith("/api/"):
-        response.headers["Cache-Control"] = "private, no-store"
-    logger.info("request_id=%s method=%s path=%s status=%s duration_ms=%.1f",
-                request_id, request.method, request.url.path, response.status_code,
-                (perf_counter() - started) * 1000)
-    return response
+class RequestGuardAndLogMiddleware:
+    """Pure ASGI middleware for CSRF origin checks, request IDs, Cache-Control, and guarded INFO logging."""
+
+    def __init__(self, app):
+        self.app = app
+        self._cors_raw: str | None = None
+        self._allowed_origins: frozenset[str] = frozenset()
+
+    def _get_allowed_origins(self) -> frozenset[str]:
+        raw = settings.CORS_ORIGINS
+        if raw != self._cors_raw:
+            self._allowed_origins = frozenset(settings.cors_origins_list)
+            self._cors_raw = raw
+        return self._allowed_origins
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+
+        method = scope["method"]
+        path = scope["path"]
+
+        if method in CSRF_METHODS and path not in CSRF_EXEMPT_PATHS:
+            headers = Headers(scope=scope)
+            cookie_headers = headers.getlist("cookie")
+            has_access_cookie = (
+                bool(cookie_parser("; ".join(cookie_headers)).get("access_token"))
+                if cookie_headers
+                else False
+            )
+            if has_access_cookie:
+                allowed_origins = self._get_allowed_origins()
+                origin = headers.get("origin")
+                if origin is not None:
+                    if origin not in allowed_origins:
+                        resp = JSONResponse(
+                            status_code=403,
+                            content={"detail": "Asal permintaan tidak diizinkan."},
+                        )
+                        await resp(scope, receive, send)
+                        return
+                else:
+                    referer = headers.get("referer")
+                    if referer:
+                        if _referer_origin(referer) not in allowed_origins:
+                            resp = JSONResponse(
+                                status_code=403,
+                                content={"detail": "Asal permintaan tidak diizinkan."},
+                            )
+                            await resp(scope, receive, send)
+                            return
+                    elif not (headers.get("x-exam-protocol") or headers.get("x-requested-with")):
+                        resp = JSONResponse(
+                            status_code=403,
+                            content={"detail": "Asal permintaan tidak dapat diverifikasi."},
+                        )
+                        await resp(scope, receive, send)
+                        return
+
+        request_id = uuid.uuid4().hex
+        log_info = logger.isEnabledFor(logging.INFO)
+        started = perf_counter() if log_info else 0.0
+        if log_info:
+            # Password-reset tokens and payment callbacks may appear in query strings.
+            logger.info("Incoming request: %s %s", method, path)
+        # NOTE: Cookies and Authorization headers are NOT logged for security
+
+        is_api_path = path.startswith("/api/")
+        status_code = 500
+
+        async def send_wrapper(message):
+            nonlocal status_code
+            if message["type"] == "http.response.start":
+                status_code = message["status"]
+                response_headers = MutableHeaders(scope=message)
+                response_headers["X-Request-ID"] = request_id
+                if is_api_path and "cache-control" not in response_headers:
+                    response_headers["Cache-Control"] = "private, no-store"
+            await send(message)
+
+        await self.app(scope, receive, send_wrapper)
+        if log_info:
+            logger.info(
+                "request_id=%s method=%s path=%s status=%s duration_ms=%.1f",
+                request_id,
+                method,
+                path,
+                status_code,
+                (perf_counter() - started) * 1000,
+            )
+
+
+app.add_middleware(RequestGuardAndLogMiddleware)
 
 app.include_router(auth_router, prefix="/api/v1")
 app.include_router(package_router, prefix="/api/v1")

@@ -385,3 +385,24 @@ export function flushAnswers(): Promise<void> {
   });
   return flushing;
 }
+
+export function deadlineSubmitDelay(
+  attempt: number,
+  random = Math.random,
+): number {
+  if (attempt <= 0) return 200 + Math.floor(random() * 2300);
+  if (attempt === 1) return 4000 + Math.floor(random() * 1000);
+  if (attempt === 2) return 6000 + Math.floor(random() * 1500);
+  return 10000 + Math.floor(random() * 2000);
+}
+
+export function autosaveRetryDelay(
+  failures: number,
+  random = Math.random,
+): number {
+  if (failures <= 0) return 3000;
+  if (failures === 1) return 3000 + Math.floor(random() * 200);
+  if (failures === 2) return 6000 + Math.floor(random() * 1000);
+  if (failures === 3) return 10000 + Math.floor(random() * 2000);
+  return 13000 + Math.floor(random() * 2000);
+}

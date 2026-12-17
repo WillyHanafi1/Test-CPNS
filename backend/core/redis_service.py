@@ -1,3 +1,4 @@
+import asyncio
 import redis.asyncio as redis
 import json
 import logging
@@ -11,24 +12,48 @@ logger = logging.getLogger(__name__)
 class RedisService:
     def __init__(self):
         self._redis = None
+        self._loop = None
+        self._owned_redis = None
 
     @property
     def redis(self):
-        if self._redis is None:
-            # Brief bursts of simultaneous logins/autosaves should wait for
-            # a free connection without blocking the event loop. Keep the
-            # per-process connection budget and fail fast on sustained overload.
-            pool = redis.BlockingConnectionPool.from_url(
-                settings.REDIS_URL,
-                decode_responses=True,
-                max_connections=50,
-                timeout=2,
-                socket_timeout=5,
-                socket_connect_timeout=5,     # Timeout saat membuka koneksi baru
-                retry_on_timeout=True,
-                health_check_interval=30
-            )
-            self._redis = redis.Redis.from_pool(pool)
+        try:
+            current_loop = asyncio.get_running_loop()
+        except RuntimeError:
+            current_loop = None
+
+        if self._redis is not None:
+            # Preserve test monkeypatching of `_redis` directly when not owned by this service
+            # or when `_loop` is None on an externally supplied client.
+            if self._redis is not self._owned_redis:
+                return self._redis
+            if self._loop is None:
+                if current_loop is not None:
+                    self._loop = current_loop
+                return self._redis
+            if current_loop is None or (self._loop is current_loop and not self._loop.is_closed()):
+                return self._redis
+            # Event loop was closed or switched; discard stale client bound to the old loop.
+            self._redis = None
+            self._owned_redis = None
+            self._loop = None
+
+        # Brief bursts of simultaneous logins/autosaves should wait for
+        # a free connection without blocking the event loop. Keep the
+        # per-process connection budget and fail fast on sustained overload.
+        pool = redis.BlockingConnectionPool.from_url(
+            settings.REDIS_URL,
+            decode_responses=True,
+            max_connections=settings.REDIS_MAX_CONNECTIONS,
+            timeout=settings.REDIS_POOL_TIMEOUT,
+            socket_timeout=5,
+            socket_connect_timeout=5,     # Timeout saat membuka koneksi baru
+            retry_on_timeout=True,
+            health_check_interval=30
+        )
+        self._redis = redis.Redis.from_pool(pool)
+        self._owned_redis = self._redis
+        self._loop = current_loop
         return self._redis
 
     async def set_cache(self, key: str, value: Any, expire: int = 3600):

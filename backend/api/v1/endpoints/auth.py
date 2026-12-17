@@ -3,6 +3,7 @@ from typing import Optional
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import func, select, update
+from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 import uuid
 from pydantic import BaseModel, EmailStr, field_validator
@@ -40,6 +41,75 @@ from jwt import InvalidTokenError as JWTError
 
 logger = logging.getLogger("backend.api.v1.endpoints.auth")
 GOOGLE_VERIFY_TIMEOUT_SECONDS = 10
+AUTH_PRINCIPAL_TTL = 120
+AUTH_PRINCIPAL_KEY_PREFIX = "auth:principal:v1:"
+
+
+@dataclass(slots=True)
+class AuthPrincipal:
+    """Lightweight authenticated identity for high-frequency exam hot paths."""
+
+    id: uuid.UUID
+    email: str
+    is_active: bool
+    auth_version: int
+    role: str
+    is_pro: bool
+    pro_expires_at: Optional[datetime] = None
+
+    @property
+    def is_pro_active(self) -> bool:
+        now = datetime.now(timezone.utc)
+        expiry = self.pro_expires_at
+        if expiry and expiry.tzinfo is None:
+            expiry = expiry.replace(tzinfo=timezone.utc)
+        return self.is_pro and (not expiry or expiry > now)
+
+
+def _principal_cache_key(email: str) -> str:
+    return f"{AUTH_PRINCIPAL_KEY_PREFIX}{_normalize_email(email)}"
+
+
+def _principal_to_cache(principal: AuthPrincipal) -> dict:
+    return {
+        "id": str(principal.id),
+        "email": principal.email,
+        "is_active": bool(principal.is_active),
+        "auth_version": int(principal.auth_version),
+        "role": principal.role,
+        "is_pro": bool(principal.is_pro),
+        "pro_expires_at": principal.pro_expires_at.isoformat() if principal.pro_expires_at else None,
+    }
+
+
+def _principal_from_cache(data: dict) -> Optional[AuthPrincipal]:
+    if not isinstance(data, dict):
+        return None
+    try:
+        raw_exp = data.get("pro_expires_at")
+        pro_expires_at = datetime.fromisoformat(raw_exp) if isinstance(raw_exp, str) and raw_exp else None
+        return AuthPrincipal(
+            id=uuid.UUID(str(data["id"])),
+            email=str(data["email"]),
+            is_active=bool(data["is_active"]),
+            auth_version=int(data["auth_version"]),
+            role=str(data["role"]),
+            is_pro=bool(data["is_pro"]),
+            pro_expires_at=pro_expires_at,
+        )
+    except Exception:
+        return None
+
+
+async def invalidate_auth_principal_cache(email: Optional[str]) -> None:
+    """Best-effort eviction of cached AuthPrincipal after security/entitlement mutations."""
+    normalized = _normalize_email(email or "")
+    if not normalized:
+        return
+    try:
+        await redis_service.delete_cache(f"{AUTH_PRINCIPAL_KEY_PREFIX}{normalized}")
+    except Exception as exc:
+        logger.warning("Redis unavailable while invalidating auth principal cache: %s", type(exc).__name__)
 
 
 def _normalize_email(email: str) -> str:
@@ -164,10 +234,7 @@ class ResetPasswordRequest(BaseModel):
 class GoogleLoginRequest(ReferralSignup):
     token: str
 
-async def get_current_user(
-    request: Request,
-    db: AsyncSession = Depends(get_async_session)
-) -> User:
+async def _authenticate_request(request: Request) -> tuple[str, dict]:
     token = _extract_auth_token(request)
     if not token:
         raise HTTPException(status_code=401, detail="Not authenticated")
@@ -186,13 +253,10 @@ async def get_current_user(
             raise HTTPException(status_code=401, detail="Invalid token")
     except JWTError:
         raise HTTPException(status_code=401, detail="Invalid token")
-        
-    result = await db.execute(
-        select(User)
-        .options(selectinload(User.profile))
-        .where(func.lower(User.email) == email)
-    )
-    user = result.scalar_one_or_none()
+    return email, payload
+
+
+def _validate_user_claims(request: Request, user: User | None, payload: dict) -> User:
     if user is None:
         raise HTTPException(status_code=401, detail="User not found or deleted")
     if not user.is_active:
@@ -201,6 +265,113 @@ async def get_current_user(
         raise HTTPException(401, "Sesi masukmu sudah berakhir. Masuk lagi untuk melanjutkan.")
     request.state.authenticated_user_id = str(user.id)
     return user
+
+
+def _user_to_principal(user: User) -> AuthPrincipal:
+    return AuthPrincipal(
+        id=user.id,
+        email=user.email,
+        is_active=user.is_active,
+        auth_version=user.auth_version,
+        role=user.role,
+        is_pro=user.is_pro,
+        pro_expires_at=user.pro_expires_at,
+    )
+
+
+async def get_current_user(
+    request: Request,
+    db: AsyncSession = Depends(get_async_session)
+) -> User:
+    email, payload = await _authenticate_request(request)
+    result = await db.execute(
+        select(User).where(func.lower(User.email) == email)
+    )
+    user = result.scalar_one_or_none()
+    validated = _validate_user_claims(request, user, payload)
+    await redis_service.set_cache(
+        _principal_cache_key(email),
+        _principal_to_cache(_user_to_principal(validated)),
+        expire=AUTH_PRINCIPAL_TTL,
+    )
+    return validated
+
+
+async def get_current_user_with_profile(
+    request: Request,
+    db: AsyncSession = Depends(get_async_session)
+) -> User:
+    email, payload = await _authenticate_request(request)
+    result = await db.execute(
+        select(User)
+        .options(selectinload(User.profile))
+        .where(func.lower(User.email) == email)
+    )
+    user = result.scalar_one_or_none()
+    validated = _validate_user_claims(request, user, payload)
+    await redis_service.set_cache(
+        _principal_cache_key(email),
+        _principal_to_cache(_user_to_principal(validated)),
+        expire=AUTH_PRINCIPAL_TTL,
+    )
+    return validated
+
+
+async def _fetch_auth_principal(db: AsyncSession, email: str) -> Optional[AuthPrincipal]:
+    row = (
+        await db.execute(
+            select(
+                User.id,
+                User.email,
+                User.is_active,
+                User.auth_version,
+                User.role,
+                User.is_pro,
+                User.pro_expires_at,
+            ).where(func.lower(User.email) == email)
+        )
+    ).one_or_none()
+    if row is None:
+        return None
+    return AuthPrincipal(
+        id=row.id,
+        email=row.email,
+        is_active=row.is_active,
+        auth_version=row.auth_version,
+        role=row.role,
+        is_pro=row.is_pro,
+        pro_expires_at=row.pro_expires_at,
+    )
+
+
+async def get_exam_user(
+    request: Request,
+    db: AsyncSession = Depends(get_async_session),
+) -> AuthPrincipal:
+    """Fast auth dependency for exam hot paths: fail-closed Redis blocklist + short-TTL principal cache."""
+    email, payload = await _authenticate_request(request)
+    cache_key = _principal_cache_key(email)
+    cached = await redis_service.get_cache(cache_key)
+    principal = _principal_from_cache(cached) if cached is not None else None
+
+    if principal is None:
+        principal = await _fetch_auth_principal(db, email)
+        if principal is None:
+            raise HTTPException(status_code=401, detail="User not found or deleted")
+        await redis_service.set_cache(cache_key, _principal_to_cache(principal), expire=AUTH_PRINCIPAL_TTL)
+    elif payload.get("version", 0) != principal.auth_version:
+        # Re-verify against DB on version mismatch in case cache predated a recent auth_version bump.
+        principal = await _fetch_auth_principal(db, email)
+        if principal is None:
+            raise HTTPException(status_code=401, detail="User not found or deleted")
+        await redis_service.set_cache(cache_key, _principal_to_cache(principal), expire=AUTH_PRINCIPAL_TTL)
+
+    if not principal.is_active:
+        raise HTTPException(status_code=403, detail="Account is inactive")
+    if payload.get("version", 0) != principal.auth_version:
+        raise HTTPException(401, "Sesi masukmu sudah berakhir. Masuk lagi untuk melanjutkan.")
+    request.state.authenticated_user_id = str(principal.id)
+    return principal
 
 async def get_optional_user(
     request: Request,
@@ -357,7 +528,7 @@ async def get_me(
     db: AsyncSession = Depends(get_async_session),
 ):
     try:
-        return await get_current_user(request, db)
+        return await get_current_user_with_profile(request, db)
     except HTTPException as exc:
         if optional and exc.status_code in (401, 403):
             return None
@@ -418,6 +589,7 @@ async def reset_password(
         raise HTTPException(400, "Link reset sudah dipakai atau kedaluwarsa. Minta link baru.")
     await db.commit()
     await _clear_login_failures(user.email)
+    await invalidate_auth_principal_cache(user.email)
     
     return {"message": "Password has been reset successfully."}
 
