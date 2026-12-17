@@ -1,6 +1,8 @@
 # Audit waktu pengerjaan dan rencana laporan setelah ujian
 
-17 Desember 2026 · TOCPNS · `main` pada [0e22521](https://github.com/WillyHanafi1/Test-CPNS/commit/0e225219e700a5de15907518898eee1cacb4c92d) · Analisis dan usulan, belum diimplementasikan
+17 Desember 2026 · TOCPNS · Audit awal `main` pada [0e22521](https://github.com/WillyHanafi1/Test-CPNS/commit/0e225219e700a5de15907518898eee1cacb4c92d)
+
+Catatan setelah implementasi P0–P3 tersedia di [spesifikasi dan hasil verifikasi](exam-activity.md). Temuan, nomor baris dan status rilis di bawah ini menggambarkan kondisi saat audit awal. Uji kegunaan dengan peserta dan pengamatan produksi tetap memerlukan data setelah rilis.
 
 [Kondisi saat ini](#1-apa-yang-sudah-tersedia) · [Definisi waktu](#2-arti-waktu-dan-perpindahan) · [Temuan](#3-temuan-yang-memengaruhi-keputusan) · [Rancangan](#4-rancangan-pengalaman-peserta) · [Aturan dan data](#5-aturan-pemilihan-soal-dan-kontrak-data) · [Tahapan](#6-urutan-implementasi) · [Pengujian](#7-verifikasi-dan-ukuran-keberhasilan)
 
