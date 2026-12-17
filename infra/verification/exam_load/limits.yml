@@ -1,0 +1,37 @@
+services:
+  postgres:
+    tmpfs: !reset []
+    volumes:
+      - data:/var/lib/postgresql/data
+    mem_limit: 384m
+    command: [postgres, -c, shared_buffers=64MB, -c, max_wal_size=768MB]
+  backend:
+    cpus: 0.75
+    logging: {driver: "local", options: {max-size: "8m", max-file: "2"}}
+  worker:
+    cpus: 0.5
+    command: [celery, -A, backend.core.celery_app.celery_app, worker, --queues=celery, --loglevel=WARNING, --concurrency=1, --max-tasks-per-child=50]
+  beat:
+    cpus: 0.25
+  client:
+    volumes:
+      - ./exam_scenarios.py:/checks/exam_scenarios.py:ro
+      - ./exam_load/traffic.py:/checks/traffic.py:ro
+      - ./exam_load/cpu.py:/checks/cpu.py:ro
+    image: ujian-backend:${RELEASE_TAG}
+    environment:
+      DATABASE_URL: postgresql+asyncpg://ujian_verify:verification-only@postgres:5432/ujian_verify
+      REDIS_URL: redis://redis:6379/0
+      SECRET_KEY: verification-only-key-never-use-in-production-123456
+      ENV: production
+      FRONTEND_URL: https://tocpns.my.id
+      CORS_ORIGINS: https://tocpns.my.id
+      LOG_LEVEL: WARNING
+    networks: [application]
+    mem_limit: 550m
+    read_only: true
+    tmpfs: ['/tmp:size=64m,mode=1777']
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+volumes:
+  data:

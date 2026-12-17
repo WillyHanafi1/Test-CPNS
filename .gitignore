@@ -38,6 +38,7 @@ dev.bat
 
 # Large datasets & Assets
 *.csv
+!/docs/load-reports/**/*.csv
 *.pdf
 !/frontend/public/panduan/*.pdf
 data/

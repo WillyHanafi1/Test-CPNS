@@ -1,0 +1,15 @@
+{
+  "version": "old",
+  "events": 404,
+  "size": 42036,
+  "gzip": 7877,
+  "final_size": 306,
+  "parse_us": [
+    6.1,
+    6.5
+  ],
+  "report_us": [
+    1609.4,
+    1926.8
+  ]
+}
