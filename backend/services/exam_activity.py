@@ -13,7 +13,7 @@ from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from backend.models.models import (
     ExamQuestionAnalytics, ExamResponse, ExamSession, ExamSessionAnalytics, PackageRevision,
 )
-from backend.services.exam_insights import build_session_insights
+from backend.services.exam_insights import INSIGHT_VERSION, build_session_insights
 from backend.services.exams import require_writer, utc
 
 logger = logging.getLogger(__name__)
@@ -122,7 +122,7 @@ async def checkpoint(db, attempt, batch):
     return {"offset": cursor, "complete": complete}
 
 
-def summarize(questions, answers, events, elapsed, complete):
+def summarize(questions, answers, events, elapsed, complete, *, passing_grades=None, partial_reason=None):
     """Use only the immutable option weights and accepted responses for final points."""
     by_number = {q["number"]: q for q in questions}
     items = {}
@@ -193,14 +193,36 @@ def summarize(questions, answers, events, elapsed, complete):
             after_answer_ms=item["active_ms"] - item["first_answer_ms"] if history else None,
         )
         segments[q["segment"]] += item["active_ms"]
+    matched = sum(bool(items.get(qid, {}).get("history")) and
+                  items[qid]["history"][-1] == items[qid]["final"] for qid in answers)
+    consistent = matched == len(answers) and all(
+        not item["history"] or item["history"][-1] == item["final"] for item in items.values()
+    )
+    reasons = []
+    if not complete:
+        reasons.append(partial_reason or "unknown")
+    if not consistent:
+        reasons.append("answer_mismatch")
+    # A late first observation can hide an earlier visit. Do not infer causality
+    # from idle time or an arbitrary fraction of the official countdown.
+    if not any(segments.values()):
+        reasons.append("no_timing")
+    elif visits[0][1] > 90_000:
+        reasons.append("late_start")
     summary_payload = {
         "version": 1, "elapsed_ms": elapsed, "active_ms": sum(segments.values()),
-        "complete": complete and all(items.get(qid, {}).get("history") for qid in answers)
-        and all(not item["history"] or item["history"][-1] == item["final"] for item in items.values()),
+        "complete": complete and consistent,
+        "quality": {
+            "usable": not reasons, "reasons": reasons,
+            "observed": sum(q["active_ms"] > 0 for q in items.values()),
+            "total": len(questions), "answered": len(answers), "matched": matched,
+        },
         "segments": segments, "buckets": buckets, "visits": visits, "gains": gains, "losses": losses,
         "unchanged": unchanged,
     }
-    summary_payload["insights"] = build_session_insights(summary_payload, items)
+    summary_payload["insights"] = build_session_insights(
+        summary_payload, items, revision=questions, answers=answers, passing_grades=passing_grades,
+    )
     return {**summary_payload, "questions": items}
 
 
@@ -209,9 +231,11 @@ async def _load_cached(db, session_id, summary):
                              .where(ExamQuestionAnalytics.session_id == session_id))).all()
     questions = {str(key): metrics for key, metrics in rows}
     payload = dict(summary)
-    if not (payload.get("insights") or {}).get("version"):
-        payload["insights"] = build_session_insights(payload, questions)
     return {**payload, "questions": questions}
+
+
+def _current(summary):
+    return bool(summary and (summary.get("insights") or {}).get("version") == INSIGHT_VERSION)
 
 
 async def materialize_session(db, attempt, *, background=False):
@@ -224,7 +248,7 @@ async def materialize_session(db, attempt, *, background=False):
     )
     if not record:
         return None
-    if record.summary is not None and record.materialized_at is not None:
+    if _current(record.summary) and record.materialized_at is not None:
         summary = record.summary
         await db.commit()
         return None if background else await _load_cached(db, attempt.id, summary)
@@ -233,12 +257,15 @@ async def materialize_session(db, attempt, *, background=False):
     rows = (await db.execute(select(ExamResponse.question_id, ExamResponse.option_id)
                              .where(ExamResponse.session_id == attempt.id))).all()
     now = datetime.now(timezone.utc)
+    single_writer = attempt.writer_epoch == 1 and len(record.cursors) == 1
     result = summarize(revision.payload["questions"], {str(q): str(o) for q, o in rows},
-                       record.events, elapsed_ms(attempt, now),
-                       record.complete and attempt.writer_epoch == 1 and len(record.cursors) == 1)
+                       record.events, elapsed_ms(attempt, now), record.complete and single_writer,
+                       passing_grades=revision.payload.get("passing_grades"),
+                       partial_reason="writer_changed" if not single_writer else "sync_incomplete")
+    result["quality"]["synced"] = record.complete
     record.summary = {key: value for key, value in result.items() if key != "questions"}
     record.materialized_at = now
-    is_complete = bool(result["complete"])
+    is_complete = result["quality"]["usable"]
     # A last delayed batch after server-side expiry invalidates the cached summary.
     await db.execute(delete(ExamQuestionAnalytics).where(ExamQuestionAnalytics.session_id == attempt.id))
     details = [{
@@ -276,7 +303,7 @@ async def report(db, attempt):
             ExamSessionAnalytics.materialized_at.is_not(None),
         )
     )
-    if summary is not None:
+    if _current(summary):
         return await _load_cached(db, attempt.id, summary)
     return await materialize_session(db, attempt)
 

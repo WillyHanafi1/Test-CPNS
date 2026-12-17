@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 from typing import Any
+from statistics import median
+
+INSIGHT_VERSION = 2
 
 SEGMENTS = ("TWK", "TIU", "TKP")
 GUIDE_LINKS = {
@@ -41,9 +44,55 @@ def _is_wrong_or_suboptimal(item: dict[str, Any]) -> bool:
     return points < max_points
 
 
-def build_session_insights(summary: dict[str, Any], questions: dict[str, dict[str, Any]]) -> dict[str, Any]:
+def _review_groups(questions, revision, answers, passing_grades, usable):
+    groups = []
+    scores = {seg: 0 for seg in SEGMENTS}
+    blank = {seg: [] for seg in SEGMENTS}
+    for question in sorted(revision, key=lambda q: q["number"]):
+        seg, key = question["segment"], question["id"]
+        selected = answers.get(key)
+        if selected is None:
+            blank[seg].append(key)
+        else:
+            scores[seg] += next((o["score"] for o in question["options"] if o["id"] == selected), 0)
+
+    for seg in SEGMENTS:
+        timed = [(key, q) for key, q in questions.items() if usable and q["segment"] == seg
+                 and q["active_ms"] > 0 and q["final"] is not None]
+        low = [(key, q) for key, q in timed if _is_wrong_or_suboptimal(q)]
+        slow = sorted(((k, q) for k, q in low if q["active_ms"] >= SLOW_THRESHOLDS_MS[seg]),
+                      key=lambda pair: (-pair[1]["active_ms"], pair[1]["number"]))
+        loss = sorted(((k, q) for k, q in timed if (q["delta"] or 0) < 0),
+                      key=lambda pair: (pair[1]["delta"], -pair[1]["active_ms"], pair[1]["number"]))
+        fast = sorted(((k, q) for k, q in low if q["active_ms"] <= 20_000),
+                      key=lambda pair: (pair[1]["active_ms"], pair[1]["number"]))
+        for code, keys, minimum in (
+            ("slow-low", [k for k, _ in slow], 2),
+            ("revision-loss", [k for k, _ in loss], 1),
+            ("fast-low", [k for k, _ in fast], 3),
+            ("blank", blank[seg], 1),
+        ):
+            if len(keys) < minimum:
+                continue
+            groups.append({
+                "code": code, "segment": seg, "question_ids": keys,
+                "active_ms": sum(questions.get(k, {}).get("active_ms", 0) for k in keys),
+                "delta": sum(questions[k]["delta"] for k in keys) if code == "revision-loss" else None,
+                "threshold_ms": SLOW_THRESHOLDS_MS[seg] if code == "slow-low" else None,
+            })
+    priority = ("slow-low", "revision-loss", "fast-low", "blank")
+    return sorted(groups, key=lambda g: (
+        scores[g["segment"]] >= passing_grades.get(g["segment"], 0),
+        priority.index(g["code"]), g["delta"] or 0, -g["active_ms"],
+    ))
+
+
+def build_session_insights(summary: dict[str, Any], questions: dict[str, dict[str, Any]], *,
+                           revision=(), answers=None, passing_grades=None) -> dict[str, Any]:
     """Compute transparent, deterministic strategy insights from a session's activity summary."""
     q_list = list(questions.values())
+    usable = summary.get("quality", {}).get("usable", summary.get("complete", False))
+    groups = _review_groups(questions, revision, answers or {}, passing_grades or {}, usable)
 
     # 1. Time sunk on wrong / suboptimal / blank questions per segment
     time_by_segment: dict[str, dict[str, int]] = {
@@ -55,6 +104,7 @@ def build_session_insights(summary: dict[str, Any], questions: dict[str, dict[st
             "blank_ms": 0,
             "slow_wrong_count": 0,
             "fast_wrong_count": 0,
+            "review_ms": 0,
         }
         for seg in SEGMENTS
     }
@@ -67,6 +117,7 @@ def build_session_insights(summary: dict[str, Any], questions: dict[str, dict[st
         bucket = time_by_segment[seg]
         active_ms = int(item.get("active_ms", 0) or 0)
         bucket["total_ms"] += active_ms
+        bucket["review_ms"] += item.get("review_ms", 0)
         final = item.get("final")
         if final is None:
             bucket["blank_count"] += 1
@@ -81,6 +132,10 @@ def build_session_insights(summary: dict[str, Any], questions: dict[str, dict[st
                 fast_wrong_questions.append(item)
         if active_ms >= 120_000:
             slow_questions.append(item)
+    for seg, bucket in time_by_segment.items():
+        times = [q["active_ms"] for q in q_list if q["segment"] == seg and q["active_ms"] > 0]
+        bucket["timed_count"] = len(times)
+        bucket["median_ms"] = round(median(times)) if times else None
 
     # 2. Pace & acceleration comparison (navigation speed vs first-answer completion speed)
     buckets = summary.get("buckets") or []
@@ -231,18 +286,12 @@ def build_session_insights(summary: dict[str, Any], questions: dict[str, dict[st
             "evidence": f"Revisi berdampak {_signed(net_revision)} poin bersih ({total_worsened} soal berkurang poin).",
         })
 
-    active_total = int(summary.get("active_ms", 0) or 0)
-    top5_ms = sum(sorted((int(q.get("active_ms", 0) or 0) for q in q_list), reverse=True)[:5])
-    if len(slow_questions) >= 3 or (len(q_list) >= 20 and active_total > 0 and top5_ms / active_total >= 0.25):
+    if len(slow_questions) >= 3:
         traits.append({
             "code": "sering_tertahan",
-            "label": "Tertahan di sebagian soal",
-            "tone": "warning",
-            "evidence": (
-                f"{len(slow_questions)} soal menyita lebih dari 2 menit."
-                if len(slow_questions) >= 3
-                else f"Lima soal terlama menyerap {round(top5_ms * 100 / active_total)}% waktu aktif."
-            ),
+            "label": "Soal berdurasi panjang",
+            "tone": "neutral",
+            "evidence": f"{len(slow_questions)} soal memerlukan setidaknya 2 menit.",
         })
 
     if pace["pattern"] in ("late_rush_review", "late_acceleration"):
@@ -257,9 +306,9 @@ def build_session_insights(summary: dict[str, Any], questions: dict[str, dict[st
     if skipped_count >= 3 and answered_skipped / skipped_count >= 0.65:
         traits.append({
             "code": "strategis_melewati",
-            "label": "Strategis melewati soal",
-            "tone": "positive",
-            "evidence": f"{answered_skipped} dari {skipped_count} soal yang dilewati berhasil dijawab kembali.",
+            "label": "Kembali ke soal yang dilewati",
+            "tone": "neutral",
+            "evidence": f"{answered_skipped} dari {skipped_count} akhirnya dijawab, {optimal_skipped} meraih poin maksimal.",
         })
 
     if len(fast_wrong_questions) >= 3:
@@ -317,13 +366,14 @@ def build_session_insights(summary: dict[str, Any], questions: dict[str, dict[st
 
     # 7. Concrete next-practice priorities (max 3)
     priorities: list[dict[str, str]] = []
-    if worst_data["wrong_count"] >= 2 and worst_data["wrong_ms"] >= 60_000:
-        limit_hint = "90 detik" if worst_seg == "TIU" else "60 detik"
+    slow_group = next((g for g in groups if g["code"] == "slow-low"), None)
+    if slow_group:
+        worst_seg = slow_group["segment"]
         priorities.append({
             "title": f"Kelola batas waktu pada {worst_seg}",
             "detail": (
-                f"{worst_data['wrong_count']} soal {worst_seg} menyita {_fmt_duration(worst_data['wrong_ms'])} "
-                f"tanpa poin optimal. Coba tandai ragu dan lewati jika melewati {limit_hint} pada latihan berikutnya."
+                f"{len(slow_group['question_ids'])} soal {worst_seg} memakan {_fmt_duration(slow_group['active_ms'])}. "
+                "Jika belum menemukan langkah berikutnya, tandai soal lalu kembali setelah soal lain selesai."
             ),
             "segment": worst_seg,
             "href": GUIDE_LINKS[worst_seg],
@@ -343,12 +393,13 @@ def build_session_insights(summary: dict[str, Any], questions: dict[str, dict[st
             "href": GUIDE_LINKS[worst_rev_seg],
         })
 
-    if len(fast_wrong_questions) >= 3:
-        fast_seg = max(SEGMENTS, key=lambda s: time_by_segment[s]["fast_wrong_count"])
+    fast_group = next((g for g in groups if g["code"] == "fast-low"), None)
+    if fast_group:
+        fast_seg = fast_group["segment"]
         priorities.append({
             "title": f"Tambah ketelitian baca di {fast_seg}",
             "detail": (
-                f"{len(fast_wrong_questions)} soal dijawab dalam ≤20 detik tetapi belum optimal. "
+                f"{len(fast_group['question_ids'])} soal {fast_seg} dijawab dalam ≤20 detik tetapi belum optimal. "
                 f"Luangkan 5–10 detik ekstra untuk memeriksa kata kunci negatif/pengecoh sebelum memilih."
             ),
             "segment": fast_seg,
@@ -367,7 +418,8 @@ def build_session_insights(summary: dict[str, Any], questions: dict[str, dict[st
         })
 
     return {
-        "version": 1,
+        "version": INSIGHT_VERSION,
+        "review_groups": groups,
         "time_by_segment": time_by_segment,
         "pace": pace,
         "revisions": {
@@ -385,7 +437,7 @@ def build_session_insights(summary: dict[str, Any], questions: dict[str, dict[st
             "last_ten_minutes": rev_last_ten,
         },
         "skip_strategy": skip_strategy,
-        "traits": traits if summary.get("complete") else [],
-        "highlights": highlights if summary.get("complete") else [],
-        "priorities": priorities[:3] if summary.get("complete") else [],
+        "traits": traits if usable else [],
+        "highlights": highlights if usable else [],
+        "priorities": priorities[:3] if usable else [],
     }
