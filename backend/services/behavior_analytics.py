@@ -51,9 +51,19 @@ def _fmt_sec(ms: int) -> str:
 
 
 async def get_user_behavior_analytics(db, user) -> dict[str, Any]:
-    cache_key = f"behavior_analytics:{user.id}:v2"
+    cache_key = f"behavior_analytics:{user.id}:v3"
+    # A just-materialized session must be visible even if a previous visit
+    # cached an empty or partial chart. Keep one bounded cache key per user.
+    latest, pending = (await db.execute(
+        select(func.max(ExamSessionAnalytics.materialized_at),
+               func.count().filter(ExamSessionAnalytics.materialized_at.is_(None)))
+        .join(ExamSession, ExamSession.id == ExamSessionAnalytics.session_id)
+        .where(ExamSession.user_id == user.id, ExamSession.status == "finished",
+               ExamSession.is_preview.is_(False))
+    )).one()
+    freshness = {"updated_at": latest.isoformat() if latest else None, "pending": pending}
     cached = await redis_service.get_cache(cache_key)
-    if cached is not None:
+    if cached is not None and cached.get("freshness") == freshness:
         return cached
 
     session_rows = (
@@ -74,6 +84,7 @@ async def get_user_behavior_analytics(db, user) -> dict[str, Any]:
 
     if not session_rows:
         empty = {
+            "freshness": freshness,
             "sessions_analyzed": 0,
             "complete_sessions": 0,
             "confidence": "none",
@@ -122,17 +133,26 @@ async def get_user_behavior_analytics(db, user) -> dict[str, Any]:
 
     # 1. Chronological trend (up to 10 most recent analyzed sessions)
     session_trend: list[dict[str, Any]] = []
-    complete_ids = {session.id for session, summary, _ in session_rows if summary.get("complete")}
+    complete_ids = {session.id for session, summary, _ in session_rows
+                    if summary.get("complete") and summary.get("quality", {}).get("usable", True)}
+    first_attempts = dict((await db.execute(
+        select(ExamSession.package_id, func.min(ExamSession.start_time))
+        .where(ExamSession.user_id == user.id, ExamSession.status == "finished",
+               ExamSession.is_preview.is_(False))
+        .group_by(ExamSession.package_id)
+    )).all())
     complete_sessions = len(complete_ids)
     for session, summary, pkg_title in reversed(session_rows[:10]):
-        is_complete = bool(summary.get("complete", False))
-        q_count = len(questions_by_session.get(session.id, []))
-        active_ms = int(summary.get("active_ms", 0) or 0)
+        is_complete = session.id in complete_ids
+        timed = [q.active_ms for q in questions_by_session[session.id] if q.active_ms > 0]
+        q_count = len(timed)
+        active_ms = sum(timed)
         elapsed_ms = int(summary.get("elapsed_ms", 0) or 0)
         gains = int(summary.get("gains", 0) or 0)
         losses = int(summary.get("losses", 0) or 0)
-        avg_sec = round((active_ms / 1000) / q_count, 1) if q_count else 0.0
+        avg_sec = round((active_ms / 1000) / q_count, 1) if q_count else None
         session_trend.append({
+            "repeat": session.start_time > first_attempts[session.package_id],
             "session_id": str(session.id),
             "package_id": str(session.package_id),
             "package_title": pkg_title or "Paket Latihan",
@@ -155,7 +175,7 @@ async def get_user_behavior_analytics(db, user) -> dict[str, Any]:
 
     # 2. Aggregate per (segment, topic) for 4-Quadrant Speed x Mastery matrix
     topic_buckets: dict[tuple[str, str], dict[str, Any]] = defaultdict(
-        lambda: {"durations": [], "points": 0, "maximum": 0, "count": 0}
+        lambda: {"durations": [], "points": 0, "maximum": 0, "count": 0, "sessions": set()}
     )
     rev_by_seg: dict[str, dict[str, int]] = {
         seg: {"changed": 0, "improved": 0, "worsened": 0, "gains": 0, "losses": 0, "net": 0}
@@ -183,6 +203,7 @@ async def get_user_behavior_analytics(db, user) -> dict[str, Any]:
 
         if seg in SEGMENTS:
             tb = topic_buckets[(seg, topic)]
+            tb["sessions"].add(qr.session_id)
             tb["points"] += pts
             tb["maximum"] += max_pts
             tb["count"] += 1
@@ -256,6 +277,7 @@ async def get_user_behavior_analytics(db, user) -> dict[str, Any]:
             "topic": topic,
             "question_count": tb["count"],
             "timed_count": len(tb["durations"]),
+            "session_count": len(tb["sessions"]),
             "points": tb["points"],
             "maximum": tb["maximum"],
             "mastery_percentage": mastery_pct,
@@ -307,8 +329,8 @@ async def get_user_behavior_analytics(db, user) -> dict[str, Any]:
     if skipped_count >= 4 and answered_skipped / skipped_count >= 0.65:
         profiles.append({
             "code": "strategis_skip",
-            "label": "Strategis melewati soal",
-            "tone": "positive",
+            "label": "Kembali ke soal yang dilewati",
+            "tone": "neutral",
             "detail": f"{answered_skipped} dari {skipped_count} soal yang dilewati berhasil dijawab kembali ({revisit_rate_pct}% dikunjungi ulang).",
         })
 
@@ -350,10 +372,11 @@ async def get_user_behavior_analytics(db, user) -> dict[str, Any]:
 
     # Never infer stable habits from missing data.
     recommendations = await _build_personal_recommendations(
-        db, user, quadrant_topics, rev_by_seg
+        db, user, [t for t in quadrant_topics if t["timed_count"] >= 5 and t["session_count"] >= 2], rev_by_seg
     ) if total_timed_questions else []
 
     payload = {
+        "freshness": freshness,
         "sessions_analyzed": sessions_analyzed,
         "complete_sessions": complete_sessions,
         "confidence": confidence,

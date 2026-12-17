@@ -1,6 +1,6 @@
 "use client";
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import AppShell, {
   Loading,
@@ -27,6 +27,7 @@ type QuadrantTopic = {
   topic: string;
   question_count: number;
   timed_count: number;
+  session_count?: number;
   points: number;
   maximum: number;
   mastery_percentage: number;
@@ -43,7 +44,9 @@ type BehaviorTrendItem = {
   date: string | null;
   total_score: number;
   is_passed: boolean;
-  avg_sec_per_question: number;
+  avg_sec_per_question: number | null;
+  question_count: number;
+  repeat?: boolean;
   net_revision_delta: number;
   complete: boolean;
 };
@@ -58,6 +61,7 @@ type SegmentRevStat = {
 };
 
 type BehaviorAnalytics = {
+  freshness?: { updated_at: string | null; pending: number };
   sessions_analyzed: number;
   complete_sessions: number;
   confidence: "none" | "initial" | "recurring";
@@ -134,8 +138,13 @@ function signedPoints(n: number) {
 }
 
 export default function Progress() {
+  return <Suspense fallback={<Loading />}><ProgressContent /></Suspense>;
+}
+
+function ProgressContent() {
   const { user, loading: authLoading } = useAuth();
   const router = useRouter();
+  const session = useSearchParams().get("session");
   const [segmentFilter, setSegmentFilter] = useState("Semua");
 
   const sessions = useResource<SessionInfo[]>(
@@ -188,6 +197,22 @@ export default function Progress() {
     (t) => segmentFilter === "Semua" || t.segment === segmentFilter,
   );
   const bData = behavior.data;
+  const focused = bData?.session_trend.find(row => row.session_id === session);
+  const linked = session && finished.find(item => item.id === session);
+  const pending = bData?.freshness?.pending ?? 0;
+  const reloadBehavior = behavior.reload;
+  const ready = !!bData;
+  useEffect(() => {
+    if (!session || !ready || location.hash !== "#perkembangan") return;
+    document.getElementById("perkembangan")?.scrollIntoView({ block: "start" });
+  }, [session, ready]);
+  useEffect(() => {
+    if (!pending || !session || focused) return;
+    const timer = setInterval(() => {
+      if (!document.hidden) reloadBehavior();
+    }, 60000);
+    return () => clearInterval(timer);
+  }, [pending, session, focused, reloadBehavior]);
   const quadrantTopics = (bData?.quadrant_topics || []).filter(
     (t) => segmentFilter === "Semua" || t.segment === segmentFilter,
   );
@@ -426,6 +451,16 @@ export default function Progress() {
             )}
           </section>
 
+          <div id="perkembangan" className={styles.freshness} role="status">
+            {linked && <Link href={`/session/${linked.id}/result#analysis`}>← Kembali ke hasil {linked.package_title}</Link>}
+            {focused && <p>Sesi pilihanmu ditandai di tabel perkembangan. <a href="#tren-waktu">Ke tabel ↓</a></p>}
+            {linked && !focused && !pending && bData && <p>Sesi ini belum memiliki catatan di 10 sesi teranalisis terbaru.</p>}
+            {pending > 0 && <>
+              <span>{pending} sesi masih menunggu pembaruan analisis.</span>
+              <button className="button button-small button-secondary" disabled={behavior.refreshing} onClick={reloadBehavior}>Perbarui</button>
+            </>}
+            {bData?.freshness?.updated_at && <small>Analisis terakhir diperbarui {new Date(bData.freshness.updated_at).toLocaleString("id-ID", {timeZone:"Asia/Jakarta"})} WIB</small>}
+          </div>
           {behavior.error && (
             <ErrorPanel message="Analisis pola pengerjaan belum bisa dimuat." retry={behavior.reload} />
           )}
@@ -474,6 +509,7 @@ export default function Progress() {
                     <p className="muted" style={{ fontSize: 13, marginTop: 4 }}>
                       Patokan latihan menggunakan median waktu TWK ≤45 dtk, TIU ≤65 dtk,
                       TKP ≤45 dtk dan minimal 70% poin pada soal dengan waktu tercatat.
+                      Saran per topik memerlukan sedikitnya 5 soal dari 2 sesi lengkap.
                     </p>
                   </div>
                   <div className="filters" style={{ margin: 0 }}>
@@ -522,7 +558,7 @@ export default function Progress() {
                                     {t.segment}
                                   </span>
                                   <span>{t.topic}</span>
-                                  <small className="muted">{t.timed_count} soal</small>
+                                  <small className="muted">{t.timed_count} soal{t.session_count != null && ` · ${t.session_count} sesi`}</small>
                                 </div>
                                 <div className={styles.topicNumbers}>
                                   <span>{formatDurationMs(t.median_ms)}</span>
@@ -602,9 +638,9 @@ export default function Progress() {
                 <section className="panel stack">
                   <div>
                     <p className="eyebrow">TREN KECEPATAN & REVISI</p>
-                    <h2>Perkembangan {bData.session_trend.length} sesi teranalisis</h2>
+                    <h2 id="tren-waktu">Perkembangan {bData.session_trend.length} sesi teranalisis</h2>
                     <p className="muted" style={{ fontSize: 13, marginTop: 4 }}>
-                      Rata-rata durasi aktif per soal dan dampak bersih perubahan jawaban.
+                      Rata-rata hanya menghitung soal dengan waktu positif. Dampak revisi tersedia untuk sesi lengkap.
                     </p>
                   </div>
                   <div className={styles.trendTableWrap}>
@@ -619,11 +655,13 @@ export default function Progress() {
                       </thead>
                       <tbody>
                         {bData.session_trend.map((item) => (
-                          <tr key={item.session_id}>
+                          <tr key={item.session_id} className={item.session_id === session ? styles.selected : undefined}>
                             <td>
                               <Link href={`/session/${item.session_id}/result`}>
                                 <strong>{item.package_title}</strong>
                               </Link>
+                              {item.session_id === session && <div>Sesi pilihanmu</div>}
+                              {item.repeat && <small>Latihan ulang</small>}
                               {item.date && (
                                 <div className="muted" style={{ fontSize: 11 }}>
                                   {dateLabel(item.date)}
@@ -632,8 +670,10 @@ export default function Progress() {
                               )}
                             </td>
                             <td>{item.total_score}</td>
-                            <td>{item.avg_sec_per_question} dtk</td>
-                            <td>{signedPoints(item.net_revision_delta)}</td>
+                            <td>{item.avg_sec_per_question == null ? "—" : `${item.avg_sec_per_question} dtk`}
+                              <div>{item.question_count} soal</div>
+                            </td>
+                            <td>{item.complete ? signedPoints(item.net_revision_delta) : "—"}</td>
                           </tr>
                         ))}
                       </tbody>

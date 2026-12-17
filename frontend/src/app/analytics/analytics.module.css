@@ -184,6 +184,17 @@
 .trendTableWrap {
   overflow-x: auto;
 }
+.freshness {
+  display: flex;
+  gap: .55rem 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+  scroll-margin-top: 6rem;
+  font-size: .9rem;
+}
+.freshness:empty { display: none; }
+.freshness a { color: var(--accent); font-weight: 650; }
+.selected { background: var(--accent-soft); }
 
 .trendTable {
   width: 100%;

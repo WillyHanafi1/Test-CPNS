@@ -155,9 +155,11 @@ async def test_background_materialization_and_stage6_stage9_behavior_analytics(
     assert quadrants["TIU"] == "priority_focus" # 0% mastery, 90s > 65s
     assert quadrants["TKP"] == "mastered"       # 100% mastery, 20s <= 45s
 
-    # Personalized recommendations must exist and point to TIU priority
-    assert len(body["recommendations"]) >= 1
-    assert any(r["kind"] == "priority_focus" and "TIU" in r["badge"] for r in body["recommendations"])
+    # A single TIU item is descriptive, not evidence of a recurring problem.
+    assert all(topic["session_count"] == 1 for topic in body["quadrant_topics"])
+    assert not any(r["kind"] == "priority_focus" for r in body["recommendations"])
+    assert body["session_trend"][0]["question_count"] == 3
+    assert body["freshness"]["pending"] == 0
 
     calls = []
 
@@ -502,3 +504,29 @@ async def test_behavior_excludes_partial_and_does_not_recommend_used_weekly_pack
     assert payload["quadrant_topics"][0]["median_ms"] == 60000
     assert payload["profiles"] and not any(p["is_recurring"] for p in payload["profiles"])
     assert all(str(old.id) not in rec["href"] for rec in payload["recommendations"])
+
+    # Another completed observation invalidates the earlier cached profile.
+    later = ExamSession(user_id=test_user.id, package_id=pkg.id, revision_id=revision.id,
+                        start_time=now + timedelta(hours=1), status="finished")
+    db_session.add(later)
+    await db_session.flush()
+    row = ExamSessionAnalytics(session_id=later.id, complete=True)
+    db_session.add(row)
+    await db_session.commit()
+    assert (await get_user_behavior_analytics(db_session, test_user))["freshness"]["pending"] == 1
+    row.summary = {"complete": True}
+    row.materialized_at = datetime.now(timezone.utc)
+    for index, question in enumerate(revision.payload["questions"][:3]):
+        db_session.add(ExamQuestionAnalytics(
+            session_id=later.id, question_id=UUID(question["id"]), revision_id=revision.id,
+            segment="TIU", topic="Numerik", active_ms=0 if index == 2 else 50000, points=0,
+            changes=0, visits=1, metrics={"final": "C"}, is_complete=True,
+        ))
+    await db_session.commit()
+    updated = await get_user_behavior_analytics(db_session, test_user)
+    assert updated["freshness"]["pending"] == 0
+    assert updated["session_trend"][-1]["repeat"]
+    assert updated["session_trend"][-1]["avg_sec_per_question"] == 50
+    assert updated["quadrant_topics"][0]["session_count"] == 2
+    assert updated["quadrant_topics"][0]["timed_count"] == 5
+    assert any(r["kind"] == "accuracy_check" for r in updated["recommendations"])
