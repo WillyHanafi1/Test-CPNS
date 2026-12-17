@@ -3,7 +3,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
 import uuid
-import asyncio
+from async_timeout import timeout
 import logging
 import traceback
 from datetime import datetime, timezone
@@ -151,7 +151,7 @@ async def get_analysis(
     analysis = await exam_activity.report(db, attempt)
     if include_peers and analysis and attempt.revision_id:
         try:
-            async with asyncio.timeout(3):
+            async with timeout(3):
                 benchmarks = await item_analytics.get_peer_benchmarks(
                     db, attempt.revision_id, viewer_id=current_user.id,
                 )
