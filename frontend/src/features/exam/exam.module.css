@@ -677,6 +677,21 @@ label.optionHit {
 .resultHeading {
   margin-bottom: 1rem;
 }
+.analysisAnchor {
+  scroll-margin-top: 6rem;
+  min-width: 0;
+}
+.priorityNav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  padding: .8rem 1rem;
+  margin-bottom: .8rem;
+  background: var(--accent-soft);
+  border-radius: .85rem;
+}
 .resultHero {
   display: flex;
   flex-wrap: wrap;

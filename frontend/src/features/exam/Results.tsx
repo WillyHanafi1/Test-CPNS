@@ -17,7 +17,7 @@ import AppShell, { Loading, ErrorPanel } from "@/components/AppShell";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { ResultReferralOffer } from "@/components/ReferralOffers";
 import { ResultRanking } from "./ResultRanking";
-import { AnalysisPanel, longest, QuestionActivity, useExamAnalysis } from "./ExamAnalysis";
+import { AnalysisPanel, AnalysisStatus, groupLabel, longest, QuestionActivity, useExamAnalysis } from "./ExamAnalysis";
 import { activityKey, syncActivity } from "./activity";
 import { useResource } from "@/lib/useResource";
 import { useAuth } from "@/context/AuthContext";
@@ -185,6 +185,7 @@ export function ResultView({ id }: { id: string }) {
                   <strong>{data.total_score}</strong>
                   <span className={styles.resultTotalMax}>/ 550</span>
                 </div>
+                <a className={styles.scoreReviewLink} href="#analysis">Pola pengerjaan ↓</a>
               </div>
               <span
                 className={`badge ${data.is_passed ? "badge-green" : "badge-amber"}`}
@@ -298,7 +299,12 @@ export function ResultView({ id }: { id: string }) {
                 </Link>
               )}
             </div>
-            <AnalysisPanel session={id} owner={ownerId} />
+            <section id="analysis" className={styles.analysisAnchor}>
+              <AnalysisPanel session={id} owner={ownerId} />
+            </section>
+            <Link className={styles.scoreReviewLink} href={`/analytics?session=${id}#perkembangan`}>
+              Lihat perkembangan saya <ArrowRight size={16} aria-hidden="true" />
+            </Link>
             {data.ranking_available && data.revision_id && (
               <ResultRanking
                 packageId={data.package_id}
@@ -357,11 +363,13 @@ export function ResultView({ id }: { id: string }) {
 
 export function ReviewView({
   id,
+  initialGroup,
   initialFilter,
   initialSegment,
   initialQuestion,
 }: {
   id: string;
+  initialGroup?: string;
   initialFilter?: string;
   initialSegment?: string;
   initialQuestion?: string;
@@ -372,9 +380,13 @@ export function ReviewView({
     `/exam/session/${id}/review`,
     !!user,
   );
-  const analysis = useExamAnalysis(id, data ? user?.id : undefined);
+  const report = useExamAnalysis(id, data ? user?.id : undefined);
+  const analysis = report.data;
+  const [groupCode, setGroupCode] = useState(
+    () => ["slow-low", "fast-low", "revision-loss", "blank"].find(key => key === initialGroup),
+  );
   const [filter, setFilter] = useState<ReviewFilter>(
-    () => filters.find(([key]) => key === initialFilter)?.[0] ?? "all",
+    () => groupCode ? "all" : filters.find(([key]) => key === initialFilter)?.[0] ?? "all",
   );
   const [segmentFilter, setSegmentFilter] = useState<SegmentFilter>(() => {
     const normalized = initialSegment?.toUpperCase();
@@ -403,7 +415,7 @@ export function ReviewView({
     segmentFilter === "ALL"
       ? questions
       : questions.filter((question) => question.segment === segmentFilter);
-  const slowest = longest(analysis).map(([id]) => id);
+  const slowest = longest(analysis, segmentFilter).map(([id]) => id);
   function matches(question: ReviewQuestion, key: ReviewFilter) {
     const metrics = analysis?.questions[question.id];
     if (key === "longest") return slowest.includes(question.id);
@@ -414,16 +426,25 @@ export function ReviewView({
     return key === "all" || (key === "needs-review" ? outcome !== "best" : outcome === key);
   }
   const visibleFilters = analysis ? filters : statusFilters;
-  const items = segmentScoped.filter((question) => matches(question, filter));
-  if (filter === "longest")
+  const group = groupCode && analysis?.insights?.review_groups?.find(
+    item => item.code === groupCode && item.segment === segmentFilter,
+  ) || undefined;
+  const waitingForActivity = !analysis && (!!groupCode || activityFilters.some(([key]) => key === filter));
+  const items = segmentScoped.filter((question) =>
+    group ? group.question_ids.includes(question.id) : waitingForActivity || matches(question, filter)
+  );
+  if (group)
+    items.sort((a, b) => group.question_ids.indexOf(a.id) - group.question_ids.indexOf(b.id));
+  if (!waitingForActivity && filter === "longest")
     items.sort((a, b) => slowest.indexOf(a.id) - slowest.indexOf(b.id));
   const q = items.find((question) => question.id === active) ?? items[0];
   const index = items.findIndex((question) => question.id === q?.id);
   const status = q && reviewOutcome(q);
 
   useEffect(() => {
-    if (typeof window === "undefined" || loading || !data) return;
+    if (typeof window === "undefined" || loading || !data || waitingForActivity) return;
     const params = new URLSearchParams();
+    if (group) params.set("group", group.code);
     if (filter !== "all") params.set("filter", filter);
     if (segmentFilter !== "ALL") params.set("segment", segmentFilter);
     if (q?.id) params.set("question", q.id);
@@ -432,7 +453,7 @@ export function ReviewView({
     if (targetUrl !== `${window.location.pathname}${window.location.search}`) {
       window.history.replaceState(null, "", targetUrl);
     }
-  }, [filter, segmentFilter, q?.id, loading, data]);
+  }, [filter, segmentFilter, q?.id, loading, data, waitingForActivity, group]);
 
   const goTo = useCallback((questionId: string) => {
     setActive(questionId);
@@ -509,7 +530,7 @@ export function ReviewView({
         </div>
         <Link
           className="button button-small button-secondary"
-          href={`/session/${id}/result`}
+          href={`/session/${id}/result#analysis`}
         >
           <ArrowLeft size={15} aria-hidden="true" /> Kembali ke Hasil
         </Link>
@@ -520,6 +541,18 @@ export function ReviewView({
         <ErrorPanel message={error} retry={reload} />
       ) : (
         <>
+          <AnalysisStatus report={report} />
+          {waitingForActivity && <p className="muted">Filter aktivitas belum tersedia. Menampilkan semua soal di segmen ini.</p>}
+          {group && (
+            <div className={styles.priorityNav} role="status">
+              <span><strong>{groupLabel(group)}</strong> · {index + 1} dari {items.length} soal prioritas</span>
+              <button className="button button-small button-secondary" onClick={() => {
+                setGroupCode(undefined);
+                setFilter("all");
+                setSegmentFilter("ALL");
+              }}>Semua soal</button>
+            </div>
+          )}
           <div className={styles.reviewBar}>
             <div
               className="filters"
@@ -536,8 +569,9 @@ export function ReviewView({
                     className="filter"
                     key={key}
                     disabled={isDisabled}
-                    aria-pressed={filter === key}
+                    aria-pressed={!group && filter === key}
                     onClick={() => {
+                      setGroupCode(undefined);
                       setFilter(key);
                       if (key === "longest") setActive(undefined);
                     }}
@@ -559,7 +593,10 @@ export function ReviewView({
                   className="filter"
                   key={seg}
                   aria-pressed={segmentFilter === seg}
-                  onClick={() => setSegmentFilter(seg)}
+                  onClick={() => {
+                    setGroupCode(undefined);
+                    setSegmentFilter(seg);
+                  }}
                 >
                   {seg === "ALL" ? "Semua Segmen" : seg}
                 </button>
@@ -669,6 +706,7 @@ export function ReviewView({
                   type="button"
                   className="button button-secondary"
                   onClick={() => {
+                    setGroupCode(undefined);
                     setFilter("all");
                     setSegmentFilter("ALL");
                   }}

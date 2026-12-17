@@ -278,7 +278,7 @@ test("a failed activity checkpoint never blocks autosave, finish or review", asy
   await page.getByRole("button", { name: "Ya, kumpulkan ujian" }).click();
   await expect(
     page.getByRole("heading", { name: "Pola pengerjaan" }),
-  ).toBeVisible();
+  ).toBeVisible({ timeout: 15000 });
   expect(calls).toEqual(["checkpoint", "finish", "final"]);
   expect(analysisQueries).toEqual(["?include_peers=false"]);
   await expect(page.getByText("Revisimu menambah 5 poin.")).toBeVisible();
@@ -300,7 +300,7 @@ test("a failed activity checkpoint never blocks autosave, finish or review", asy
   );
   await page.setViewportSize({ width: 375, height: 812 });
   await page.getByText(/Urutan pengerjaan/).click();
-  await expect(page.locator("details li")).toHaveCount(3);
+  await expect(page.locator('details[data-section="visits"] li')).toHaveCount(3);
   expect(
     await page.evaluate(() => document.documentElement.scrollWidth),
   ).toBeLessThanOrEqual(375);

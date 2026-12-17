@@ -5,6 +5,60 @@
   min-width: 0;
   font-variant-numeric: tabular-nums;
 }
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  color: var(--muted);
+  font-size: .875rem;
+}
+.metrics strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.1rem;
+}
+.focus {
+  padding: 1rem;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 1rem;
+}
+.focus > span {
+  color: var(--accent);
+  font-size: .77rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.focus h3 { margin-block-start: .45rem; }
+.focus a { margin-top: .7rem; }
+.fold {
+  min-width: 0;
+  border-top: 1px solid var(--line);
+  padding-top: .7rem;
+}
+.fold summary, .visits summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 620;
+  padding-block: .45rem;
+  overflow-wrap: anywhere;
+}
+.fold[open] summary { margin-bottom: .5rem; }
+.detail .fold { margin-top: .4rem; padding-top: .2rem; font-size: .86rem; }
+.panel .segmentDetail { margin-top: .65rem; }
+.notice { color: var(--warning); font-size: .86rem; margin-block: .45rem; }
+.visits .row { flex-wrap: wrap; }
+.visits .row strong { white-space: nowrap; }
+.fold .links { margin: .85rem 0; }
+.fold .split { border: none; padding: 0; }
+@media (max-width: 570px) {
+  .metrics { grid-template-columns: 1fr; gap: .45rem; }
+  .metrics > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .4rem; }
+  .metrics strong { font-size: .925rem; }
+  .focus a { width: 100%; }
+  .panel .priorityGrid { grid-template-columns: minmax(0,1fr); }
+}
 .panel h2,
 .panel h3,
 .panel p,
