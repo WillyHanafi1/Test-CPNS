@@ -106,7 +106,7 @@ type PeerBenchmark = {
   correct_rate: number | null;
   attempts: number;
 };
-type Analysis = {
+export type Analysis = {
   menu?: { map_ms: number; changed: number; same: number };
   quality?: {
     usable: boolean;
@@ -235,7 +235,7 @@ export function AnalysisStatus({
   );
 }
 
-function time(ms: number) {
+export function time(ms: number) {
   if (ms > 0 && ms < 1000) return "<1 dtk";
   const seconds = Math.round(ms / 1000);
   return seconds < 60
@@ -246,11 +246,11 @@ const signed = (n: number) => (n > 0 ? "+" : "") + n;
 const decimal = (n: number) =>
   n.toLocaleString("id-ID", { maximumFractionDigits: 1 });
 
-export function longest(data?: Analysis, segment = "ALL") {
+export function longest(data?: Analysis, segment = "ALL", eligible?: Set<string>) {
   return Object.entries(data?.questions ?? {})
     .filter(
-      ([, q]) =>
-        q.active_ms > 0 && (segment === "ALL" || q.segment === segment),
+      ([id, q]) =>
+        (!eligible || eligible.has(id)) && q.active_ms > 0 && (segment === "ALL" || q.segment === segment),
     )
     .sort(([, a], [, b]) => b.active_ms - a.active_ms || a.number - b.number)
     .slice(0, 5);
@@ -547,17 +547,21 @@ function VisitList({
 export function AnalysisPanel({
   session,
   owner,
+  report,
+  secondaryOnly,
 }: {
   session: string;
   owner?: string;
+  report: ReturnType<typeof useExamAnalysis>;
+  secondaryOnly: boolean;
 }) {
-  const report = useExamAnalysis(session, owner, false);
   const data = report.data;
   if (!data) return <AnalysisStatus report={report} />;
   return (
     <SessionReport
       key={session}
       session={session}
+      secondaryOnly={secondaryOnly}
       data={data}
       storageKey={activityKey(owner ?? "", session) + ":display"}
     />
@@ -568,14 +572,17 @@ function SessionReport({
   data,
   session,
   storageKey,
+  secondaryOnly,
 }: {
   data: Analysis;
   session: string;
   storageKey: string;
+  secondaryOnly: boolean;
 }) {
   const usable = data.quality?.usable ?? data.complete;
   const groups = data.insights?.review_groups ?? [];
-  const primary = groups[0];
+  const primary = secondaryOnly ? undefined : groups[0];
+  const otherGroups = primary ? groups.slice(1) : groups;
   const legacy = !data.insights?.version || data.insights.version < 2;
   useEffect(() => {
     const root = document.getElementById("analysis");
@@ -704,7 +711,7 @@ function SessionReport({
       {primary ? (
         <GroupLink group={primary} base={base} primary />
       ) : (
-        !legacy && (
+        !legacy && !secondaryOnly && (
           <div className={styles.links}>
             <span>{revisited} soal dibuka kembali.</span>
             <Link href={base + "filter=needs-review"}>
@@ -820,11 +827,11 @@ function SessionReport({
           )}
         </div>
       </details>
-      {groups.length > 1 && (
+      {otherGroups.length > 0 && (
         <details data-section="groups" className={styles.fold}>
-          <summary>Prioritas lain ({groups.length - 1})</summary>
+          <summary>Prioritas lain ({otherGroups.length})</summary>
           <p>Satu soal dapat muncul di beberapa kelompok.</p>
-          {groups.slice(1).map((group) => (
+          {otherGroups.map((group) => (
             <GroupLink
               key={group.segment + group.code}
               group={group}

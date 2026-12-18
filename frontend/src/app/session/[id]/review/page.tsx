@@ -10,15 +10,28 @@ export default async function Review({
     segment?: string;
     question?: string;
     group?: string;
+    topic?: string;
+    pace?: string;
+    practice?: string;
   }>;
 }) {
-  const [{ id }, { filter, segment, question, group }] = await Promise.all([
-    params,
-    searchParams,
-  ]);
+  const [{ id }, { filter, segment, question, group, topic, pace, practice }] =
+    await Promise.all([params, searchParams]);
   return (
     <ReviewView
-      key={`${id}:${filter}:${segment}:${question}:${group}`}
+      key={JSON.stringify([
+        id,
+        filter,
+        segment,
+        question,
+        group,
+        topic,
+        pace,
+        practice,
+      ])}
+      initialTopic={typeof topic === "string" ? topic : undefined}
+      initialPace={pace}
+      initialPractice={practice}
       initialGroup={group}
       id={id}
       initialFilter={filter}

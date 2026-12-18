@@ -18,7 +18,28 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { ResultReferralOffer } from "@/components/ReferralOffers";
 import { ResultRanking } from "./ResultRanking";
 import { useReportUsage } from "./useReportUsage";
-import { AnalysisPanel, AnalysisStatus, groupLabel, longest, QuestionActivity, useExamAnalysis } from "./ExamAnalysis";
+import {
+  AnalysisStatus,
+  groupLabel,
+  longest,
+  QuestionActivity,
+  useExamAnalysis,
+} from "./ExamAnalysis";
+import { EvaluationPanel } from "./EvaluationPanel";
+import {
+  Practice,
+  Reflection,
+  StudyError,
+  StudyProgress,
+  useStudy,
+} from "./Study";
+import {
+  paceKey,
+  paceLabels,
+  reliable,
+  topicName,
+  type PaceKey,
+} from "./evaluation";
 import {
   activityKey,
   activityRetryDelay,
@@ -81,7 +102,16 @@ const activityFilters = [
   ["doubted", "Pernah ragu"],
   ["skipped", "Sempat dilewati"],
 ] as const;
-const filters = [...statusFilters, ...activityFilters] as const;
+const studyFilters = [
+  ["saved", "Disimpan"],
+  ["unresolved", "Pelajari lagi"],
+  ["understood", "Dipahami"],
+] as const;
+const filters = [
+  ...statusFilters,
+  ...activityFilters,
+  ...studyFilters,
+] as const;
 type ReviewFilter = (typeof filters)[number][0];
 type SegmentFilter = "ALL" | (typeof segments)[number];
 const segmentOptions: readonly SegmentFilter[] = ["ALL", ...segments];
@@ -273,7 +303,9 @@ export function ResultView({ id }: { id: string }) {
                   <strong>{data.total_score}</strong>
                   <span className={styles.resultTotalMax}>/ 550</span>
                 </div>
-                <a className={styles.scoreReviewLink} href="#analysis">Pola pengerjaan ↓</a>
+                <a className={styles.scoreReviewLink} href="#analysis">
+                  Pola pengerjaan ↓
+                </a>
               </div>
               <span
                 className={`badge ${data.is_passed ? "badge-green" : "badge-amber"}`}
@@ -379,19 +411,27 @@ export function ResultView({ id }: { id: string }) {
                 </Link>
               )}
               {leaderboardUrl && (
-                <Link
-                  className="button button-secondary"
-                  href={leaderboardUrl}
-                >
+                <Link className="button button-secondary" href={leaderboardUrl}>
                   <Trophy size={16} aria-hidden="true" /> Leaderboard
                 </Link>
               )}
             </div>
             <section id="analysis" className={styles.analysisAnchor}>
-              <AnalysisPanel session={id} owner={ownerId} />
+              {ownerId && (
+                <EvaluationPanel
+                  key={id + ownerId}
+                  session={id}
+                  owner={ownerId}
+                  scores={data}
+                />
+              )}
             </section>
-            <Link className={styles.scoreReviewLink} href={`/analytics?session=${id}#perkembangan`}>
-              Lihat perkembangan saya <ArrowRight size={16} aria-hidden="true" />
+            <Link
+              className={styles.scoreReviewLink}
+              href={`/analytics?session=${id}#perkembangan`}
+            >
+              Lihat perkembangan saya{" "}
+              <ArrowRight size={16} aria-hidden="true" />
             </Link>
             {data.ranking_available && data.revision_id && (
               <ResultRanking
@@ -448,6 +488,9 @@ export function ResultView({ id }: { id: string }) {
 
 export function ReviewView({
   id,
+  initialTopic,
+  initialPace,
+  initialPractice,
   initialGroup,
   initialFilter,
   initialSegment,
@@ -455,6 +498,9 @@ export function ReviewView({
 }: {
   id: string;
   initialGroup?: string;
+  initialTopic?: string;
+  initialPace?: string;
+  initialPractice?: string;
   initialFilter?: string;
   initialSegment?: string;
   initialQuestion?: string;
@@ -467,17 +513,27 @@ export function ReviewView({
   );
   const report = useExamAnalysis(id, data ? user?.id : undefined);
   const analysis = report.data;
-  const [groupCode, setGroupCode] = useState(
-    () => ["slow-low", "fast-low", "revision-loss", "blank"].find(key => key === initialGroup),
+  const study = useStudy(id, !!user && !!data);
+  const [practice, setPractice] = useState(initialPractice === "1");
+  const [groupCode, setGroupCode] = useState(() =>
+    ["slow-low", "fast-low", "revision-loss", "blank"].find(
+      (key) => key === initialGroup,
+    ),
   );
-  const [filter, setFilter] = useState<ReviewFilter>(
-    () => groupCode ? "all" : filters.find(([key]) => key === initialFilter)?.[0] ?? "all",
+  const [filter, setFilter] = useState<ReviewFilter>(() =>
+    groupCode
+      ? "all"
+      : (filters.find(([key]) => key === initialFilter)?.[0] ?? "all"),
   );
   const [segmentFilter, setSegmentFilter] = useState<SegmentFilter>(() => {
     const normalized = initialSegment?.toUpperCase();
     return segmentOptions.find((seg) => seg === normalized) ?? "ALL";
   });
   const [active, setActive] = useState(initialQuestion);
+  const [topic, setTopic] = useState(initialTopic ?? "");
+  const [pace, setPace] = useState<PaceKey | undefined>(() =>
+    (Object.keys(paceLabels) as PaceKey[]).find((k) => k === initialPace),
+  );
   const [mapOpen, setMapOpen] = useState(false);
   const [reportQuestion, setReportQuestion] = useState<ReviewQuestion | null>(
     null,
@@ -496,11 +552,35 @@ export function ReviewView({
   }, [user, authLoading, id, router]);
 
   const questions = data?.questions ?? [];
-  const segmentScoped =
+  const segmentQuestions =
     segmentFilter === "ALL"
       ? questions
       : questions.filter((question) => question.segment === segmentFilter);
-  const slowest = longest(analysis, segmentFilter).map(([id]) => id);
+  const topics = Array.from(
+    new Set(segmentQuestions.map((q) => topicName(q.sub_category))),
+  );
+  const byTopic = segmentQuestions.filter(
+    (q) => !topic || topicName(q.sub_category) === topic,
+  );
+  const segmentScoped = byTopic.filter((q) => {
+    if (!pace || !reliable(analysis)) return true;
+    const { selected, max } = reviewOutcome(q);
+    return (
+      paceKey(
+        {
+          points: selected?.score ?? null,
+          max_points: max,
+          segment: q.segment,
+        },
+        analysis?.questions[q.id]?.active_ms,
+      ) === pace
+    );
+  });
+  const slowest = longest(
+    analysis,
+    segmentFilter,
+    new Set(segmentScoped.map((q) => q.id)),
+  ).map(([id]) => id);
   function matches(question: ReviewQuestion, key: ReviewFilter) {
     const metrics = analysis?.questions[question.id];
     if (key === "longest") return slowest.includes(question.id);
@@ -508,18 +588,42 @@ export function ReviewView({
     if (key === "doubted") return !!metrics?.doubted;
     if (key === "skipped") return !!metrics?.skipped;
     const { status: outcome } = reviewOutcome(question);
-    return key === "all" || (key === "needs-review" ? outcome !== "best" : outcome === key);
+    const entry = study.data?.entries[question.id];
+    if (key === "saved") return !!entry?.saved;
+    if (key === "understood") return !!entry?.understood;
+    if (key === "unresolved")
+      return !entry?.understood && (outcome !== "best" || !!entry?.saved);
+    return (
+      key === "all" ||
+      (key === "needs-review" ? outcome !== "best" : outcome === key)
+    );
   }
-  const visibleFilters = analysis ? filters : statusFilters;
-  const group = groupCode && analysis?.insights?.review_groups?.find(
-    item => item.code === groupCode && item.segment === segmentFilter,
-  ) || undefined;
-  const waitingForActivity = !analysis && (!!groupCode || activityFilters.some(([key]) => key === filter));
+  const visibleFilters = [
+    ...statusFilters,
+    ...(analysis ? activityFilters : []),
+    ...(study.data ? studyFilters : []),
+  ];
+  const waitingForStudy =
+    !study.data && studyFilters.some(([key]) => key === filter);
+  const group =
+    (groupCode &&
+      analysis?.insights?.review_groups?.find(
+        (item) => item.code === groupCode && item.segment === segmentFilter,
+      )) ||
+    undefined;
+  const waitingForActivity =
+    !analysis &&
+    (!!groupCode || activityFilters.some(([key]) => key === filter));
   const items = segmentScoped.filter((question) =>
-    group ? group.question_ids.includes(question.id) : waitingForActivity || matches(question, filter)
+    group
+      ? group.question_ids.includes(question.id)
+      : waitingForActivity || matches(question, filter),
   );
   if (group)
-    items.sort((a, b) => group.question_ids.indexOf(a.id) - group.question_ids.indexOf(b.id));
+    items.sort(
+      (a, b) =>
+        group.question_ids.indexOf(a.id) - group.question_ids.indexOf(b.id),
+    );
   if (!waitingForActivity && filter === "longest")
     items.sort((a, b) => slowest.indexOf(a.id) - slowest.indexOf(b.id));
   const q = items.find((question) => question.id === active) ?? items[0];
@@ -527,9 +631,20 @@ export function ReviewView({
   const status = q && reviewOutcome(q);
 
   useEffect(() => {
-    if (typeof window === "undefined" || loading || !data || waitingForActivity) return;
+    if (
+      typeof window === "undefined" ||
+      loading ||
+      !data ||
+      waitingForActivity ||
+      waitingForStudy ||
+      (pace && report.loading)
+    )
+      return;
     const params = new URLSearchParams();
+    if (practice) params.set("practice", "1");
     if (group) params.set("group", group.code);
+    if (topic) params.set("topic", topic);
+    if (pace) params.set("pace", pace);
     if (filter !== "all") params.set("filter", filter);
     if (segmentFilter !== "ALL") params.set("segment", segmentFilter);
     if (q?.id) params.set("question", q.id);
@@ -538,7 +653,20 @@ export function ReviewView({
     if (targetUrl !== `${window.location.pathname}${window.location.search}`) {
       window.history.replaceState(null, "", targetUrl);
     }
-  }, [filter, segmentFilter, q?.id, loading, data, waitingForActivity, group]);
+  }, [
+    filter,
+    segmentFilter,
+    q?.id,
+    loading,
+    data,
+    waitingForActivity,
+    waitingForStudy,
+    report.loading,
+    group,
+    topic,
+    pace,
+    practice,
+  ]);
 
   const goTo = useCallback((questionId: string) => {
     setActive(questionId);
@@ -550,7 +678,15 @@ export function ReviewView({
   }, []);
 
   useEffect(() => {
-    if (authLoading || !user || loading || mapOpen || !!reportQuestion || !!zoom)
+    if (
+      authLoading ||
+      !user ||
+      loading ||
+      mapOpen ||
+      !!reportQuestion ||
+      !!zoom ||
+      practice
+    )
       return;
     const onKeyDown = (event: KeyboardEvent) => {
       const action = resolveExamShortcut(event);
@@ -558,7 +694,11 @@ export function ReviewView({
       if (action.type === "prev" && index > 0) {
         event.preventDefault();
         goTo(items[index - 1].id);
-      } else if (action.type === "next" && index >= 0 && index < items.length - 1) {
+      } else if (
+        action.type === "next" &&
+        index >= 0 &&
+        index < items.length - 1
+      ) {
         event.preventDefault();
         goTo(items[index + 1].id);
       }
@@ -569,6 +709,7 @@ export function ReviewView({
     authLoading,
     user,
     loading,
+    practice,
     mapOpen,
     reportQuestion,
     zoom,
@@ -626,180 +767,287 @@ export function ReviewView({
         <ErrorPanel message={error} retry={reload} />
       ) : (
         <>
-          <AnalysisStatus report={report} />
-          {waitingForActivity && <p className="muted">Filter aktivitas belum tersedia. Menampilkan semua soal di segmen ini.</p>}
-          {group && (
-            <div className={styles.priorityNav} role="status">
-              <span><strong>{groupLabel(group)}</strong> · {index + 1} dari {items.length} soal prioritas</span>
-              <button className="button button-small button-secondary" onClick={() => {
-                setGroupCode(undefined);
-                setFilter("all");
-                setSegmentFilter("ALL");
-              }}>Semua soal</button>
-            </div>
+          {study.error && (!study.data || !q || practice) && (
+            <StudyError study={study} />
           )}
-          <div className={styles.reviewBar}>
-            <div
-              className="filters"
-              role="group"
-              aria-label="Filter status pembahasan"
-            >
-              {visibleFilters.map(([key, name]) => {
-                const count = segmentScoped.filter((question) => matches(question, key)).length;
-                const isDisabled =
-                  key !== "all" && count === 0 && filter !== key;
-                return (
-                  <button
-                    type="button"
-                    className="filter"
-                    key={key}
-                    disabled={isDisabled}
-                    aria-pressed={!group && filter === key}
-                    onClick={() => {
+          {waitingForStudy && study.loading ? (
+            <Loading label="Memuat catatan belajar…" />
+          ) : practice && (waitingForActivity || pace) && report.loading ? (
+            <Loading label="Menyiapkan soal latihan…" />
+          ) : practice &&
+            items.length > 0 &&
+            !waitingForActivity &&
+            !waitingForStudy &&
+            (!pace || reliable(analysis)) ? (
+            <Practice
+              items={items}
+              zoom={setZoom}
+              close={() => setPractice(false)}
+            />
+          ) : (
+            <>
+              <AnalysisStatus report={report} />
+              {study.data &&
+                !waitingForActivity &&
+                (!pace || reliable(analysis)) && (
+                  <StudyProgress
+                    study={study}
+                    questions={items}
+                    practice={() => setPractice(true)}
+                  />
+                )}
+              <div className="inline">
+                <label className="inline">
+                  Subtopik
+                  <select
+                    value={topic}
+                    style={{ maxWidth: "min(16rem, 70vw)" }}
+                    onChange={(e) => {
                       setGroupCode(undefined);
-                      setFilter(key);
-                      if (key === "longest") setActive(undefined);
+                      setTopic(e.target.value);
+                      setActive(undefined);
                     }}
                   >
-                    {name}
-                    <span className={styles.filterCount}>{count}</span>
-                  </button>
-                );
-              })}
-            </div>
-            <div
-              className={`filters ${styles.segmentFilters}`}
-              role="group"
-              aria-label="Filter segmen soal"
-            >
-              {segmentOptions.map((seg) => (
-                <button
-                  type="button"
-                  className="filter"
-                  key={seg}
-                  aria-pressed={segmentFilter === seg}
-                  onClick={() => {
-                    setGroupCode(undefined);
-                    setSegmentFilter(seg);
-                  }}
-                >
-                  {seg === "ALL" ? "Semua Segmen" : seg}
-                </button>
-              ))}
-            </div>
-          </div>
-          {q && status ? (
-            <div className={styles.workspace}>
-              <article
-                className={styles.question}
-                aria-labelledby="review-question"
-              >
-                <header className={styles.questionMeta}>
-                  <h2
-                    className={styles.questionLabel}
-                    id="review-question"
-                    ref={heading}
-                    tabIndex={-1}
-                  >
-                    <strong>{q.segment}</strong>
-                    {q.sub_category && (
-                      <span className={styles.subCategory}>
-                        {q.sub_category}
-                      </span>
-                    )}
-                    <span>
-                      Soal {q.number} dari {questions.length}
-                    </span>
-                  </h2>
-                  <span
-                    className={styles.reviewPoints}
-                    data-status={status.status}
-                  >
-                    {!status.selected ? "Belum dijawab · " : ""}
-                    {status.selected?.score ?? 0} / {status.max} poin
-                  </span>
-                </header>
-                <QuestionActivity data={analysis} id={q.id} />
-                <div className={styles.prompt}>
-                  <ExamText>{q.content}</ExamText>
-                  {q.image_url && (
-                    <QuestionImage
-                      image={{
-                        src: q.image_url,
-                        label: `Gambar soal ${q.number}`,
+                    <option value="">Semua subtopik</option>
+                    {topics.map((name) => (
+                      <option key={name} value={name}>
+                        {name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                {(pace || reliable(analysis)) && (
+                  <label className="inline">
+                    Efisiensi
+                    <select
+                      value={pace ?? ""}
+                      style={{ maxWidth: "min(18rem, 70vw)" }}
+                      onChange={(e) => {
+                        setGroupCode(undefined);
+                        setPace(
+                          (e.target.value || undefined) as PaceKey | undefined,
+                        );
+                        setActive(undefined);
                       }}
-                      onZoom={setZoom}
-                    />
-                  )}
-                </div>
-                <ReviewChoices question={q} zoom={setZoom} />
-                <section
-                  className={styles.discussion}
-                  aria-labelledby="discussion-title"
-                >
-                  <span className={styles.discussionIcon}>
-                    <BookOpen size={19} aria-hidden="true" />
+                    >
+                      <option value="">Semua durasi</option>
+                      {Object.entries(paceLabels).map(([k, name]) => (
+                        <option key={k} value={k}>
+                          {name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                )}
+              </div>
+              {pace && !reliable(analysis) && (
+                <p role="status">
+                  Filter efisiensi memerlukan waktu lengkap. Menampilkan soal
+                  tanpa batasan durasi.
+                </p>
+              )}
+              {waitingForActivity && (
+                <p className="muted">
+                  Filter aktivitas belum tersedia. Menampilkan semua soal di
+                  segmen ini.
+                </p>
+              )}
+              {group && (
+                <div className={styles.priorityNav} role="status">
+                  <span>
+                    <strong>{groupLabel(group)}</strong> · {index + 1} dari{" "}
+                    {items.length} soal prioritas
                   </span>
-                  <div className={styles.discussionBody}>
-                    <h3 id="discussion-title">Pembahasan soal</h3>
-                    <ExamText onImageClick={setZoom}>
-                      {q.discussion ||
-                        "Pembahasan belum tersedia untuk soal ini."}
-                    </ExamText>
+                  <button
+                    className="button button-small button-secondary"
+                    onClick={() => {
+                      setGroupCode(undefined);
+                      setFilter("all");
+                      setSegmentFilter("ALL");
+                    }}
+                  >
+                    Semua soal
+                  </button>
+                </div>
+              )}
+              <div className={styles.reviewBar}>
+                <div
+                  className="filters"
+                  role="group"
+                  aria-label="Filter status pembahasan"
+                >
+                  {visibleFilters.map(([key, name]) => {
+                    const count = segmentScoped.filter((question) =>
+                      matches(question, key),
+                    ).length;
+                    const isDisabled =
+                      key !== "all" && count === 0 && filter !== key;
+                    return (
+                      <button
+                        type="button"
+                        className="filter"
+                        key={key}
+                        disabled={isDisabled}
+                        aria-pressed={!group && filter === key}
+                        onClick={() => {
+                          setGroupCode(undefined);
+                          setFilter(key);
+                          if (key === "longest") setActive(undefined);
+                        }}
+                      >
+                        {name}
+                        <span className={styles.filterCount}>{count}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+                <div
+                  className={`filters ${styles.segmentFilters}`}
+                  role="group"
+                  aria-label="Filter segmen soal"
+                >
+                  {segmentOptions.map((seg) => (
+                    <button
+                      type="button"
+                      className="filter"
+                      key={seg}
+                      aria-pressed={segmentFilter === seg}
+                      onClick={() => {
+                        setGroupCode(undefined);
+                        setSegmentFilter(seg);
+                        setTopic("");
+                      }}
+                    >
+                      {seg === "ALL" ? "Semua Segmen" : seg}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              {q && status ? (
+                <div className={styles.workspace}>
+                  <article
+                    className={styles.question}
+                    aria-labelledby="review-question"
+                  >
+                    <header className={styles.questionMeta}>
+                      <h2
+                        className={styles.questionLabel}
+                        id="review-question"
+                        ref={heading}
+                        tabIndex={-1}
+                      >
+                        <strong>{q.segment}</strong>
+                        {q.sub_category && (
+                          <span className={styles.subCategory}>
+                            {q.sub_category}
+                          </span>
+                        )}
+                        <span>
+                          Soal {q.number} dari {questions.length}
+                        </span>
+                      </h2>
+                      <span
+                        className={styles.reviewPoints}
+                        data-status={status.status}
+                      >
+                        {!status.selected ? "Belum dijawab · " : ""}
+                        {status.selected?.score ?? 0} / {status.max} poin
+                      </span>
+                    </header>
+                    <QuestionActivity data={analysis} id={q.id} />
+                    <div className={styles.prompt}>
+                      <ExamText>{q.content}</ExamText>
+                      {q.image_url && (
+                        <QuestionImage
+                          image={{
+                            src: q.image_url,
+                            label: `Gambar soal ${q.number}`,
+                          }}
+                          onZoom={setZoom}
+                        />
+                      )}
+                    </div>
+                    <ReviewChoices question={q} zoom={setZoom} />
+                    <section
+                      className={styles.discussion}
+                      aria-labelledby="discussion-title"
+                    >
+                      <span className={styles.discussionIcon}>
+                        <BookOpen size={19} aria-hidden="true" />
+                      </span>
+                      <div className={styles.discussionBody}>
+                        <h3 id="discussion-title">Pembahasan soal</h3>
+                        <ExamText onImageClick={setZoom}>
+                          {q.discussion ||
+                            "Pembahasan belum tersedia untuk soal ini."}
+                        </ExamText>
+                      </div>
+                    </section>
+                    {study.data && !study.loading && (
+                      <Reflection
+                        key={q.id}
+                        study={study}
+                        q={q}
+                        optimal={status.status === "best"}
+                      />
+                    )}
+                    <p className={styles.saveStatus}>
+                      <button
+                        type="button"
+                        className="button button-small button-secondary"
+                        onClick={() => openReport(q)}
+                      >
+                        Laporkan masalah soal
+                      </button>
+                    </p>
+                    <QuestionActions
+                      previous={
+                        index > 0 ? () => goTo(items[index - 1].id) : undefined
+                      }
+                      next={
+                        index < items.length - 1
+                          ? () => goTo(items[index + 1].id)
+                          : undefined
+                      }
+                      openMap={() => setMapOpen(true)}
+                    />
+                    <p className={styles.shortcutHint}>
+                      Pintasan keyboard: <kbd>←</kbd>/<kbd>→</kbd> pindah soal
+                    </p>
+                  </article>
+                  <aside className={styles.navigator}>
+                    <div className={styles.navHeading}>
+                      <h2>Daftar soal</h2>
+                      <LayoutGrid size={18} aria-hidden="true" />
+                    </div>
+                    {navigator}
+                  </aside>
+                </div>
+              ) : (
+                <section className="panel stack">
+                  <h2>Tak ada soal yang cocok</h2>
+                  <p className="muted">
+                    Coba ubah filter status atau tampilkan semua segmen.
+                  </p>
+                  <div className="inline">
+                    <button
+                      type="button"
+                      className="button button-secondary"
+                      onClick={() => {
+                        setGroupCode(undefined);
+                        setTopic("");
+                        setPace(undefined);
+                        setPractice(false);
+                        setFilter("all");
+                        setSegmentFilter("ALL");
+                      }}
+                    >
+                      Tampilkan semua soal
+                    </button>
                   </div>
                 </section>
-                <p className={styles.saveStatus}>
-                  <button
-                    type="button"
-                    className="button button-small button-secondary"
-                    onClick={() => openReport(q)}
-                  >
-                    Laporkan masalah soal
-                  </button>
-                </p>
-                <QuestionActions
-                  previous={
-                    index > 0 ? () => goTo(items[index - 1].id) : undefined
-                  }
-                  next={
-                    index < items.length - 1
-                      ? () => goTo(items[index + 1].id)
-                      : undefined
-                  }
-                  openMap={() => setMapOpen(true)}
-                />
-                <p className={styles.shortcutHint}>
-                  Pintasan keyboard: <kbd>←</kbd>/<kbd>→</kbd> pindah soal
-                </p>
-              </article>
-              <aside className={styles.navigator}>
-                <div className={styles.navHeading}>
-                  <h2>Daftar soal</h2>
-                  <LayoutGrid size={18} aria-hidden="true" />
-                </div>
-                {navigator}
-              </aside>
-            </div>
-          ) : (
-            <section className="panel stack">
-              <h2>Tak ada soal yang cocok</h2>
-              <p className="muted">
-                Coba ubah filter status atau tampilkan semua segmen.
-              </p>
-              <div className="inline">
-                <button
-                  type="button"
-                  className="button button-secondary"
-                  onClick={() => {
-                    setGroupCode(undefined);
-                    setFilter("all");
-                    setSegmentFilter("ALL");
-                  }}
-                >
-                  Tampilkan semua soal
-                </button>
-              </div>
-            </section>
+              )}
+            </>
           )}
         </>
       )}

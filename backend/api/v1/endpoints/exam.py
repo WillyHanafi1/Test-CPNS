@@ -19,9 +19,9 @@ from backend.core.rate_limiter import limiter, authenticated_limit_key
 from backend.schemas.exam import ExamSessionListItem, ExamSubmission
 from backend.core.tasks import calculate_exam_score, async_run_scoring
 from backend.services import exams as durable
-from backend.services import exam_activity, exam_navigation, item_analytics
+from backend.services import exam_activity, exam_evaluation, exam_navigation, exam_study, item_analytics
 from backend.services.referrals import record_referral_identity, unlocked_package_ids
-from backend.models.models import PackageRevision, ExamResponse
+from backend.models.models import PackageRevision, ExamResponse, ExamStudy
 from pydantic import Field
 from sqlalchemy import func, case
 
@@ -173,6 +173,43 @@ async def get_analysis(
                                   for key, item in analysis["questions"].items()}}
         analysis.pop("menu", None)
     return {"analysis": analysis}
+
+
+@router.get("/session/{session_id}/evaluation")
+@limiter.limit("30/minute", key_func=authenticated_limit_key)
+async def get_evaluation(
+    request: Request, response: Response, session_id: uuid.UUID,
+    db: AsyncSession = Depends(get_async_session), current_user: AuthPrincipal = Depends(get_exam_user),
+):
+    response.headers["Cache-Control"] = "private, no-store"
+    attempt = await exam_evaluation.finished_attempt(db, session_id, current_user.id)
+    return {"questions": await exam_evaluation.question_outcomes(db, attempt),
+            "legacy": attempt.revision_id is None}
+
+
+@router.get("/session/{session_id}/study")
+@limiter.limit("30/minute", key_func=authenticated_limit_key)
+async def get_study(
+    request: Request, response: Response, session_id: uuid.UUID, history: bool = False,
+    db: AsyncSession = Depends(get_async_session), current_user: AuthPrincipal = Depends(get_exam_user),
+):
+    response.headers["Cache-Control"] = "private, no-store"
+    attempt = await exam_evaluation.finished_attempt(db, session_id, current_user.id)
+    state = exam_study.as_dict(await db.get(ExamStudy, attempt.id))
+    if history:
+        state["previous"] = await exam_study.previous_attempts(db, attempt)
+    return state
+
+
+@router.post("/session/{session_id}/study")
+@limiter.limit("120/minute", key_func=authenticated_limit_key)
+async def update_study(
+    request: Request, response: Response, session_id: uuid.UUID, change: exam_study.Change,
+    db: AsyncSession = Depends(get_async_session), current_user: AuthPrincipal = Depends(get_exam_user),
+):
+    response.headers["Cache-Control"] = "private, no-store"
+    attempt = await exam_evaluation.finished_attempt(db, session_id, current_user.id, lock=True)
+    return await exam_study.save(db, attempt, change)
 
 
 @router.post("/report-usage", status_code=204)

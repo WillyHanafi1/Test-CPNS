@@ -203,6 +203,15 @@ class ExamResponse(Base):
     __table_args__ = (UniqueConstraint("session_id", "question_id", name="uq_response_session_question"),)
 
 
+class ExamStudy(Base):
+    """Personal study state belongs only to the owner of the finished attempt."""
+    __tablename__ = "exam_study"
+    session_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("exam_sessions.id", ondelete="CASCADE"), primary_key=True)
+    entries: Mapped[dict] = mapped_column(JSON, default=dict)
+    goal: Mapped[Optional[dict]] = mapped_column(JSON(none_as_null=True), nullable=True)
+    version: Mapped[int] = mapped_column(Integer, default=0)
+
+
 class ExamSessionAnalytics(Base):
     """Best-effort activity, isolated from the authoritative answer rows."""
     __tablename__ = "exam_session_analytics"

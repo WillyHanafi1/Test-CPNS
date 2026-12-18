@@ -4,6 +4,28 @@ Lihat [uji gangguan dan beban ujian](exam-scenarios.md) untuk menjalankan simula
 
 Sesi simulasi dengan revisi paket tetap mendukung rekaman v1 dan v2. Pratinjau dan sesi lama tanpa waktu mulai tetap memakai alur ujian biasa. Laporan tersedia untuk pemilik sesi setelah statusnya `finished`. Data dari browser merupakan estimasi untuk belajar dan tidak menentukan nilai, peringkat, atau kelulusan. Lihat juga [audit dan rencana P0–P3](exam-analytics-review-plan-2026-12-17.md).
 
+## Evaluasi personal dan rencana belajar
+
+**P0 · Hasil ujian.** Skor dan status kelulusan tampil lebih dahulu. Evaluasi personal membaca jawaban resmi setelah penilaian selesai. Peserta tetap bisa melihat rincian tanpa catatan waktu. TWK dan TIU memisahkan benar, salah, dan kosong. TKP memisahkan poin maksimal, sebagian, dan kosong serta menampilkan distribusi poin. Median hanya memakai soal dengan waktu aktif positif. Label waktu lengkap, terbatas, sedang disinkronkan, atau tidak tersedia membantu peserta menafsirkan durasi.
+
+**P1 · Dari temuan ke pembahasan.** Prioritas pertama mengikuti segmen dengan kekurangan poin terbesar terhadap ambang pada versi soal tersebut. Jika semua segmen lolos, semua subtopik dipertimbangkan. Subtopik dengan potensi tambahan poin terbesar didahulukan. Porsi poin membagi perolehan dengan total poin maksimum, termasuk soal kosong. Ambang kategori cepat adalah 20 detik atau kurang. Kategori lama dimulai pada 75 detik untuk TWK dan TKP serta 110 detik untuk TIU. Peta efisiensi hanya muncul jika rekaman layak dianalisis. Soal TKP bernilai 4 masuk kategori belum maksimal, sementara kelompok prioritas khusus memakai batas 3. Tautan subtopik dan efisiensi langsung membuka filter terkait.
+
+**P2 · Belajar dari pembahasan.** Pilih alasan kesalahan, tulis catatan hingga 1.000 karakter, simpan soal atau tandai sudah ditinjau dan dipahami. Klik **Simpan catatan** untuk menyinkronkan perubahan ke akun. Draf hanya bertahan selama berpindah soal pada halaman yang sama. Filter **Pelajari lagi** memuat soal dengan poin belum maksimal atau tersimpan yang belum ditandai dipahami. Progres mengikuti kumpulan soal yang sedang ditampilkan. Latihan ulang menyembunyikan pembahasan sampai peserta memilih jawaban. Jawaban latihan hanya ada di memori halaman dan tidak dikirim ke sistem penilaian.
+
+**P3 · Perkembangan.** Buka **Bandingkan sesi dan atur target berikutnya** untuk membandingkan nilai, jumlah kosong, median dan dampak revisi jika tersedia. Fokus sesi lalu dihitung ulang dari distribusi poin dan ambang saat itu. Target pribadi mengikuti target terakhir yang tersimpan di sesi sebelumnya dan bisa diedit. Laporan menampilkan perubahan hasil tanpa menyimpulkan penyebabnya. Versi paket dan tingkat kesulitan dapat berbeda.
+
+- Riwayat memakai maksimal lima ujian selesai sebelumnya milik peserta, di luar pratinjau. Untuk paket tanpa versi tetap, perbandingan lintas sesi melewatkan rincian subtopik dan jumlah kosong. Porsi poin historis memakai gabungan poin dan maksimum dari subtopik bernama sama dalam segmen yang sama. Prioritas berulang memakai batas di bawah 70% pada sesi sekarang dan gabungan sedikitnya dua sesi sebelumnya dengan minimal lima soal historis. Ini petunjuk belajar, bukan ambang kelulusan.
+- Pola kesalahan dihitung dari alasan yang peserta tandai di sesi ini dan riwayat. Catatan pribadi dari sesi lain tidak ikut dikirim. Buka daftar tersimpan per sesi untuk meninjaunya.
+- Tombol **Cetak / Simpan PDF** membuka dialog cetak browser dan menyertakan rincian evaluasi. Buka perbandingan terlebih dahulu untuk menyertakannya. Pilih tujuan simpan PDF bila tersedia di perangkat.
+
+### Penyimpanan dan akses
+
+Setelah status `finished`, hanya pemilik yang dapat mengakses `GET /api/v1/exam/session/{id}/evaluation` dan `GET|POST /api/v1/exam/session/{id}/study`. Respons memakai `private, no-store`. Riwayat hanya diambil saat panel perbandingan dibuka dengan `history=true`. Riwayat membaca revisi dan pilihan secara berkelompok. Alur pindah soal, autosave, submit, penilaian, serta pemeriksaan status hasil tidak memanggil endpoint belajar.
+
+Migrasi Alembic `c91f4d2e8a31` → `3c9b1a25e8f4` menambahkan `exam_study` dengan satu baris per sesi saat penyimpanan pertama. PostgreSQL mengaktifkan RLS dan mencabut akses langsung dari PUBLIC, anon, serta authenticated. Menghapus sesi menghapus data belajar terkait melalui foreign key. Permintaan simpan membawa versi terakhir dan tepat satu perubahan untuk soal atau target. Server menolak versi kedaluwarsa dengan HTTP 409. Salin draf penting, muat ulang data belajar, lalu periksa perubahan sebelum menyimpan lagi. Nilai `null` menghapus entri atau target. Turun versi skema akan menghapus tabel belajar beserta isinya.
+
+Pengujian fitur tersedia di `backend/tests/test_exam_evaluation.py`, `frontend/tests/evaluation.test.mts`, dan `frontend/e2e/study.spec.ts`. Gunakan `scripts/ops/verify_migration.py` hanya pada basis data uji khusus.
+
 ## Membaca hasil dan pembahasan
 
 **Hasil → Pola pengerjaan** membedakan waktu resmi yang terpakai, waktu soal terlihat dan dampak bersih revisi. Kunjungan berurutan pada nomor yang sama dapat mengandung jeda. Selisih waktu mulai dua kunjungan dapat mencakup waktu tab tersembunyi. Median sebelum berpindah hanya memakai durasi aktif kunjungan yang punya tujuan berikutnya. Potongan waktu di bawah satu menit tidak dipakai untuk skala laju.
@@ -52,7 +74,7 @@ Rata-rata waktu memakai jumlah soal dengan durasi positif, dan kosong jika belum
 
 ## Navigasi, privasi dan pengoperasian
 
-- Server menawarkan `activity_version=2` pada awal, pemulihan, dan pengambilalihan ujian. Hanya kiriman akhir yang dapat memuat `navigation`. Pada penolakan format 422, browser dapat mengulang tanpa diagnostik. Format penyimpanan v2 memakai kolom JSON yang sama dengan `intervals` dan `menu`. Tidak ada revisi skema baru setelah `c91f4d2e8a31`.
+- Server menawarkan `activity_version=2` pada awal, pemulihan, dan pengambilalihan ujian. Hanya kiriman akhir yang dapat memuat `navigation`. Pada penolakan format 422, browser dapat mengulang tanpa diagnostik. Format penyimpanan v2 memakai kolom JSON yang sama dengan `intervals` dan `menu`. Tabel belajar terpisah dari rekaman aktivitas.
 - Waktu daftar soal yang menutupi layar hanya menghitung saat tab terlihat. Laporan juga membedakan penutupan pada nomor yang sama dan perubahan nomor. Daftar samping desktop tetap memperlihatkan soal sehingga tidak menjeda waktu aktif.
 - Navigasi aplikasi diukur sejak tindakan sampai dua frame berturut-turut menampilkan DOM soal tujuan dan seluruh gambar selesai dimuat. Rumus dirender bersama konten. Pergantian cepat, tab tersembunyi, gambar gagal dan batas 30 detik dicatat sebagai terputus. Maksimum 512 sampel per sesi, dikirim bersama catatan akhir. Waktu ini dipengaruhi perangkat dan koneksi.
 - **Admin → Analitik → Pencatatan dan kecepatan navigasi ujian** memisahkan antrean dan usia terlama dari cakupan tujuh hari. Median dan p95 tiap cara navigasi memerlukan 20 perpindahan berhasil dan dibulatkan ke atas per 10 ms. Redis menyimpan histogram untuk tujuh hari kalender WIB dengan kedaluwarsa tujuh hari sejak pembaruan terakhir. Sampel mentah latensi tidak masuk basis data sesi. Riwayat pribadi termasuk durasi menu mengikuti masa simpan riwayat sesi.

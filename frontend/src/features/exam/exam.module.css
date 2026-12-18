@@ -677,6 +677,13 @@ label.optionHit {
 .resultHeading {
   margin-bottom: 1rem;
 }
+@media print {
+  .analysisAnchor ~ :not(p),
+  .resultActions,
+  .scoreReviewLink {
+    display: none !important;
+  }
+}
 .analysisAnchor {
   scroll-margin-top: 6rem;
   min-width: 0;

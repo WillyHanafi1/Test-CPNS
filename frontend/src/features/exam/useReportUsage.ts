@@ -62,9 +62,11 @@ export function useReportUsage(ready: boolean, reviewUrl: string) {
         return;
       const link = event.target.closest("a");
       if (link?.pathname !== reviewUrl) return;
-      destination = new URLSearchParams(link.search).has("group")
-        ? "priority"
-        : "ordinary";
+      destination =
+        link.hasAttribute("data-priority-link") ||
+        new URLSearchParams(link.search).has("group")
+          ? "priority"
+          : "ordinary";
       if (destination === "priority") priority_visible = true;
     }
     function send() {
