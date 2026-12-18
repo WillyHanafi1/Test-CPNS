@@ -1,7 +1,17 @@
-from uuid import UUID
+from unittest.mock import AsyncMock
+from uuid import UUID, uuid4
+
+from sqlalchemy import select
 
 from backend.core.constants import PASSING_GRADE
-from backend.models.models import ExamSession
+from backend.models.models import (
+    Answer,
+    ExamSession,
+    ExamStudy,
+    Question,
+    QuestionOption,
+)
+from backend.services import exam_study
 from backend.services.exams import score
 from backend.tests.conftest import login_and_get_cookies
 from backend.tests.test_durable_exams import mutation, start, submission
@@ -104,3 +114,98 @@ async def test_study_notes_goals_replays_and_privacy(
     await login_and_get_cookies(client, "admin@example.com", "AdminPassword123")
     assert (await client.get(path)).status_code == 404
     assert (await client.post(path, json=change)).status_code == 404
+
+
+async def test_legacy_evaluation_keeps_historical_points_and_zero_answers(
+    client, test_user, test_package_with_questions, db_session
+):
+    await login_and_get_cookies(client, test_user.email, "TestPassword123")
+    package_id = test_package_with_questions.id
+    session = ExamSession(
+        user_id=test_user.id,
+        package_id=package_id,
+        status="finished",
+        total_score=5,
+        score_twk=5,
+    )
+    db_session.add(session)
+    await db_session.flush()
+    first, second = (
+        await db_session.scalars(
+            select(Question.id)
+            .where(Question.package_id == package_id)
+            .order_by(Question.number)
+            .limit(2)
+        )
+    ).all()
+    # Option B now has a score of zero, but earned five at submission.
+    option = await db_session.scalar(
+        select(QuestionOption).where(
+            QuestionOption.question_id == first, QuestionOption.label == "B"
+        )
+    )
+    assert option.score == 0
+    db_session.add_all(
+        [
+            Answer(
+                session_id=session.id,
+                question_id=first,
+                option_id=option.id,
+                selected_option="B",
+                points_earned=5,
+            ),
+            Answer(
+                session_id=session.id,
+                question_id=second,
+                option_id=None,
+                selected_option="A",
+                points_earned=0,
+            ),
+        ]
+    )
+    await db_session.commit()
+    result = await client.get(f"/api/v1/exam/session/{session.id}/evaluation")
+    assert result.status_code == 200
+    assert result.json()["legacy"]
+    rows = result.json()["questions"]
+    assert [q["points"] for q in rows[:3]] == [5, 0, None]
+    assert sum(q["points"] or 0 for q in rows) == session.total_score
+
+
+async def test_owner_can_remove_orphaned_note_and_goal_without_loading_questions(
+    client, test_user, test_package_with_questions, db_session, monkeypatch
+):
+    await login_and_get_cookies(client, test_user.email, "TestPassword123")
+    session = ExamSession(
+        user_id=test_user.id,
+        package_id=test_package_with_questions.id,
+        status="finished",
+    )
+    db_session.add(session)
+    await db_session.flush()
+    orphan = str(uuid4())
+    goal = dict(segment="TIU", target=80)
+    db_session.add(
+        ExamStudy(
+            session_id=session.id,
+            entries={orphan: exam_study.Entry(note="Sebelum revisi").model_dump()},
+            goal=goal,
+            version=2,
+        )
+    )
+    await db_session.commit()
+    path = f"/api/v1/exam/session/{session.id}/study"
+    assert (
+        await client.post(
+            path, json=dict(version=2, question_id=orphan, entry={"saved": True})
+        )
+    ).status_code == 404
+    load_questions = AsyncMock(side_effect=AssertionError("Unexpected package read"))
+    monkeypatch.setattr(exam_study, "question_outcomes", load_questions)
+    removal = dict(version=2, question_id=orphan, entry=None)
+    result = await client.post(path, json=removal)
+    assert result.json() == dict(entries={}, goal=goal, version=3)
+    assert (await client.post(path, json=removal)).status_code == 409
+    result = await client.post(path, json=dict(version=3, goal=None))
+    assert result.json() == dict(entries={}, goal=None, version=4)
+    load_questions.assert_not_awaited()

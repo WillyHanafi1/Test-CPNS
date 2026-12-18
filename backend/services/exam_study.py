@@ -72,21 +72,25 @@ async def save(db, attempt, change):
     if row is None:
         row = ExamStudy(session_id=attempt.id, entries={}, version=0)
         db.add(row)
-    questions = await question_outcomes(db, attempt)
     if change.question_id:
         key = str(change.question_id)
-        question = next((q for q in questions if q["id"] == key), None)
-        if not question:
-            raise HTTPException(404, "Soal tidak termasuk sesi ini.")
         entries = row.entries.copy()
-        if change.entry and change.entry != Entry():
-            if change.entry.reason and question["points"] == question["max_points"]:
-                raise HTTPException(422, "Poin soal sudah maksimal.")
-            entries[key] = change.entry.model_dump()
+        removing = change.entry is None or change.entry == Entry()
+        if removing and key in entries:
+            # The owner can remove a note even if the legacy question is gone.
+            del entries[key]
         else:
-            entries.pop(key, None)
+            questions = await question_outcomes(db, attempt)
+            question = next((q for q in questions if q["id"] == key), None)
+            if not question:
+                raise HTTPException(404, "Soal tidak termasuk sesi ini.")
+            if not removing:
+                if change.entry.reason and question["points"] == question["max_points"]:
+                    raise HTTPException(422, "Poin soal sudah maksimal.")
+                entries[key] = change.entry.model_dump()
         row.entries = entries
     elif change.goal:
+        questions = await question_outcomes(db, attempt)
         maximum = sum(
             q["max_points"] for q in questions if q["segment"] == change.goal.segment
         )

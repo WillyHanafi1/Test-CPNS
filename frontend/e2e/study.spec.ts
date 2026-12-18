@@ -25,7 +25,14 @@ for (const width of [390, 1280]) {
         discussion: "Penjelasan rahasia " + q.number,
         selected_option_id: q.points === 5 ? "a" : "b",
         options: [
-          { id: "a", label: "A", content: "Opsi pertama", score: 5 },
+          {
+            id: "a",
+            label: "A",
+            content: "Opsi pertama",
+            score: 5,
+            image_url:
+              "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='12' /%3E%3C/svg%3E",
+          },
           {
             id: "b",
             label: "B",
@@ -79,6 +86,12 @@ for (const width of [390, 1280]) {
         if (path.endsWith("/study")) {
           if (req.method() === "POST") {
             const body = req.postDataJSON();
+            if (body.version !== version)
+              return route.fulfill({
+                status: 409,
+                headers,
+                json: { detail: "Data belajar berubah di perangkat lain." },
+              });
             expect(body.version).toBe(version++);
             if (body.question_id) entries[body.question_id] = body.entry;
             else goal = body.goal;
@@ -126,10 +139,22 @@ for (const width of [390, 1280]) {
         page.getByText("TIU kurang 5 poin dari ambang kelulusan"),
       ).toBeVisible();
       await page.getByText("Rincian jawaban dan poin TKP").click();
+      await expect(
+        page.getByRole("link", { name: "Tinjau 2 soal" }),
+      ).toHaveAttribute("href", "/session/demo/review?filter=needs-review");
+      await page.getByText("Perolehan poin di 3 subtopik").click();
+      await expect(
+        page.getByRole("link", {
+          name: /TKP · Pelayanan 4\/5 poin dari 1 soal/,
+        }),
+      ).toContainText("80%");
+      await fits();
+      await page.getByText("Perolehan poin di 3 subtopik").click();
       await page
         .getByText("Bandingkan sesi dan atur target berikutnya")
         .click();
       await expect(page.getByText(/Tercapai · Nilai sekarang/)).toBeVisible();
+      await expect(page.getByLabel("Segmen target")).toHaveValue("TIU");
       await expect(
         page.getByText(/Fokus sesi lalu · TKP · Pelayanan/),
       ).toBeVisible();
@@ -181,6 +206,13 @@ for (const width of [390, 1280]) {
       await fits();
       await page.getByRole("button", { name: /Latih ulang 1 soal/ }).click();
       await expect(page.getByText("Penjelasan rahasia 2")).toHaveCount(0);
+      await page
+        .getByRole("button", { name: "Perbesar gambar opsi A" })
+        .click();
+      await expect(page.getByRole("dialog")).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await expect(page.getByText("Penjelasan rahasia 2")).toHaveCount(0);
       await page.getByRole("button", { name: /Opsi pertama/ }).click();
       await expect(page.getByText("Penjelasan rahasia 2")).toBeVisible();
       await page.getByRole("button", { name: "Lihat hasil latihan" }).click();
@@ -189,6 +221,40 @@ for (const width of [390, 1280]) {
         "/api/v1/exam/session/demo/study",
         "/api/v1/exam/session/demo/study",
       ]);
+      await page.getByRole("button", { name: "Kembali ke pembahasan" }).click();
+      await page
+        .getByLabel(/Catatan pribadi/)
+        .fill("Draf di perangkat pertama");
+      version++;
+      entries.q1 = {
+        ...(entries.q1 as object),
+        note: "Perubahan dari perangkat kedua",
+      };
+      const save = page.getByRole("button", { name: "Simpan catatan" });
+      await save.click();
+      await page
+        .getByRole("button", { name: "Muat ulang data belajar" })
+        .click();
+      await expect(
+        page.getByText(/Catatan soal ini berubah di perangkat lain/),
+      ).toBeVisible();
+      await expect(save).toBeDisabled();
+      if (width === 390) {
+        await page
+          .getByRole("button", { name: "Gunakan versi tersimpan" })
+          .click();
+        await expect(page.getByLabel(/Catatan pribadi/)).toHaveValue(
+          "Perubahan dari perangkat kedua",
+        );
+      } else {
+        await page.getByRole("button", { name: "Pertahankan draf" }).click();
+        await expect(page.getByLabel(/Catatan pribadi/)).toHaveValue(
+          "Draf di perangkat pertama",
+        );
+        await save.click();
+        await expect(page.getByText("Tersimpan di akunmu.")).toBeVisible();
+      }
+      await fits();
     },
   );
 }

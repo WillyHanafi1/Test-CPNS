@@ -16,42 +16,53 @@ async def finished_attempt(db, session_id, user_id, *, lock=False):
 
 
 async def question_outcomes(db, attempt):
-    """Use the same source as review, including sessions without timing data."""
-    if attempt.revision_id:
-        revision = await db.get(PackageRevision, attempt.revision_id)
-        if not revision:
-            raise HTTPException(404, "Versi soal tidak ditemukan.")
-        questions = revision.payload["questions"]
-        source = ExamResponse
-    else:
-        # Pre-revision exams have no immutable snapshot. Mirror legacy review.
-        rows = await db.scalars(
-            select(Question)
-            .options(selectinload(Question.options))
-            .where(Question.package_id == attempt.package_id)
-            .order_by(Question.number)
-        )
-        questions = [
-            dict(
-                id=str(q.id),
-                segment=q.segment,
-                number=q.number,
-                sub_category=q.sub_category,
-                options=[dict(id=str(o.id), score=o.score) for o in q.options],
-            )
-            for q in rows
-        ]
-        source = Answer
+    """Read scored outcomes even when a session has no timing data."""
+    if not attempt.revision_id:
+        return await _legacy_outcomes(db, attempt)
+    revision = await db.get(PackageRevision, attempt.revision_id)
+    if not revision:
+        raise HTTPException(404, "Versi soal tidak ditemukan.")
     selected = {
         str(q): str(o)
         for q, o in await db.execute(
-            select(source.question_id, source.option_id).where(
-                source.session_id == attempt.id
+            select(ExamResponse.question_id, ExamResponse.option_id).where(
+                ExamResponse.session_id == attempt.id
             )
         )
         if o is not None
     }
-    return summarize(questions, selected)
+    return summarize(revision.payload["questions"], selected)
+
+
+async def _legacy_outcomes(db, attempt):
+    # Option IDs may be gone and their scores may have changed since grading.
+    # An Answer worth zero still represents an answered question.
+    earned = dict(
+        (
+            await db.execute(
+                select(Answer.question_id, Answer.points_earned).where(
+                    Answer.session_id == attempt.id
+                )
+            )
+        ).all()
+    )
+    rows = await db.scalars(
+        select(Question)
+        .options(selectinload(Question.options))
+        .where(Question.package_id == attempt.package_id)
+        .order_by(Question.number)
+    )
+    return [
+        dict(
+            id=str(q.id),
+            number=q.number,
+            segment=q.segment,
+            topic=(q.sub_category or "").strip() or None,
+            points=earned.get(q.id),
+            max_points=max((o.score for o in q.options), default=5),
+        )
+        for q in rows
+    ]
 
 
 def summarize(questions, selected):

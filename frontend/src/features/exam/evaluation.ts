@@ -115,7 +115,8 @@ export function evaluationPlan(
   const topics = byTopic(items, a);
   const { deficit, focus, strength } = priorities(scores, topics);
   const group = a?.insights?.review_groups?.[0];
-  const fallback = !!deficit && group?.segment !== deficit.segment;
+  const primarySegment = focus?.segment ?? deficit?.segment;
+  const fallback = !!primarySegment && group?.segment !== primarySegment;
   return { stats, topics, deficit, focus, strength, fallback };
 }
 

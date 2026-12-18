@@ -206,12 +206,12 @@ export function EvaluationPanel({
             </p>
           </details>
           <details data-print className={styles.fold}>
-            <summary>Penguasaan {plan.topics.length} subtopik</summary>
+            <summary>Perolehan poin di {plan.topics.length} subtopik</summary>
             <p>
               Pilih subtopik untuk membuka soal terkait. Urutan berdasarkan
-              selisih terhadap poin maksimal. Persentase memakai seluruh soal,
-              termasuk yang kosong. Pada TKP persentase menunjukkan porsi poin
-              yang diraih.
+              selisih terhadap poin maksimal. Batang menunjukkan persentase poin
+              yang diraih dari semua soal, termasuk yang kosong. Perhatikan
+              jumlah soal sebelum menyimpulkan penguasaan materi.
             </p>
             <div className={styles.rows}>
               {plan.topics.map((t) => (
@@ -223,17 +223,25 @@ export function EvaluationPanel({
                     topic: t.topic,
                   })}
                 >
-                  <div>
+                  <div className={styles.topicRow}>
                     <b>
                       {t.segment} · {t.topic}
                     </b>
                     <small>
                       {t.segment === "TKP"
-                        ? t.earned + "/" + t.max + " poin"
+                        ? t.earned +
+                          "/" +
+                          t.max +
+                          " poin dari " +
+                          t.total +
+                          " soal"
                         : t.best + "/" + t.total + " benar"}{" "}
                       · {t.blank} kosong · Median{" "}
                       {t.median ? time(t.median) : "—"} ({t.timed} soal)
                     </small>
+                    <div className={styles.meter} aria-hidden="true">
+                      <i style={{ width: t.percent + "%" }} />
+                    </div>
                   </div>
                   <strong>
                     {t.percent}% <ArrowUpRight size={14} />

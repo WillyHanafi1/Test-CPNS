@@ -6,6 +6,8 @@ Sesi simulasi dengan revisi paket tetap mendukung rekaman v1 dan v2. Pratinjau d
 
 ## Evaluasi personal dan rencana belajar
 
+Lihat [evaluasi produk 18 Desember](exam-learning-review-2026-12-18.md) untuk alasan pemilihan grafik, contoh interpretasi, dan rencana pengukuran dampak belajar.
+
 **P0 · Hasil ujian.** Skor dan status kelulusan tampil lebih dahulu. Evaluasi personal membaca jawaban resmi setelah penilaian selesai. Peserta tetap bisa melihat rincian tanpa catatan waktu. TWK dan TIU memisahkan benar, salah, dan kosong. TKP memisahkan poin maksimal, sebagian, dan kosong serta menampilkan distribusi poin. Median hanya memakai soal dengan waktu aktif positif. Label waktu lengkap, terbatas, sedang disinkronkan, atau tidak tersedia membantu peserta menafsirkan durasi.
 
 **P1 · Dari temuan ke pembahasan.** Prioritas pertama mengikuti segmen dengan kekurangan poin terbesar terhadap ambang pada versi soal tersebut. Jika semua segmen lolos, semua subtopik dipertimbangkan. Subtopik dengan potensi tambahan poin terbesar didahulukan. Porsi poin membagi perolehan dengan total poin maksimum, termasuk soal kosong. Ambang kategori cepat adalah 20 detik atau kurang. Kategori lama dimulai pada 75 detik untuk TWK dan TKP serta 110 detik untuk TIU. Peta efisiensi hanya muncul jika rekaman layak dianalisis. Soal TKP bernilai 4 masuk kategori belum maksimal, sementara kelompok prioritas khusus memakai batas 3. Tautan subtopik dan efisiensi langsung membuka filter terkait.
@@ -17,6 +19,10 @@ Sesi simulasi dengan revisi paket tetap mendukung rekaman v1 dan v2. Pratinjau d
 - Riwayat memakai maksimal lima ujian selesai sebelumnya milik peserta, di luar pratinjau. Untuk paket tanpa versi tetap, perbandingan lintas sesi melewatkan rincian subtopik dan jumlah kosong. Porsi poin historis memakai gabungan poin dan maksimum dari subtopik bernama sama dalam segmen yang sama. Prioritas berulang memakai batas di bawah 70% pada sesi sekarang dan gabungan sedikitnya dua sesi sebelumnya dengan minimal lima soal historis. Ini petunjuk belajar, bukan ambang kelulusan.
 - Pola kesalahan dihitung dari alasan yang peserta tandai di sesi ini dan riwayat. Catatan pribadi dari sesi lain tidak ikut dikirim. Buka daftar tersimpan per sesi untuk meninjaunya.
 - Tombol **Cetak / Simpan PDF** membuka dialog cetak browser dan menyertakan rincian evaluasi. Buka perbandingan terlebih dahulu untuk menyertakannya. Pilih tujuan simpan PDF bila tersedia di perangkat.
+
+### Membaca grafik subtopik
+
+Panjang batang menunjukkan porsi poin sesi ini pada skala 0–100%. Pada panel perkembangan, garis tegak menandai porsi poin gabungan sesi sebelumnya. Angka persentase dan jumlah soal tetap tersedia di samping grafik. Ketuk baris untuk membuka pembahasan yang sesuai. Perubahan dari satu atau dua soal perlu dikonfirmasi dengan soal lain sebelum mengubah rencana belajar.
 
 ### Penyimpanan dan akses
 

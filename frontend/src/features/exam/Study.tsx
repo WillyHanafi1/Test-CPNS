@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Bookmark, Check, NotebookPen, RotateCcw } from "lucide-react";
+import { Bookmark, Check, NotebookPen, RotateCcw, ZoomIn } from "lucide-react";
 import { useResource } from "@/lib/useResource";
 import { useAuth } from "@/context/AuthContext";
 import { api, ApiError } from "@/lib/api";
@@ -64,14 +64,19 @@ const empty: Entry = {
   reviewed: false,
 };
 
+type Draft = { base: Entry; entry: Entry };
+function sameEntry(a: Entry, b: Entry) {
+  return (Object.keys(empty) as (keyof Entry)[]).every((k) => a[k] === b[k]);
+}
+
 export function useStudy(session: string, enabled: boolean, history = false) {
   const { user } = useAuth();
-  const [drafts, setDrafts] = useState<Record<string, Entry>>({});
+  const [drafts, setDrafts] = useState<Record<string, Draft>>({});
   const prefix = JSON.stringify([user?.id, session]);
-  function setDraft(id: string, entry?: Entry) {
+  function setDraft(id: string, draft?: Draft) {
     setDrafts((previous) => {
       const next = { ...previous };
-      if (entry) next[prefix + id] = entry;
+      if (draft) next[prefix + id] = draft;
       else delete next[prefix + id];
       return next;
     });
@@ -90,7 +95,8 @@ export function useStudy(session: string, enabled: boolean, history = false) {
       | { question_id: string; entry: Entry | null }
       | { goal: Goal | null },
   ) {
-    if (busy || !data || conflict || resource.refreshing) return false;
+    if (busy || !data || conflict || resource.refreshing || resource.error)
+      return false;
     setBusy(true);
     setFailure("");
     try {
@@ -116,7 +122,7 @@ export function useStudy(session: string, enabled: boolean, history = false) {
     setDraft,
     loading: resource.loading || resource.refreshing,
     error: resource.error || failure,
-    conflict,
+    conflict: conflict || !!resource.error,
     busy,
     save,
     reload: () => {
@@ -154,16 +160,22 @@ export function Reflection({
   optimal: boolean;
 }) {
   const stored = study.data?.entries[q.id] ?? empty;
-  const draft = study.draft(q.id) ?? stored;
+  const pending = study.draft(q.id);
+  const draft = pending?.entry ?? stored;
   const [message, setMessage] = useState("");
-  const dirty = (Object.keys(empty) as (keyof Entry)[]).some(
-    (k) => draft[k] !== stored[k],
-  );
+  const dirty = !sameEntry(draft, stored);
+  // Versioning covers the whole session. Ask only when this question changed.
+  const diverged = dirty && !!pending && !sameEntry(pending.base, stored);
   function edit(value: Partial<Entry>) {
     setMessage("");
-    study.setDraft(q.id, { ...draft, ...value });
+    const entry = { ...draft, ...value };
+    study.setDraft(
+      q.id,
+      sameEntry(entry, stored) ? undefined : { entry, base: stored },
+    );
   }
   async function submit(clear: boolean) {
+    if (diverged) return;
     if (
       clear &&
       !window.confirm("Hapus catatan, penanda, dan progres soal ini?")
@@ -189,10 +201,56 @@ export function Reflection({
         </h3>
         {stored.reviewed && <span className={styles.tag}>Sudah ditinjau</span>}
       </div>
+      {diverged && (
+        <section className={styles.tile}>
+          <strong role="alert">
+            Catatan soal ini berubah di perangkat lain.
+          </strong>
+          <div>
+            <b>Versi tersimpan</b>
+            <p style={{ whiteSpace: "pre-wrap" }}>
+              {stored.note || "Tidak ada catatan."}
+            </p>
+            <p>
+              {[
+                stored.saved && "Disimpan",
+                stored.reviewed && "Sudah ditinjau",
+                stored.understood && "Sudah paham",
+                stored.reason && reasons[stored.reason],
+              ]
+                .filter(Boolean)
+                .join(" · ") || "Tanpa penanda atau alasan."}
+            </p>
+          </div>
+          <p>
+            Formulir di bawah berisi drafmu. Jika kamu mempertahankannya, klik
+            Simpan catatan untuk mengganti versi tersimpan.
+          </p>
+          <div className="inline">
+            <button
+              type="button"
+              className="button button-small"
+              onClick={() => study.setDraft(q.id)}
+            >
+              Gunakan versi tersimpan
+            </button>
+            <button
+              type="button"
+              className="button button-small button-secondary"
+              onClick={() =>
+                study.setDraft(q.id, { base: stored, entry: draft })
+              }
+            >
+              Pertahankan draf
+            </button>
+          </div>
+        </section>
+      )}
       <div className={styles.checks}>
         <label>
           <input
             type="checkbox"
+            disabled={diverged}
             checked={draft.saved}
             onChange={(e) => edit({ saved: e.target.checked })}
           />{" "}
@@ -201,6 +259,7 @@ export function Reflection({
         <label>
           <input
             type="checkbox"
+            disabled={diverged}
             checked={draft.reviewed}
             onChange={(e) =>
               edit({
@@ -214,6 +273,7 @@ export function Reflection({
         <label>
           <input
             type="checkbox"
+            disabled={diverged}
             checked={draft.understood}
             onChange={(e) =>
               edit({
@@ -229,6 +289,7 @@ export function Reflection({
         <label>
           Alasan kesalahan
           <select
+            disabled={diverged}
             value={draft.reason ?? ""}
             onChange={(e) =>
               edit({ reason: (e.target.value || null) as Cause | null })
@@ -246,6 +307,7 @@ export function Reflection({
       <label>
         Catatan pribadi <small>({draft.note.length}/1.000)</small>
         <textarea
+          readOnly={diverged}
           rows={3}
           maxLength={1000}
           value={draft.note}
@@ -256,7 +318,7 @@ export function Reflection({
       <div className="inline">
         <button
           type="button"
-          disabled={!dirty || study.busy || study.conflict}
+          disabled={!dirty || diverged || study.busy || study.conflict}
           className="button button-small"
           onClick={() => submit(false)}
         >
@@ -265,13 +327,13 @@ export function Reflection({
         {study.data?.entries[q.id] && (
           <button
             className="button button-small button-secondary"
-            disabled={study.busy || study.conflict}
+            disabled={diverged || study.busy || study.conflict}
             onClick={() => submit(true)}
           >
             Hapus catatan
           </button>
         )}
-        {dirty && (
+        {dirty && !diverged && (
           <button
             type="button"
             className="button button-small button-secondary"
@@ -380,24 +442,36 @@ export function Practice({
             />
           )}
           {!answer ? (
-            q.options.map((o) => (
-              <button
-                className={styles.choice}
-                key={o.id}
-                onClick={() => setAnswers([...answers, o.id])}
-              >
-                <b>{o.label}</b>
-                <span>
-                  {o.content && <ExamText>{o.content}</ExamText>}
-                  {o.image_url && (
-                    <QuestionImage
-                      image={{ src: o.image_url, label: "Opsi " + o.label }}
-                      small
-                    />
+            q.options.map((o) => {
+              const image = o.image_url
+                ? { src: o.image_url, label: "Gambar opsi " + o.label }
+                : null;
+              return (
+                <div key={o.id} className={styles.practiceOption}>
+                  <button
+                    type="button"
+                    className={styles.choice}
+                    onClick={() => setAnswers([...answers, o.id])}
+                  >
+                    <b>{o.label}</b>
+                    <span>
+                      {o.content && <ExamText>{o.content}</ExamText>}
+                      {image && <QuestionImage image={image} small />}
+                    </span>
+                  </button>
+                  {image && (
+                    <button
+                      type="button"
+                      className="button button-secondary button-icon"
+                      aria-label={"Perbesar gambar opsi " + o.label}
+                      onClick={() => zoom(image)}
+                    >
+                      <ZoomIn size={17} aria-hidden="true" />
+                    </button>
                   )}
-                </span>
-              </button>
-            ))
+                </div>
+              );
+            })
           ) : (
             <>
               <ReviewChoices

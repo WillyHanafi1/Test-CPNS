@@ -46,6 +46,7 @@ type Props = {
   rows: Outcome[];
   analysis?: Analysis;
   legacy: boolean;
+  focus?: { segment: string; topic: string; gap: number };
 };
 
 function GoalEditor({
@@ -89,6 +90,7 @@ function GoalEditor({
       <label>
         Segmen target
         <select
+          disabled={study.busy || study.conflict}
           value={segment}
           onChange={(e) => {
             const s = e.target.value as Subject;
@@ -108,6 +110,7 @@ function GoalEditor({
         Target poin (maks. {limit(segment)})
         <input
           type="number"
+          disabled={study.busy || study.conflict}
           required
           min="1"
           max={limit(segment)}
@@ -149,7 +152,14 @@ function GoalEditor({
   );
 }
 
-function History({ session, rows, scores, analysis, legacy }: Props) {
+function History({
+  session,
+  rows,
+  scores,
+  analysis,
+  legacy,
+  focus: recommendation,
+}: Props) {
   const study = useStudy(session, true, true);
   const prior = study.data?.previous ?? [];
   const previous = prior[0];
@@ -207,14 +217,16 @@ function History({ session, rows, scores, analysis, legacy }: Props) {
       t.samples >= 2 &&
       t.previousTotal >= 5,
   );
-  const priority = subjects
-    .filter((s) => rows.some((q) => q.segment === s))
-    .sort(
-      (a, b) =>
-        scoreOf(scores, a) -
-        grade(scores, a) -
-        (scoreOf(scores, b) - grade(scores, b)),
-    )[0];
+  const priority =
+    subjects.find((s) => s === recommendation?.segment) ??
+    subjects
+      .filter((s) => rows.some((q) => q.segment === s))
+      .sort(
+        (a, b) =>
+          scoreOf(scores, a) -
+          grade(scores, a) -
+          (scoreOf(scores, b) - grade(scores, b)),
+      )[0];
   const goal = previous?.goal;
   const valid = reliable(analysis);
   const changes: [string, number, number][] = previous
@@ -337,7 +349,9 @@ function History({ session, rows, scores, analysis, legacy }: Props) {
                     <p>
                       Porsi poin sebelumnya digabung dari maksimal 5 sesi
                       terakhir, termasuk ujian ulang pada paket yang sama.
-                      Jumlah soal bisa berbeda.
+                      Panjang batang menunjukkan porsi poin sesi ini. Garis
+                      tegak menandai porsi poin sebelumnya. Jumlah soal bisa
+                      berbeda.
                     </p>
                     <div className={styles.rows}>
                       {comparisons.map((t) => (
@@ -349,7 +363,7 @@ function History({ session, rows, scores, analysis, legacy }: Props) {
                             segment: t.segment,
                           })}
                         >
-                          <div>
+                          <div className={styles.topicRow}>
                             <b>
                               {t.segment} · {t.topic}
                             </b>
@@ -357,6 +371,13 @@ function History({ session, rows, scores, analysis, legacy }: Props) {
                               {t.previousTotal} soal dari {t.samples} sesi →{" "}
                               {t.total} soal sesi ini
                             </small>
+                            <div className={styles.meter} aria-hidden="true">
+                              <i style={{ width: t.percent + "%" }} />
+                              <span
+                                className={styles.historyMark}
+                                style={{ left: t.previous + "%" }}
+                              />
+                            </div>
                           </div>
                           <strong>
                             {t.previous}% → {t.percent}%
@@ -453,9 +474,7 @@ function History({ session, rows, scores, analysis, legacy }: Props) {
   );
 }
 
-export function ProgressPlan(
-  props: Props & { focus?: { segment: string; topic: string; gap: number } },
-) {
+export function ProgressPlan(props: Props) {
   const { focus, session, rows, analysis } = props;
   const [expanded, setExpanded] = useState(false);
   const topic = focus
@@ -511,11 +530,11 @@ export function ProgressPlan(
             className={styles.action}
             href={
               pending
-                ? reviewHref(session, { filter: "unresolved" })
+                ? reviewHref(session, { filter: "needs-review" })
                 : "/catalog"
             }
           >
-            {pending ? "Pelajari lagi" : "Pilih paket lain"}{" "}
+            {pending ? "Tinjau " + pending + " soal" : "Pilih paket lain"}{" "}
             <ArrowRight size={15} />
           </Link>
         </div>

@@ -62,6 +62,13 @@ test("a failed subject without a time group outranks a passed subject", () => {
   assert.equal(p.fallback, true);
   assert.equal(p.focus?.segment, "TIU");
   assert.equal(p.deficit?.margin, -5);
+  const passed = evaluationPlan(
+    { score_twk: 100, score_tiu: 90, score_tkp: 210, total_score: 400 },
+    items,
+    a,
+  );
+  assert.equal(passed.focus?.segment, "TIU");
+  assert.equal(passed.fallback, true);
 });
 test("pace buckets cover blank, partial, missing, fast and slow boundaries", () => {
   assert.equal(paceKey(items[2], 1000), "blank");
