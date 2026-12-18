@@ -399,6 +399,14 @@ export function ResultView({ id }: { id: string }) {
                 );
               })}
             </div>
+            {data.ranking_available && data.revision_id && (
+              <ResultRanking
+                packageId={data.package_id}
+                revisionId={data.revision_id}
+                score={data.total_score}
+                isPassed={data.is_passed}
+              />
+            )}
             <ThresholdComparison scores={data} />
             <div className={styles.resultActions}>
               <Link className="button" href={reviewUrl}>
@@ -435,14 +443,6 @@ export function ResultView({ id }: { id: string }) {
               Lihat perkembangan saya{" "}
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
-            {data.ranking_available && data.revision_id && (
-              <ResultRanking
-                packageId={data.package_id}
-                revisionId={data.revision_id}
-                score={data.total_score}
-                isPassed={data.is_passed}
-              />
-            )}
             <ResultReferralOffer packageId={data.package_id} sessionId={id} />
             <p className="muted" style={{ fontSize: 13 }}>
               Passing Grade ini berlaku untuk simulasi. Untuk seleksi resmi,

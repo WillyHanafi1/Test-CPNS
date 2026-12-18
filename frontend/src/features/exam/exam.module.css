@@ -679,6 +679,8 @@ label.optionHit {
 }
 @media print {
   .analysisAnchor ~ :not(p),
+  .rankSection,
+  .rankStrip,
   .resultActions,
   .scoreReviewLink {
     display: none !important;

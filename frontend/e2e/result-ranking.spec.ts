@@ -83,6 +83,26 @@ test("result shows split left-rail rank board with 3-color subtest bars without 
     "Kamu peserta pertama yang selesai",
   );
   await expect(page.getByLabel("Peringkat peserta").getByRole("listitem")).toHaveCount(1);
+  await expect(
+    page
+      .getByRole("heading", {
+        name: /^(TKP · Karakteristik Pribadi|Leaderboard Paket Ini)$/,
+      })
+      .or(
+        page.getByText("Bandingkan ambang sesuai kebutuhan CPNS 2026", {
+          exact: true,
+        }),
+      ),
+  ).toHaveText([
+    "TKP · Karakteristik Pribadi",
+    "Leaderboard Paket Ini",
+    "Bandingkan ambang sesuai kebutuhan CPNS 2026",
+  ]);
+  await page.getByRole("link", { name: "Pola pengerjaan ↓" }).click();
+  await expect(page).toHaveURL(/#analysis$/);
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator("#result-leaderboard")).toBeHidden();
+  await page.emulateMedia({ media: "screen" });
 
   state = "preview";
   const count = rankingRequests;
