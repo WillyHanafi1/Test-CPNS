@@ -1,5 +1,7 @@
 # Analisis pengerjaan ujian
 
+Lihat [panduan latihan adaptif dan grafik ambang](adaptive-practice.md) untuk alur dari Hasil ke latihan harian, pengulangan berjeda, penulisan alasan per opsi dan acuan simulasi CPNS.
+
 Lihat [uji gangguan dan beban ujian](exam-scenarios.md) untuk menjalankan simulasi lokal dan membaca metriknya.
 
 Sesi simulasi dengan revisi paket tetap mendukung rekaman v1 dan v2. Pratinjau dan sesi lama tanpa waktu mulai tetap memakai alur ujian biasa. Laporan tersedia untuk pemilik sesi setelah statusnya `finished`. Data dari browser merupakan estimasi untuk belajar dan tidak menentukan nilai, peringkat, atau kelulusan. Lihat juga [audit dan rencana P0–P3](exam-analytics-review-plan-2026-12-17.md).

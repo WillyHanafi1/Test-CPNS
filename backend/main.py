@@ -16,6 +16,7 @@ from starlette.requests import cookie_parser
 from backend.api.v1.endpoints.auth import router as auth_router
 from backend.api.v1.endpoints.package_api import router as package_router
 from backend.api.v1.endpoints.exam import router as exam_router
+from backend.api.v1.endpoints.learning import router as learning_router
 from backend.api.v1.endpoints.admin_questions import router as admin_questions_router
 from backend.api.v1.endpoints.admin_import import router as admin_import_router
 from backend.api.v1.endpoints.admin_packages import router as admin_packages_router
@@ -194,6 +195,7 @@ app.add_middleware(RequestGuardAndLogMiddleware)
 app.include_router(auth_router, prefix="/api/v1")
 app.include_router(package_router, prefix="/api/v1")
 app.include_router(exam_router, prefix="/api/v1")
+app.include_router(learning_router, prefix="/api/v1")
 app.include_router(admin_questions_router, prefix="/api/v1")
 app.include_router(admin_import_router, prefix="/api/v1")
 app.include_router(admin_packages_router, prefix="/api/v1")

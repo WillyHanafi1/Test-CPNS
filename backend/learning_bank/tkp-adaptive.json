@@ -1,0 +1,596 @@
+[
+  {
+    "id": "tkp-layanan-01",
+    "topic": "Pelayanan Publik",
+    "prompt": "Seorang warga datang kembali karena permohonannya tertahan. Tanda terima menyatakan berkas lengkap, tetapi sistem mencatat satu lampiran kurang. Anda berwenang memeriksa arsip dan meminta verifikasi unit pengolah. Apa tindakan Anda?",
+    "options": [
+      {
+        "text": "Meminta warga mengunggah ulang lampiran agar proses bisa segera dilanjutkan.",
+        "score": 2,
+        "why": "Unggahan ulang mungkin membantu, tetapi warga menanggung pekerjaan tambahan sebelum Anda memeriksa kesalahan internal."
+      },
+      {
+        "text": "Memeriksa arsip bersama warga lalu mengirim hasilnya ke unit pengolah untuk diverifikasi.",
+        "score": 4,
+        "why": "Anda memakai bukti yang tersedia dan menghubungi unit tepat. Warga masih belum tahu kapan memperoleh kepastian."
+      },
+      {
+        "text": "Mengarahkan warga mengulang permohonan dari awal karena data di sistem menjadi acuan.",
+        "score": 1,
+        "why": "Permohonan ganda bisa memperpanjang antrean dan mengabaikan bukti penerimaan yang sah."
+      },
+      {
+        "text": "Mencocokkan arsip, meminta verifikasi unit pengolah, lalu memberi nomor tindak lanjut dan waktu pembaruan kepada warga.",
+        "score": 5,
+        "why": "Anda menelusuri selisih data sesuai kewenangan sekaligus mengambil tanggung jawab atas komunikasi berikutnya."
+      },
+      {
+        "text": "Mencatat pengaduan dan memberi nomor pelacakan sesuai prosedur umum.",
+        "score": 3,
+        "why": "Pengaduan menjadi terlacak. Kesempatan untuk langsung memeriksa arsip dan mempercepat penyelesaian belum dimanfaatkan."
+      }
+    ],
+    "principle": "Jika dua catatan layanan bertentangan, telusuri sumbernya dan pastikan pemohon mengetahui siapa yang akan memberi kabar serta kapan."
+  },
+  {
+    "id": "tkp-layanan-02",
+    "topic": "Pelayanan Publik",
+    "prompt": "Papan informasi masih memuat jam layanan lama. Dua warga tiba setelah loket tutup karena mengikuti papan itu. Anda piket informasi dan dapat membantu pemesanan jadwal tanpa mengubah urutan antrean. Apa respons terbaik?",
+    "options": [
+      {
+        "text": "Meminta maaf, membantu memilih slot yang tersedia, memasang pemberitahuan sementara sesuai kewenangan, dan mengusulkan penggantian papan.",
+        "score": 5,
+        "why": "Warga memperoleh jadwal pasti dan orang berikutnya terhindar dari informasi keliru. Antrean tetap adil."
+      },
+      {
+        "text": "Menjanjikan keduanya akan dilayani paling awal besok meskipun sudah ada pemesan.",
+        "score": 1,
+        "why": "Janji melampaui kewenangan dan menggeser hak pemesan lain."
+      },
+      {
+        "text": "Menunjukkan jam terbaru di situs dan meminta warga memeriksanya sebelum berangkat lain kali.",
+        "score": 2,
+        "why": "Informasi baru disampaikan, tetapi beban sepenuhnya dialihkan kepada warga yang mengandalkan pengumuman kantor."
+      },
+      {
+        "text": "Meminta maaf, menjelaskan jam layanan, dan mengirim permintaan penggantian papan.",
+        "score": 3,
+        "why": "Sumber masalah mulai ditangani. Warga yang sudah datang masih harus mencari jadwal sendiri."
+      },
+      {
+        "text": "Membantu kedua warga memesan slot terdekat dan mengirim konfirmasi jadwal.",
+        "score": 4,
+        "why": "Kebutuhan langsung warga tertangani dengan adil. Papan yang keliru masih akan memengaruhi pengunjung lain."
+      }
+    ],
+    "principle": "Pulihkan akses warga yang dirugikan sambil memperbaiki sumber informasi. Hormati hak pengunjung lain dalam antrean."
+  },
+  {
+    "id": "tkp-layanan-03",
+    "topic": "Pelayanan Publik",
+    "prompt": "Di loket pengaduan, pengunjung kesulitan mendengar penjelasan Anda di ruang yang ramai. Ia didampingi teman dan ingin mengurus sendiri. Tersedia ruang tenang dan sarana komunikasi tertulis. Apa yang Anda lakukan?",
+    "options": [
+      {
+        "text": "Menuliskan ringkasan prosedur pada kertas dan menyerahkannya langsung kepada pengunjung.",
+        "score": 3,
+        "why": "Cara tertulis membantu tanpa perantara. Anda masih perlu memastikan cara itu cocok dan memberi kesempatan bertanya."
+      },
+      {
+        "text": "Menjelaskan rincian pengaduan kepada temannya agar nanti diteruskan di rumah.",
+        "score": 1,
+        "why": "Anda mengabaikan keinginan pengunjung untuk mengurus sendiri dan membuka informasi tanpa persetujuannya."
+      },
+      {
+        "text": "Mengajak pengunjung ke ruang tenang, memperlambat penjelasan, dan memeriksa pemahamannya.",
+        "score": 4,
+        "why": "Lingkungan dan umpan balik membaik. Anda telah memilih cara komunikasi tanpa menanyakan preferensi pengunjung."
+      },
+      {
+        "text": "Memintanya kembali pada jam yang biasanya sepi agar percakapan lebih jelas.",
+        "score": 2,
+        "why": "Kondisi ruang diperhatikan, tetapi layanan tertunda padahal ada pilihan yang dapat digunakan saat itu."
+      },
+      {
+        "text": "Menawarkan ruang tenang atau komunikasi tertulis, mengikuti pilihannya, dan memastikan langkah berikutnya dipahami.",
+        "score": 5,
+        "why": "Pengunjung tetap memegang kendali, dapat menyampaikan pengaduan dengan nyaman, dan mendapat kepastian tindak lanjut."
+      }
+    ],
+    "principle": "Biarkan pengguna layanan memilih cara komunikasi yang sesuai. Jaga kerahasiaan dan pastikan informasi dapat dipahami langsung."
+  },
+  {
+    "id": "tkp-jejaring-01",
+    "topic": "Jejaring Kerja",
+    "prompt": "Dua dinas memasok data kegiatan untuk laporan bersama. Dinas pertama menghitung kunjungan, sedangkan dinas kedua menghitung orang unik. Anda koordinator laporan dan tenggat masih tiga hari. Langkah apa yang paling tepat?",
+    "options": [
+      {
+        "text": "Mengundang kedua dinas menyepakati definisi lalu meminta mereka mengirim angka sesuai definisi itu.",
+        "score": 4,
+        "why": "Koordinasi menyentuh akar masalah, tetapi tanpa contoh bersama perbedaan penerapan masih bisa muncul."
+      },
+      {
+        "text": "Mempertemukan pemilik data, menetapkan indikator bersama, menguji sampel, dan mencatat penanggung jawab tiap pembaruan.",
+        "score": 5,
+        "why": "Kesamaan arti dan cara hitung diperiksa sebelum tenggat. Catatan tanggung jawab juga memudahkan laporan berikutnya."
+      },
+      {
+        "text": "Memilih definisi dinas yang paling cepat merespons lalu meminta dinas lain mengikutinya.",
+        "score": 2,
+        "why": "Ada upaya menyeragamkan data, tetapi keputusan sepihak mengabaikan kelayakan dan tujuan indikator."
+      },
+      {
+        "text": "Menjumlahkan kedua angka lalu menambahkan keterangan bahwa metode pengumpulan berbeda.",
+        "score": 1,
+        "why": "Catatan kaki tidak membuat jumlah kunjungan dan jumlah orang unik bisa dijumlahkan secara bermakna."
+      },
+      {
+        "text": "Menyajikan dua kolom terpisah dengan definisi masing-masing dan meminta arahan ketua tim.",
+        "score": 3,
+        "why": "Perbedaan terlihat jelas dan data terjaga. Kesempatan menyepakati metode bersama dalam tiga hari belum digunakan."
+      }
+    ],
+    "principle": "Sepakati definisi dan metode perhitungan bersama pemilik data sebelum menggabungkan angka. Uji kesepakatan pada contoh nyata."
+  },
+  {
+    "id": "tkp-jejaring-02",
+    "topic": "Jejaring Kerja",
+    "prompt": "Mitra komunitas membatalkan penggunaan aula dua hari sebelum pelatihan. Unit tetangga memiliki ruang kosong yang bisa dipinjam melalui persetujuan resmi. Anda memegang koordinasi tempat dan komunikasi peserta. Apa langkah Anda?",
+    "options": [
+      {
+        "text": "Segera mengirim alamat ruang baru kepada peserta sambil menunggu jawaban unit tetangga.",
+        "score": 1,
+        "why": "Ruang kosong belum tentu disetujui untuk kegiatan Anda. Pengumuman prematur dapat membuat peserta salah tujuan."
+      },
+      {
+        "text": "Menyampaikan kendala kepada pimpinan, menyertakan alternatif ruang, dan meminta keputusan.",
+        "score": 3,
+        "why": "Anda menawarkan solusi, tetapi koordinasi awal dengan pihak pemilik ruang yang menjadi tugas Anda masih tertunda."
+      },
+      {
+        "text": "Memeriksa kapasitas dan izin ruang, menyepakati tugas baru dengan mitra, lalu mengabari peserta setelah tempat dikonfirmasi.",
+        "score": 5,
+        "why": "Tempat, izin, peran mitra dan pesan kepada peserta ditangani dalam urutan yang mengurangi risiko perubahan kedua."
+      },
+      {
+        "text": "Mengurus izin pinjam ruang lalu mengirim lokasi yang telah disetujui kepada peserta.",
+        "score": 4,
+        "why": "Lokasi menjadi pasti dan peserta mendapat kabar. Kesiapan mitra mengatur perlengkapan di tempat baru belum dipastikan."
+      },
+      {
+        "text": "Meminta komunitas mencari pengganti sendiri karena aula adalah bagian dari kontribusinya.",
+        "score": 2,
+        "why": "Pembagian awal diingatkan, tetapi hubungan kerja dan tenggat dapat terganggu saat alternatif internal diabaikan."
+      }
+    ],
+    "principle": "Ketika rencana berubah, konfirmasikan kewenangan, sumber daya dan pembagian tugas sebelum memberi kepastian kepada peserta."
+  },
+  {
+    "id": "tkp-jejaring-03",
+    "topic": "Jejaring Kerja",
+    "prompt": "Dalam rapat lintas unit, dua tim saling menyalahkan atas keterlambatan serah terima. Anda memimpin rapat. Kedua tim membawa bukti waktu pengiriman dan penerimaan yang berbeda. Apa yang Anda lakukan?",
+    "options": [
+      {
+        "text": "Mengumpulkan bukti dari kedua tim lalu menyusun usulan prosedur sendiri untuk dibahas pada rapat berikutnya.",
+        "score": 3,
+        "why": "Bukti mulai diperiksa dan konflik mereda. Peluang mengklarifikasi penyebab bersama saat kedua tim hadir terlewat."
+      },
+      {
+        "text": "Meminta kedua pihak menghentikan perdebatan dan kembali mengikuti jadwal semula.",
+        "score": 2,
+        "why": "Rapat dapat berlanjut, tetapi jadwal lama belum menjawab perbedaan catatan serah terima."
+      },
+      {
+        "text": "Memetakan alur dengan kedua tim, membandingkan bukti, lalu menyepakati tanda terima, penanggung jawab dan waktu evaluasi.",
+        "score": 5,
+        "why": "Kedua pihak berkontribusi pada diagnosis dan menyetujui cara untuk menguji perbaikan."
+      },
+      {
+        "text": "Menetapkan tim pengirim bersalah karena proses dimulai di unit mereka.",
+        "score": 1,
+        "why": "Kesimpulan diambil sebelum bukti diperiksa sehingga kepercayaan antarunit dapat rusak."
+      },
+      {
+        "text": "Meminta tiap tim menjelaskan alur, kemudian menyepakati format tanda terima bersama.",
+        "score": 4,
+        "why": "Kesepakatan membantu mencegah selisih berikutnya. Belum ada pihak dan waktu yang ditetapkan untuk mengevaluasi hasilnya."
+      }
+    ],
+    "principle": "Ubah perbedaan antarunit menjadi pemeriksaan alur kerja yang dapat diuji. Tetapkan kriteria serah terima yang disepakati kedua pihak."
+  },
+  {
+    "id": "tkp-sosbud-01",
+    "topic": "Sosial Budaya",
+    "prompt": "Pelatihan warga dijadwalkan bersamaan dengan kegiatan adat yang melibatkan banyak keluarga di salah satu dusun. Waktu pelatihan masih dapat diubah. Anda bertanggung jawab memastikan semua dusun mendapat kesempatan setara. Apa tindakan Anda?",
+    "options": [
+      {
+        "text": "Menetapkan jadwal berdasarkan suara terbanyak dari seluruh peserta yang sudah mendaftar.",
+        "score": 2,
+        "why": "Pemungutan suara mengikutsertakan peserta terdaftar, tetapi warga yang terkendala mungkin belum sempat mendaftar."
+      },
+      {
+        "text": "Memeriksa kalender kegiatan bersama perwakilan dusun dan memindahkan acara ke tanggal yang disepakati.",
+        "score": 4,
+        "why": "Konsultasi memperbaiki jadwal. Warga yang masih terhalang pada tanggal baru belum memiliki jalur pengganti."
+      },
+      {
+        "text": "Memeriksa alternatif bersama semua dusun, memilih waktu yang lebih inklusif, dan menyediakan sesi pengganti setara bagi yang tetap terkendala.",
+        "score": 5,
+        "why": "Pilihan jadwal mempertimbangkan adat sekaligus menjamin akses terhadap materi dan interaksi pelatihan."
+      },
+      {
+        "text": "Menjalankan jadwal semula dan membagikan rekaman kepada warga yang berhalangan.",
+        "score": 3,
+        "why": "Ada akses ke materi, tetapi peserta rekaman kehilangan kesempatan praktik dan bertanya secara langsung."
+      },
+      {
+        "text": "Menutup pendaftaran dusun tersebut untuk tahun ini agar pelatihan berjalan sesuai rencana.",
+        "score": 1,
+        "why": "Keputusan mengecualikan warga berdasarkan tempat tinggal tanpa mencari penyesuaian yang tersedia."
+      }
+    ],
+    "principle": "Uji dampak jadwal pada kelompok yang beragam. Libatkan pihak terdampak dan sediakan cara berpartisipasi yang setara."
+  },
+  {
+    "id": "tkp-sosbud-02",
+    "topic": "Sosial Budaya",
+    "prompt": "Dalam konsultasi publik, beberapa warga memahami bahasa Indonesia sehari-hari tetapi kesulitan mengikuti istilah teknis. Sebagian sering memakai bahasa daerah. Fasilitator dwibahasa tersedia. Bagaimana Anda memimpin sesi?",
+    "options": [
+      {
+        "text": "Menggunakan bahasa sederhana, menawarkan bantuan fasilitator sesuai kebutuhan, dan meminta warga meninjau ringkasan masukan mereka.",
+        "score": 5,
+        "why": "Seluruh peserta memiliki bahasa bersama dan dukungan tambahan. Tinjauan ringkasan memastikan pendapat mereka tersampaikan secara tepat."
+      },
+      {
+        "text": "Membagikan daftar istilah beserta contoh dan memberi waktu kepada warga untuk membaca.",
+        "score": 3,
+        "why": "Daftar istilah membantu persiapan, tetapi warga yang masih kesulitan belum mendapat dukungan untuk berpartisipasi."
+      },
+      {
+        "text": "Memberi waktu bicara hanya kepada perwakilan yang lancar memakai istilah teknis.",
+        "score": 1,
+        "why": "Kelancaran bahasa dijadikan syarat menyampaikan pengalaman sehingga sebagian pandangan hilang."
+      },
+      {
+        "text": "Memakai bahasa sederhana dan melibatkan fasilitator saat warga ingin berbicara dalam bahasa daerah.",
+        "score": 4,
+        "why": "Peserta bisa memahami paparan dan berpendapat dengan nyaman. Hasil rangkuman belum diperiksa kembali bersama mereka."
+      },
+      {
+        "text": "Meminta warga bertanya sendiri kepada tetangganya jika ada istilah yang belum jelas.",
+        "score": 2,
+        "why": "Dukungan informal mungkin membantu, tetapi keakuratan tafsir dan kenyamanan warga tidak terjamin."
+      }
+    ],
+    "principle": "Tujuan komunikasi inklusif adalah memberi kesempatan memahami dan menyampaikan pandangan. Periksa pemahaman dengan cara yang menghormati peserta."
+  },
+  {
+    "id": "tkp-sosbud-03",
+    "topic": "Sosial Budaya",
+    "prompt": "Seorang anggota tim baru menjadi sasaran lelucon tentang logatnya. Ia tampak enggan berbicara pada rapat berikutnya. Sebagai ketua tim, apa yang Anda lakukan?",
+    "options": [
+      {
+        "text": "Menghentikan lelucon dan menegaskan kepada seluruh tim bahwa setiap anggota berhak berbicara dengan nyaman.",
+        "score": 4,
+        "why": "Batas perilaku dibuat jelas. Anggota terdampak belum memperoleh ruang pribadi untuk menyampaikan kebutuhannya."
+      },
+      {
+        "text": "Memintanya berlatih menghilangkan logat agar lebih mudah diterima tim.",
+        "score": 1,
+        "why": "Penyesuaian dibebankan kepada orang yang menjadi sasaran, sedangkan perilaku mengejek dibiarkan."
+      },
+      {
+        "text": "Menemuinya secara pribadi dan menawarkan pendampingan saat ia menyampaikan ide.",
+        "score": 3,
+        "why": "Dukungan personal berguna. Perilaku tim yang memicu ketidaknyamanan masih perlu ditangani."
+      },
+      {
+        "text": "Menghentikan ejekan, mendengarkan anggota itu secara pribadi, menyepakati aturan komunikasi tim dan meninjau penerapannya.",
+        "score": 5,
+        "why": "Perlindungan segera, dukungan personal dan perubahan kebiasaan tim dilakukan tanpa memaksa anggota menceritakan pengalamannya di depan umum."
+      },
+      {
+        "text": "Memberinya tugas menulis notulen agar ia tidak perlu berbicara di rapat berikutnya.",
+        "score": 2,
+        "why": "Tekanan sementara dapat berkurang, tetapi kesempatan menyampaikan ide justru menyempit dan sumber masalah tetap ada."
+      }
+    ],
+    "principle": "Tanggapi perilaku yang merendahkan, dengarkan kebutuhan orang terdampak secara pribadi, lalu bangun kebiasaan komunikasi yang setara."
+  },
+  {
+    "id": "tkp-tik-01",
+    "topic": "Adaptasi terhadap Perkembangan TIK",
+    "prompt": "Tim menghabiskan dua jam tiap pekan untuk menyalin angka laporan. Aplikasi kantor memiliki fitur impor yang disetujui, tetapi belum pernah dicoba oleh tim Anda. Apa langkah yang paling tepat?",
+    "options": [
+      {
+        "text": "Mengikuti pelatihan fitur impor dan mengirim panduan resmi ke grup kerja.",
+        "score": 3,
+        "why": "Pengetahuan dasar bertambah, tetapi kecocokan fitur dengan format laporan tim masih belum diketahui."
+      },
+      {
+        "text": "Menguji impor dengan data contoh, membandingkan hasil dan durasi dengan proses lama, lalu mendampingi tim mencoba alur yang lolos uji.",
+        "score": 5,
+        "why": "Uji memeriksa akurasi sekaligus penghematan waktu. Pendampingan membantu anggota tim memakai alur secara konsisten."
+      },
+      {
+        "text": "Mempertahankan penyalinan manual sampai ada unit lain yang berhasil memakai fitur tersebut.",
+        "score": 2,
+        "why": "Risiko perubahan tertunda, tetapi kesempatan menguji solusi yang sudah disetujui belum dimanfaatkan."
+      },
+      {
+        "text": "Langsung mengganti laporan berjalan dengan hasil impor pertama karena aplikasinya resmi.",
+        "score": 1,
+        "why": "Status aplikasi tidak menjamin setiap kolom terpetakan dengan benar. Laporan berjalan bisa terpengaruh kesalahan yang belum diuji."
+      },
+      {
+        "text": "Menguji impor dengan salinan data contoh, mencocokkan setiap kolom, dan mendokumentasikan hasilnya.",
+        "score": 4,
+        "why": "Akurasi diperiksa dengan baik. Manfaat waktu dan kesiapan rekan menjalankan langkah tersebut masih perlu dipastikan."
+      }
+    ],
+    "principle": "Uji perubahan digital dengan data yang aman dan hasil yang terukur. Bantu pengguna lain menguasai proses sebelum perluasan."
+  },
+  {
+    "id": "tkp-tik-02",
+    "topic": "Adaptasi terhadap Perkembangan TIK",
+    "prompt": "Rekan meminta Anda mengirim daftar pemohon ke akun pesan pribadinya karena ia sedang bekerja dari luar kantor. Daftar itu memuat identitas pribadi. Kantor menyediakan ruang berbagi berizin dan rekan hanya membutuhkan jumlah pemohon per wilayah. Apa respons Anda?",
+    "options": [
+      {
+        "text": "Mengirim seluruh daftar lalu meminta rekan menghapusnya setelah laporan selesai.",
+        "score": 1,
+        "why": "Berkas lengkap berpindah ke sarana pribadi. Permintaan menghapus setelahnya tidak mencegah paparan awal."
+      },
+      {
+        "text": "Menyiapkan rekap per wilayah tanpa identitas di ruang resmi dan meminta rekan mengaksesnya sesuai haknya.",
+        "score": 4,
+        "why": "Jenis data dan kanal sudah tepat. Masih perlu memastikan rekan dapat membuka rekap dari luar kantor untuk memenuhi tenggat."
+      },
+      {
+        "text": "Menolak pengiriman pribadi dan mengarahkan rekan mengajukan permintaan data ke pengelola.",
+        "score": 3,
+        "why": "Batas keamanan terjaga, tetapi rekan belum mendapat rekap yang dapat Anda siapkan langsung."
+      },
+      {
+        "text": "Menawarkan seluruh daftar di ruang resmi setelah rekan memperoleh izin akses.",
+        "score": 2,
+        "why": "Saluran dan izin diperhatikan, namun data per orang melebihi kebutuhan laporan wilayah."
+      },
+      {
+        "text": "Mengonfirmasi wilayah yang dibutuhkan, membagikan rekap tanpa identitas melalui ruang resmi terbatas, dan mengecek akses rekan.",
+        "score": 5,
+        "why": "Kebutuhan dipenuhi dengan data minimum dan izin terkontrol, disertai pemeriksaan bahwa pekerjaan dapat dilanjutkan."
+      }
+    ],
+    "principle": "Pisahkan kebutuhan kerja dari permintaan berkas. Bagikan hanya informasi yang diperlukan lewat sarana resmi dengan akses sesuai tugas."
+  },
+  {
+    "id": "tkp-tik-03",
+    "topic": "Adaptasi terhadap Perkembangan TIK",
+    "prompt": "Portal pendaftaran baru sering menolak berkas berukuran besar. Anda mendapat lima keluhan serupa, tetapi belum tahu batas ukuran yang berlaku. Tersedia lingkungan uji, panduan resmi dan kanal bantuan teknis. Langkah apa yang Anda pilih?",
+    "options": [
+      {
+        "text": "Mengecek batas ukuran pada panduan, membantu kelima pemohon menyesuaikan berkas, lalu mencatat hasilnya.",
+        "score": 4,
+        "why": "Bantuan langsung berbasis informasi resmi. Tim teknis belum dilibatkan untuk mencegah keluhan serupa."
+      },
+      {
+        "text": "Menyarankan semua pemohon mengecilkan berkas semaksimal mungkin dan mencoba lagi.",
+        "score": 2,
+        "why": "Langkah ini mungkin membantu, tetapi tanpa batas yang jelas kualitas dokumen dapat turun dan sumber kegagalan belum pasti."
+      },
+      {
+        "text": "Memeriksa panduan, mencoba berkas contoh di lingkungan uji, membantu pemohon, dan meneruskan temuan kepada tim teknis untuk memperjelas pesan galat.",
+        "score": 5,
+        "why": "Kendala diverifikasi tanpa memakai data pribadi. Bantuan saat ini dan perbaikan bagi pengguna berikutnya berjalan bersama."
+      },
+      {
+        "text": "Mencatat jenis galat tanpa data pemohon dan melaporkannya ke kanal bantuan teknis.",
+        "score": 3,
+        "why": "Pelaporan aman dan relevan. Pemohon masih menunggu meski panduan dan sarana pengujian tersedia."
+      },
+      {
+        "text": "Menyuruh pemohon mengirim dokumen asli ke grup umum agar anggota lain mencoba mengunggah.",
+        "score": 1,
+        "why": "Dokumen pribadi tersebar ke pihak yang tidak perlu menerimanya dan pengujian keluar dari sarana resmi."
+      }
+    ],
+    "principle": "Gunakan bukti yang dapat diulang saat menangani kendala digital. Berikan panduan terverifikasi kepada pengguna tanpa menyebarkan dokumen mereka."
+  },
+  {
+    "id": "tkp-profesional-01",
+    "topic": "Profesionalisme",
+    "prompt": "Satu jam sebelum bahan rapat dibagikan, Anda menemukan rumus yang menggandakan sebagian biaya. Anda menyusun tabel itu dan masih sempat memperbaiki serta meminta pemeriksaan silang. Langkah apa yang Anda ambil?",
+    "options": [
+      {
+        "text": "Memberi tahu koordinator agar distribusi ditahan, memperbaiki rumus, meminta pemeriksaan silang, dan menandai berkas final beserta ringkasan perubahan.",
+        "score": 5,
+        "why": "Penyebaran angka salah dihentikan sejak awal. Koreksi dapat ditelusuri dan telah diperiksa oleh orang lain."
+      },
+      {
+        "text": "Membagikan tabel sesuai jadwal dan baru membahas rumusnya jika ada yang mempertanyakan.",
+        "score": 1,
+        "why": "Kesalahan yang sudah diketahui dibiarkan memengaruhi pembahasan dan keputusan rapat."
+      },
+      {
+        "text": "Mengabari koordinator, memperbaiki rumus, memeriksa sendiri total baru dan menandai revisinya.",
+        "score": 4,
+        "why": "Koreksi dan pelaporan ditangani. Pemeriksaan independen yang masih tersedia akan menambah kepastian."
+      },
+      {
+        "text": "Menahan tabel, memberi tahu koordinator, dan menunggu instruksi perbaikan.",
+        "score": 3,
+        "why": "Penyebaran tercegah, tetapi waktu tersisa belum dimanfaatkan untuk memperbaiki kesalahan yang sudah Anda kenali."
+      },
+      {
+        "text": "Mengurangi total akhir secara manual lalu menyerahkan tabel saat tenggat.",
+        "score": 2,
+        "why": "Perkiraan total bisa membaik, tetapi rumus sumber tetap salah dan akan menghasilkan masalah saat data berubah."
+      }
+    ],
+    "principle": "Akui kesalahan, batasi pemakaian angka yang keliru, periksa perbaikan dan pastikan pengguna menerima versi yang benar."
+  },
+  {
+    "id": "tkp-profesional-02",
+    "topic": "Profesionalisme",
+    "prompt": "Anda diminta memeriksa usulan kegiatan dari beberapa organisasi. Salah satu organisasi dipimpin saudara kandung Anda. Prosedur kantor menyediakan pemeriksa pengganti untuk berkas yang berpotensi menimbulkan konflik kepentingan. Apa yang Anda lakukan?",
+    "options": [
+      {
+        "text": "Menilai berkas itu sendiri dengan standar lebih ketat agar tidak terlihat memihak.",
+        "score": 2,
+        "why": "Standar lebih ketat menciptakan perlakuan berbeda. Potensi konflik tetap ada selama Anda menjadi penilai."
+      },
+      {
+        "text": "Menunda penilaian berkas terkait dan meminta nasihat umum kepada rekan senior tanpa menyebut hubungan keluarga.",
+        "score": 3,
+        "why": "Penundaan sementara mencegah keputusan segera, tetapi informasi yang dibutuhkan untuk menangani konflik belum disampaikan kepada pejabat terkait."
+      },
+      {
+        "text": "Mengungkapkan hubungan kepada koordinator, meminta pengganti resmi untuk berkas itu dan melanjutkan pemeriksaan berkas lain sesuai jadwal.",
+        "score": 5,
+        "why": "Potensi konflik ditangani secara terbuka melalui jalur yang tersedia. Tugas lain tetap selesai tepat waktu."
+      },
+      {
+        "text": "Melaporkan hubungan keluarga dan meminta penggantian penilai untuk seluruh usulan yang menjadi tugas Anda.",
+        "score": 4,
+        "why": "Independensi terjaga, tetapi pengalihan semua berkas menambah beban tim meski konflik terbatas pada satu organisasi."
+      },
+      {
+        "text": "Menghubungi saudara untuk membahas kekurangan usulannya sebelum penilaian dimulai.",
+        "score": 1,
+        "why": "Satu pengusul memperoleh akses khusus kepada pemeriksa yang tidak dimiliki organisasi lain."
+      }
+    ],
+    "principle": "Sampaikan hubungan yang relevan sejak awal dan gunakan mekanisme penugasan ulang. Tetap jalankan bagian tugas yang bebas konflik."
+  },
+  {
+    "id": "tkp-profesional-03",
+    "topic": "Profesionalisme",
+    "prompt": "Atasan memberi Anda tugas mendesak saat Anda sedang menyelesaikan laporan untuk unit lain. Setelah menghitung beban, kedua tenggat tidak mungkin dipenuhi sendiri. Seorang rekan berwenang membantu jika penugasannya disetujui. Apa langkah terbaik?",
+    "options": [
+      {
+        "text": "Menyampaikan benturan waktu kepada atasan dan menunggu urutan prioritas yang dipilih.",
+        "score": 3,
+        "why": "Keterbatasan dilaporkan lebih awal, tetapi pilihan pembagian kerja yang dapat menjaga kedua tenggat belum diusulkan."
+      },
+      {
+        "text": "Menjelaskan sisa pekerjaan, mengusulkan pembagian tugas dengan rekan, meminta keputusan atasan dan menyampaikan jadwal yang disetujui kepada unit terkait.",
+        "score": 5,
+        "why": "Atasan menerima dasar keputusan dan alternatif konkret. Pihak terkait memiliki acuan waktu yang sama."
+      },
+      {
+        "text": "Menyanggupi kedua tenggat tanpa memberi tahu siapa pun agar tidak mengecewakan peminta tugas.",
+        "score": 1,
+        "why": "Komitmen yang sudah diketahui tidak realistis membuat pihak lain kehilangan kesempatan menyesuaikan rencana."
+      },
+      {
+        "text": "Mengutamakan tugas terbaru dan mengabari unit lain setelah laporan terlambat.",
+        "score": 2,
+        "why": "Tugas mendesak ditangani, tetapi penentuan prioritas sepihak dan pemberitahuan terlambat merugikan unit lain."
+      },
+      {
+        "text": "Menyampaikan estimasi kepada atasan, menyepakati prioritas, lalu merundingkan tenggat baru dengan unit lain.",
+        "score": 4,
+        "why": "Koordinasi terbuka dan tenggat menjadi realistis. Kemungkinan memenuhi keduanya dengan bantuan yang disetujui belum dimanfaatkan."
+      }
+    ],
+    "principle": "Kelola benturan tenggat dengan estimasi yang jelas, persetujuan prioritas dan kabar kepada semua pihak terdampak."
+  },
+  {
+    "id": "tkp-antiradikalisme-01",
+    "topic": "Anti Radikalisme",
+    "prompt": "Di forum warga, seorang peserta mengkritik kebijakan dengan keras tetapi tidak mengancam siapa pun. Peserta lain meminta Anda, selaku moderator, mengeluarkannya karena pendapatnya berbeda. Bagaimana Anda merespons?",
+    "options": [
+      {
+        "text": "Mengingatkan semua pihak tentang aturan diskusi dan memberi peserta waktu menyelesaikan kritiknya.",
+        "score": 4,
+        "why": "Anda menjaga hak bicara secara adil. Mengarahkan kritik menjadi masukan yang bisa ditindaklanjuti akan memperkuat hasil forum."
+      },
+      {
+        "text": "Menawarkan agar kritik diserahkan tertulis dan dibahas sesudah forum dengan persetujuan peserta.",
+        "score": 3,
+        "why": "Masukan masih dapat disampaikan, tetapi kesempatan menanggapi secara terbuka berkurang padahal peserta belum melanggar aturan."
+      },
+      {
+        "text": "Meminta peserta menunda kritik sampai semua peserta lain sepakat membahasnya.",
+        "score": 2,
+        "why": "Pendapat berbeda bergantung pada persetujuan mayoritas, sehingga suara yang kurang populer mudah tersisih."
+      },
+      {
+        "text": "Menegaskan aturan tanpa intimidasi, memberi kesempatan menjelaskan kritik, lalu merangkum usulan dan membuka tanggapan bergiliran.",
+        "score": 5,
+        "why": "Anda menjaga keamanan berdiskusi sekaligus mengolah perbedaan menjadi usulan yang dapat diperiksa bersama."
+      },
+      {
+        "text": "Mengeluarkan peserta dan menandainya sebagai ancaman hanya karena menolak kebijakan.",
+        "score": 1,
+        "why": "Perbedaan pandangan diperlakukan sebagai bukti bahaya tanpa tindakan mengancam. Keputusan ini menutup ruang kritik yang sah."
+      }
+    ],
+    "principle": "Bedakan kritik atas kebijakan dari ancaman atau pemaksaan. Jaga ruang berpendapat yang setara dengan aturan yang berlaku untuk semua."
+  },
+  {
+    "id": "tkp-antiradikalisme-02",
+    "topic": "Anti Radikalisme",
+    "prompt": "Di grup koordinasi kegiatan, muncul pesan yang mengajak anggota mengusir peserta dari latar tertentu dengan kekerasan. Tidak ada waktu atau lokasi spesifik yang disebut. Anda pengelola grup dan tersedia jalur pelaporan internal. Apa respons paling tepat?",
+    "options": [
+      {
+        "text": "Menyebarkan tangkapan layar beserta identitas pengirim ke grup publik agar masyarakat menilai sendiri.",
+        "score": 1,
+        "why": "Penyebaran memperluas jangkauan hasutan dan dapat memicu tindakan balasan terhadap orang yang disebut."
+      },
+      {
+        "text": "Mengamankan bukti terbatas, menghentikan penyebaran sesuai aturan grup, menolak ajakan kekerasan dan melaporkannya melalui jalur resmi.",
+        "score": 5,
+        "why": "Bukti tetap tersedia, hasutan tidak dibiarkan berkembang, dan tindak lanjut diserahkan kepada pihak yang berwenang."
+      },
+      {
+        "text": "Menghubungi pengirim secara pribadi dan membiarkan pesan terlihat sambil menunggu penjelasan.",
+        "score": 2,
+        "why": "Klarifikasi pribadi tidak menghentikan ajakan yang sudah bisa dibaca dan diteruskan oleh anggota lain."
+      },
+      {
+        "text": "Menyimpan bukti secara terbatas, menghentikan penyebaran dan mengirim laporan resmi.",
+        "score": 4,
+        "why": "Pembatasan dan pelaporan dilakukan dengan baik. Anggota yang sudah membaca pesan masih memerlukan penegasan batas perilaku di grup."
+      },
+      {
+        "text": "Menghapus pesan sesuai aturan grup lalu mengingatkan anggota agar menghindari kekerasan.",
+        "score": 3,
+        "why": "Penyebaran langsung berkurang, tetapi tanpa bukti dan laporan pihak terkait sulit mengevaluasi risiko lanjutan."
+      }
+    ],
+    "principle": "Tanggapi ajakan kekerasan berdasarkan isi pesannya. Batasi penyebaran, simpan bukti seperlunya dan teruskan kepada pihak berwenang sesuai prosedur."
+  },
+  {
+    "id": "tkp-antiradikalisme-03",
+    "topic": "Anti Radikalisme",
+    "prompt": "Panitia acara menerima kabar berantai bahwa satu komunitas akan membuat kericuhan. Tidak ada sumber jelas atau ancaman langsung. Seorang anggota mengusulkan agar seluruh komunitas dilarang hadir. Apa yang Anda sarankan sebagai ketua panitia?",
+    "options": [
+      {
+        "text": "Mengingatkan panitia agar tidak meneruskan pesan dan mempertahankan aturan acara yang berlaku.",
+        "score": 3,
+        "why": "Penyebaran kabar ditekan dan hak peserta terjaga. Isi kabar belum diperiksa kepada sumber yang dapat dipercaya."
+      },
+      {
+        "text": "Menunda konfirmasi kehadiran komunitas tersebut sampai ada anggota yang membantah pesan.",
+        "score": 2,
+        "why": "Komunitas dibebani pembuktian atas isu tanpa sumber. Penundaan hanya terhadap mereka berisiko menstigma."
+      },
+      {
+        "text": "Meminta verifikasi kepada penanggung jawab keamanan dan menolak larangan berdasarkan asal kelompok.",
+        "score": 4,
+        "why": "Keputusan bertumpu pada fakta dan perlakuan setara. Panitia lain masih perlu diarahkan agar rumor tidak beredar lebih luas."
+      },
+      {
+        "text": "Melarang seluruh anggota komunitas hadir untuk berjaga-jaga tanpa menunggu hasil pemeriksaan.",
+        "score": 1,
+        "why": "Pembatasan kolektif tanpa bukti menghukum peserta berdasarkan identitas dan dapat memperuncing ketegangan."
+      },
+      {
+        "text": "Meminta panitia menghentikan penyebaran, memeriksa kabar melalui koordinator keamanan, dan menerapkan aturan yang sama dengan tindak lanjut jika ada bukti konkret.",
+        "score": 5,
+        "why": "Isu diperiksa tanpa menyebarkannya. Perlakuan terhadap peserta tetap setara dan risiko nyata tetap dapat ditangani."
+      }
+    ],
+    "principle": "Gunakan bukti perilaku saat menilai risiko. Hindari pembatasan berdasarkan identitas dan terapkan pengamanan secara setara."
+  }
+]

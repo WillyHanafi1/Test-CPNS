@@ -78,6 +78,8 @@ async def verify():
         assert revision == ScriptDirectory.from_config(config).get_current_head()
         assert await conn.fetchval("SELECT relrowsecurity FROM pg_class WHERE oid = 'public.exam_study'::regclass")
         assert await conn.fetchval("SELECT count(*) FROM exam_study") == 0
+        assert await conn.fetchval("SELECT relrowsecurity FROM pg_class WHERE oid = 'public.learning_plans'::regclass")
+        assert await conn.fetchval("SELECT count(*) FROM learning_plans") == 0
         assert await conn.fetchval("SELECT count(*) FROM users") == 1
         payment = await conn.fetchrow('SELECT amount,payment_status,paid_at FROM user_transactions')
         assert dict(payment) == {'amount': 3000, 'payment_status': 'success', 'paid_at': None}

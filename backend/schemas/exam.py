@@ -24,6 +24,8 @@ class ExamSessionBase(BaseModel):
 
 class ExamSessionListItem(ExamSessionBase):
     package_title: str
+    passing_grades: dict[str, int] | None = None
+    repeat: bool = False
 
 class ExamSessionList(BaseModel):
     sessions: List[ExamSessionListItem]

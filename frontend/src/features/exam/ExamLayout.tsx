@@ -19,7 +19,9 @@ import ThemeToggle from "@/components/ThemeToggle";
 import Modal from "@/components/Modal";
 import MarkdownRenderer from "@/components/ui/MarkdownRenderer";
 import type { Option, Question } from "@/store/useExamStore";
+import { optionReasons } from "./optionReasons";
 import styles from "./exam.module.css";
+import reasonStyles from "./optionReasons.module.css";
 
 export const segments = ["TWK", "TIU", "TKP"] as const;
 export const segmentNames = {
@@ -224,7 +226,9 @@ export function ExamText({
 }) {
   return (
     <div className={styles.text}>
-      <MarkdownRenderer onImageClick={onImageClick}>{children}</MarkdownRenderer>
+      <MarkdownRenderer onImageClick={onImageClick}>
+        {children}
+      </MarkdownRenderer>
     </div>
   );
 }
@@ -371,61 +375,109 @@ export function ReviewChoices({
 }) {
   const { selected, max } = reviewOutcome(question);
   const tkp = question.segment === "TKP";
+  const { reasons } = optionReasons(
+    question.discussion,
+    question.options,
+    question.segment,
+  );
+  const top = question.options.filter(
+    (option) => max > 0 && option.score === max,
+  );
+  const compare =
+    selected && selected.score < max && top.length === 1 ? top[0] : null;
   return (
-    <ul className={styles.options} aria-label={`Opsi soal ${question.number}`}>
-      {question.options.map((option) => {
-        const best = option.score === max && max > 0;
-        const picked = selected?.id === option.id;
-        const image = option.image_url
-          ? { src: option.image_url, label: `Gambar opsi ${option.label}` }
-          : null;
-        return (
-          <li
-            className={styles.option}
-            data-state={
-              best ? "best" : picked ? (tkp ? "partial" : "wrong") : undefined
-            }
-            key={option.id}
-          >
-            <div className={styles.optionHit}>
-              <span className={styles.letter}>{option.label}</span>
-              <div className={styles.optionContent}>
-                <OptionContent option={option} image={image} />
-                {(best || picked) && (
-                  <p className={styles.optionLabels}>
-                    {best && (
-                      <span>
-                        <Check size={14} aria-hidden="true" />
-                        {tkp ? "Bobot tertinggi" : "Jawaban benar"}
-                      </span>
-                    )}
-                    {picked && (
-                      <span>
-                        {!best && !tkp && <X size={14} aria-hidden="true" />}
-                        Pilihan kamu
-                      </span>
-                    )}
-                  </p>
+    <>
+      {selected && compare && (
+        <aside
+          className={reasonStyles.contrast}
+          aria-label="Perbandingan jawaban"
+        >
+          <strong>
+            {selected.label} dan {compare.label} · Selisih{" "}
+            {max - selected.score} poin
+          </strong>
+          <p>
+            {tkp
+              ? `Apa dampak tindakan ${compare.label} yang belum tercakup dalam pilihan ${selected.label}?`
+              : question.segment === "TIU"
+                ? `Cocokkan langkahmu dengan pembahasan. Pada langkah mana hasilmu mulai berbeda dari opsi ${compare.label}?`
+                : `Syarat apa dalam soal yang dipenuhi opsi ${compare.label} tetapi terlewat pada opsi ${selected.label}?`}
+          </p>
+        </aside>
+      )}
+      <ul
+        className={styles.options}
+        aria-label={`Opsi soal ${question.number}`}
+      >
+        {question.options.map((option) => {
+          const best = option.score === max && max > 0;
+          const picked = selected?.id === option.id;
+          const reason = reasons.get(option.label.toUpperCase());
+          const image = option.image_url
+            ? { src: option.image_url, label: `Gambar opsi ${option.label}` }
+            : null;
+          return (
+            <li
+              className={styles.option}
+              data-state={
+                best ? "best" : picked ? (tkp ? "partial" : "wrong") : undefined
+              }
+              key={option.id}
+            >
+              <div className={styles.optionHit}>
+                <span className={styles.letter}>{option.label}</span>
+                <div className={styles.optionContent}>
+                  <OptionContent option={option} image={image} />
+                  {(best || picked) && (
+                    <p className={styles.optionLabels}>
+                      {best && (
+                        <span>
+                          <Check size={14} aria-hidden="true" />
+                          {tkp ? "Bobot tertinggi" : "Jawaban benar"}
+                        </span>
+                      )}
+                      {picked && (
+                        <span>
+                          {!best && !tkp && <X size={14} aria-hidden="true" />}
+                          Pilihan kamu
+                        </span>
+                      )}
+                    </p>
+                  )}
+                </div>
+                {(tkp || best || picked) && (
+                  <span className={styles.points}>{option.score} poin</span>
                 )}
               </div>
-              {(tkp || best || picked) && (
-                <span className={styles.points}>{option.score} poin</span>
+              {reason && (
+                <details
+                  key={question.id}
+                  className={reasonStyles.reason}
+                  open={picked || compare?.id === option.id}
+                >
+                  <summary>
+                    {tkp
+                      ? `Mengapa opsi ${option.label} mendapat ${option.score} poin?`
+                      : `Mengapa opsi ${option.label} ${best ? "benar" : "kurang tepat"}?`}
+                  </summary>
+                  <ExamText onImageClick={zoom}>{reason}</ExamText>
+                </details>
               )}
-            </div>
-            {image && (
-              <button
-                type="button"
-                className={styles.optionZoom}
-                onClick={() => zoom(image)}
-                aria-label={`Perbesar gambar opsi ${option.label}`}
-              >
-                <ZoomIn size={17} aria-hidden="true" />
-              </button>
-            )}
-          </li>
-        );
-      })}
-    </ul>
+              {image && (
+                <button
+                  type="button"
+                  className={styles.optionZoom}
+                  onClick={() => zoom(image)}
+                  aria-label={`Perbesar gambar opsi ${option.label}`}
+                >
+                  <ZoomIn size={17} aria-hidden="true" />
+                </button>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </>
   );
 }
 

@@ -203,6 +203,15 @@ class ExamResponse(Base):
     __table_args__ = (UniqueConstraint("session_id", "question_id", name="uq_response_session_question"),)
 
 
+class LearningPlan(Base):
+    """Separate practice state, never used to grade or rank a tryout."""
+    __tablename__ = "learning_plans"
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    profile: Mapped[str] = mapped_column(String(24), default="package")
+    progress: Mapped[dict] = mapped_column(JSON, default=dict)
+    version: Mapped[int] = mapped_column(Integer, default=0)
+
+
 class ExamStudy(Base):
     """Personal study state belongs only to the owner of the finished attempt."""
     __tablename__ = "exam_study"

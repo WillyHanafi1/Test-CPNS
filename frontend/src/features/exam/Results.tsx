@@ -26,6 +26,7 @@ import {
   useExamAnalysis,
 } from "./ExamAnalysis";
 import { EvaluationPanel } from "./EvaluationPanel";
+import { ThresholdComparison } from "./ThresholdComparison";
 import {
   Practice,
   Reflection,
@@ -398,6 +399,7 @@ export function ResultView({ id }: { id: string }) {
                 );
               })}
             </div>
+            <ThresholdComparison scores={data} />
             <div className={styles.resultActions}>
               <Link className="button" href={reviewUrl}>
                 <BookOpen size={17} aria-hidden="true" /> Lihat Pembahasan

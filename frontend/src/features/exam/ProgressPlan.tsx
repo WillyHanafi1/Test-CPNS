@@ -552,9 +552,24 @@ export function ProgressPlan(props: Props) {
             className={styles.action}
             href={reviewHref(session, { ...topic, practice: "1" })}
           >
-            Mulai latihan <ArrowRight size={15} />
+            Ulangi soal paket <ArrowRight size={15} />
           </Link>
         </div>
+      </div>
+      <div className="between" style={{ gap: 12, flexWrap: "wrap" }}>
+        <div>
+          <h3>Uji dengan soal lain</h3>
+          <p>
+            Kerjakan set pendek dari bank latihan terpisah. Soal yang jatuh
+            tempo didahulukan.
+          </p>
+        </div>
+        <Link
+          className="button button-small"
+          href={"/belajar?source=" + encodeURIComponent(session)}
+        >
+          Latihan adaptif <ArrowRight size={15} />
+        </Link>
       </div>
       <details
         className={styles.fold}

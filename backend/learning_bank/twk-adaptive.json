@@ -1,0 +1,596 @@
+[
+  {
+    "id": "twk-nas-01",
+    "topic": "Nasionalisme",
+    "prompt": "Dua daerah berselisih karena keduanya ingin memakai nama daerahnya untuk merek beras bersama. Petani meminta asal beras tetap diketahui dan pemasaran dilakukan sebagai satu kelompok. Usulan yang memenuhi keduanya adalah …",
+    "options": [
+      {
+        "text": "Memakai nama daerah penghasil terbesar.",
+        "score": 0,
+        "why": "Kelompok kecil kehilangan keterangan asal."
+      },
+      {
+        "text": "Mendaftarkan dua merek dan memisahkan distributor.",
+        "score": 0,
+        "why": "Asal terlihat, tetapi pemasaran bersama hilang."
+      },
+      {
+        "text": "Memakai satu merek kelompok dan mencetak daerah asal pada tiap kemasan.",
+        "score": 5,
+        "why": "Identitas kelompok dan asal produksi sama-sama dapat dikenali."
+      },
+      {
+        "text": "Memakai merek nasional tanpa keterangan lain.",
+        "score": 0,
+        "why": "Nama bersama menyamarkan asal beras."
+      },
+      {
+        "text": "Merotasi nama daerah pada semua kemasan setiap bulan.",
+        "score": 0,
+        "why": "Nama yang tertera bisa berbeda dari asal beras."
+      }
+    ],
+    "principle": "Kerja sama antardaerah dapat berjalan sambil mempertahankan identitas lokal."
+  },
+  {
+    "id": "twk-nas-02",
+    "topic": "Nasionalisme",
+    "prompt": "Program pertukaran pemuda bertujuan membangun kerja sama lintas daerah yang berlanjut setelah acara. Anggaran tersedia untuk satu kegiatan. Pilihan yang paling sesuai adalah …",
+    "options": [
+      {
+        "text": "Tim lintas daerah mengembangkan proyek bersama dengan pembagian tugas dan jadwal evaluasi selepas acara.",
+        "score": 5,
+        "why": "Tim mengerjakan tugas nyata dan memiliki mekanisme tindak lanjut."
+      },
+      {
+        "text": "Delegasi bergantian memperagakan kesenian daerah.",
+        "score": 0,
+        "why": "Pertunjukan membantu saling mengenal, tetapi tidak memastikan kerja sama berlanjut."
+      },
+      {
+        "text": "Setiap daerah mengirim laporan programnya kepada panitia pusat.",
+        "score": 0,
+        "why": "Laporan terpusat tidak menciptakan hubungan antartim."
+      },
+      {
+        "text": "Seluruh peserta mengikuti kuis sejarah secara perorangan.",
+        "score": 0,
+        "why": "Kuis mengukur pengetahuan individu."
+      },
+      {
+        "text": "Panitia membuat direktori peserta tanpa penugasan lanjutan.",
+        "score": 0,
+        "why": "Kontak membantu komunikasi, namun belum ada tujuan bersama."
+      }
+    ],
+    "principle": "Bedakan kesempatan berkenalan dari kerja sama yang melibatkan tujuan, peran, dan tindak lanjut."
+  },
+  {
+    "id": "twk-nas-03",
+    "topic": "Nasionalisme",
+    "prompt": "Museum menyiapkan pameran perjuangan bangsa. Pengunjung perlu memahami sumbangan banyak daerah sekaligus kaitannya dengan terbentuknya Indonesia. Rancangan mana yang paling tepat?",
+    "options": [
+      {
+        "text": "Memajang seluruh koleksi menurut ukuran benda.",
+        "score": 0,
+        "why": "Ukuran benda tidak menunjukkan hubungan sejarah."
+      },
+      {
+        "text": "Menggunakan satu tokoh sebagai wakil semua daerah.",
+        "score": 0,
+        "why": "Cerita tunggal menyulitkan pengunjung mengenali kontribusi beragam."
+      },
+      {
+        "text": "Membagi ruangan per daerah tanpa narasi penghubung.",
+        "score": 0,
+        "why": "Ragam kontribusi terlihat, kaitan dengan perjuangan bersama belum jelas."
+      },
+      {
+        "text": "Menyusun garis waktu yang mengaitkan peristiwa daerah dan kerja sama antartokoh dengan perjuangan nasional.",
+        "score": 5,
+        "why": "Urutan waktu dan hubungan peristiwa menjawab kedua tujuan."
+      },
+      {
+        "text": "Mencantumkan jumlah pejuang dari setiap daerah dalam tabel.",
+        "score": 0,
+        "why": "Jumlah saja tidak menjelaskan bentuk sumbangan atau kaitannya."
+      }
+    ],
+    "principle": "Perhatikan hubungan antara kontribusi daerah dan tujuan nasional, bukan hanya jumlah contoh."
+  },
+  {
+    "id": "twk-int-01",
+    "topic": "Integritas",
+    "prompt": "Saat merekap penilaian, Anda mendapati satu nilai disalin dua kali sehingga menguntungkan rekan dekat. Tenggat masih cukup. Prosedur mewajibkan pemeriksaan kedua untuk setiap koreksi. Apa tindakan tepat?",
+    "options": [
+      {
+        "text": "Menghapus salinan dan langsung menerbitkan rekap.",
+        "score": 0,
+        "why": "Perbaikan tanpa pemeriksaan kedua melanggar prosedur."
+      },
+      {
+        "text": "Mencocokkan bukti asli, mencatat koreksi dan meminta pemeriksa kedua memverifikasinya.",
+        "score": 5,
+        "why": "Kesalahan dikoreksi secara transparan dengan pemeriksaan yang diwajibkan."
+      },
+      {
+        "text": "Menunggu rekan lain menyampaikan keberatan.",
+        "score": 0,
+        "why": "Kesalahan yang sudah diketahui dibiarkan."
+      },
+      {
+        "text": "Mengimbangi dengan mengurangi komponen lain.",
+        "score": 0,
+        "why": "Tindakan ini menghasilkan dua komponen yang keliru."
+      },
+      {
+        "text": "Meminta rekan yang diuntungkan mengesahkan hasil akhir.",
+        "score": 0,
+        "why": "Pihak berkepentingan tidak dapat menjadi pemeriksa yang independen."
+      }
+    ],
+    "principle": "Perbaiki data sumber dengan jejak koreksi dan pemeriksaan yang bebas konflik kepentingan."
+  },
+  {
+    "id": "twk-int-02",
+    "topic": "Integritas",
+    "prompt": "Anda menjadi juri proposal. Satu proposal disusun organisasi yang Anda bina. Pedoman meminta juri berkepentingan diganti untuk proposal terkait. Apa yang seharusnya dilakukan?",
+    "options": [
+      {
+        "text": "Memberi nilai rendah agar tidak terkesan memihak.",
+        "score": 0,
+        "why": "Bias yang merugikan tetap merupakan bias."
+      },
+      {
+        "text": "Menilai dahulu lalu mengumumkan hubungan setelah hasil keluar.",
+        "score": 0,
+        "why": "Pengungkapan terlambat tidak mencegah konflik saat penilaian."
+      },
+      {
+        "text": "Menukar proposal diam-diam dengan juri lain.",
+        "score": 0,
+        "why": "Penggantian tidak tercatat dan belum disahkan."
+      },
+      {
+        "text": "Meminta organisasi menarik proposalnya.",
+        "score": 0,
+        "why": "Peserta kehilangan kesempatan padahal masalahnya ada pada juri."
+      },
+      {
+        "text": "Mengungkapkan hubungan kepada panitia dan meminta pengganti sesuai pedoman sebelum penilaian.",
+        "score": 5,
+        "why": "Konflik tercatat dan pihak berkepentingan tidak ikut menentukan nilai."
+      }
+    ],
+    "principle": "Konflik kepentingan diselesaikan melalui pengungkapan dan pengalihan keputusan sesuai prosedur."
+  },
+  {
+    "id": "twk-int-03",
+    "topic": "Integritas",
+    "prompt": "Laporan tahunan memuat 90 kegiatan selesai. Pemeriksaan menunjukkan delapan kegiatan baru memiliki rencana kerja. Definisi indikator mensyaratkan bukti pelaksanaan. Bagaimana menyajikan data?",
+    "options": [
+      {
+        "text": "Mempertahankan angka 90 dengan catatan sebagian masih direncanakan.",
+        "score": 0,
+        "why": "Angka utama masih bertentangan dengan definisi selesai."
+      },
+      {
+        "text": "Mengeluarkan semua kegiatan dari unit yang salah melapor.",
+        "score": 0,
+        "why": "Kegiatan yang benar-benar terlaksana ikut hilang."
+      },
+      {
+        "text": "Melaporkan 82 kegiatan selesai dan delapan dalam tahap perencanaan, disertai dasar koreksi.",
+        "score": 5,
+        "why": "Klasifikasi sesuai bukti dan total 90 tetap dapat ditelusuri."
+      },
+      {
+        "text": "Menandai kedelapan kegiatan sebagai selesai bersyarat.",
+        "score": 0,
+        "why": "Indikator tidak mengenal kategori selesai bersyarat."
+      },
+      {
+        "text": "Mengganti angka dengan persentase tanpa menjelaskan dasar hitung.",
+        "score": 0,
+        "why": "Pergantian format tidak mengatasi salah klasifikasi."
+      }
+    ],
+    "principle": "Gunakan definisi indikator secara konsisten sekalipun angka capaian turun."
+  },
+  {
+    "id": "twk-bela-01",
+    "topic": "Bela Negara",
+    "prompt": "Wilayah pesisir memerlukan relawan evakuasi. Seorang warga ahli peta tidak memiliki pelatihan penyelamatan air. Tim resmi membutuhkan rute aman dan data titik kumpul. Kontribusi yang paling sesuai adalah …",
+    "options": [
+      {
+        "text": "Langsung memimpin penyelamatan di laut.",
+        "score": 0,
+        "why": "Tugas tersebut berada di luar kompetensinya."
+      },
+      {
+        "text": "Menyebarkan peta lama yang belum diperiksa.",
+        "score": 0,
+        "why": "Rute yang berubah bisa membahayakan pengguna."
+      },
+      {
+        "text": "Menunggu sampai semua warga mendapat pelatihan yang sama.",
+        "score": 0,
+        "why": "Keahlian pemetaan sudah dapat dipakai sekarang."
+      },
+      {
+        "text": "Membantu tim memetakan jalur dan memverifikasi titik kumpul bersama petugas lapangan.",
+        "score": 5,
+        "why": "Keahlian warga digunakan secara terkoordinasi dan hasilnya diperiksa."
+      },
+      {
+        "text": "Membatasi peta untuk lingkungan tempat tinggalnya saja.",
+        "score": 0,
+        "why": "Kebutuhan tim mencakup wilayah evakuasi yang lebih luas."
+      }
+    ],
+    "principle": "Kontribusi warga pada ketahanan masyarakat perlu selaras dengan keahlian dan koordinasi."
+  },
+  {
+    "id": "twk-bela-02",
+    "topic": "Bela Negara",
+    "prompt": "Menjelang simulasi kesiapsiagaan, beredar rekaman suara tanpa sumber yang menyebut latihan dibatalkan. Situs resmi belum memuat perubahan. Apa tanggapan ketua kelompok yang paling bertanggung jawab?",
+    "options": [
+      {
+        "text": "Memeriksa langsung ke penyelenggara dan menyampaikan hasil verifikasi melalui kanal kelompok.",
+        "score": 5,
+        "why": "Sumber informasi dan jalur penyampaian dapat dipertanggungjawabkan."
+      },
+      {
+        "text": "Meneruskan rekaman dengan tambahan tanda tanya.",
+        "score": 0,
+        "why": "Penerusan tetap memperluas kabar yang belum terverifikasi."
+      },
+      {
+        "text": "Membatalkan kegiatan berdasarkan jumlah orang yang menerima rekaman.",
+        "score": 0,
+        "why": "Banyak penerima tidak membuktikan kebenaran pesan."
+      },
+      {
+        "text": "Menyebut rekaman pasti palsu tanpa konfirmasi.",
+        "score": 0,
+        "why": "Tidak adanya pembaruan belum membuktikan rekaman palsu."
+      },
+      {
+        "text": "Menutup kanal komunikasi kelompok hingga jadwal terlewat.",
+        "score": 0,
+        "why": "Anggota kehilangan kesempatan memperoleh informasi resmi."
+      }
+    ],
+    "principle": "Ketahanan informasi memerlukan pemeriksaan sumber sebelum menerima ataupun membantah kabar."
+  },
+  {
+    "id": "twk-bela-03",
+    "topic": "Bela Negara",
+    "prompt": "Program kesiapan warga menghadapi gangguan pasokan pangan bertujuan menjaga distribusi bagi kelompok rentan tanpa menimbulkan kelangkaan baru. Mana tindakan yang paling tepat?",
+    "options": [
+      {
+        "text": "Setiap keluarga menimbun sebanyak mungkin barang langka.",
+        "score": 0,
+        "why": "Penimbunan memperberat kelangkaan yang ingin dicegah."
+      },
+      {
+        "text": "Mendata kebutuhan bersama pengurus setempat dan menyusun pembagian cadangan sesuai prioritas yang disepakati.",
+        "score": 5,
+        "why": "Kebutuhan dipetakan dan stok terbatas dapat dibagi terarah."
+      },
+      {
+        "text": "Membagi semua stok berdasarkan urutan kedatangan.",
+        "score": 0,
+        "why": "Warga dengan mobilitas terbatas berisiko tidak terlayani."
+      },
+      {
+        "text": "Mengumumkan semua nama penerima beserta keadaan ekonominya.",
+        "score": 0,
+        "why": "Publikasi identitas tidak diperlukan untuk kelancaran distribusi."
+      },
+      {
+        "text": "Menghentikan penyaluran sampai semua jenis bahan tersedia.",
+        "score": 0,
+        "why": "Cadangan yang dapat dimanfaatkan justru tertahan."
+      }
+    ],
+    "principle": "Ketahanan bersama dibangun dengan pengelolaan sumber daya yang proporsional dan terkoordinasi."
+  },
+  {
+    "id": "twk-kons-01",
+    "topic": "Empat Konsensus Kebangsaan",
+    "prompt": "Sekolah memilih satu jadwal kegiatan melalui musyawarah. Usul mayoritas akan membuat beberapa peserta tidak dapat menjalankan ibadahnya. Masih ada dua jadwal yang dapat menampung semua peserta. Keputusan paling selaras dengan Pancasila adalah …",
+    "options": [
+      {
+        "text": "Langsung mengesahkan pilihan mayoritas karena paling populer.",
+        "score": 0,
+        "why": "Kepentingan peserta lain belum dipertimbangkan padahal ada alternatif."
+      },
+      {
+        "text": "Menghapus semua kegiatan bersama selama satu semester.",
+        "score": 0,
+        "why": "Tujuan bersama dapat dicapai tanpa menghapus kegiatan."
+      },
+      {
+        "text": "Meminta peserta yang terdampak menerima keputusan sebagai konsekuensi jumlah.",
+        "score": 0,
+        "why": "Jumlah peserta tidak menghilangkan kepentingan beribadah."
+      },
+      {
+        "text": "Menyerahkan jadwal kepada satu kelompok tanpa membahas dampaknya.",
+        "score": 0,
+        "why": "Musyawarah bersama terlewati."
+      },
+      {
+        "text": "Membahas dua alternatif bersama perwakilan seluruh peserta dan menyepakati jadwal yang mengakomodasi ibadah.",
+        "score": 5,
+        "why": "Musyawarah mempertimbangkan kebutuhan bersama sekaligus penghormatan beragama."
+      }
+    ],
+    "principle": "Musyawarah perlu memberi ruang pada kebutuhan kelompok kecil ketika memilih cara mencapai tujuan bersama."
+  },
+  {
+    "id": "twk-kons-02",
+    "topic": "Empat Konsensus Kebangsaan",
+    "prompt": "Panitia festival mengangkat semboyan Bhinneka Tunggal Ika. Semua komunitas perlu terlibat dalam satu rangkaian acara sekaligus tetap menampilkan ciri budayanya. Bentuk kegiatan paling konsisten adalah …",
+    "options": [
+      {
+        "text": "Menerapkan satu busana dan satu tarian daerah pada seluruh penampil.",
+        "score": 0,
+        "why": "Keseragaman menghilangkan perbedaan yang ingin ditampilkan."
+      },
+      {
+        "text": "Menyusun pertunjukan bersama dengan bagian yang dirancang tiap komunitas dan penutup kolaboratif.",
+        "score": 5,
+        "why": "Komunitas mempertahankan cirinya sambil berkontribusi dalam satu acara."
+      },
+      {
+        "text": "Mengadakan festival terpisah tanpa pertemuan antarkomunitas.",
+        "score": 0,
+        "why": "Keragaman ada, tetapi tujuan rangkaian bersama luput."
+      },
+      {
+        "text": "Memilih satu komunitas yang memperoleh suara terbanyak sebagai satu-satunya penampil.",
+        "score": 0,
+        "why": "Keterlibatan komunitas lain hilang."
+      },
+      {
+        "text": "Mengundang komunitas lain hanya sebagai penonton.",
+        "score": 0,
+        "why": "Kehadiran sebagai penonton belum memberi ruang menampilkan budaya mereka."
+      }
+    ],
+    "principle": "Persatuan dalam keberagaman memberi ruang bagi perbedaan untuk hadir di dalam kegiatan bersama."
+  },
+  {
+    "id": "twk-kons-03",
+    "topic": "Empat Konsensus Kebangsaan",
+    "prompt": "Peraturan tertulis di sebuah organisasi mewajibkan pengurus mendapat persetujuan rapat sebelum mengubah iuran. Ketua yang dipilih secara demokratis menaikkan iuran sepihak. Dalam analogi pembatasan kekuasaan oleh konstitusi, letak persoalan utamanya adalah …",
+    "options": [
+      {
+        "text": "Iuran pasti tidak boleh berubah selama masa jabatan.",
+        "score": 0,
+        "why": "Peraturan memperbolehkan perubahan jika prosedur dipenuhi."
+      },
+      {
+        "text": "Semua keputusan ketua harus selalu diambil melalui pemilihan ulang.",
+        "score": 0,
+        "why": "Pemilihan ulang tidak disyaratkan."
+      },
+      {
+        "text": "Mandat pemilihan tidak menghapus batas kewenangan dan prosedur yang berlaku.",
+        "score": 5,
+        "why": "Kewenangan ketua tetap dibatasi syarat persetujuan rapat."
+      },
+      {
+        "text": "Kenaikan menjadi sah bila nilainya kecil.",
+        "score": 0,
+        "why": "Tidak ada pengecualian berdasarkan besaran kenaikan."
+      },
+      {
+        "text": "Ketua yang terpilih otomatis berwenang mengubah semua aturan.",
+        "score": 0,
+        "why": "Mandat memilih pemimpin tidak memberikan kewenangan tanpa batas."
+      }
+    ],
+    "principle": "Bedakan sumber mandat dengan batas penggunaan kewenangan."
+  },
+  {
+    "id": "twk-bahasa-01",
+    "topic": "Bahasa Indonesia",
+    "prompt": "Pilih kalimat yang menyatakan secara efektif bahwa petugas memeriksa kelengkapan berkas sebelum memberi nomor antrean.",
+    "options": [
+      {
+        "text": "Para petugas-petugas memeriksa kelengkapan berkas sebelum memberi nomor antrean.",
+        "score": 0,
+        "why": "Penanda jamak ‘para’ dan pengulangan ‘petugas’ bertumpuk."
+      },
+      {
+        "text": "Sebelum petugas memeriksa kelengkapan berkas, nomor antrean diberikan.",
+        "score": 0,
+        "why": "Urutan kegiatan terbalik."
+      },
+      {
+        "text": "Petugas memeriksa kelengkapan berkas agar supaya nomor antrean diberikan.",
+        "score": 0,
+        "why": "‘Agar supaya’ berlebihan dan hubungan waktu berubah menjadi tujuan."
+      },
+      {
+        "text": "Petugas memeriksa kelengkapan berkas sebelum memberikan nomor antrean.",
+        "score": 5,
+        "why": "Subjek jelas, predikat sejajar dan urutan tindakan sesuai."
+      },
+      {
+        "text": "Kelengkapan berkas yang diperiksa oleh petugas sebelum memberikan nomor antrean.",
+        "score": 0,
+        "why": "Konstruksi dengan ‘yang’ tidak membentuk induk kalimat lengkap."
+      }
+    ],
+    "principle": "Periksa kelengkapan subjek dan predikat, kehematan kata, serta hubungan waktu."
+  },
+  {
+    "id": "twk-bahasa-02",
+    "topic": "Bahasa Indonesia",
+    "prompt": "Bacalah kalimat ini. ‘Perpustakaan memperpanjang jam layanan pada hari kerja. Namun, perubahan tersebut belum membantu pekerja yang baru pulang pada malam hari.’ Apa rujukan frasa ‘perubahan tersebut’?",
+    "options": [
+      {
+        "text": "Perpanjangan jam layanan pada hari kerja.",
+        "score": 5,
+        "why": "Frasa itu mengacu pada tindakan perpustakaan dalam kalimat pertama."
+      },
+      {
+        "text": "Penambahan jumlah hari kerja.",
+        "score": 0,
+        "why": "Kalimat pertama tidak mengubah jumlah hari kerja."
+      },
+      {
+        "text": "Kepulangan pekerja pada malam hari.",
+        "score": 0,
+        "why": "Hal itu disebut setelah frasa rujukan sebagai keadaan pekerja."
+      },
+      {
+        "text": "Perpindahan lokasi perpustakaan.",
+        "score": 0,
+        "why": "Lokasi tidak dibahas."
+      },
+      {
+        "text": "Penyesuaian jadwal kerja para pekerja.",
+        "score": 0,
+        "why": "Yang berubah adalah layanan perpustakaan."
+      }
+    ],
+    "principle": "Cari peristiwa yang sudah disebut dan cocok maknanya dengan kata rujukan."
+  },
+  {
+    "id": "twk-bahasa-03",
+    "topic": "Bahasa Indonesia",
+    "prompt": "Pilih kalimat dengan bentuk kata yang sejajar untuk melengkapi pengumuman prosedur.",
+    "options": [
+      {
+        "text": "Peserta wajib mendaftar, pengisian formulir, dan mencetak kartu.",
+        "score": 0,
+        "why": "‘Pengisian’ adalah nomina di antara dua verba."
+      },
+      {
+        "text": "Peserta wajib melakukan pendaftaran, mengisi formulir, dan pencetakan kartu.",
+        "score": 0,
+        "why": "Unsur terakhir tidak sejajar dengan dua verba sebelumnya."
+      },
+      {
+        "text": "Peserta wajib mendaftar, mengisi formulir, dan mencetak kartu.",
+        "score": 5,
+        "why": "Tiga tindakan dinyatakan dengan verba aktif dan memiliki subjek yang sama."
+      },
+      {
+        "text": "Peserta wajib terdaftar, pengisian formulir, dan kartu dicetak.",
+        "score": 0,
+        "why": "Keadaan, nomina, dan klausa pasif dicampur."
+      },
+      {
+        "text": "Peserta wajib mendaftar, formulir diisi, dan pencetakan kartu.",
+        "score": 0,
+        "why": "Daftar mencampurkan verba, klausa pasif, dan nomina."
+      }
+    ],
+    "principle": "Pada rincian satu kewajiban, gunakan bentuk gramatikal yang sejajar."
+  },
+  {
+    "id": "twk-arg-01",
+    "topic": "Evaluasi Argumen",
+    "prompt": "Sejak taman baca menambah kursi, jumlah kunjungan naik. Pada minggu yang sama sekolah terdekat mewajibkan kunjungan kelas. Pernyataan yang paling cermat terhadap klaim bahwa hanya kursi tambahan yang menaikkan kunjungan adalah …",
+    "options": [
+      {
+        "text": "Klaim benar karena kursi ditambahkan lebih dahulu.",
+        "score": 0,
+        "why": "Urutan waktu belum cukup untuk menunjukkan sebab tunggal."
+      },
+      {
+        "text": "Pengaruh kunjungan kelas perlu dipisahkan sebelum menilai dampak kursi.",
+        "score": 5,
+        "why": "Ada perubahan lain yang juga dapat menaikkan jumlah pengunjung."
+      },
+      {
+        "text": "Penambahan kursi pasti tidak berpengaruh.",
+        "score": 0,
+        "why": "Adanya faktor lain tidak meniadakan peran kursi."
+      },
+      {
+        "text": "Semua peningkatan pasti berasal dari program sekolah.",
+        "score": 0,
+        "why": "Pengaruh program sekolah belum diukur secara terpisah."
+      },
+      {
+        "text": "Jumlah kunjungan tidak perlu dicatat lagi.",
+        "score": 0,
+        "why": "Pencatatan terpisah justru membantu menilai klaim."
+      }
+    ],
+    "principle": "Ketika dua perubahan terjadi bersamaan, data tambahan diperlukan untuk memilah dampaknya."
+  },
+  {
+    "id": "twk-arg-02",
+    "topic": "Evaluasi Argumen",
+    "prompt": "Pengelola menyimpulkan seluruh warga puas dengan aplikasi baru berdasarkan survei yang hanya muncul setelah pengguna berhasil mengirim permohonan. Apa kelemahan utama simpulan ini?",
+    "options": [
+      {
+        "text": "Survei harus selalu dicetak di kertas.",
+        "score": 0,
+        "why": "Media survei tidak dengan sendirinya menentukan keterwakilan."
+      },
+      {
+        "text": "Pengguna yang berhasil tidak boleh memberi pendapat.",
+        "score": 0,
+        "why": "Pengalaman mereka tetap relevan."
+      },
+      {
+        "text": "Tidak mungkin mengukur kepuasan terhadap aplikasi.",
+        "score": 0,
+        "why": "Kepuasan dapat ditanyakan dengan cara yang sesuai."
+      },
+      {
+        "text": "Setiap pengguna pasti hanya memberi jawaban positif.",
+        "score": 0,
+        "why": "Tidak ada informasi yang mendukung kepastian ini."
+      },
+      {
+        "text": "Warga yang gagal mengirim atau tidak memakai aplikasi tidak terwakili.",
+        "score": 5,
+        "why": "Responden disaring oleh keberhasilan, sedangkan klaim mencakup seluruh warga."
+      }
+    ],
+    "principle": "Bandingkan cakupan responden dengan kelompok yang disebut dalam simpulan."
+  },
+  {
+    "id": "twk-arg-03",
+    "topic": "Evaluasi Argumen",
+    "prompt": "Penulis menyatakan bahwa penambahan satu loket menurunkan waktu tunggu rata-rata. Bukti mana yang paling relevan untuk menguji pernyataan tersebut?",
+    "options": [
+      {
+        "text": "Jumlah pengikut media sosial kantor sesudah loket dibuka.",
+        "score": 0,
+        "why": "Popularitas media sosial tidak mengukur waktu tunggu."
+      },
+      {
+        "text": "Daftar biaya pembelian peralatan loket.",
+        "score": 0,
+        "why": "Biaya tidak menunjukkan hasil layanan."
+      },
+      {
+        "text": "Pendapat petugas tentang warna papan nomor antrean.",
+        "score": 0,
+        "why": "Warna papan tidak menguji klaim waktu rata-rata."
+      },
+      {
+        "text": "Catatan waktu tunggu sebelum dan sesudah pembukaan pada jam dan volume kedatangan yang sebanding.",
+        "score": 5,
+        "why": "Ukuran sesuai klaim dan kondisi pembanding lebih setara."
+      },
+      {
+        "text": "Jumlah meja yang dimiliki kantor tetangga.",
+        "score": 0,
+        "why": "Jumlah meja kantor lain tidak menggambarkan perubahan waktu di kantor ini."
+      }
+    ],
+    "principle": "Cocokkan bukti dengan besaran yang diklaim dan periksa kesetaraan kondisi pembanding."
+  }
+]

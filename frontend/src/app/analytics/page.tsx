@@ -10,6 +10,7 @@ import AppShell, {
 import { useAuth } from "@/context/AuthContext";
 import { useResource } from "@/lib/useResource";
 import { SessionInfo, dateLabel } from "@/lib/api";
+import { ThresholdTrend } from "@/features/exam/ThresholdComparison";
 import styles from "./analytics.module.css";
 
 type TopicMastery = {
@@ -274,11 +275,12 @@ function ProgressContent() {
                 {passedCount} / {finished.length}
               </strong>
               <span className="muted" style={{ fontSize: 13 }}>
-                simulasi TWK 65 · TIU 80 · TKP 166
+                mengikuti aturan setiap paket
               </span>
             </div>
           </section>
 
+          <ThresholdTrend sessions={chronological} />
           <div className="two-column">
             <section className="panel stack">
               <div className="between">

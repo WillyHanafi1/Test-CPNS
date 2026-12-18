@@ -1,5 +1,6 @@
 "use client";
 import { ReferralWidget } from "@/components/ReferralOffers";
+import { LearningCard } from "@/features/learning/LearningPlan";
 
 import { useDonationsEnabled } from "@/context/DonationFeatureContext";
 import { useEffect } from "react";
@@ -90,6 +91,7 @@ export default function Dashboard() {
               <ArrowRight size={16} />
             </Link>
           </section>
+          {!active && <LearningCard key={user.id} />}
           <ReferralWidget />
           <div className="two-column">
             <section className="panel">

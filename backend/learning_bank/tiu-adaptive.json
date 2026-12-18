@@ -1,0 +1,1190 @@
+[
+  {
+    "id": "tiu-silogisme-01",
+    "topic": "Silogisme",
+    "prompt": "Semua laporan yang terbit di buletin telah disunting. Tidak satu pun laporan yang telah disunting masih berstatus draf awal. Laporan R masih berstatus draf awal. Apa yang pasti benar?",
+    "options": [
+      {
+        "text": "R sudah terbit, tetapi belum disunting.",
+        "score": 0,
+        "why": "Penerbitan selalu mensyaratkan penyuntingan menurut premis pertama."
+      },
+      {
+        "text": "R telah disunting dan menunggu terbit.",
+        "score": 0,
+        "why": "Status draf awal bertentangan dengan syarat untuk laporan yang sudah disunting."
+      },
+      {
+        "text": "R belum terbit di buletin.",
+        "score": 5,
+        "why": "Draf awal berarti R belum disunting. Tanpa penyuntingan, R belum mungkin terbit di buletin."
+      },
+      {
+        "text": "R pasti terbit setelah disunting.",
+        "score": 0,
+        "why": "Penyuntingan wajib untuk terbit, tetapi tidak ada jaminan penerbitan setelahnya."
+      },
+      {
+        "text": "R tidak akan pernah terbit.",
+        "score": 0,
+        "why": "Premis hanya menetapkan status saat ini. R masih mungkin disunting di kemudian hari."
+      }
+    ],
+    "principle": "Susun rantai terbit → disunting → bukan draf awal. Jika ujung rantai terbantahkan, telusuri kembali ke awal."
+  },
+  {
+    "id": "tiu-silogisme-02",
+    "topic": "Silogisme",
+    "prompt": "Sebagian penerjemah di balai bahasa juga bertugas sebagai pemandu. Semua pemandu di sana mengikuti pelatihan isyarat. Kesimpulan mana yang harus benar?",
+    "options": [
+      {
+        "text": "Sebagian penerjemah mengikuti pelatihan isyarat.",
+        "score": 5,
+        "why": "Penerjemah yang juga menjadi pemandu tercakup dalam kewajiban semua pemandu."
+      },
+      {
+        "text": "Setiap penerjemah mengikuti pelatihan isyarat.",
+        "score": 0,
+        "why": "Premis menghubungkan pelatihan hanya dengan tugas pemandu. Penerjemah lain belum tentu ikut."
+      },
+      {
+        "text": "Hanya pemandu yang mengikuti pelatihan isyarat.",
+        "score": 0,
+        "why": "Semua pemandu ikut pelatihan masih memungkinkan peserta dari kelompok lain."
+      },
+      {
+        "text": "Sebagian pemandu tidak mengikuti pelatihan isyarat.",
+        "score": 0,
+        "why": "Satu pengecualian pun akan melanggar keterangan tentang semua pemandu."
+      },
+      {
+        "text": "Semua pemandu juga menjadi penerjemah.",
+        "score": 0,
+        "why": "Adanya irisan kedua kelompok belum mencakup seluruh anggota kelompok pemandu."
+      }
+    ],
+    "principle": "Dari sebagian A adalah B dan semua B adalah C, anggota A yang juga B pasti termasuk C."
+  },
+  {
+    "id": "tiu-silogisme-03",
+    "topic": "Silogisme",
+    "prompt": "Jika alat uji dikalibrasi hari ini, petugas menempelkan stiker baru. Setiap alat yang diberi stiker baru dicatat di buku kendali. Alat S tercatat di buku kendali. Apa yang dapat dipastikan tentang kalibrasi S hari ini?",
+    "options": [
+      {
+        "text": "S pasti dikalibrasi karena namanya tercatat.",
+        "score": 0,
+        "why": "Pencatatan dapat terjadi karena alasan lain. Tidak ada aturan yang membatasi sumber catatan."
+      },
+      {
+        "text": "S pasti tidak dikalibrasi karena tidak ada informasi stiker.",
+        "score": 0,
+        "why": "Ketiadaan informasi stiker tidak membuktikan bahwa stikernya tidak ada."
+      },
+      {
+        "text": "S dikalibrasi tepat satu kali.",
+        "score": 0,
+        "why": "Jumlah kalibrasi tidak disebutkan dalam aturan pencatatan."
+      },
+      {
+        "text": "S hanya mungkin dikalibrasi setelah dicatat.",
+        "score": 0,
+        "why": "Urutan kalibrasi setelah pencatatan tidak diberikan. Pencatatan justru bisa mengikuti pemasangan stiker."
+      },
+      {
+        "text": "Status kalibrasi S belum dapat ditentukan.",
+        "score": 5,
+        "why": "Alat yang dikalibrasi pasti tercatat. Untuk alat yang sudah tercatat, penyebab pencatatan tetap terbuka."
+      }
+    ],
+    "principle": "Implikasi hanya berlaku sesuai arah yang diberikan. Uji kemungkinan lain yang tetap memenuhi semua premis."
+  },
+  {
+    "id": "tiu-induktif-01",
+    "topic": "Penalaran Induktif",
+    "prompt": "Empat cabang mengukur persentase berkas lengkap sebelum dan setelah memasang contoh formulir. Cabang A naik dari 65% ke 78%, B dari 70% ke 79%, C dari 64% ke 77%, dan D dari 72% ke 81%. Kesimpulan mana yang paling didukung pengamatan ini?",
+    "options": [
+      {
+        "text": "Contoh formulir pasti menaikkan kelengkapan di setiap cabang lain.",
+        "score": 0,
+        "why": "Empat cabang belum mewakili seluruh kondisi di cabang lain."
+      },
+      {
+        "text": "Kenaikan di semua cabang sama besar.",
+        "score": 0,
+        "why": "A dan C naik 13 poin persentase, sedangkan B dan D naik 9 poin persentase."
+      },
+      {
+        "text": "Contoh formulir merupakan satu-satunya penyebab kenaikan.",
+        "score": 0,
+        "why": "Pengamatan sebelum dan sesudah belum mengendalikan perubahan lain seperti pergantian petugas."
+      },
+      {
+        "text": "Kelengkapan cenderung meningkat di keempat cabang setelah contoh dipasang.",
+        "score": 5,
+        "why": "Semua pasangan data meningkat. Kalimat ini membatasi kesimpulan pada tempat dan waktu yang diamati."
+      },
+      {
+        "text": "Cabang dengan nilai awal tertinggi mengalami kenaikan terbesar.",
+        "score": 0,
+        "why": "D memulai dari 72% dan naik 9 poin persentase. Kenaikan terbesar terjadi di A dan C."
+      }
+    ],
+    "principle": "Bedakan perubahan yang teramati, penyebab perubahan, dan perkiraan di tempat lain. Kekuatan klaim harus sesuai rancangan pengamatan."
+  },
+  {
+    "id": "tiu-induktif-02",
+    "topic": "Penalaran Induktif",
+    "prompt": "Rata-rata pengunjung perpustakaan per jam pada empat Sabtu terakhir berturut-turut 41, 38, 43, dan 40 orang. Rata-rata pada hari kerja di empat pekan yang sama 24, 27, 25, dan 26 orang. Perkiraan paling masuk akal untuk Sabtu berikutnya jika kondisi serupa adalah …",
+    "options": [
+      {
+        "text": "Pasti tepat 40 pengunjung per jam.",
+        "score": 0,
+        "why": "Nilai Sabtu terakhir adalah satu observasi. Data Sabtu lainnya bervariasi."
+      },
+      {
+        "text": "Kemungkinan lebih ramai per jam daripada hari kerja biasa.",
+        "score": 5,
+        "why": "Bahkan nilai Sabtu terendah, yaitu 38, melebihi nilai hari kerja tertinggi, yaitu 27."
+      },
+      {
+        "text": "Jumlah pengunjung naik tiga orang per jam dari Sabtu sebelumnya.",
+        "score": 0,
+        "why": "Selisih antarsabtu adalah −3, +5, dan −3. Kenaikan tetap tiga orang tidak tampak."
+      },
+      {
+        "text": "Jumlah pengunjung tidak mungkin melewati 43 orang per jam.",
+        "score": 0,
+        "why": "Nilai tertinggi dalam sampel bukan batas kapasitas perpustakaan."
+      },
+      {
+        "text": "Rata-ratanya mendekati 25 orang per jam karena hari kerja lebih banyak.",
+        "score": 0,
+        "why": "Yang diprediksi adalah Sabtu. Pola hari kerja kurang mewakili jenis hari tersebut."
+      }
+    ],
+    "principle": "Gunakan kelompok hari yang relevan untuk memperkirakan kecenderungan. Data berulang tetap mengandung variasi."
+  },
+  {
+    "id": "tiu-induktif-03",
+    "topic": "Penalaran Induktif",
+    "prompt": "Sebuah mesin memberi tanda pada kode 231, 503, 114, dan 710. Kode 142, 304, dan 450 tidak diberi tanda. Dari pilihan berikut, aturan mana yang sesuai dengan semua contoh?",
+    "options": [
+      {
+        "text": "Angka pertama harus ganjil.",
+        "score": 0,
+        "why": "Kode 231 diberi tanda meskipun angka pertamanya 2. Kode 142 yang diawali 1 justru ditolak."
+      },
+      {
+        "text": "Kode harus memiliki satu angka nol.",
+        "score": 0,
+        "why": "Kode 231 dan 114 tidak memiliki nol, tetapi diterima. Kode 304 memiliki nol dan ditolak."
+      },
+      {
+        "text": "Jumlah ketiga angka harus genap.",
+        "score": 5,
+        "why": "Jumlah pada kelompok bertanda adalah 6, 8, 6, dan 8. Kelompok tanpa tanda berjumlah 7, 7, dan 9."
+      },
+      {
+        "text": "Angka terakhir harus lebih kecil daripada angka pertama.",
+        "score": 0,
+        "why": "Pada kode 114, angka terakhir 4 lebih besar daripada angka pertama 1, tetapi kode diterima."
+      },
+      {
+        "text": "Ketiga angkanya harus berbeda.",
+        "score": 0,
+        "why": "Kode 114 mengulang angka 1 dan diterima. Kode 142 memiliki tiga angka berbeda dan ditolak."
+      }
+    ],
+    "principle": "Cari aturan yang menerima seluruh contoh positif sekaligus menolak setiap contoh negatif. Satu contoh tandingan cukup untuk menggugurkan aturan."
+  },
+  {
+    "id": "tiu-analitis-01",
+    "topic": "Penalaran Analitis",
+    "prompt": "Empat pemateri, Rani, Gilang, Tika, dan Bima, tampil bergiliran satu kali. Gilang tampil tepat setelah Tika. Rani tampil sebelum Tika. Bima tidak tampil terakhir. Siapa yang tampil pada urutan ketiga?",
+    "options": [
+      {
+        "text": "Gilang.",
+        "score": 0,
+        "why": "Jika Gilang ketiga, Tika kedua dan Rani pertama. Bima akan berada di posisi terakhir yang dilarang."
+      },
+      {
+        "text": "Tika.",
+        "score": 5,
+        "why": "Blok Tika–Gilang tidak bisa mulai pertama karena Rani mendahului Tika. Jika mulai kedua, Bima terakhir. Blok harus mulai ketiga."
+      },
+      {
+        "text": "Rani.",
+        "score": 0,
+        "why": "Rani masih harus diikuti Tika dan Gilang. Setelah posisi ketiga hanya tersisa satu giliran."
+      },
+      {
+        "text": "Bima.",
+        "score": 0,
+        "why": "Bima di posisi ketiga memaksa blok Tika–Gilang berada di dua posisi pertama sehingga Rani tidak dapat mendahului Tika."
+      },
+      {
+        "text": "Tika atau Gilang.",
+        "score": 0,
+        "why": "Gilang di posisi ketiga akan menyisakan urutan terakhir bagi Bima. Hanya satu anggota blok yang mungkin di posisi ketiga."
+      }
+    ],
+    "principle": "Gabungkan dua posisi yang berurutan sebagai satu blok, lalu periksa semua kemungkinan letaknya."
+  },
+  {
+    "id": "tiu-analitis-02",
+    "topic": "Penalaran Analitis",
+    "prompt": "Dari K, L, M, N, dan P dipilih tepat tiga petugas. K hanya boleh ikut jika M ikut. L dan N tidak boleh bersama. P wajib ikut. Tim mana yang memenuhi semua syarat?",
+    "options": [
+      {
+        "text": "K, L, P.",
+        "score": 0,
+        "why": "K ikut tanpa M sehingga syarat pendamping K gagal."
+      },
+      {
+        "text": "L, N, P.",
+        "score": 0,
+        "why": "L dan N dipilih bersamaan meskipun keduanya tidak boleh satu tim."
+      },
+      {
+        "text": "K, M, N.",
+        "score": 0,
+        "why": "Pendamping K terpenuhi, tetapi petugas wajib P tidak masuk tim."
+      },
+      {
+        "text": "K, N, P.",
+        "score": 0,
+        "why": "N tidak dapat menggantikan M sebagai pendamping wajib K."
+      },
+      {
+        "text": "L, M, P.",
+        "score": 5,
+        "why": "P hadir, N tidak bersama L, dan M boleh ikut walaupun K tidak dipilih. Syarat pendamping berlaku satu arah."
+      }
+    ],
+    "principle": "Saring kombinasi dengan syarat wajib, kemudian periksa implikasi dan pasangan yang dilarang."
+  },
+  {
+    "id": "tiu-analitis-03",
+    "topic": "Penalaran Analitis",
+    "prompt": "Lima kotak A, B, C, D, E disusun dari kiri ke kanan. C berada tepat di tengah. A tepat di kiri D. B berada di kanan C dan E berada di kiri B. Kotak apa yang berada paling kiri?",
+    "options": [
+      {
+        "text": "A.",
+        "score": 5,
+        "why": "Pasangan A–D hanya bisa di posisi 1–2 atau 4–5. Posisi 4–5 harus menyisakan tempat untuk B, sehingga A–D menempati 1–2."
+      },
+      {
+        "text": "B.",
+        "score": 0,
+        "why": "B wajib berada di kanan C yang menempati posisi ketiga."
+      },
+      {
+        "text": "C.",
+        "score": 0,
+        "why": "Posisi tengah pada susunan lima kotak adalah posisi ketiga."
+      },
+      {
+        "text": "D.",
+        "score": 0,
+        "why": "D harus punya tetangga A tepat di kirinya. Sisi paling kiri tidak memiliki tetangga kiri."
+      },
+      {
+        "text": "E.",
+        "score": 0,
+        "why": "Jika E paling kiri, pasangan A–D terpaksa mengisi posisi 4–5 dan B kehilangan tempat di kanan C."
+      }
+    ],
+    "principle": "Tandai posisi tetap lebih dahulu. Periksa apakah pasangan berdekatan dapat ditempatkan tanpa melanggar batas posisi anggota lain."
+  },
+  {
+    "id": "tiu-hitung-01",
+    "topic": "Berhitung",
+    "prompt": "Berapa hasil 3/4 ÷ 0,5 + 25% × 8?",
+    "options": [
+      {
+        "text": "1,75",
+        "score": 0,
+        "why": "Angka ini muncul jika 25% ditambahkan langsung tanpa dikalikan 8."
+      },
+      {
+        "text": "2,375",
+        "score": 0,
+        "why": "Nilai 0,375 berasal dari 0,75 × 0,5. Operasi pertama justru membagi dengan setengah."
+      },
+      {
+        "text": "2,75",
+        "score": 0,
+        "why": "Hasil ini memakai 0,75 + 2 sehingga pembagian dengan 0,5 terlewat."
+      },
+      {
+        "text": "3,5",
+        "score": 5,
+        "why": "Tiga perempat dibagi setengah menghasilkan 1,5. Seperempat dari 8 adalah 2. Jumlahnya 3,5."
+      },
+      {
+        "text": "5,5",
+        "score": 0,
+        "why": "Tambahan 4 berarti mengambil setengah dari 8. Persentase yang diminta hanya 25%."
+      }
+    ],
+    "principle": "Ubah pecahan, desimal dan persen ke bentuk yang mudah dihitung. Dahulukan perkalian dan pembagian sebelum penjumlahan."
+  },
+  {
+    "id": "tiu-hitung-02",
+    "topic": "Berhitung",
+    "prompt": "Hitung 98 × 102 − 96 × 104 tanpa pembulatan.",
+    "options": [
+      {
+        "text": "12",
+        "score": 5,
+        "why": "Selisihnya adalah (10.000 − 4) − (10.000 − 16) = 16 − 4 = 12."
+      },
+      {
+        "text": "2",
+        "score": 0,
+        "why": "Nilai ini hanya selisih jarak masing-masing faktor dari 100, yaitu 4 − 2. Jarak tersebut perlu dikuadratkan."
+      },
+      {
+        "text": "4",
+        "score": 0,
+        "why": "Menghitung (4 − 2)² menghasilkan 4. Bentuk yang diperlukan adalah 4² − 2²."
+      },
+      {
+        "text": "20",
+        "score": 0,
+        "why": "Menjumlahkan 4² dan 2² mengabaikan tanda pengurangan pada ekspresi awal."
+      },
+      {
+        "text": "−12",
+        "score": 0,
+        "why": "Perkalian pertama bernilai 9.996 dan yang kedua 9.984. Membalik urutan pengurangan mengubah tandanya."
+      }
+    ],
+    "principle": "Untuk dua faktor yang sama jauhnya dari 100, gunakan (100 − a)(100 + a) = 10.000 − a²."
+  },
+  {
+    "id": "tiu-hitung-03",
+    "topic": "Berhitung",
+    "prompt": "Jika 2/3 dari suatu bilangan ditambah 7 sama dengan 31, berapa 25% dari bilangan tersebut?",
+    "options": [
+      {
+        "text": "4",
+        "score": 0,
+        "why": "Mengalikan 24 dengan 2/3 lalu membaginya dengan 4 menerapkan faktor 2/3 dua kali."
+      },
+      {
+        "text": "6",
+        "score": 0,
+        "why": "Seperempat dari 24 memang 6, tetapi 24 baru mewakili dua pertiga bilangan asal."
+      },
+      {
+        "text": "8",
+        "score": 0,
+        "why": "Hasil 8 setara dengan membagi 24 menjadi tiga bagian, padahal 24 merupakan nilai dua bagian."
+      },
+      {
+        "text": "12",
+        "score": 0,
+        "why": "Dua bagian bernilai 24 sehingga satu pertiga bernilai 12. Soal menanyakan seperempat bilangan asal."
+      },
+      {
+        "text": "9",
+        "score": 5,
+        "why": "Dua pertiga bernilai 31 − 7 = 24. Bilangan asal 24 × 3/2 = 36, lalu 36 ÷ 4 = 9."
+      }
+    ],
+    "principle": "Pisahkan nilai pecahan dari bilangan asal. Pulihkan bilangan asal sebelum mengambil persentase lain."
+  },
+  {
+    "id": "tiu-deret-01",
+    "topic": "Deret Angka",
+    "prompt": "Lengkapi deret berikut dengan meneruskan pola selisihnya. 7, 11, 18, 28, 41, …",
+    "options": [
+      {
+        "text": "54",
+        "score": 0,
+        "why": "Menambahkan 13 sekali lagi mengulang selisih terakhir. Selisih bertambah 3 pada setiap langkah."
+      },
+      {
+        "text": "57",
+        "score": 5,
+        "why": "Selisih berturut-turut 4, 7, 10, 13. Selisih berikutnya 16 sehingga sukunya 41 + 16 = 57."
+      },
+      {
+        "text": "55",
+        "score": 0,
+        "why": "Menambah 14 menaikkan selisih hanya 1. Data sebelumnya menunjukkan kenaikan 3."
+      },
+      {
+        "text": "60",
+        "score": 0,
+        "why": "Tambahan 19 merupakan selisih setelah 16. Satu langkah terlewat."
+      },
+      {
+        "text": "56",
+        "score": 0,
+        "why": "Tambahan 15 mengandaikan selisih bertambah 2 dari 13. Periksa kembali 10 ke 13."
+      }
+    ],
+    "principle": "Jika selisih antarsuku berubah, cek apakah perubahan selisih tersebut tetap."
+  },
+  {
+    "id": "tiu-deret-02",
+    "topic": "Deret Angka",
+    "prompt": "Dua barisan disisipkan berselang-seling dalam deret 3, 40, 6, 35, 12, 30, 24, …, …. Pasangan yang tepat secara berurutan adalah …",
+    "options": [
+      {
+        "text": "48 dan 25",
+        "score": 0,
+        "why": "Kedua angka memenuhi pola masing-masing, tetapi posisi kedelapan harus berasal dari barisan genap."
+      },
+      {
+        "text": "25 dan 36",
+        "score": 0,
+        "why": "Posisi genap sudah tepat. Pada posisi ganjil, mengulang tambahan 12 tidak mempertahankan pola kelipatan dua."
+      },
+      {
+        "text": "25 dan 48",
+        "score": 5,
+        "why": "Posisi genap berkurang 5 dari 40 menjadi 35, 30, 25. Posisi ganjil berlipat dua dari 3 hingga 24, lalu 48."
+      },
+      {
+        "text": "20 dan 48",
+        "score": 0,
+        "why": "Dari 30 ke 20 turun 10. Barisan genap berkurang 5 per langkah."
+      },
+      {
+        "text": "25 dan 29",
+        "score": 0,
+        "why": "Suku ganjil kesembilan diperoleh dari 24 dengan penggandaan. Selisih 5 hanya berlaku pada suku genap dan arahnya menurun."
+      }
+    ],
+    "principle": "Pisahkan posisi ganjil dan genap lalu sambungkan kembali menurut urutan indeks yang kosong."
+  },
+  {
+    "id": "tiu-deret-03",
+    "topic": "Deret Angka",
+    "prompt": "Deret ini memakai dua operasi tetap secara bergantian. Temukan suku berikutnya. 5, 15, 13, 39, 37, 111, …",
+    "options": [
+      {
+        "text": "109",
+        "score": 5,
+        "why": "Dari 5 ke 15 dikali 3, lalu dikurangi 2 menjadi 13. Pola itu berulang hingga 37 × 3 = 111, lalu 111 − 2 = 109."
+      },
+      {
+        "text": "333",
+        "score": 0,
+        "why": "Perkalian tiga baru diterapkan pada 37. Memakainya lagi menghasilkan dua perkalian berturut-turut."
+      },
+      {
+        "text": "113",
+        "score": 0,
+        "why": "Setelah perkalian, 15 turun ke 13 dan 39 turun ke 37. Menambah 2 membalik arah."
+      },
+      {
+        "text": "108",
+        "score": 0,
+        "why": "Pengurangan 3 tertukar dengan faktor pengali. Selisih 39 dan 37 menunjukkan pengurangan 2."
+      },
+      {
+        "text": "37",
+        "score": 0,
+        "why": "Membagi 111 dengan 3 mengembalikan suku sebelumnya, bukan meneruskan operasi bergantian."
+      }
+    ],
+    "principle": "Periksa operasi dari suku pertama ke kedua lalu dari suku kedua ke ketiga. Uji pengulangan pasangan operasi pada semua suku."
+  },
+  {
+    "id": "tiu-perbandingan-01",
+    "topic": "Perbandingan Kuantitatif",
+    "prompt": "P adalah 18% dari 250 dan Q adalah 15% dari 320. Pernyataan mana yang benar?",
+    "options": [
+      {
+        "text": "P = Q",
+        "score": 0,
+        "why": "Nilai yang sama akan mensyaratkan 18 × 250 sama dengan 15 × 320. Kedua hasil kali berbeda."
+      },
+      {
+        "text": "P = Q + 3",
+        "score": 0,
+        "why": "Selisihnya memang 3, tetapi P bernilai 45 dan Q bernilai 48 sehingga Q yang lebih besar."
+      },
+      {
+        "text": "P = Q + 6",
+        "score": 0,
+        "why": "Persentase P lebih tinggi, tetapi diterapkan pada bilangan yang lebih kecil. Hasil P justru di bawah Q."
+      },
+      {
+        "text": "Q = P + 6",
+        "score": 0,
+        "why": "Nilai Q adalah 48. Tambahan 6 akan membuat P harus bernilai 42, sedangkan 18% dari 250 adalah 45."
+      },
+      {
+        "text": "Q = P + 3",
+        "score": 5,
+        "why": "P = 0,18 × 250 = 45 dan Q = 0,15 × 320 = 48. Jadi Q melebihi P sebesar 3."
+      }
+    ],
+    "principle": "Persentase yang lebih besar belum tentu menghasilkan nilai lebih besar karena dasar persentasenya bisa berbeda."
+  },
+  {
+    "id": "tiu-perbandingan-02",
+    "topic": "Perbandingan Kuantitatif",
+    "prompt": "Diketahui x bilangan real dengan 0 < x < 1. Jika P = x², Q = x, dan R = 1/x, urutan dari yang terkecil adalah …",
+    "options": [
+      {
+        "text": "R < Q < P",
+        "score": 0,
+        "why": "Urutan ini sesuai untuk x lebih besar dari 1. Dengan 0 < x < 1, kebalikannya justru paling besar."
+      },
+      {
+        "text": "Q < P < R",
+        "score": 0,
+        "why": "Kuadrat pecahan positif di bawah satu lebih kecil daripada pecahan awal karena faktor pengalinya kurang dari satu."
+      },
+      {
+        "text": "P < R < Q",
+        "score": 0,
+        "why": "R melebihi 1 dan Q kurang dari 1. R tidak mungkin berada di bawah Q."
+      },
+      {
+        "text": "P < Q < R",
+        "score": 5,
+        "why": "Dari 0 < x < 1 diperoleh x² < x < 1 dan 1/x > 1. Maka P paling kecil dan R paling besar."
+      },
+      {
+        "text": "P = Q < R",
+        "score": 0,
+        "why": "Persamaan x² = x hanya dipenuhi x = 0 atau x = 1. Kedua ujung interval itu dikecualikan."
+      }
+    ],
+    "principle": "Mengalikan bilangan positif dengan pecahan antara nol dan satu memperkecil nilainya. Kebalikan pecahan itu lebih besar dari satu."
+  },
+  {
+    "id": "tiu-perbandingan-03",
+    "topic": "Perbandingan Kuantitatif",
+    "prompt": "Nilai ujian Dina adalah 72 dari maksimum 90. Nilai Raka adalah 88 dari maksimum 110. Jika P dan Q berturut-turut menyatakan persentase nilai Dina dan Raka, bagaimana hubungan P dan Q?",
+    "options": [
+      {
+        "text": "P lebih besar 2 poin persentase.",
+        "score": 0,
+        "why": "Selisih terhadap maksimum lebih kecil untuk Dina, tetapi harus dibagi dahulu dengan maksimum masing-masing."
+      },
+      {
+        "text": "P dan Q sama.",
+        "score": 5,
+        "why": "72/90 dan 88/110 sama-sama menyederhana menjadi 4/5. Persentase masing-masing 80%."
+      },
+      {
+        "text": "Q lebih besar 16 poin persentase.",
+        "score": 0,
+        "why": "Selisih 88 − 72 = 16 memakai skor mentah dan mengabaikan perbedaan maksimum."
+      },
+      {
+        "text": "Q lebih besar 4 poin persentase.",
+        "score": 0,
+        "why": "Selisih kekurangan 22 dan 18 adalah 4 poin mentah. Kekurangannya sama-sama 20% dari maksimum."
+      },
+      {
+        "text": "Hubungan P dan Q belum dapat ditentukan.",
+        "score": 0,
+        "why": "Nilai dan maksimum kedua peserta sudah tersedia sehingga setiap persentase dapat dihitung tanpa data tambahan."
+      }
+    ],
+    "principle": "Bandingkan pecahan nilai terhadap maksimum masing-masing. Persentase mengubah keduanya ke dasar yang sama."
+  },
+  {
+    "id": "tiu-cerita-01",
+    "topic": "Soal Cerita",
+    "prompt": "Enam petugas dengan laju kerja sama dapat memilah seluruh arsip dalam 8 hari. Setelah 2 hari kerja penuh, dua petugas dipindahkan. Jika laju setiap petugas tetap, berapa hari lagi diperlukan untuk menyelesaikan sisanya?",
+    "options": [
+      {
+        "text": "6 hari",
+        "score": 0,
+        "why": "Angka ini berlaku jika keenam petugas tetap bekerja. Dua petugas telah dipindahkan."
+      },
+      {
+        "text": "8 hari",
+        "score": 0,
+        "why": "Dalam 8 hari empat petugas menghasilkan 32 orang-hari. Beban yang masih tersisa 36 orang-hari."
+      },
+      {
+        "text": "9 hari",
+        "score": 5,
+        "why": "Total beban 6 × 8 = 48 orang-hari. Dua hari pertama menyelesaikan 12, sehingga sisa 36 dibagi 4 petugas menjadi 9 hari lagi."
+      },
+      {
+        "text": "11 hari",
+        "score": 0,
+        "why": "Itu durasi keseluruhan dari awal, yaitu 2 + 9. Pertanyaan hanya meminta waktu yang masih diperlukan."
+      },
+      {
+        "text": "12 hari",
+        "score": 0,
+        "why": "Membagi 48 dengan 4 mengabaikan pekerjaan enam petugas selama dua hari pertama."
+      }
+    ],
+    "principle": "Pakai satuan orang-hari. Kurangi beban yang telah selesai sebelum membagi sisanya dengan jumlah pekerja yang baru."
+  },
+  {
+    "id": "tiu-cerita-02",
+    "topic": "Soal Cerita",
+    "prompt": "Sebuah toko memberi potongan 20% untuk tas. Pembeli yang sudah menjadi anggota mendapat tambahan potongan 10% dari harga setelah potongan pertama. Seorang anggota membayar Rp216.000 tanpa biaya lain. Berapa harga awal tas?",
+    "options": [
+      {
+        "text": "Rp300.000",
+        "score": 5,
+        "why": "Harga akhir adalah 0,8 × 0,9 = 0,72 dari harga awal. Rp216.000 dibagi 0,72 menghasilkan Rp300.000."
+      },
+      {
+        "text": "Rp240.000",
+        "score": 0,
+        "why": "Harga ini baru membatalkan potongan anggota 10%. Potongan pertama masih harus dibalik."
+      },
+      {
+        "text": "Rp270.000",
+        "score": 0,
+        "why": "Membagi Rp216.000 dengan 0,8 hanya memperhitungkan diskon pertama dan melewatkan diskon anggota."
+      },
+      {
+        "text": "Rp280.800",
+        "score": 0,
+        "why": "Menambah 30% dari harga akhir memakai dasar yang keliru. Dua diskon juga tidak dapat dijumlahkan langsung."
+      },
+      {
+        "text": "Rp297.000",
+        "score": 0,
+        "why": "Jika harga ini dikalikan 0,72, hasilnya Rp213.840. Harga akhir yang diketahui lebih tinggi."
+      }
+    ],
+    "principle": "Diskon berturut-turut memberi faktor pengali yang berbeda. Untuk mengembalikan harga awal, bagi harga akhir dengan hasil kali kedua faktor."
+  },
+  {
+    "id": "tiu-cerita-03",
+    "topic": "Soal Cerita",
+    "prompt": "Mobil layanan menempuh 60 km pertama dengan kecepatan 40 km/jam dan 60 km berikutnya dengan kecepatan 60 km/jam tanpa berhenti. Berapa kecepatan rata-rata seluruh perjalanan?",
+    "options": [
+      {
+        "text": "40 km/jam",
+        "score": 0,
+        "why": "Nilai ini hanya mencerminkan bagian pertama. Bagian kedua ditempuh lebih cepat sehingga rata-rata meningkat."
+      },
+      {
+        "text": "50 km/jam",
+        "score": 0,
+        "why": "Rata-rata aritmetika kedua kecepatan cocok jika durasi keduanya sama. Durasi perjalanan ini 1,5 jam dan 1 jam."
+      },
+      {
+        "text": "45 km/jam",
+        "score": 0,
+        "why": "Nilai ini hanya muncul jika waktu total sekitar 2,67 jam. Dari data jarak dan kecepatan didapat 2,5 jam."
+      },
+      {
+        "text": "48 km/jam",
+        "score": 5,
+        "why": "Waktu tempuh 60/40 + 60/60 = 2,5 jam. Jarak total 120 km dibagi 2,5 menghasilkan 48 km/jam."
+      },
+      {
+        "text": "60 km/jam",
+        "score": 0,
+        "why": "Ini kecepatan pada bagian akhir saja. Perjalanan pertama yang lebih lambat turut menambah waktu total."
+      }
+    ],
+    "principle": "Untuk keseluruhan perjalanan, bagi jarak total dengan waktu total. Kecepatan yang lebih rendah berlaku lebih lama ketika jaraknya sama."
+  },
+  {
+    "id": "tiu-serial-01",
+    "topic": "Serial Gambar",
+    "prompt": "Perhatikan urutan panel [↑ ○] [→ ●] [↓ ○] [← ●] [↑ ○]. Panah berputar dengan langkah tetap dan lingkaran berganti isi. Panel berikutnya adalah …",
+    "options": [
+      {
+        "text": "[→ ○]",
+        "score": 0,
+        "why": "Panah sudah berputar ke kanan, tetapi lingkaran tetap kosong dua langkah berturut-turut."
+      },
+      {
+        "text": "[← ●]",
+        "score": 0,
+        "why": "Lingkaran sudah terisi. Panah harus berputar searah jarum jam dari atas ke kanan, bukan ke kiri."
+      },
+      {
+        "text": "[→ ●]",
+        "score": 5,
+        "why": "Setiap panel memutar panah 90° searah jarum jam dan mengganti lingkaran kosong menjadi penuh atau sebaliknya."
+      },
+      {
+        "text": "[↓ ●]",
+        "score": 0,
+        "why": "Dari atas ke bawah adalah putaran 180°. Satu langkah pada deret hanya sebesar 90°."
+      },
+      {
+        "text": "[↑ ●]",
+        "score": 0,
+        "why": "Isi lingkaran berubah, tetapi panah berhenti di arah semula. Kedua unsur bergerak serentak."
+      }
+    ],
+    "principle": "Pisahkan arah panah dan isi lingkaran sebagai dua pola. Terapkan satu langkah pada masing-masing pola."
+  },
+  {
+    "id": "tiu-serial-02",
+    "topic": "Serial Gambar",
+    "prompt": "Satu kotak hitam bergerak di antara empat posisi. Setelah menyentuh ujung, geraknya berbalik tanpa berhenti. Lanjutkan urutan [■□□□] [□■□□] [□□■□] [□□□■] [□□■□] …",
+    "options": [
+      {
+        "text": "[□□□■]",
+        "score": 0,
+        "why": "Kotak hitam baru memantul dari kanan ke posisi ketiga. Posisi ketiga belum menjadi titik balik."
+      },
+      {
+        "text": "[□□■□]",
+        "score": 0,
+        "why": "Pilihan ini mengulang panel terakhir sehingga kotak hitam berhenti satu langkah."
+      },
+      {
+        "text": "[■□□□]",
+        "score": 0,
+        "why": "Untuk mencapai posisi pertama dari posisi ketiga dibutuhkan dua perpindahan ke kiri."
+      },
+      {
+        "text": "[□■■□]",
+        "score": 0,
+        "why": "Posisi kedua terisi, tetapi posisi ketiga masih hitam. Pola selalu memiliki tepat satu kotak hitam."
+      },
+      {
+        "text": "[□■□□]",
+        "score": 5,
+        "why": "Posisi kotak hitam mengikuti 1, 2, 3, 4, 3. Sesudah memantul, gerak ke kiri berlanjut ke posisi 2."
+      }
+    ],
+    "principle": "Catat nomor posisi dari kiri. Pada pola pantulan, setiap perpindahan tetap satu posisi dan hanya arahnya yang berubah di ujung."
+  },
+  {
+    "id": "tiu-serial-03",
+    "topic": "Serial Gambar",
+    "prompt": "Tiap langkah memindahkan simbol terakhir ke depan dan menggeser yang lain satu tempat. Sesudah [○△□◆] [◆○△□] [□◆○△], tentukan panel dua langkah berikutnya dari panel terakhir.",
+    "options": [
+      {
+        "text": "[△□◆○]",
+        "score": 0,
+        "why": "Memindahkan segitiga ke depan baru menyelesaikan satu langkah dari panel terakhir."
+      },
+      {
+        "text": "[○△□◆]",
+        "score": 5,
+        "why": "Langkah pertama menghasilkan [△□◆○]. Langkah kedua memindahkan lingkaran ke depan sehingga susunan awal kembali."
+      },
+      {
+        "text": "[◆○△□]",
+        "score": 0,
+        "why": "Dari [□◆○△], diperlukan tiga pergeseran ke kanan untuk menempatkan wajik di depan."
+      },
+      {
+        "text": "[○◆□△]",
+        "score": 0,
+        "why": "Lingkaran memang di depan setelah dua langkah, tetapi urutan simbol berikutnya harus tetap segitiga, persegi, wajik."
+      },
+      {
+        "text": "[□◆○△]",
+        "score": 0,
+        "why": "Pilihan ini sama dengan panel terakhir. Untuk kembali ke sana dibutuhkan empat langkah, bukan dua."
+      }
+    ],
+    "principle": "Urutan empat simbol kembali ke keadaan awal setelah empat pergeseran siklis. Bedakan posisi panel dari jumlah perpindahan."
+  },
+  {
+    "id": "tiu-analogi-gambar-01",
+    "topic": "Analogi Gambar",
+    "prompt": "Pada setiap pasangan, ketiga simbol bertukar posisi menurut aturan yang sama. [○△□] menjadi [□△○] dan [◆○△] menjadi [△○◆]. Bagaimana bentuk hasil dari [■◇●]?",
+    "options": [
+      {
+        "text": "[◇■●]",
+        "score": 0,
+        "why": "Pilihan ini menukar dua posisi pertama. Pada kedua contoh simbol tengah tetap di tempatnya."
+      },
+      {
+        "text": "[■●◇]",
+        "score": 0,
+        "why": "Simbol pertama harus berpindah ke bagian akhir. Di sini persegi tetap di awal."
+      },
+      {
+        "text": "[●■◇]",
+        "score": 0,
+        "why": "Simbol terakhir sudah di depan, tetapi dua simbol lain bergeser. Contoh menunjukkan simbol tengah tidak bergeser."
+      },
+      {
+        "text": "[●◇■]",
+        "score": 5,
+        "why": "Kedua simbol ujung bertukar tempat. Lingkaran penuh menuju awal, wajik kosong tetap di tengah dan persegi penuh ke akhir."
+      },
+      {
+        "text": "[◇●■]",
+        "score": 0,
+        "why": "Persegi memang berakhir di kanan, tetapi wajik tengah ikut berpindah ke kiri. Itu pergeseran siklis."
+      }
+    ],
+    "principle": "Bandingkan posisi tiap simbol pada contoh pertama dan pastikan aturan yang sama berlaku pada contoh kedua."
+  },
+  {
+    "id": "tiu-analogi-gambar-02",
+    "topic": "Analogi Gambar",
+    "prompt": "Semua panah pada panel diputar dengan sudut sama tanpa bertukar posisi. [↑ →] menjadi [← ↑]. Terapkan aturan itu pada [↓ ←].",
+    "options": [
+      {
+        "text": "[→ ↓]",
+        "score": 5,
+        "why": "Kedua panah berputar 90° berlawanan arah jarum jam. Arah bawah menjadi kanan dan kiri menjadi bawah."
+      },
+      {
+        "text": "[← ↑]",
+        "score": 0,
+        "why": "Ini hasil putaran 90° searah jarum jam dari panel sasaran. Arahnya berlawanan dengan contoh."
+      },
+      {
+        "text": "[↑ →]",
+        "score": 0,
+        "why": "Membalik dua panah sebesar 180° menghasilkan panel ini, sedangkan contoh hanya seperempat putaran."
+      },
+      {
+        "text": "[↓ →]",
+        "score": 0,
+        "why": "Hasil putaran yang benar tertukar posisinya. Panah di kiri seharusnya tetap di kiri."
+      },
+      {
+        "text": "[→ ↑]",
+        "score": 0,
+        "why": "Panah pertama benar. Panah kedua berputar ke atas, padahal dari kiri putaran berlawanan arah jarum jam menuju bawah."
+      }
+    ],
+    "principle": "Gunakan arah putaran dari contoh pada setiap panah secara terpisah. Pertahankan posisi kiri dan kanan."
+  },
+  {
+    "id": "tiu-analogi-gambar-03",
+    "topic": "Analogi Gambar",
+    "prompt": "Bentuk dan urutan simbol dipertahankan. Contoh [■ ○ ◆] menjadi [□ ● ◇] dan [△ ● □] menjadi [▲ ○ ■]. Hasil perubahan pada [◇ ▲ ●] adalah …",
+    "options": [
+      {
+        "text": "[◆ ▲ ○]",
+        "score": 0,
+        "why": "Wajik dan lingkaran sudah berubah isi, tetapi segitiga masih penuh."
+      },
+      {
+        "text": "[◇ △ ○]",
+        "score": 0,
+        "why": "Segitiga dan lingkaran sudah kosong. Wajik awal yang kosong harus menjadi penuh."
+      },
+      {
+        "text": "[◆ △ ○]",
+        "score": 5,
+        "why": "Setiap isi dibalik. Wajik menjadi penuh, segitiga menjadi kosong, dan lingkaran menjadi kosong."
+      },
+      {
+        "text": "[○ △ ◆]",
+        "score": 0,
+        "why": "Isi sudah dibalik, tetapi urutan wajik dan lingkaran tertukar. Posisi simbol pada contoh tetap."
+      },
+      {
+        "text": "[◆ △ ●]",
+        "score": 0,
+        "why": "Perubahan dua simbol pertama tepat. Lingkaran di posisi ketiga juga harus berubah dari penuh ke kosong."
+      }
+    ],
+    "principle": "Cek isi setiap simbol satu per satu. Simbol kosong dan penuh dapat berubah tanpa mengubah bentuk dasarnya."
+  },
+  {
+    "id": "tiu-matriks-01",
+    "topic": "Penalaran Matriks",
+    "prompt": "Tiap baris berisi tiga panel. Baris 1 [■□□] [□■□] [■■□]. Baris 2 [□□■] [■□□] [■□■]. Baris 3 [□■□] [□□■] [?]. Panel ketiga menggabungkan semua posisi hitam dari dua panel pertama. Apa isi [?]?",
+    "options": [
+      {
+        "text": "[■■□]",
+        "score": 0,
+        "why": "Posisi pertama di baris ketiga kosong pada kedua panel. Pilihan ini menyalin hasil baris pertama."
+      },
+      {
+        "text": "[□■■]",
+        "score": 5,
+        "why": "Panel pertama mengisi posisi 2 dan panel kedua mengisi posisi 3. Posisi 1 tetap kosong."
+      },
+      {
+        "text": "[■□■]",
+        "score": 0,
+        "why": "Posisi 2 yang berisi hitam pada panel pertama hilang, sedangkan posisi 1 justru muncul."
+      },
+      {
+        "text": "[□□□]",
+        "score": 0,
+        "why": "Hasil kosong akan terjadi jika hanya kotak hitam yang berimpit dipertahankan. Baris pertama memperlihatkan penggabungan."
+      },
+      {
+        "text": "[■■■]",
+        "score": 0,
+        "why": "Kedua panel awal masing-masing hanya memberi satu kotak hitam. Posisi 1 tak memiliki sumber warna hitam."
+      }
+    ],
+    "principle": "Bandingkan kotak dengan indeks yang sama pada kedua panel. Cukup ada satu kotak hitam di posisi itu agar posisi hasil juga hitam."
+  },
+  {
+    "id": "tiu-matriks-02",
+    "topic": "Penalaran Matriks",
+    "prompt": "Di setiap baris, dua kotak hitam yang bertumpuk pada posisi sama saling menghapus. Satu kotak hitam tanpa pasangan tetap hitam. Baris 1 [■■□] [□■■] [■□■]. Baris 2 [□■■] [■□■] [■■□]. Baris 3 [■■■] [■□■] [?]. Lengkapi panel terakhir.",
+    "options": [
+      {
+        "text": "[■■■]",
+        "score": 0,
+        "why": "Semua posisi terisi jika penghapusan pasangan diabaikan. Posisi pertama dan ketiga sama-sama hitam dua kali."
+      },
+      {
+        "text": "[■□■]",
+        "score": 0,
+        "why": "Pilihan ini mempertahankan posisi yang berimpit. Aturan justru menghapus posisi tersebut."
+      },
+      {
+        "text": "[□□□]",
+        "score": 0,
+        "why": "Posisi tengah tetap memiliki satu kotak hitam dari panel pertama sehingga tidak dapat hilang."
+      },
+      {
+        "text": "[□■□]",
+        "score": 5,
+        "why": "Kotak hitam di posisi 1 dan 3 berpasangan sehingga hilang. Posisi 2 hanya hitam sekali dan tetap terisi."
+      },
+      {
+        "text": "[□■■]",
+        "score": 0,
+        "why": "Posisi kiri sudah dihapus, tetapi posisi kanan juga mempunyai dua kotak hitam yang saling menghapus."
+      }
+    ],
+    "principle": "Hitung banyaknya kotak hitam pada setiap posisi. Hanya posisi yang memiliki tepat satu kotak hitam yang bertahan."
+  },
+  {
+    "id": "tiu-matriks-03",
+    "topic": "Penalaran Matriks",
+    "prompt": "Baris pertama matriks adalah [↑] [→] [↓]. Baris kedua [↓] [←] [↑]. Baris ketiga [→] [↓] [?]. Setiap perpindahan ke kanan memakai rotasi yang sama. Panah apa yang sekaligus melengkapi aturan baris dan pola kolom ketiga?",
+    "options": [
+      {
+        "text": "[↑]",
+        "score": 0,
+        "why": "Dari bawah ke atas dibutuhkan setengah putaran. Perpindahan horizontal pada baris lengkap hanya seperempat putaran."
+      },
+      {
+        "text": "[→]",
+        "score": 0,
+        "why": "Berputar dari bawah ke kanan bergerak berlawanan arah jarum jam. Kedua baris awal bergerak searah jarum jam."
+      },
+      {
+        "text": "[↓]",
+        "score": 0,
+        "why": "Pilihan ini membiarkan arah panah tetap sama dengan panel di kirinya."
+      },
+      {
+        "text": "[↙]",
+        "score": 0,
+        "why": "Panah diagonal menunjukkan putaran 45° dari bawah. Setiap langkah horizontal membutuhkan 90°."
+      },
+      {
+        "text": "[←]",
+        "score": 5,
+        "why": "Ke kanan selalu berputar 90° searah jarum jam, jadi ↓ menjadi ←. Dari baris kedua ke ketiga, setiap panah berputar 90° berlawanan arah jarum jam, sehingga ↑ juga menjadi ←."
+      }
+    ],
+    "principle": "Cari rotasi horizontal, lalu gunakan perubahan vertikal pada kolom lengkap untuk memeriksa hasilnya."
+  },
+  {
+    "id": "tiu-beda-01",
+    "topic": "Ketidaksamaan Gambar",
+    "prompt": "Empat panel memiliki susunan yang tetap sama saat dibaca dari kanan ke kiri. Pilih panel yang berbeda.",
+    "options": [
+      {
+        "text": "[○△□○△]",
+        "score": 5,
+        "why": "Simbol pertama lingkaran dan simbol terakhir segitiga. Pembacaan terbalik menghasilkan urutan berbeda."
+      },
+      {
+        "text": "[○△□△○]",
+        "score": 0,
+        "why": "Kedua ujung berupa lingkaran dan dua simbol di sisi persegi sama-sama segitiga."
+      },
+      {
+        "text": "[△○□○△]",
+        "score": 0,
+        "why": "Segitiga di ujung dan lingkaran di posisi kedua serta keempat membentuk pasangan simetris."
+      },
+      {
+        "text": "[□△○△□]",
+        "score": 0,
+        "why": "Persegi di kedua ujung dan segitiga yang mengapit lingkaran tetap berpasangan saat dibalik."
+      },
+      {
+        "text": "[△□○□△]",
+        "score": 0,
+        "why": "Kedua segitiga saling berpasangan, begitu pula kedua persegi. Lingkaran di tengah tetap di tempatnya."
+      }
+    ],
+    "principle": "Periksa pasangan simbol di posisi terluar, lalu pasangan berikutnya ke arah tengah. Satu pasangan yang tidak sama mematahkan simetri."
+  },
+  {
+    "id": "tiu-beda-02",
+    "topic": "Ketidaksamaan Gambar",
+    "prompt": "Pada empat panel, setiap panah setelah panah pertama merupakan hasil rotasi 90° searah jarum jam dari panah sebelumnya. Panel mana yang melanggar aturan?",
+    "options": [
+      {
+        "text": "[↑ → ↓]",
+        "score": 0,
+        "why": "Dari atas ke kanan lalu ke bawah, kedua langkah merupakan seperempat putaran searah jarum jam."
+      },
+      {
+        "text": "[← ↑ →]",
+        "score": 0,
+        "why": "Panah kiri berputar ke atas, lalu ke kanan. Keduanya mengikuti arah jarum jam."
+      },
+      {
+        "text": "[↓ ← ↓]",
+        "score": 5,
+        "why": "Langkah dari bawah ke kiri benar. Dari kiri, putaran searah jarum jam seharusnya menuju atas, tetapi panel kembali ke bawah."
+      },
+      {
+        "text": "[→ ↓ ←]",
+        "score": 0,
+        "why": "Dari kanan ke bawah kemudian ke kiri, kedua rotasi konsisten dengan aturan."
+      },
+      {
+        "text": "[↓ ← ↑]",
+        "score": 0,
+        "why": "Rotasi pertama membawa bawah ke kiri dan rotasi berikutnya membawa kiri ke atas. Keduanya tepat."
+      }
+    ],
+    "principle": "Periksa arah dari kiri ke kanan pada dua perpindahan dalam setiap panel. Arah awal dapat berbeda."
+  },
+  {
+    "id": "tiu-beda-03",
+    "topic": "Ketidaksamaan Gambar",
+    "prompt": "Empat panel memuat tepat satu pasangan simbol berbentuk sama, satu kosong dan satu penuh. Dua simbol lainnya berbeda bentuk satu sama lain dan dari pasangan itu. Panel mana yang menyimpang?",
+    "options": [
+      {
+        "text": "[● △ ○ ■]",
+        "score": 0,
+        "why": "Lingkaran membentuk satu pasangan penuh dan kosong. Segitiga serta persegi hanya muncul sekali."
+      },
+      {
+        "text": "[◆ ○ ◇ ●]",
+        "score": 5,
+        "why": "Wajik dan lingkaran masing-masing muncul dalam versi kosong dan penuh sehingga ada dua pasangan."
+      },
+      {
+        "text": "[△ ■ ◆ □]",
+        "score": 0,
+        "why": "Pasangan persegi penuh dan kosong adalah satu-satunya pasangan. Segitiga dan wajik tidak berulang."
+      },
+      {
+        "text": "[▲ ◇ △ ●]",
+        "score": 0,
+        "why": "Segitiga muncul dua kali dengan isi berlawanan. Lingkaran dan wajik merupakan dua bentuk tunggal."
+      },
+      {
+        "text": "[□ ◆ ▲ ◇]",
+        "score": 0,
+        "why": "Wajik penuh berpasangan dengan wajik kosong. Persegi dan segitiga sisanya berbeda bentuk."
+      }
+    ],
+    "principle": "Kelompokkan dulu berdasarkan bentuk, kemudian hitung jumlah pasangan dengan isi berlawanan. Jangan hanya menghitung simbol yang penuh."
+  },
+  {
+    "id": "tiu-analogi-verbal-01",
+    "topic": "Analogi Verbal",
+    "prompt": "Hubungan termometer dengan suhu paling serupa dengan hubungan barometer dengan …",
+    "options": [
+      {
+        "text": "kecepatan angin",
+        "score": 0,
+        "why": "Kecepatan angin diukur dengan anemometer. Kedekatan dengan pengamatan cuaca belum cukup untuk menyamakan fungsi."
+      },
+      {
+        "text": "kelembapan udara",
+        "score": 0,
+        "why": "Kelembapan diukur dengan higrometer. Barometer merespons besaran udara yang lain."
+      },
+      {
+        "text": "curah hujan",
+        "score": 0,
+        "why": "Curah hujan dicatat dengan penakar hujan. Barometer tidak menampung atau mengukur volume air hujan."
+      },
+      {
+        "text": "arah angin",
+        "score": 0,
+        "why": "Arah angin ditunjukkan oleh alat penunjuk arah angin. Barometer tidak mengukur arah."
+      },
+      {
+        "text": "tekanan udara",
+        "score": 5,
+        "why": "Termometer mengukur suhu, sedangkan barometer mengukur tekanan udara. Kedua pasangan mengikuti urutan alat lalu besaran."
+      }
+    ],
+    "principle": "Kenali hubungan alat ukur dengan besaran yang diukurnya. Hindari pasangan yang sekadar berasal dari bidang yang sama."
+  },
+  {
+    "id": "tiu-analogi-verbal-02",
+    "topic": "Analogi Verbal",
+    "prompt": "Hubungan naskah dengan penyunting, ditinjau dari pihak yang memperbaiki hasil karya, paling serupa dengan hubungan rekaman suara dengan …",
+    "options": [
+      {
+        "text": "penyiar yang membacakan berita",
+        "score": 0,
+        "why": "Penyiar menyampaikan materi. Perannya tidak secara khusus memperbaiki rekaman yang telah dibuat."
+      },
+      {
+        "text": "pendengar yang menikmati siaran",
+        "score": 0,
+        "why": "Pendengar merupakan penerima hasil akhir. Hubungannya lebih dekat dengan pembaca naskah."
+      },
+      {
+        "text": "narasumber yang diwawancarai",
+        "score": 0,
+        "why": "Narasumber menyumbang isi ketika rekaman dibuat. Ia tidak bertugas menyempurnakan hasil rekaman."
+      },
+      {
+        "text": "editor audio yang merapikan bunyi",
+        "score": 5,
+        "why": "Penyunting memperbaiki naskah yang sudah ditulis. Editor audio menyempurnakan rekaman yang sudah dibuat."
+      },
+      {
+        "text": "pengelola arsip yang menyimpan berkas",
+        "score": 0,
+        "why": "Pengelola arsip menjaga ketersediaan berkas. Penyimpanan tidak mengubah kualitas isi rekaman."
+      }
+    ],
+    "principle": "Buat kalimat penghubung yang memuat proses dan tahap kerja. Objek dalam soal sudah terbentuk dan masih perlu disempurnakan."
+  },
+  {
+    "id": "tiu-analogi-verbal-03",
+    "topic": "Analogi Verbal",
+    "prompt": "Peta menyederhanakan bentuk suatu wilayah untuk menunjukkan letak tempat. Jika hubungan yang sama diterapkan pada denah lantai, apa yang diwakili denah tersebut?",
+    "options": [
+      {
+        "text": "Tata letak ruang pada satu tingkat bangunan.",
+        "score": 5,
+        "why": "Letak tempat pada wilayah direpresentasikan oleh peta, sedangkan susunan ruang pada satu tingkat direpresentasikan oleh denah lantai."
+      },
+      {
+        "text": "Daftar harga bahan bangunan.",
+        "score": 0,
+        "why": "Daftar harga memuat informasi biaya tanpa hubungan posisi antarbagian bangunan."
+      },
+      {
+        "text": "Arsitek yang membuat gambar.",
+        "score": 0,
+        "why": "Arsitek berperan sebagai pembuat. Pasangan kedua pada contoh adalah objek yang digambarkan."
+      },
+      {
+        "text": "Skala yang dipakai untuk menggambar.",
+        "score": 0,
+        "why": "Skala menjelaskan perbandingan ukuran pada gambar dengan ukuran nyata. Itu petunjuk pembacaan gambar."
+      },
+      {
+        "text": "Urutan waktu pembangunan gedung.",
+        "score": 0,
+        "why": "Urutan waktu menunjukkan tahapan pekerjaan. Denah menunjukkan posisi ruang pada suatu tingkat."
+      }
+    ],
+    "principle": "Cocokkan representasi ruang dengan objek yang dipetakan. Perhatikan perbedaan antara objek, petunjuk baca dan pembuat gambar."
+  }
+]

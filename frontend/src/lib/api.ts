@@ -178,6 +178,8 @@ export interface SessionInfo {
   score_tiu: number;
   score_tkp: number;
   is_passed: boolean;
+  passing_grades?: Record<string, number> | null;
+  repeat?: boolean;
 }
 
 export const fetcher = async (url: string) => {

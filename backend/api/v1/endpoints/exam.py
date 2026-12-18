@@ -653,26 +653,43 @@ async def get_my_sessions(
     db: AsyncSession = Depends(get_async_session),
     current_user: User = Depends(get_current_user)
 ):
-    # Fetch sessions for current user with package info (paginated)
+    # Compute first attempts across the owner's full history, before pagination.
+    # Match the same-package definition in behavior_analytics, excluding previews.
+    first_attempt = func.min(
+        case((ExamSession.status == "finished", ExamSession.start_time))
+    ).over(partition_by=ExamSession.package_id)
     result = await db.execute(
-        select(ExamSession, Package.title.label("package_title"))
+        select(ExamSession, Package.title.label("package_title"), first_attempt)
         .join(Package, ExamSession.package_id == Package.id)
         .where(ExamSession.user_id == current_user.id, ExamSession.is_preview.is_(False))
-        .order_by(ExamSession.start_time.desc())
+        .order_by(ExamSession.start_time.desc(), ExamSession.id.desc())
         .offset(offset)
         .limit(limit)
     )
-    
+    rows = result.all()
+    # Only project the immutable metadata for distinct revisions on this page.
+    # Older attempts without a snapshot have no verifiable historical thresholds.
+    revision_ids = {s.revision_id for s, _, _ in rows if s.revision_id}
+    metadata = {}
+    if revision_ids:
+        revisions = await db.execute(
+            select(
+                PackageRevision.id,
+                PackageRevision.payload["title"].as_string(),
+                PackageRevision.payload["passing_grades"],
+            ).where(PackageRevision.id.in_(revision_ids))
+        )
+        metadata = {key: (title, grades) for key, title, grades in revisions}
+
     sessions = []
-    for row in result:
-        session, package_title = row
-        if session.revision_id:
-            revision = await db.get(PackageRevision, session.revision_id)
-            package_title = revision.payload["title"]
+    for session, package_title, first_start in rows:
+        title, grades = metadata.get(session.revision_id, (None, None))
         sessions.append(ExamSessionListItem(
             id=session.id,
             package_id=session.package_id,
-            package_title=package_title,
+            package_title=title or package_title,
+            passing_grades=grades,
+            repeat=bool(first_start and session.start_time > first_start),
             start_time=session.start_time,
             end_time=session.end_time,
             total_score=session.total_score,

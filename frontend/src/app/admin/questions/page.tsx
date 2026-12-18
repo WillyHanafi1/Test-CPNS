@@ -28,6 +28,7 @@ import {
   X,
 } from "lucide-react";
 import MarkdownRenderer from "@/components/ui/MarkdownRenderer";
+import { optionReasons } from "@/features/exam/optionReasons";
 import { ErrorPanel, Loading } from "@/components/AppShell";
 import {
   AdminBadge,
@@ -604,6 +605,10 @@ function QuestionsAdminContent() {
     0,
     ...draft.options.map((o) => Number(o.score) || 0),
   );
+  const feedback = useMemo(
+    () => optionReasons(draft.discussion, draft.options, draft.segment),
+    [draft.discussion, draft.options, draft.segment],
+  );
 
   return (
     <div className="space-y-5">
@@ -1147,6 +1152,45 @@ function QuestionsAdminContent() {
                   placeholder="Jelaskan langkah penyelesaian dan alasan jawaban paling tepat…"
                   className="w-full rounded-xl border border-control-line bg-canvas p-3 text-sm text-ink leading-relaxed focus:border-accent focus:outline-none"
                 />
+                {feedback.issue && (
+                  <p role="alert" className="mt-1 text-xs text-warning">
+                    {feedback.issue} Peserta hanya akan melihat pembahasan utuh.
+                  </p>
+                )}
+                <details className="mt-1 text-xs leading-relaxed text-muted">
+                  <summary className="cursor-pointer py-1 font-semibold text-accent">
+                    Alasan per opsi · {feedback.reasons.size}/{draft.options.length} terbaca
+                  </summary>
+                  <p>
+                    Setelah pembahasan utama, sisakan satu baris kosong lalu
+                    tulis satu alasan per baris. Gunakan format yang sama saat
+                    mengimpor soal.
+                  </p>
+                  {draft.segment === "TKP" ? (
+                    <>
+                      <code className="block py-1 text-ink">
+                        - **Opsi A (5 poin):** Warga mendapat nomor aduan dan jadwal tindak lanjut.
+                      </code>
+                      <p>
+                        Sesuaikan huruf dan bobot dengan opsi. Jelaskan dampak
+                        setiap tindakan, terutama perbedaan 4 dan 5 poin.
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <code className="block py-1 text-ink">
+                        - **Opsi B:** Kesimpulan membalik arah hubungan sebab dan akibat.
+                      </code>
+                      <p>
+                        Jelaskan alasan kunci dan letak kesalahan tiap pengecoh.
+                      </p>
+                    </>
+                  )}
+                  <p>
+                    Periksa pratinjau setelah mengubah urutan, teks, atau skor
+                    opsi. Teks yang tidak dikenali tetap ada di pembahasan utama.
+                  </p>
+                </details>
               </div>
             </form>
 
@@ -1202,6 +1246,7 @@ function QuestionsAdminContent() {
                   {draft.options.map((opt) => {
                     const isBest =
                       previewBestScore > 0 && opt.score === previewBestScore;
+                    const reason = feedback.reasons.get(opt.label.toUpperCase());
                     return (
                       <div
                         key={opt.label}
@@ -1244,6 +1289,14 @@ function QuestionsAdminContent() {
                             {opt.score} pt
                           </span>
                         </div>
+                        {reason && (
+                          <details className="mt-2 border-t border-line text-xs text-ink">
+                            <summary className="cursor-pointer py-2 font-semibold">
+                              Alasan opsi {opt.label}
+                            </summary>
+                            <MarkdownRenderer>{reason}</MarkdownRenderer>
+                          </details>
+                        )}
                       </div>
                     );
                   })}
