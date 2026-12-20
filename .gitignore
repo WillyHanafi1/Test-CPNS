@@ -41,6 +41,20 @@ dev.bat
 !/docs/load-reports/**/*.csv
 *.pdf
 !/frontend/public/panduan/*.pdf
+!/output/**/*.pdf
+
+# Laporan peserta dan versi pribadi. Salinan untuk publik ada di output/soal/.
+/output/**/pribadi/
+/output/pdf/analisis-*.pdf
+/output/pdf/hasil-ujian-*.pdf
+/output/pdf/rekap-*.pdf
+/output/pdf/tips-and-trick-skd-twk-tiu-tkp-cpns-2026.pdf
+/output/pdf/atlas-visual-twk-cpns-2026.pdf
+/output/pdf/bank-soal-tiu-super-cepat-50-soal.pdf
+/output/pdf/latihan-rasio-lengkap-10-situasi-cpns-2026.pdf
+/output/pdf/peta-belajar-twk.pdf
+/output/pdf/soal-dan-pembahasan-perbandingan-dinamis-cpns-2026.pdf
+
 data/
 tmp/
 frontend/public/images/figural/
