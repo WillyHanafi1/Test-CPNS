@@ -7,3 +7,29 @@
 - Setiap kali membuat atau memperbarui soal di `output/`, periksa berkasnya, perbarui daftar di `output/README.md`, lalu commit dan push soal ke `origin/main` pada tugas yang sama. Gunakan `output/soal/` untuk versi publik. Pisahkan laporan, identitas, nilai, dan jawaban peserta dari materi publik. Simpan berkas pribadi baru di `output/pribadi/`.
 
 Aturan ini merupakan instruksi eksplisit pemilik proyek dan berlaku untuk seluruh repositori.
+
+## Protokol Review Ujian Pribadi (Berkelanjutan)
+
+Pemilik proyek adalah developer sekaligus peserta CPNS yang rutin mengerjakan tryout SKD di platform ini. Setiap kali pemilik meminta *review ujian*, *analisis ujian*, atau *evaluasi tryout terbaru*, jalankan protokol berikut secara konsisten tanpa perlu meminta penjelasan ulang:
+
+1. **Baca konteks & riwayat lokal (bukan publik)**:
+   - Baca profil akun peserta di `output/pribadi/review-profile.md` (email, `user_id`, `project_id` Supabase, target skor).
+   - Baca log evaluasi sebelumnya di `output/pribadi/exam-review-log.md` agar analisis bersifat longitudinal dan mengecek apakah kelemahan ujian sebelumnya sudah membaik atau kambuh.
+   - **Privasi mutlak**: Jangan pernah menuliskan email, identitas, nilai, jawaban, atau laporan pribadi ke berkas yang dilacak Git (`AGENTS.md`, `output/soal/`, `docs/`, dll.). Simpan seluruh profil dan laporan pribadi hanya di `output/pribadi/` (diabaikan Git).
+
+2. **Ambil & verifikasi data terbaru dari database**:
+   - Query seluruh sesi selesai non-preview (`status = 'finished'` dan `COALESCE(is_preview, false) = false`) milik akun pada `review-profile.md`, urut berdasarkan `start_time ASC` (Ujian #1, #2, #3, dst.).
+   - Gunakan `exam_responses` (bukan tabel arsip `answers`) digabung dengan `questions`, `question_options`, `exam_session_analytics`, dan `exam_question_analytics`.
+   - Wajib rekonsiliasi skor: pastikan `SUM(question_options.score)` per segmen (`TWK`, `TIU`, `TKP`) cocok 100% dengan `exam_sessions.score_twk/tiu/tkp`.
+
+3. **Wajib sajikan analisis 6 dimensi secara mendalam**:
+   - **Tren lintas ujian (#1 → terbaru)**: perbandingan skor `TWK`, `TIU`, `TKP`, total, jumlah kosong, durasi, delta antar-ujian, dan jarak ke target skor.
+   - **Peta submateri (`sub_category`)**: per ujian dan kumulatif (persentase skor maksimal, poin hilang, tren naik/turun/stagnan).
+   - **Bedah akar masalah per soal salah/kosong/suboptimal**: jangan hanya angka — klasifikasikan pola kesalahan konsep/nalar pada setiap soal TWK salah/kosong, TIU salah/kosong, dan TKP skor ≤ 3 (atau revisi merugikan).
+   - **Audit waktu & perilaku pengerjaan** (dari `exam_session_analytics` & `exam_question_analytics`): urutan segmen, distribusi waktu per segmen, soal penyedot waktu (≥ 2 menit), jawaban terburu-buru (≤ 20 detik dengan poin < 5), dampak revisi (`improved`, `worsened`, `net` per segmen), serta efektivitas *skip/revisit*.
+   - **Audit tindak lanjut dari ujian sebelumnya**: evaluasi langsung apakah target perbaikan dari review sebelumnya tercapai atau masih berulang.
+   - **Rencana latihan terukur**: prioritas drill per submateri + aturan eksekusi waktu/strategi + target skor konkret untuk ujian berikutnya.
+
+4. **Perbarui log berkelanjutan**:
+   - Tambahkan hasil analisis ujian terbaru dan pembaruan peta kelemahan ke `output/pribadi/exam-review-log.md` agar siap dipakai sebagai baseline untuk ujian berikutnya.
+   - Review ujian bersifat *read-only* terhadap database produksi; jangan mengubah skema/data DB atau melakukan deployment.
