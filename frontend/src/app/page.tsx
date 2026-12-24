@@ -76,9 +76,9 @@ export default async function Home() {
             <span style={{ color: "var(--accent)" }}>Langkah lebih yakin.</span>
           </h1>
           <p className="muted">
-            Simulasi CAT SKD CPNS 2026 dengan 110 soal penalaran (HOTS) TWK,
-            TIU, dan TKP berdurasi 100 menit lengkap dengan pembahasan per opsi
-            dan evaluasi ambang batas.
+            Latihan SKD dengan soal penalaran (HOTS) dan pembahasan per opsi.
+            Simulasikan ujian CAT CPNS 2026 (110 soal TWK, TIU, TKP dalam 100
+            menit) sesuai KepmenPANRB 674/2026.
           </p>
           <div className="inline" style={{ flexWrap: "wrap" }}>
             <Link className="button" href="/catalog">
