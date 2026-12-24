@@ -40,6 +40,7 @@ export default function TiuGuidePage() {
         "Kemampuan Numerik TIU",
         "Kemampuan Figural TIU",
       ]}
+      practiceHref="/panduan/latihan-tiu"
       featuredChapterId="orang-hari"
       featuredHeading="Contoh cara cepat menghitung hari kerja"
       featuredHeadingId="tiu-pekerja"

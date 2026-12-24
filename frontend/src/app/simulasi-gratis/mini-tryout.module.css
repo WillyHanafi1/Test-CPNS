@@ -1,0 +1,704 @@
+.root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  min-width: 0;
+  scroll-margin-top: 90px;
+  outline: none;
+  overflow-wrap: anywhere;
+}
+
+.root p,
+.root h2,
+.root h3,
+.root h4 {
+  margin: 0;
+}
+
+/* Intro View */
+.introCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.introStats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 12px;
+}
+
+.statBox {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.statBox strong {
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.statBox span {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.segmentPreviewGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+}
+
+.segmentPreviewCard {
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.segmentPreviewCard strong {
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.segmentPreviewCard p {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.rulesList {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.actionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Active CAT Exam View */
+.examTopBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.examMetaGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+
+.timerPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.timerPillWarning {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.confirmBanner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--warning);
+  background: var(--warning-soft);
+  color: var(--warning);
+  font-size: 14px;
+}
+
+.examGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 276px;
+  gap: 20px;
+  align-items: start;
+}
+
+.questionCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  min-width: 0;
+}
+
+.questionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.questionPrompt {
+  font-size: clamp(16px, 1.9vw, 18px);
+  line-height: 1.7;
+  color: var(--ink);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.optionsList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.optionButton {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+  width: 100%;
+  text-align: left;
+  padding: 14px 15px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.55;
+  cursor: pointer;
+  transition:
+    border-color 0.14s ease,
+    background-color 0.14s ease;
+}
+
+.optionButton:hover {
+  border-color: var(--accent);
+  background: var(--surface-subtle);
+}
+
+.optionButton[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.optionLetter {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.optionButton[aria-pressed="true"] .optionLetter {
+  background: var(--accent-solid);
+  color: var(--on-accent);
+}
+
+.optionCheck {
+  color: var(--accent);
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.questionFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.doubtButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.doubtButton:hover {
+  border-color: var(--warning);
+  color: var(--warning);
+}
+
+.doubtButton[aria-pressed="true"] {
+  border-color: var(--warning);
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.navControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Navigator Sidebar */
+.navSidebar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  position: sticky;
+  top: 92px;
+}
+
+.navGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.navCell {
+  display: grid;
+  place-items: center;
+  min-height: 42px;
+  border-radius: 9px;
+  border: 1px solid var(--danger);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.navCell:hover {
+  transform: translateY(-1px);
+}
+
+.navCellAnswered {
+  border-color: var(--success);
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.navCellDoubt {
+  border-color: var(--warning);
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.navCellCurrent {
+  box-shadow: 0 0 0 2.5px var(--accent);
+  font-weight: 800;
+}
+
+.navLegend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.legendSwatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+}
+
+.swatchAnswered {
+  background: var(--success-soft);
+  border-color: var(--success);
+}
+
+.swatchDoubt {
+  background: var(--warning-soft);
+  border-color: var(--warning);
+}
+
+.swatchUnanswered {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+}
+
+.swatchCurrent {
+  background: var(--surface);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.navSegmentHint {
+  font-size: 12px;
+  color: var(--muted);
+  display: grid;
+  gap: 3px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+/* Result View */
+.resultHero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.disclaimerBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.disclaimerBox svg {
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.actualScoreGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.scoreCard {
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.scoreCardHighlight {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+
+.scoreCardLabel {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.scoreCardValue {
+  font-size: 26px;
+  font-weight: 750;
+  line-height: 1.15;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.scoreCardMeta {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.projectionGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 14px;
+}
+
+.projectionCard {
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.projectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.projectionNumbers {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.projectionNumbers strong {
+  font-size: 28px;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.progressTrack {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  overflow: hidden;
+}
+
+.progressFillPass {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--success-solid);
+}
+
+.progressFillFail {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--danger-solid);
+}
+
+.thresholdMarker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--ink);
+  opacity: 0.65;
+}
+
+.ctaBanner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: 22px;
+  border-radius: 16px;
+  border: 1px solid var(--accent-border);
+  background: var(--surface);
+}
+
+/* Review Section */
+.reviewSection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.reviewFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.reviewCard {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.reviewSummary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 18px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+}
+
+.reviewSummary::-webkit-details-marker {
+  display: none;
+}
+
+.reviewSummaryLeft {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.reviewBody {
+  padding: 0 18px 18px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 14px;
+  padding-top: 16px;
+}
+
+.reviewPrompt {
+  white-space: pre-line;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+
+.explanationBox {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  border-left: 3px solid var(--accent);
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.reviewOptionsList {
+  display: grid;
+  gap: 10px;
+}
+
+.reviewOptionItem {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.reviewOptionBest {
+  border-color: var(--success);
+  background: var(--success-soft);
+}
+
+.reviewOptionChosenWrong {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.reviewOptionChosenPartial {
+  border-color: var(--warning);
+  background: var(--warning-soft);
+}
+
+.reviewOptionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.reviewOptionBadges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 900px) {
+  .examGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .navSidebar {
+    position: static;
+  }
+
+  .actualScoreGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .root :global(.button) {
+    width: 100%;
+  }
+
+  .optionButton {
+    padding: 12px;
+    gap: 10px;
+    font-size: 14.5px;
+  }
+
+  .navControls {
+    width: 100%;
+  }
+
+  .doubtButton {
+    width: 100%;
+  }
+
+  .examTopBar {
+    padding: 12px 14px;
+  }
+
+  .reviewSummary {
+    padding: 14px;
+  }
+
+  .reviewBody {
+    padding: 14px;
+  }
+}

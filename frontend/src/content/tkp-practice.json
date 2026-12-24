@@ -1,0 +1,950 @@
+[
+  {
+    "id": "pelayanan-publik",
+    "name": "Pelayanan Publik",
+    "description": "Menuntaskan layanan dalam koridor SOP, menutup akar kendala informasi, dan melayani inklusif tanpa diskriminasi.",
+    "chapter": "pelayanan-publik",
+    "questions": [
+      {
+        "prompt": "Seorang pemohon lansia dari luar kecamatan datang ke loket dengan membawa berkas versi aturan lama karena papan pengumuman di ruang tunggu belum diperbarui. Sikap terbaik Anda adalah ...",
+        "options": [
+          {
+            "text": "Memeriksa berkas yang sudah memenuhi syarat, memandu jalur pelengkapan sesuai SOP atau loket bantuan, sekaligus melaporkan pembaruan papan pengumuman agar pemohon lain tidak keliru.",
+            "why": "Skor 5: 2 lapis lengkap—menolong tuntas hari ini dalam koridor SOP sekaligus membenahi sumber kesalahan sistem informasi.",
+            "score": 5
+          },
+          {
+            "text": "Menjelaskan persyaratan terbaru dengan sopan dan menuliskan daftar berkas yang masih kurang pada selembar kertas agar mudah diingat.",
+            "why": "Skor 4: Ramah dan benar secara prosedural (Lapis 1), tetapi belum memperbaiki papan pengumuman yang menjebak pemohon berikutnya.",
+            "score": 4
+          },
+          {
+            "text": "Meminta pemohon membaca informasi syarat terbaru di laman resmi instansi sebelum kembali mengambil nomor antrean.",
+            "why": "Skor 3: Prosedural tetapi kurang empatik bagi pemohon lansia dan melempar beban pencarian informasi sepenuhnya ke warga.",
+            "score": 3
+          },
+          {
+            "text": "Menyampaikan bahwa berkas tidak bisa diproses hari ini karena bagian tata usaha lupa memperbarui papan pengumuman.",
+            "why": "Skor 2: Menyalahkan unit lain tanpa memberi panduan solusi yang meringankan pemohon.",
+            "score": 2
+          },
+          {
+            "text": "Meloloskan saja berkas versi lama demi rasa kasihan karena kesalahan berasal dari papan informasi kantor.",
+            "why": "Skor 1 (Jebakan): Diskresi ilegal—empati tidak boleh dipakai untuk melanggar syarat hukum/SOP layanan.",
+            "score": 1
+          }
+        ]
+      },
+      {
+        "prompt": "Antrean loket perizinan sedang padat karena sistem daring melambat. Seorang warga mendekati meja Anda dengan nada tinggi dan meminta berkasnya didahulukan karena mengaku mengenal pimpinan instansi. Tindakan Anda adalah ...",
+        "options": [
+          {
+            "text": "Menolak secara halus dan memintanya kembali duduk menunggu antrean tanpa menjelaskan kondisi sistem.",
+            "why": "Skor 4: Menjaga keadilan antrean dengan sopan, namun belum memberi kepastian informasi atau menenangkan situasi ruang tunggu.",
+            "score": 4
+          },
+          {
+            "text": "Menolak permintaan jalur pintas secara santun dan tegas, menjelaskan bahwa seluruh pemohon dilayani sesuai urutan resmi, lalu menyampaikan perkiraan waktu tunggu dan jalur layanan prioritas jika memenuhi kriteria resmi.",
+            "why": "Skor 5: Tegas menolak pelanggaran SOP sekaligus menenangkan warga lewat transparansi informasi dan jalur sah.",
+            "score": 5
+          },
+          {
+            "text": "Menyarankan warga tersebut menghubungi langsung pimpinan yang ia kenal agar tidak berdebat di loket.",
+            "why": "Skor 2: Melempar masalah ke atasan dan terkesan membuka celah intervensi nonprosedural.",
+            "score": 2
+          },
+          {
+            "text": "Memintanya menunggu di pinggir loket sambil tetap melayani pemohon lain tanpa menanggapinya.",
+            "why": "Skor 3: Tidak melanggar urutan, tetapi pengabaian komunikasi berisiko memicu kericuhan di ruang tunggu.",
+            "score": 3
+          },
+          {
+            "text": "Menerima berkasnya lebih dahulu agar keributan cepat reda dan tidak dilaporkan kepada pimpinan.",
+            "why": "Skor 1 (Jebakan): Memotong antrean karena tekanan/koneksi melanggar asas keadilan dan integritas layanan publik.",
+            "score": 1
+          }
+        ]
+      },
+      {
+        "prompt": "Seorang pemohon penyandang disabilitas netra kesulitan mengisi formulir survei kepuasan dan pendaftaran layanan berbasis layar sentuh yang belum memiliki fitur pembaca layar. Apa langkah paling tepat?",
+        "options": [
+          {
+            "text": "Meminta anggota keluarga atau pendamping yang bersangkutan untuk datang membantu pengisian pada hari lain.",
+            "why": "Skor 2: Menunda layanan dan membebankan kekurangan fasilitas instansi kepada pemohon.",
+            "score": 2
+          },
+          {
+            "text": "Langsung mengisikan formulir atas nama pemohon tanpa membacakan rincian isiannya agar cepat selesai.",
+            "why": "Skor 1 (Jebakan): Mengambil alih persetujuan warga tanpa verifikasi lisan melanggar hak otonomi dan akurasi data pemohon.",
+            "score": 1
+          },
+          {
+            "text": "Membacakan setiap kolom dan mengonfirmasi jawaban pemohon secara transparan saat membantu pengisian, lalu mencatat usulan penambahan fitur ramah disabilitas kepada pengelola layanan.",
+            "why": "Skor 5: Pelayanan inklusif dan akuntabel hari ini (Lapis 1) ditambah dorongan perbaikan aksesibilitas permanen (Lapis 2).",
+            "score": 5
+          },
+          {
+            "text": "Membantu mengisikan formulir dengan membacakan setiap pertanyaan secara perlahan sampai pendaftaran selesai.",
+            "why": "Skor 4: Sangat baik dan ramah pada kasus hari ini, tetapi belum mendorong perbaikan aksesibilitas untuk pemohon berikutnya.",
+            "score": 4
+          },
+          {
+            "text": "Mengarahkan pemohon ke meja informasi umum untuk mencari petugas yang sedang tidak sibuk.",
+            "why": "Skor 3: Mengalihkan tanggung jawab tanpa memastikan layanan langsung tertangani.",
+            "score": 3
+          }
+        ]
+      },
+      {
+        "prompt": "Lima menit sebelum jam istirahat, masih tersisa dua pemohon di ruang tunggu dengan berkas lengkap, dan salah satunya baru menempuh perjalanan jauh dari desa terpencil. Sikap Anda sebagai petugas loket adalah ...",
+        "options": [
+          {
+            "text": "Menutup loket tepat waktu karena jadwal istirahat sudah tertera di papan informasi ruang tunggu.",
+            "why": "Skor 3: Sesuai jam istirahat baku, tetapi kaku terhadap situasi lapangan yang masih bisa diatur secara bijak.",
+            "score": 3
+          },
+          {
+            "text": "Menyuruh kedua pemohon kembali besok pagi karena berkas tidak mungkin selesai sebelum istirahat.",
+            "why": "Skor 1 (Jebakan): Penolakan sepihak tanpa solusi merugikan warga yang sudah datang sesuai jam layanan.",
+            "score": 1
+          },
+          {
+            "text": "Melayani satu pemohon yang jaraknya paling jauh lalu meminta pemohon kedua menunggu selesai istirahat.",
+            "why": "Skor 2: Menimbulkan kesan pilih kasih tanpa dasar aturan prioritas yang jelas.",
+            "score": 2
+          },
+          {
+            "text": "Tetap menyelesaikan pelayanan kedua pemohon yang sudah antre di loket sebelum bergantian istirahat, serta berkoordinasi dengan rekan agar alur pergantian jaga loket tetap tertib.",
+            "why": "Skor 5: Berorientasi pelayanan tuntas bagi warga yang sudah hadir sekaligus menjaga keberlanjutan koordinasi tim loket.",
+            "score": 5
+          },
+          {
+            "text": "Tetap melayani kedua pemohon sampai selesai terlebih dahulu baru kemudian mengambil waktu istirahat.",
+            "why": "Skor 4: Menunjukkan dedikasi tinggi terhadap warga, tetapi belum menyelaraskan mekanisme piket bergantian dengan rekan.",
+            "score": 4
+          }
+        ]
+      },
+      {
+        "prompt": "Seorang warga kembali ke kantor karena menemukan salah ketik nama pada surat keterangan yang diterbitkan kemarin, padahal surat itu dibutuhkan sore ini untuk keperluan administrasi rumah sakit. Langkah terbaik Anda adalah ...",
+        "options": [
+          {
+            "text": "Meminta warga mengambil nomor antrean pendaftaran baru seperti pemohon lain agar tertib administrasi.",
+            "why": "Skor 2: Kaku dan membebani warga atas kesalahan input internal kantor.",
+            "score": 2
+          },
+          {
+            "text": "Mencoret nama yang salah dengan pena lalu membubuhkan paraf agar surat dapat segera dipakai sore ini.",
+            "why": "Skor 1 (Jebakan): Mengubah dokumen resmi secara tidak sah justru berisiko ditolak rumah sakit dan melanggar tata naskah dinas.",
+            "score": 1
+          },
+          {
+            "text": "Menjelaskan bahwa petugas yang mengetik kemarin sedang cuti sehingga perbaikan baru bisa diproses besok.",
+            "why": "Skor 3: Pasif dan tidak mengambil inisiatif perbaikan layanan atas kesalahan internal.",
+            "score": 3
+          },
+          {
+            "text": "Meminta maaf dengan tulus, segera memverifikasi data KTP pemohon, lalu menerbitkan ulang surat yang benar sesuai prosedur.",
+            "why": "Skor 4: Responsif dan benar secara prosedur (Lapis 1), tetapi belum mengecek akar salah ketik agar tidak terulang.",
+            "score": 4
+          },
+          {
+            "text": "Meminta maaf, memverifikasi data identitas asli, memprioritaskan penerbitan ulang sesuai SOP sebelum sore, serta menerapkan cek ulang nama bersama pemohon sebelum pencetakan.",
+            "why": "Skor 5: Tuntas dan cepat sesuai SOP untuk kebutuhan mendesak warga sekaligus menutup celah kesalahan ketik di loket.",
+            "score": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jejaring-kerja",
+    "name": "Jejaring Kerja",
+    "description": "Kolaborasi lintas unit, menyatukan format kerja bersama, menyelesaikan kebuntuan komunikasi, dan menjaga kepercayaan mitra.",
+    "chapter": "jejaring-kerja",
+    "questions": [
+      {
+        "prompt": "Dua subbagian saling menunggu kiriman data untuk laporan gabungan yang jatuh tempo dua hari lagi karena format tabel masing-masing berbeda. Sebagai koordinator pelaporan, langkah paling efektif adalah ...",
+        "options": [
+          {
+            "text": "Menyusun templat tabel tunggal yang ringkas, mengadakan rapat singkat lintas subbagian untuk menyepakati batas serah data, dan memantau progresnya hingga tergabung utuh.",
+            "why": "Skor 5: Proaktif menghilangkan hambatan struktural (templat bersama) sekaligus menutup lingkaran koordinasi sampai tuntas.",
+            "score": 5
+          },
+          {
+            "text": "Menghubungi masing-masing subbagian agar segera mengirim data mentah seadanya untuk Anda olah sendiri malam ini.",
+            "why": "Skor 4: Cepat menyelamatkan tenggat, tetapi membebani satu orang dan tidak membangun standar kolaborasi lintas unit.",
+            "score": 4
+          },
+          {
+            "text": "Mengirim surat pengingat resmi kepada kedua subbagian agar segera menyesuaikan format masing-masing.",
+            "why": "Skor 3: Formalitas administratif tanpa memberi acuan format bersama yang memecahkan kebuntuan.",
+            "score": 3
+          },
+          {
+            "text": "Menunggu salah satu subbagian mengirim data lebih dulu agar subbagian lain mengikuti formatnya.",
+            "why": "Skor 2: Pasif dan berisiko tinggi membuat laporan gabungan melewati tenggat.",
+            "score": 2
+          },
+          {
+            "text": "Melaporkan ke pimpinan bahwa kedua subbagian tidak kooperatif sehingga laporan gabungan tidak bisa disusun.",
+            "why": "Skor 1 (Jebakan): Mengadu dan menyalahkan rekan kerja tanpa upaya fasilitasi kolaborasi terlebih dahulu.",
+            "score": 1
+          }
+        ]
+      },
+      {
+        "prompt": "Seorang pegawai baru pindahan dari unit lain kerap mengirim berkas koordinasi dengan alur kurang tepat sehingga tertahan di meja verifikasi dan menghambat tim Anda. Tindakan Anda adalah ...",
+        "options": [
+          {
+            "text": "Mengembalikan berkas tersebut dengan catatan tertulis mengenai bagian yang perlu diperbaiki.",
+            "why": "Skor 4: Memberi umpan balik faktual secara sopan, namun belum membantu pegawai baru memahami peta alur kerja secara utuh.",
+            "score": 4
+          },
+          {
+            "text": "Meluangkan waktu berdialog empat mata untuk menjelaskan alur koordinasi, membagikan panduan ringkas tim, dan menanyakan kendala yang ia hadapi agar kerja sama ke depan lancar.",
+            "why": "Skor 5: Kalibrasi komunikasi positif (empat mata) + pembekalan panduan kerja bersama untuk mencegah hambatan berulang.",
+            "score": 5
+          },
+          {
+            "text": "Memperbaiki sendiri alur berkasnya setiap kali keliru agar pekerjaan cepat beres tanpa perlu menegurnya.",
+            "why": "Skor 3: Menjaga suasana tetap nyaman, tetapi menciptakan ketergantungan dan masalah alur terus berulang.",
+            "score": 3
+          },
+          {
+            "text": "Mengembalikan berkas tanpa keterangan rinci karena pegawai tersebut seharusnya membaca SOP sendiri.",
+            "why": "Skor 2: Kaku dan menghambat terbangunnya jejaring kerja yang suportif.",
+            "score": 2
+          },
+          {
+            "text": "Menyindir kesalahannya di grup pesan kantor agar semua pegawai baru lebih berhati-hati.",
+            "why": "Skor 1 (Jebakan): Mempermalukan rekan di ruang publik merusak iklim kolaborasi dan psikologis tim.",
+            "score": 1
+          }
+        ]
+      },
+      {
+        "prompt": "Instansi mitra daerah menyampaikan keluhan karena surat koordinasi mereka belum ditanggapi selama seminggu. Setelah dicek, surat tersebut ternyata terkirim ke alamat surel lama kantor Anda. Langkah Anda adalah ...",
+        "options": [
+          {
+            "text": "Menjelaskan bahwa kesalahan ada pada pihak mitra karena tidak memeriksa alamat surel terbaru di laman resmi.",
+            "why": "Skor 2: Defensif dan menyalahkan mitra, berisiko merenggangkan hubungan kelembagaan.",
+            "score": 2
+          },
+          {
+            "text": "Membiarkan surat itu sampai mitra mengirim ulang secara resmi ke alamat surel yang baru.",
+            "why": "Skor 1 (Jebakan): Pasif dan abai terhadap kepentingan layanan lintas instansi.",
+            "score": 1
+          },
+          {
+            "text": "Menghubungi narahubung mitra untuk mengonfirmasi penerimaan surat, segera menindaklanjuti isi koordinasi, sekaligus menginformasikan alamat resmi terbaru dan mengusulkan pengalihan otomatis pada surel lama.",
+            "why": "Skor 5: Menuntaskan komunikasi hari ini, menjaga relasi kemitraan, dan menutup celah kesalahan kanal di masa depan.",
+            "score": 5
+          },
+          {
+            "text": "Meminta maaf atas keterlambatan, segera membalas surat koordinasi tersebut, dan mencantumkan alamat surel terbaru di akhir balasan.",
+            "why": "Skor 4: Responsif dan sopan (Lapis 1), namun belum mengamankan alamat surel lama agar surat mitra lain tidak tercecer.",
+            "score": 4
+          },
+          {
+            "text": "Meneruskan keluhan mitra ke bagian persuratan agar ditindaklanjuti sesuai jadwal kerja mereka.",
+            "why": "Skor 3: Melempar tindak lanjut tanpa memastikan narahubung mitra mendapat kepastian cepat.",
+            "score": 3
+          }
+        ]
+      },
+      {
+        "prompt": "Dalam rapat teknis lintas instansi, usulan metode kerja Anda berbeda dengan pandangan perwakilan instansi mitra yang lebih senior sehingga diskusi mulai menegang. Sikap terbaik Anda adalah ...",
+        "options": [
+          {
+            "text": "Menyetujui saja usulan perwakilan mitra demi menjaga suasana rapat tetap ramah meskipun berisiko kurang efektif.",
+            "why": "Skor 3: Mengutamakan kenyamanan sesaat dengan mengorbankan kualitas hasil kerja sama.",
+            "score": 3
+          },
+          {
+            "text": "Memotong pembicaraannya dengan tegas agar seluruh peserta rapat tahu bahwa usulannya sudah ketinggalan zaman.",
+            "why": "Skor 1 (Jebakan): Sikap konfrontatif dan tidak menghargai mitra merusak jejaring kerja.",
+            "score": 1
+          },
+          {
+            "text": "Memilih diam sepanjang sisa rapat lalu menyampaikan keberatan di belakang kepada pimpinan Anda.",
+            "why": "Skor 2: Menghindari dialog konstruktif di forum resmi sehingga keputusan bersama tidak optimal.",
+            "score": 2
+          },
+          {
+            "text": "Menghargai sudut pandang mitra terlebih dahulu, memaparkan data pendukung secara objektif, lalu mengusulkan opsi titik temu atau uji coba terukur yang disepakati bersama.",
+            "why": "Skor 5: Komunikasi asertif, berbasis data, menghormati mitra, dan mengarahkan kebuntuan menuju solusi kolaboratif.",
+            "score": 5
+          },
+          {
+            "text": "Menjelaskan kembali keunggulan metode Anda dengan bahasa yang sopan dan tenang sambil menunggu tanggapan mitra.",
+            "why": "Skor 4: Santun dan tetap berargumen, tetapi belum aktif menjembatani titik temu kedua pandangan.",
+            "score": 4
+          }
+        ]
+      },
+      {
+        "prompt": "Besok pagi ada pertemuan penting dengan komunitas warga binaan, tetapi rekan yang bertugas memaparkan materi mendadak dirawat di rumah sakit. Pimpinan meminta Anda menggantikannya. Tindakan Anda adalah ...",
+        "options": [
+          {
+            "text": "Meminta pertemuan ditunda ke pekan depan agar rekan yang bersangkutan bisa memaparkan sendiri materinya.",
+            "why": "Skor 2: Mengorbankan jadwal banyak pihak eksternal padahal tugas masih bisa ditangani melalui kerja tim.",
+            "score": 2
+          },
+          {
+            "text": "Menolak penugasan karena itu bukan bagian dari pembagian tugas awal Anda.",
+            "why": "Skor 1 (Jebakan): Sikap ego sektoral dan tidak siap mendukung keberlangsungan tugas tim saat darurat.",
+            "score": 1
+          },
+          {
+            "text": "Menerima tugas dengan syarat pimpinan ikut hadir menjawab seluruh pertanyaan warga di forum.",
+            "why": "Skor 3: Menerima secara bersyarat dan kurang menunjukkan kesiapan menguasai materi secara mandiri.",
+            "score": 3
+          },
+          {
+            "text": "Menyanggupi tugas tersebut dan mempelajari salindia paparan yang ditinggalkan rekan sepanjang malam.",
+            "why": "Skor 4: Sigap dan bertanggung jawab, tetapi belum mengonfirmasi poin sensitif/konteks lapangan kepada anggota tim lain.",
+            "score": 4
+          },
+          {
+            "text": "Menyanggupi penugasan, berkoordinasi singkat dengan tim dan narahubung kegiatan untuk memetakan poin kunci serta pertanyaan warga, lalu menyiapkan paparan secara matang agar kemitraan berjalan mulus.",
+            "why": "Skor 5: Sigap mengambil alih tugas darurat sambil memaksimalkan jejaring tim untuk menjaga mutu dan kepercayaan mitra.",
+            "score": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sosial-budaya",
+    "name": "Sosial Budaya",
+    "description": "Kepekaan terhadap kearifan lokal, merawat harmoni keberagaman, komunikasi lintas budaya, dan layanan yang inklusif.",
+    "chapter": "sosial-budaya",
+    "questions": [
+      {
+        "prompt": "Anda baru ditugaskan ke wilayah yang masyarakatnya terbiasa bermusyawarah dengan tokoh adat sebelum menerima program pemerintah. Unit Anda akan menggelar sosialisasi layanan kependudukan bulan ini. Langkah terbaik Anda adalah ...",
+        "options": [
+          {
+            "text": "Menemui tokoh adat dan perangkat desa sejak awal untuk bersilaturahmi, mendengarkan aspirasi warga, dan menyelaraskan jadwal serta bahasa sosialisasi sesuai kearifan lokal tanpa mengubah substansi aturan.",
+            "why": "Skor 5: Memadukan kearifan lokal sebagai jembatan komunikasi sekaligus menjaga ketepatan substansi program pemerintah.",
+            "score": 5
+          },
+          {
+            "text": "Mengundang tokoh adat hadir sebagai tamu kehormatan pada hari pelaksanaan sosialisasi agar warga merasa dihargai.",
+            "why": "Skor 4: Sudah melibatkan tokoh setempat, tetapi belum menggali masukan sejak tahap perencanaan.",
+            "score": 4
+          },
+          {
+            "text": "Menjalankan sosialisasi sesuai petunjuk teknis pusat karena seluruh aturan layanan bersifat seragam secara nasional.",
+            "why": "Skor 3: Taat aturan namun kurang adaptif terhadap konteks sosial budaya setempat sehingga rawan resistensi.",
+            "score": 3
+          },
+          {
+            "text": "Menyerahkan seluruh pelaksanaan sosialisasi kepada tokoh adat agar kantor tidak perlu berhadapan langsung dengan warga.",
+            "why": "Skor 2: Melepas tanggung jawab penjelasan resmi instansi sehingga berisiko menimbulkan salah paham prosedur.",
+            "score": 2
+          },
+          {
+            "text": "Menegaskan kepada warga bahwa tradisi musyawarah adat tidak berlaku dalam urusan administrasi negara.",
+            "why": "Skor 1 (Jebakan): Sikap arogan dan merendahkan budaya lokal memicu konflik sosial dan penolakan program.",
+            "score": 1
+          }
+        ]
+      },
+      {
+        "prompt": "Di ruang kerja bersama, mulai muncul ketegangan halus antarpegawai dari latar belakang daerah berbeda akibat perbedaan intonasi bicara yang dianggap terlalu keras dan pengaturan jadwal istirahat ibadah. Sikap Anda adalah ...",
+        "options": [
+          {
+            "text": "Tetap bersikap ramah kepada semua rekan tanpa memihak salah satu kelompok agar konflik tidak meluas.",
+            "why": "Skor 4: Menjaga netralitas dan keteladanan pribadi, namun belum memfasilitasi saling pengertian antarpihak.",
+            "score": 4
+          },
+          {
+            "text": "Mengajak rekan-rekan berdialog santai secara terbuka untuk memahami perbedaan gaya komunikasi serta menyepakati tata tertib ruang bersama dan toleransi jadwal ibadah secara adil.",
+            "why": "Skor 5: Aktif membangun harmoni, empati lintas budaya, dan kesepakatan kerja yang menghormati semua pihak.",
+            "score": 5
+          },
+          {
+            "text": "Menghindari percakapan di luar urusan teknis agar tidak ikut terseret dalam ketegangan ruang kerja.",
+            "why": "Skor 3: Pasif; ketegangan yang dibiarkan berlarut dapat menurunkan kinerja tim.",
+            "score": 3
+          },
+          {
+            "text": "Meminta atasan memisahkan meja kerja berdasarkan kesamaan daerah asal agar suasana tenang.",
+            "why": "Skor 1 (Jebakan): Segregasi kelompok berdasarkan latar belakang justru memicu pengkotak-kotakan dan bertentangan dengan nilai Bhinneka Tunggal Ika.",
+            "score": 1
+          },
+          {
+            "text": "Menegur rekan yang berbicara dengan intonasi keras di depan tim lain agar langsung menyesuaikan diri.",
+            "why": "Skor 2: Kurang peka terhadap perbedaan latar budaya komunikasi dan berisiko memperkeruh hubungan.",
+            "score": 2
+          }
+        ]
+      },
+      {
+        "prompt": "Jadwal mobil layanan keliling yang telah disusun kantor bertepatan dengan hari ritual tradisi besar yang diikuti hampir seluruh warga desa tujuan. Apa tindakan paling tepat?",
+        "options": [
+          {
+            "text": "Tetap memberangkatkan mobil layanan sesuai jadwal kantor karena surat tugas sudah dicetak.",
+            "why": "Skor 2: Kaku terhadap jadwal internal sehingga layanan menjadi tidak efektif karena warga tidak hadir.",
+            "score": 2
+          },
+          {
+            "text": "Membatalkan kunjungan ke desa tersebut dari daftar layanan bulan ini karena warga sulit diatur.",
+            "why": "Skor 1 (Jebakan): Menghukum atau menyingkirkan hak layanan warga hanya karena perbedaan kalender tradisi.",
+            "score": 1
+          },
+          {
+            "text": "Berkoordinasi dengan perangkat desa dan atasan untuk menjadwalkan ulang hari layanan keliling pada waktu yang efektif serta mengumumkan jadwal barunya secara luas kepada warga.",
+            "why": "Skor 5: Menghormati tradisi setempat, menjaga prosedur perubahan jadwal bersama atasan, dan memastikan warga tetap terlayani optimal.",
+            "score": 5
+          },
+          {
+            "text": "Mengusulkan perubahan jadwal kepada atasan setelah mendengar kabar acara tradisi dari perangkat desa.",
+            "why": "Skor 4: Peka dan prosedural, namun belum menutup lingkaran dengan memastikan sosialisasi jadwal pengganti ke warga.",
+            "score": 4
+          },
+          {
+            "text": "Membuka layanan singkat dua jam saja di pinggir lokasi tradisi siapa tahu ada warga yang mampir.",
+            "why": "Skor 3: Kurang mempertimbangkan kekhidmatan acara warga dan tidak optimal secara anggaran operasional.",
+            "score": 3
+          }
+        ]
+      },
+      {
+        "prompt": "Di grup obrolan santai kantor, seorang rekan mengunggah lelucon yang menyinggung stereotip suku tertentu yang kebetulan merupakan asal daerah seorang pegawai baru. Sikap Anda adalah ...",
+        "options": [
+          {
+            "text": "Tidak menanggapi lelucon tersebut dan segera mengalihkan topik obrolan ke jadwal kerja besok.",
+            "why": "Skor 3: Mencegah obrolan berlarut, tetapi belum menegaskan batas etika agar stereotip tidak terulang.",
+            "score": 3
+          },
+          {
+            "text": "Ikut mengirim stiker tertawa agar suasana grup tidak terasa kaku karena hanya bercanda.",
+            "why": "Skor 1 (Jebakan): Membenarkan dan menormalisasi stereotip SARA di lingkungan kerja ASN.",
+            "score": 1
+          },
+          {
+            "text": "Membalas di grup dengan kemarahan dan menyebut pengirim lelucon tidak punya etika.",
+            "why": "Skor 2: Niat menolak stereotip baik, tetapi cara emosional di ruang terbuka justru memicu perpecahan baru.",
+            "score": 2
+          },
+          {
+            "text": "Mengingatkan secara santun di grup agar menjaga candaan tetap menghormati keberagaman, lalu menyapa rekan baru secara pribadi untuk memastikan ia merasa nyaman dan diterima di tim.",
+            "why": "Skor 5: Menegakkan norma inklusif secara elegan di ruang bersama sekaligus merawat rasa aman psikologis rekan baru.",
+            "score": 5
+          },
+          {
+            "text": "Menghubungi pengirim pesan secara pribadi untuk mengingatkan bahwa candaan stereotip suku dapat menyinggung rekan lain.",
+            "why": "Skor 4: Bijak dan menjaga martabat rekan lewat jalur pribadi, namun anggota grup lain belum melihat norma bersama yang tegas.",
+            "score": 4
+          }
+        ]
+      },
+      {
+        "prompt": "Tim Anda menyusun panduan layanan bantuan sosial bagi warga wilayah multietnis yang sebagian penduduk lanjut usianya lebih fasih menggunakan bahasa daerah daripada bahasa Indonesia baku. Langkah paling tepat adalah ...",
+        "options": [
+          {
+            "text": "Menyediakan panduan hanya dalam bahasa Indonesia resmi tanpa penjelasan tambahan karena itu bahasa negara.",
+            "why": "Skor 2: Mengabaikan hambatan pemahaman nyata di lapangan sehingga kelompok rentan berisiko tertinggal informasi.",
+            "score": 2
+          },
+          {
+            "text": "Meminta warga yang tidak fasih bahasa baku tidak perlu mendaftar sendiri dan diwakilkan oleh pihak mana saja.",
+            "why": "Skor 1 (Jebakan): Menghilangkan akses setara warga dan membuka celah penyalahgunaan perwakilan tidak resmi.",
+            "score": 1
+          },
+          {
+            "text": "Memasang poster infografis standar dari pusat lalu berharap petugas desa membantu menjelaskan bila ditanya.",
+            "why": "Skor 3: Cukup membantu lewat visual, tetapi masih pasif menunggu warga bertanya.",
+            "score": 3
+          },
+          {
+            "text": "Meminta rekan yang menguasai bahasa daerah setempat membantu menjelaskan secara lisan saat sesi sosialisasi berlangsung.",
+            "why": "Skor 4: Solutif pada sesi hari itu, tetapi belum menyediakan media rujukan yang bisa dibaca ulang warga.",
+            "score": 4
+          },
+          {
+            "text": "Menyusun panduan utama berbahasa Indonesia yang sederhana disertai visual jelas dan ringkasan padanan bahasa daerah setempat, serta melibatkan petugas pendamping dwibahasa di loket.",
+            "why": "Skor 5: Menjaga peran bahasa persatuan sekaligus menjamin inklusivitas budaya agar seluruh warga memahami hak layanannya secara utuh.",
+            "score": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "adaptasi-tik",
+    "name": "Adaptasi terhadap Perkembangan TIK",
+    "description": "Transformasi digital kantor, literasi keamanan siber dan data pribadi, efisiensi alur kerja digital, serta penanganan kendala aplikasi.",
+    "chapter": "adaptasi-tik",
+    "questions": [
+      {
+        "prompt": "Instansi mulai mewajibkan penggunaan tanda tangan elektronik dan arsip digital, tetapi beberapa pegawai senior tampak canggung dan masih mencetak seluruh dokumen untuk disimpan di map. Sikap Anda adalah ...",
+        "options": [
+          {
+            "text": "Menguasai sistem baru lebih dulu, mendampingi rekan senior praktik langsung langkah demi langkah, serta menyusun panduan ringkas bergambar yang mudah dirujuk seluruh tim.",
+            "why": "Skor 5: Adaptif secara pribadi + memberdayakan rekan agar mandiri + menyediakan alat bantu sistemik bagi unit.",
+            "score": 5
+          },
+          {
+            "text": "Membantu mendampingi rekan senior yang kebingungan setiap kali mereka perlu menandatangani surat elektronik.",
+            "why": "Skor 4: Empatik dan membantu, tetapi belum dilengkapi panduan ringkas untuk membangun kemandirian jangka panjang.",
+            "score": 4
+          },
+          {
+            "text": "Menerapkan sistem baru untuk pekerjaan Anda sendiri sambil membiarkan rekan senior menyesuaikan diri sesuai tempo mereka.",
+            "why": "Skor 3: Adaptif secara individu tetapi kurang mendorong percepatan adopsi digital di tingkat tim.",
+            "score": 3
+          },
+          {
+            "text": "Mengerjakan seluruh proses unggah arsip digital milik rekan senior agar laporan unit tetap rapi.",
+            "why": "Skor 2: Menciptakan ketergantungan berkepanjangan dan berisiko melanggar batas kewenangan akun masing-masing.",
+            "score": 2
+          },
+          {
+            "text": "Menyindir rekan senior bahwa sikap menolak teknologi menghambat reformasi birokrasi kantor.",
+            "why": "Skor 1 (Jebakan): Menghakimi tanpa pendampingan justru memperbesar penolakan terhadap perubahan TIK.",
+            "score": 1
+          }
+        ]
+      },
+      {
+        "prompt": "Rekan satu ruangan meminta kata sandi akun portal kepegawaian Anda sebentar karena akunnya sedang terkunci, padahal ia butuh segera mengunduh rekap kehadiran unit. Tindakan paling tepat adalah ...",
+        "options": [
+          {
+            "text": "Menolak secara sopan karena kata sandi bersifat rahasia dan tidak boleh dibagikan kepada siapa pun.",
+            "why": "Skor 4: Benar menjaga keamanan akun (Lapis 1), namun belum membantu solusi resmi agar tugas rekan tetap berjalan.",
+            "score": 4
+          },
+          {
+            "text": "Menolak tegas berbagi kata sandi dengan bahasa santun, mengunduhkan data rekap yang memang berwenang dibagikan secara resmi melalui akun Anda atau mengarahkannya memulihkan akun ke pengelola TIK.",
+            "why": "Skor 5: Menjaga kepatuhan keamanan informasi mutlak sekaligus menunjukkan jalur sah agar pekerjaan unit tidak terhambat.",
+            "score": 5
+          },
+          {
+            "text": "Menyarankan rekan menunda pengunduhan rekap sampai keesokan hari saat akunnya mungkin sudah normal.",
+            "why": "Skor 3: Aman dari sisi akun, tetapi kurang solutif terhadap kebutuhan operasional unit.",
+            "score": 3
+          },
+          {
+            "text": "Membuka portal dengan akun Anda lalu meninggalkan komputer dalam keadaan masuk agar rekan mengambil datanya sendiri.",
+            "why": "Skor 2: Tetap membuka risiko penyalahgunaan jejak audit (audit trail) atas nama akun Anda.",
+            "score": 2
+          },
+          {
+            "text": "Memberikan kata sandi untuk sementara dengan syarat segera diganti setelah rekan selesai mengunduh.",
+            "why": "Skor 1 (Jebakan): Berbagi kredensial melanggar kebijakan keamanan siber dan akuntabilitas akses sistem pemerintahan.",
+            "score": 1
+          }
+        ]
+      },
+      {
+        "prompt": "Anda menerima pesan singkat dari nomor tidak dikenal berisi tautan pembaruan data kepegawaian yang meminta pengisian NIP, kata sandi portal, dan kode OTP dalam waktu 30 menit agar tunjangan tidak dibekukan. Langkah terbaik Anda adalah ...",
+        "options": [
+          {
+            "text": "Mengabaikan pesan tersebut dan langsung menghapusnya dari ponsel Anda.",
+            "why": "Skor 3: Aman untuk diri sendiri, tetapi belum melindungi rekan lain yang mungkin menerima pesan penipuan serupa.",
+            "score": 3
+          },
+          {
+            "text": "Segera membuka tautan dan mengisi data agar pencairan tunjangan tidak terhambat.",
+            "why": "Skor 1 (Jebakan): Terjebak serangan phishing yang membocorkan kredensial dan kode OTP resmi.",
+            "score": 1
+          },
+          {
+            "text": "Tidak mengeklik tautan, memverifikasi kebenarannya ke saluran resmi bagian kepegawaian/TIK, lalu melaporkan tangkapan layar pesan tersebut agar peringatan dini disebarkan ke seluruh pegawai.",
+            "why": "Skor 5: Literasi keamanan siber lengkap—verifikasi kanal resmi, amankan bukti, dan cegah korban di lingkungan kantor.",
+            "score": 5
+          },
+          {
+            "text": "Tidak mengeklik tautan dan langsung menanyakan kebenarannya ke bagian kepegawaian melalui kontak resmi.",
+            "why": "Skor 4: Waspada dan verifikatif (Lapis 1), tetapi belum menyertakan bukti untuk peringatan keamanan organisasi.",
+            "score": 4
+          },
+          {
+            "text": "Meneruskan tautan tersebut ke grup kantor sambil bertanya apakah ada rekan yang sudah mencobanya.",
+            "why": "Skor 2: Meneruskan tautan berbahaya ke grup justru berisiko membuat rekan lain tidak sengaja mengekliknya.",
+            "score": 2
+          }
+        ]
+      },
+      {
+        "prompt": "Penyusunan rekap laporan bulanan unit Anda masih dilakukan secara manual dengan menyalin data dari belasan berkas lembar kerja terpisah sehingga memakan waktu dua hari dan sering terjadi salah jumlah. Langkah terbaik Anda adalah ...",
+        "options": [
+          {
+            "text": "Tetap mengerjakan dengan cara lama tetapi memeriksa ulang angka penjumlahan dua kali lebih teliti.",
+            "why": "Skor 3: Teliti, tetapi tidak memanfaatkan TIK untuk memangkas pemborosan waktu kerja berulang.",
+            "score": 3
+          },
+          {
+            "text": "Mengunduh aplikasi gratis tidak resmi dari internet tanpa izin kantor lalu mengunggah seluruh data internal ke sana.",
+            "why": "Skor 1 (Jebakan): Memindahkan data instansi ke layanan eksternal tidak terverifikasi melanggar keamanan informasi dan perlindungan data.",
+            "score": 1
+          },
+          {
+            "text": "Mengeluhkan beban rekap manual kepada atasan dan meminta tambahan staf administrasi baru.",
+            "why": "Skor 2: Tidak mencoba inovasi efisiensi kerja yang sebenarnya bisa diselesaikan lewat fitur TIK sederhana.",
+            "score": 2
+          },
+          {
+            "text": "Merancang templat lembar kerja terintegrasi dengan rumus validasi otomatis pada perangkat resmi kantor, mengujinya pada data contoh, lalu mengusulkan penerapannya bersama tim.",
+            "why": "Skor 5: Inovatif, aman (pakai perangkat resmi), teruji sebelum diadopsi, dan meningkatkan produktivitas seluruh unit.",
+            "score": 5
+          },
+          {
+            "text": "Membuat rumus penjumlahan otomatis pada berkas kerja Anda sendiri agar rekap selesai lebih cepat.",
+            "why": "Skor 4: Adaptif untuk efisiensi pribadi, tetapi manfaatnya belum distandarkan bagi alur kerja satu tim.",
+            "score": 4
+          }
+        ]
+      },
+      {
+        "prompt": "Sehari sebelum batas pengumpulan laporan triwulan, fitur unggah lampiran pada aplikasi pelaporan resmi kantor mengalami galat sehingga berkas unit Anda gagal tersimpan. Tindakan paling tepat adalah ...",
+        "options": [
+          {
+            "text": "Berhenti mencoba dan menunggu pengumuman perbaikan aplikasi dari pusat walaupun melewati tenggat.",
+            "why": "Skor 2: Pasif tanpa dokumentasi bukti kendala maupun komunikasi ke atasan dan pengelola sistem.",
+            "score": 2
+          },
+          {
+            "text": "Mengirim laporan tanpa lampiran pendukung dan menulis catatan bahwa lampiran akan menyusul tanpa izin resmi.",
+            "why": "Skor 1 (Jebakan): Mengirim laporan tidak lengkap tanpa persetujuan prosedur resmi menurunkan akuntabilitas data.",
+            "score": 1
+          },
+          {
+            "text": "Menyimpan tangkapan layar pesan galat sebagai bukti keterlambatan jika sewaktu-waktu ditanya pimpinan.",
+            "why": "Skor 3: Hanya menyiapkan pembelaan diri tanpa aktif menyelesaikan kendala teknis sebelum tenggat.",
+            "score": 3
+          },
+          {
+            "text": "Mengecek ulang ukuran dan format berkas sesuai ketentuan aplikasi lalu mencoba mengunggah kembali dari peramban berbeda.",
+            "why": "Skor 4: Sigap melakukan pemecahan masalah teknis mandiri (Lapis 1), namun belum berkoordinasi dengan pengelola TIK jika galat berasal dari server.",
+            "score": 4
+          },
+          {
+            "text": "Memeriksa kesesuaian format dan ukuran berkas terlebih dahulu, lalu bila galat tetap terjadi segera melapor ke meja bantuan TIK dengan bukti tangkapan layar sekaligus menginformasikan status dan opsi penyampaian resmi ke atasan.",
+            "why": "Skor 5: Langkah troubleshooting mandiri, pelaporan teknis berbasis bukti, dan mitigasi tenggat sesuai prosedur.",
+            "score": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "profesionalisme",
+    "name": "Profesionalisme",
+    "description": "Menjaga integritas data di bawah tekanan tenggat, menolak gratifikasi, memprioritaskan tugas pokok, dan akuntabel atas kesalahan.",
+    "chapter": "profesionalisme",
+    "questions": [
+      {
+        "prompt": "Dua jam sebelum tenggat pengiriman laporan kinerja ke pimpinan, Anda menemukan selisih angka cukup besar pada tabel rekap tim, sementara atasan meminta berkas segera dikirim agar tidak terlambat. Tindakan terbaik Anda adalah ...",
+        "options": [
+          {
+            "text": "Segera melacak sumber selisih angka, melaporkan temuan beserta perkiraan waktu perbaikan singkat kepada atasan, dan memastikan data yang dikirim akurat serta terverifikasi.",
+            "why": "Skor 5: Integritas dan akurasi data lebih utama daripada sekadar cepat, disertai komunikasi transparan dan solusi konkret ke atasan.",
+            "score": 5
+          },
+          {
+            "text": "Memperbaiki selisih angka terlebih dahulu semampunya sampai selesai baru kemudian mengirimkan laporan kepada atasan.",
+            "why": "Skor 4: Menjaga akurasi data, tetapi lupa mengomunikasikan status perbaikan kepada atasan menjelang tenggat.",
+            "score": 4
+          },
+          {
+            "text": "Mengirimkan berkas apa adanya disertai catatan kecil di lembar terakhir bahwa beberapa angka masih perlu dicek ulang.",
+            "why": "Skor 3: Terbuka soal keraguan, tetapi tetap mengirim data mentah yang berisiko menyesatkan pengambilan keputusan pimpinan.",
+            "score": 3
+          },
+          {
+            "text": "Menyerahkan berkas kembali kepada penyusun tabel agar ia sendiri yang bertanggung jawab bila laporan terlambat.",
+            "why": "Skor 2: Melempar tanggung jawab dan kurang kolaboratif saat situasi kritis.",
+            "score": 2
+          },
+          {
+            "text": "Menyesuaikan angka total secara manual agar terlihat cocok lalu segera mengirimkannya tepat waktu.",
+            "why": "Skor 1 (Jebakan): Manipulasi data demi mengejar tenggat adalah pelanggaran berat integritas dan akuntabilitas ASN.",
+            "score": 1
+          }
+        ]
+      },
+      {
+        "prompt": "Seorang penyedia barang mengirimkan parsel bernilai cukup besar ke meja Anda setelah proses evaluasi administrasi pengadaan selesai, dengan alasan ucapan terima kasih atas kerja sama yang baik. Sikap Anda adalah ...",
+        "options": [
+          {
+            "text": "Menolak pemberian tersebut secara santun dengan menjelaskan aturan integritas instansi.",
+            "why": "Skor 4: Sudah menolak gratifikasi dengan benar (Lapis 1), tetapi belum mendokumentasikan atau melaporkannya sesuai mekanisme UPG/pengendalian gratifikasi bila diperlukan.",
+            "score": 4
+          },
+          {
+            "text": "Menolak pemberian secara tegas namun santun dengan menjelaskan larangan gratifikasi ASN, mengembalikannya kepada pengirim, serta mencatat atau melaporkan upaya pemberian tersebut melalui mekanisme pengendalian gratifikasi instansi.",
+            "why": "Skor 5: Integritas tegas disertai transparansi pelaporan kelembagaan agar mencegah celah konflik kepentingan di masa depan.",
+            "score": 5
+          },
+          {
+            "text": "Membiarkan parsel tetap berada di meja resepsionis agar tidak terlihat menerimanya secara pribadi.",
+            "why": "Skor 3: Tidak mengambil untuk diri sendiri, tetapi tidak memberikan penolakan jelas kepada penyedia.",
+            "score": 3
+          },
+          {
+            "text": "Menerima parsel tersebut lalu membagikannya kepada seluruh pegawai ruangan agar tidak dinikmati sendiri.",
+            "why": "Skor 2: Membagikan ke rekan tidak menghapus sifat gratifikasi yang berhubungan dengan jabatan.",
+            "score": 2
+          },
+          {
+            "text": "Menerima parsel tersebut karena proses evaluasi sudah selesai sehingga tidak memengaruhi keputusan.",
+            "why": "Skor 1 (Jebakan): Pemberian yang terkait jabatan tetap termasuk gratifikasi terlarang meski diberikan setelah keputusan.",
+            "score": 1
+          }
+        ]
+      },
+      {
+        "prompt": "Anda sedang menyelesaikan tugas pokok prioritas tinggi yang harus selesai sore ini ketika rekan akrab dari bidang lain meminta bantuan langsung mengerjakan analisis datanya yang juga mendekati tenggat. Langkah terbaik Anda adalah ...",
+        "options": [
+          {
+            "text": "Menunda tugas pokok Anda selama dua jam untuk membantu rekan terlebih dahulu demi menjaga persahabatan.",
+            "why": "Skor 2: Mengorbankan kewajiban pokok demi relasi personal berisiko menggagalkan target utama unit.",
+            "score": 2
+          },
+          {
+            "text": "Mengambil alih sebagian pekerjaan rekan dan meminta bawahan Anda menyelesaikan seluruh tugas pokok Anda tanpa arahan.",
+            "why": "Skor 1 (Jebakan): Mengabaikan tanggung jawab pokok dan mendelegasikan tugas kritis secara tidak bertanggung jawab.",
+            "score": 1
+          },
+          {
+            "text": "Menjelaskan secara terbuka bahwa Anda wajib menuntaskan tugas pokok prioritas terlebih dahulu, lalu menawarkan panduan singkat atau membantu setelah target utama Anda selesai tepat waktu.",
+            "why": "Skor 5: Menjaga hierarki prioritas (tupoksi > bantuan tambahan) sekaligus tetap suportif dan terukur.",
+            "score": 5
+          },
+          {
+            "text": "Menolak permintaan rekan dengan sopan karena Anda sedang fokus mengejar batas waktu tugas utama hari ini.",
+            "why": "Skor 4: Menjaga prioritas tugas pokok secara profesional, namun belum menawarkan opsi bantuan terukur setelah selesai.",
+            "score": 4
+          },
+          {
+            "text": "Mengerjakan kedua pekerjaan secara bergantian setiap beberapa menit meski keduanya berisiko kurang teliti.",
+            "why": "Skor 3: Beritikad baik membantu, tetapi memecah fokus pada tugas kritis menurunkan mutu hasil.",
+            "score": 3
+          }
+        ]
+      },
+      {
+        "prompt": "Anda menyadari telah keliru mengirim berkas draf jadwal kegiatan internal ke alamat surel mitra eksternal. Meskipun tidak memuat rahasia negara, draf itu dapat memicu salah paham tanggal pelaksanaan. Tindakan Anda adalah ...",
+        "options": [
+          {
+            "text": "Mengirim berkas jadwal yang benar tanpa menjelaskan bahwa kiriman sebelumnya adalah kekeliruan.",
+            "why": "Skor 3: Berusaha memperbaiki, tetapi justru bisa membingungkan mitra karena ada dua versi jadwal berbeda.",
+            "score": 3
+          },
+          {
+            "text": "Diam saja dan berharap mitra tidak membuka lampiran surel sebelumnya sampai jadwal resmi diumumkan.",
+            "why": "Skor 1 (Jebakan): Menutupi kesalahan kerja melanggar akuntabilitas dan memperbesar risiko miskomunikasi kelembagaan.",
+            "score": 1
+          },
+          {
+            "text": "Menyalahkan sistem surel kantor yang keliru memilih alamat penerima otomatis.",
+            "why": "Skor 2: Menghindar dari tanggung jawab pribadi atas kekeliruan pengiriman.",
+            "score": 2
+          },
+          {
+            "text": "Segera menghubungi mitra untuk menarik dan meralat kekeliruan draf, melapor secara jujur kepada atasan, serta menerapkan kebiasaan verifikasi penerima dan lampiran sebelum mengirim surel.",
+            "why": "Skor 5: Akuntabel mengakui kesalahan, cepat memitigasi dampak ke mitra dan atasan, serta membenahi prosedur kerja pribadi.",
+            "score": 5
+          },
+          {
+            "text": "Segera mengirim surel ralat kepada mitra dengan permohonan maaf bahwa draf sebelumnya belum final.",
+            "why": "Skor 4: Jujur dan responsif kepada mitra (Lapis 1), tetapi belum melapor kepada atasan untuk sinkronisasi informasi.",
+            "score": 4
+          }
+        ]
+      },
+      {
+        "prompt": "Atasan menugaskan Anda menyusun evaluasi kebijakan baru yang materinya di luar spesialisasi Anda sebelumnya, dengan waktu pengerjaan dua minggu. Sikap profesional Anda adalah ...",
+        "options": [
+          {
+            "text": "Meminta atasan memindahkan tugas tersebut kepada rekan lain yang lebih berpengalaman di bidang itu.",
+            "why": "Skor 2: Menghindari tantangan pengembangan kompetensi sebelum mencoba mempelajari ruang lingkup tugas.",
+            "score": 2
+          },
+          {
+            "text": "Menyalin format laporan evaluasi tahun lalu lalu mengganti beberapa kalimat agar selesai cepat.",
+            "why": "Skor 1 (Jebakan): Bekerja asal-asalan tanpa substansi merusak mutu rekomendasi kebijakan.",
+            "score": 1
+          },
+          {
+            "text": "Menerima tugas tersebut dan mengerjakannya sesuai pemahaman dasar yang Anda miliki saat ini.",
+            "why": "Skor 3: Bersedia melaksanakan tugas, tetapi kurang berupaya memperdalam kompetensi yang dibutuhkan.",
+            "score": 3
+          },
+          {
+            "text": "Menerima penugasan dengan antusias lalu mempelajari dokumen regulasi terkait secara mandiri di sela jam kerja.",
+            "why": "Skor 4: Mandiri dan mau belajar, namun bisa lebih tajam jika dipadukan dengan konsultasi ahli dan rencana kerja bertahap.",
+            "score": 4
+          },
+          {
+            "text": "Menerima penugasan, memetakan ruang lingkup dan jadwal kerja, mempelajari regulasi rujukan, serta berdiskusi dengan narasumber internal terkait untuk memastikan hasil evaluasi akurat dan tepat waktu.",
+            "why": "Skor 5: Menunjukkan kompetensi, perencanaan terukur, kemauan belajar tinggi, dan kolaborasi substantif untuk mutu optimal.",
+            "score": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "anti-radikalisme",
+    "name": "Anti Radikalisme",
+    "description": "Kesetiaan pada Pancasila dan UUD 1945, pencegahan narasi intoleran, pengamanan bukti secara terbatas, dan pelaporan melalui jalur resmi.",
+    "chapter": "anti-radikalisme",
+    "questions": [
+      {
+        "prompt": "Dalam grup pesan tidak resmi pegawai, seseorang meneruskan artikel yang mengajak menolak Pancasila sebagai dasar negara dan menebar kebencian terhadap kelompok warga tertentu. Langkah terbaik Anda adalah ...",
+        "options": [
+          {
+            "text": "Menyimpan bukti tangkapan layar secara terbatas, mengingatkan secara tegas namun tenang di grup agar tidak menyebarkan konten bertentangan dengan Pancasila, lalu melaporkan melalui saluran resmi pembinaan kepegawaian.",
+            "why": "Skor 5: Menjaga batas ideologis ASN secara tegas, mengamankan bukti tanpa ikut menyebarluaskan, dan menempuh jalur pelaporan sah.",
+            "score": 5
+          },
+          {
+            "text": "Mengingatkan pengirim di grup secara sopan bahwa konten tersebut bertentangan dengan nilai kebangsaan dan meminta agar dihapus.",
+            "why": "Skor 4: Berani bersikap tegas di ruang obrolan, tetapi belum mengamankan bukti dan menindaklanjuti ke jalur pembinaan resmi.",
+            "score": 4
+          },
+          {
+            "text": "Keluar diam-diam dari grup pesan tersebut agar tidak ikut terlibat dalam diskusi bermasalah.",
+            "why": "Skor 3: Menghindari keterlibatan, tetapi membiarkan penyebaran narasi radikal terus berjalan di lingkungan pegawai.",
+            "score": 3
+          },
+          {
+            "text": "Mengabaikan pesan itu karena grup tersebut bersifat tidak resmi di luar jam kerja.",
+            "why": "Skor 2: Abai terhadap kewajiban kesetiaan ASN pada Pancasila dan UUD 1945 di dalam maupun di luar jam dinas.",
+            "score": 2
+          },
+          {
+            "text": "Meneruskan artikel tersebut ke grup lain agar banyak rekan ikut membahas dan menilai kebenarannya.",
+            "why": "Skor 1 (Jebakan): Ikut menyebarluaskan konten radikal/ujaran kebencian justru memperluas dampak propaganda intoleran.",
+            "score": 1
+          }
+        ]
+      },
+      {
+        "prompt": "Dalam rapat perencanaan layanan publik, seorang rekan secara terbuka mengusulkan agar program bantuan hanya diprioritaskan bagi warga yang satu golongan dengannya saja. Sikap Anda adalah ...",
+        "options": [
+          {
+            "text": "Tidak menyetujui usulan tersebut dengan tetap diam sambil mencatat keberatan di buku catatan pribadi.",
+            "why": "Skor 3: Tidak mendukung diskriminasi, tetapi sikap pasif di forum resmi berisiko meloloskan usulan bermasalah.",
+            "score": 3
+          },
+          {
+            "text": "Menolak usulan tersebut secara tegas dan objektif dengan merujuk asas kesetaraan layanan publik serta Pancasila, lalu mengajak forum kembali berpedoman pada kriteria kebutuhan warga secara adil.",
+            "why": "Skor 5: Tegas menolak sikap eksklusif berbasis regulasi dan nilai kebangsaan sekaligus mengembalikan fokus rapat ke kriteria objektif.",
+            "score": 5
+          },
+          {
+            "text": "Menyampaikan keberatan secara halus setelah rapat selesai agar tidak terjadi perdebatan di hadapan peserta lain.",
+            "why": "Skor 4: Menolak diskriminasi, tetapi keberatan terhadap prinsip dasar layanan perlu ditegaskan agar tidak masuk keputusan rapat.",
+            "score": 4
+          },
+          {
+            "text": "Menyerahkan sepenuhnya kepada pimpinan rapat untuk menyetujui atau menolak usulan tersebut.",
+            "why": "Skor 2: Bersikap permisif terhadap usulan diskriminatif yang jelas bertentangan dengan etika ASN.",
+            "score": 2
+          },
+          {
+            "text": "Menyetujui usulan itu sementara waktu agar rapat cepat selesai tanpa perdebatan panjang.",
+            "why": "Skor 1 (Jebakan): Mengompromikan prinsip nondiskriminasi dan persatuan demi kenyamanan sesaat.",
+            "score": 1
+          }
+        ]
+      },
+      {
+        "prompt": "Saat memeriksa draf materi sosialisasi yang disiapkan pihak ketiga untuk kegiatan masyarakat, Anda menemukan sisipan narasi eksklusif yang berpotensi memecah belah kerukunan antarwarga. Tindakan Anda adalah ...",
+        "options": [
+          {
+            "text": "Meloloskan materi tersebut karena tanggung jawab isi berada di tangan pihak ketiga yang menyusunnya.",
+            "why": "Skor 1 (Jebakan): Lalai dalam fungsi pengawasan negara sehingga membiarkan narasi pemecah belah memakai nama instansi.",
+            "score": 1
+          },
+          {
+            "text": "Mengurangi porsi penayangan bagian yang sensitif saja agar tidak perlu meminta revisi ulang.",
+            "why": "Skor 2: Tetap meloloskan muatan eksklusif ke ruang publik.",
+            "score": 2
+          },
+          {
+            "text": "Menangguhkan persetujuan materi, mendokumentasikan bagian yang bermasalah, melaporkan kepada pimpinan, dan meminta revisi total agar seluruh muatan sejalan dengan nilai kebhinekaan serta aturan resmi.",
+            "why": "Skor 5: Pencegahan dini yang tuntas—menghentikan distribusi, mengamankan bukti, melapor berjenjang, dan menegakkan standar kebangsaan.",
+            "score": 5
+          },
+          {
+            "text": "Mengembalikan draf kepada pihak ketiga dan meminta bagian yang menyinggung kerukunan segera dihapus sebelum dicetak.",
+            "why": "Skor 4: Sigap mencegah penyebaran (Lapis 1), tetapi belum melaporkan temuan secara berjenjang untuk evaluasi kemitraan.",
+            "score": 4
+          },
+          {
+            "text": "Meminta pendapat rekan sejawat apakah narasi tersebut perlu dipermasalahkan atau dibiarkan saja.",
+            "why": "Skor 3: Ragu-ragu terhadap pelanggaran prinsip kerukunan yang semestinya langsung ditindak.",
+            "score": 3
+          }
+        ]
+      },
+      {
+        "prompt": "Seorang warga melapor kepada Anda bahwa ada oknum pegawai yang mengumpulkan donasi tidak resmi di sekitar kantor untuk kegiatan yang diduga terafiliasi dengan kelompok intoleran dan kekerasan. Langkah paling tepat adalah ...",
+        "options": [
+          {
+            "text": "Menyarankan warga tidak usah ikut menyumbang tanpa menindaklanjuti laporannya lebih jauh.",
+            "why": "Skor 3: Mencegah kerugian warga tersebut, tetapi membiarkan potensi ancaman radikalisme di lingkungan instansi tidak tertangani.",
+            "score": 3
+          },
+          {
+            "text": "Mengunggah nama oknum pegawai tersebut ke media sosial agar segera mendapat sanksi sosial dari publik.",
+            "why": "Skor 1 (Jebakan): Main hakim sendiri dan menyebarkan dugaan belum terverifikasi melanggar asas praduga tak bersalah serta berpotensi memicu kekacauan.",
+            "score": 1
+          },
+          {
+            "text": "Menceritakan laporan warga itu kepada rekan-rekan di ruang kerja agar semua orang tahu dan menjauhi oknum tersebut.",
+            "why": "Skor 2: Menyebarkan rumor internal justru menghambat penelusuran resmi dan memicu kegaduhan.",
+            "score": 2
+          },
+          {
+            "text": "Mencatat keterangan warga secara objektif dan terbatas, menjaga kerahasiaan pelapor, lalu meneruskan informasi beserta bukti awal kepada atasan langsung atau unit pengawasan/keamanan resmi untuk ditelusuri.",
+            "why": "Skor 5: Prosedur emas anti-radikalisme—amankan informasi terbatas, lindungi pelapor, dan laporkan lewat jalur berwenang.",
+            "score": 5
+          },
+          {
+            "text": "Mendengarkan laporan warga lalu langsung menanyakan kebenarannya kepada pimpinan unit tanpa mencatat bukti awal.",
+            "why": "Skor 4: Sudah memilih jalur pimpinan, namun belum menata pencatatan fakta awal dan perlindungan pelapor secara rapi.",
+            "score": 4
+          }
+        ]
+      },
+      {
+        "prompt": "Seorang rekan kerja baru tampak mulai terpengaruh konten daring provokatif yang mempertentangkan kesetiaan terhadap konstitusi negara dengan keyakinan pribadi, dan ia menanyakan pandangan Anda secara pribadi. Sikap terbaik Anda adalah ...",
+        "options": [
+          {
+            "text": "Menghindari percakapan tersebut dan menyarankan ia mencari jawabannya sendiri di internet.",
+            "why": "Skor 2: Membiarkan rekan kembali ke sumber daring provokatif tanpa pendampingan nilai kebangsaan.",
+            "score": 2
+          },
+          {
+            "text": "Memarahinya keras karena sebagai calon abdi negara seharusnya tidak boleh memiliki keraguan sedikit pun.",
+            "why": "Skor 1 (Jebakan): Pendekatan represif dan menghakimi menutup ruang dialog serta berisiko mendorongnya makin terisolasi ke kelompok ekstrem.",
+            "score": 1
+          },
+          {
+            "text": "Mengatakan bahwa urusan keyakinan dan tugas negara tidak perlu dibahas selama ia tetap datang bekerja tepat waktu.",
+            "why": "Skor 3: Mengabaikan tanda awal paparan paham yang berpotensi menggerus integritas ideologi ASN.",
+            "score": 3
+          },
+          {
+            "text": "Mendengarkan pertanyaannya dengan tenang lalu menjelaskan bahwa Pancasila dan UUD 1945 justru menjamin kebebasan berkeyakinan dalam bingkai persatuan.",
+            "why": "Skor 4: Dialog empatik dan substansial (Lapis 1), namun belum mengarahkan pada sumber bacaan atau forum pembinaan resmi yang kredibel.",
+            "score": 4
+          },
+          {
+            "text": "Mengajaknya berdialog empatik tanpa menghakimi, meluruskan bahwa Pancasila dan konstitusi justru melindungi kerukunan dan kebebasan beribadah, serta merekomendasikan sumber literasi kebangsaan atau pembinaan resmi instansi.",
+            "why": "Skor 5: Deteksi dan pencegahan dini yang humanis, kokoh secara ideologis, dan menghubungkan ke rujukan pembinaan yang kredibel.",
+            "score": 5
+          }
+        ]
+      }
+    ]
+  }
+]

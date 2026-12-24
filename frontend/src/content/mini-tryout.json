@@ -1,0 +1,592 @@
+{
+  "id": "mini-tryout-skd-2026",
+  "title": "Mini Tryout CAT SKD CPNS 2026 — 15 Soal Tanpa Login",
+  "durationMinutes": 15,
+  "questions": [
+    {
+      "id": 1,
+      "category": "TWK",
+      "subtopic": "Nasionalisme",
+      "prompt": "Di sebuah kabupaten dengan keberagaman etnis dan bahasa daerah, dinas pariwisata merancang festival budaya tahunan. Sejumlah pihak mengusulkan agar panggung utama hanya menampilkan tradisi kelompok mayoritas demi efisiensi anggaran dan daya tarik wisata. Sebagai ASN yang memegang semangat nasionalisme Pancasila, sikap paling tepat adalah...",
+      "explanation": "Nasionalisme Indonesia berlandaskan persatuan dalam keberagaman (Bhinneka Tunggal Ika), bukan penyeragaman ataupun pengutamaan satu kelompok saja. Kurasi yang inklusif dengan skema rotasi dan kolaborasi tetap menjaga efisiensi anggaran sekaligus memberi ruang representasi yang adil bagi seluruh tradisi lokal.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Menyetujui usulan tersebut agar anggaran daerah dapat dihemat dan kegiatan selesai tepat waktu.",
+          "score": 0,
+          "why": "Mengorbankan prinsip inklusivitas dan keadilan representasi demi efisiensi semata bertentangan dengan semangat persatuan bangsa."
+        },
+        {
+          "label": "B",
+          "text": "Menolak seluruh tradisi daerah dan menggantinya dengan hiburan modern agar tidak menimbulkan kecemburuan sosial.",
+          "score": 0,
+          "why": "Menghapus tradisi lokal justru melemahkan pelestarian kekayaan budaya nasional yang menjadi jati diri bangsa."
+        },
+        {
+          "label": "C",
+          "text": "Mengusulkan kurasi panggung yang inklusif bagi seluruh tradisi lokal melalui skema rotasi dan kolaborasi agar keberagaman menjadi kekuatan persatuan bangsa.",
+          "score": 5,
+          "why": "Paling tepat: memadukan nilai persatuan dalam keberagaman (Bhinneka Tunggal Ika) dengan solusi operasional yang adil dan efisien."
+        },
+        {
+          "label": "D",
+          "text": "Meminta setiap komunitas menyelenggarakan festival secara terpisah agar masing-masing bebas menonjolkan identitasnya sendiri.",
+          "score": 0,
+          "why": "Pemisahan panggung berpotensi memperkuat eksklusivisme kelompok dan tidak membangun ruang perjumpaan lintas budaya."
+        },
+        {
+          "label": "E",
+          "text": "Menyerahkan sepenuhnya keputusan pada hasil pemungutan suara daring tanpa mempertimbangkan representasi kelompok minoritas.",
+          "score": 0,
+          "why": "Pemungutan suara tanpa prinsip representasi cenderung mengulang dominasi mayoritas dan mengabaikan kelompok minoritas."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "category": "TWK",
+      "subtopic": "Integritas",
+      "prompt": "Saat menjadi anggota panitia pengadaan perlengkapan kantor, Anda mengetahui bahwa salah satu peserta lelang yang lolos evaluasi teknis merupakan perusahaan milik kerabat dekat kepala bidang Anda. Kepala bidang tersebut menyarankan secara informal agar proses verifikasi dokumen perusahaan itu dipermudah karena kinerjanya diklaim baik. Tindakan yang paling mencerminkan integritas ASN adalah...",
+      "explanation": "Integritas ASN menuntut kepatuhan pada prinsip objektivitas, keadilan, dan pengelolaan benturan kepentingan melalui mekanisme resmi. Mengistimewakan maupun menggugurkan secara sepihak tanpa pemeriksaan sama-sama menyalahi aturan pengadaan.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Tetap menerapkan verifikasi objektif sesuai spesifikasi dan ketentuan pengadaan serta melaporkan potensi benturan kepentingan melalui mekanisme pengawasan internal yang berlaku.",
+          "score": 5,
+          "why": "Paling tepat: menjaga objektivitas proses lelang sekaligus menangani potensi benturan kepentingan secara transparan dan prosedural."
+        },
+        {
+          "label": "B",
+          "text": "Memenuhi permintaan atasan secara terbatas selama harga penawaran perusahaan tersebut tidak melampaui pagu anggaran.",
+          "score": 0,
+          "why": "Memberikan kemudahan khusus tetap merupakan pelanggaran integritas dan perlakuan tidak adil terhadap peserta lelang lain."
+        },
+        {
+          "label": "C",
+          "text": "Langsung menggugurkan perusahaan tersebut secara sepihak tanpa pemeriksaan dokumen untuk membuktikan ketegasan terhadap nepotisme.",
+          "score": 0,
+          "why": "Menggugurkan peserta tanpa dasar verifikasi objektif juga melanggar asas keadilan dan ketentuan pengadaan barang/jasa."
+        },
+        {
+          "label": "D",
+          "text": "Meminta izin mengundurkan diri dari panitia tanpa mencatat atau melaporkan adanya permintaan perlakuan khusus tersebut.",
+          "score": 0,
+          "why": "Menghindar tanpa melaporkan potensi intervensi membiarkan risiko penyimpangan tetap terjadi pada panitia pengganti."
+        },
+        {
+          "label": "E",
+          "text": "Memperlambat jadwal evaluasi agar perusahaan tersebut mengundurkan diri dengan sendirinya tanpa menimbulkan konflik terbuka.",
+          "score": 0,
+          "why": "Memanipulasi jadwal evaluasi merugikan pelayanan instansi dan tidak menyelesaikan akar persoalan integritas secara profesional."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "category": "TWK",
+      "subtopic": "Bela Negara",
+      "prompt": "Sebuah aplikasi layanan kependudukan daerah mengalami percobaan penyebaran tautan phising yang mengatasnamakan instansi pemerintah di grup percakapan warga, sehingga berpotensi mencuri data pribadi masyarakat dan menurunkan kepercayaan publik. Kontribusi nyata bela negara nonmiliter yang paling tepat dilakukan oleh ASN di luar unit teknologi informasi adalah...",
+      "explanation": "Bela negara nonmiliter bagi ASN mencakup perlindungan kepentingan publik, keutuhan data warga, serta ketahanan informasi sesuai profesi masing-masing. Pelaporan cepat ke tim berwenang, memutus rantai penyebaran tautan berbahaya, dan edukasi kanal resmi merupakan langkah yang proporsional serta berdampak langsung.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Mengabaikan pesan tersebut karena penanganan keamanan siber merupakan tanggung jawab mutlak aparat pertahanan dan unit teknologi informasi.",
+          "score": 0,
+          "why": "Sikap apatis terhadap ancaman yang merugikan masyarakat bertentangan dengan kesadaran bela negara setiap warga dan ASN."
+        },
+        {
+          "label": "B",
+          "text": "Meneruskan tautan tersebut ke beberapa grup lain sambil memberi peringatan agar warga melihat langsung contoh tautannya.",
+          "score": 0,
+          "why": "Meneruskan tautan phising justru memperbesar risiko warga mengklik tautan berbahaya secara tidak sengaja."
+        },
+        {
+          "label": "C",
+          "text": "Mengimbau masyarakat untuk sementara berhenti menggunakan seluruh layanan digital pemerintah dan kembali ke layanan manual sepenuhnya.",
+          "score": 0,
+          "why": "Menyuruh penghentian layanan digital tanpa keputusan resmi menghambat pelayanan publik dan menimbulkan kepanikan."
+        },
+        {
+          "label": "D",
+          "text": "Melakukan peretasan balik terhadap pengirim tautan melalui akun pribadi agar pelaku segera jera.",
+          "score": 0,
+          "why": "Tindakan main hakim sendiri di ruang siber melanggar hukum dan berada di luar kewenangan ASN."
+        },
+        {
+          "label": "E",
+          "text": "Melaporkan temuan tersebut ke tim keamanan informasi instansi, tidak menyebarkan ulang tautan berbahaya, dan ikut menyosialisasikan kanal resmi verifikasi layanan kepada masyarakat.",
+          "score": 5,
+          "why": "Paling tepat: berkontribusi nyata menjaga keamanan ruang digital publik sesuai kewenangan melalui pelaporan resmi dan edukasi warga."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "category": "TWK",
+      "subtopic": "Pilar Negara (UUD NRI 1945)",
+      "prompt": "Dalam sistem ketatanegaraan Indonesia menurut UUD NRI Tahun 1945, Presiden berhak menetapkan peraturan pemerintah sebagai pengganti undang-undang (Perppu) dalam hal ihwal kegentingan yang memaksa. Manakah ketentuan yang paling tepat menggambarkan mekanisme pengawasan dan keseimbangan (checks and balances) terhadap penerbitan Perppu menurut Pasal 22 UUD NRI Tahun 1945?",
+      "explanation": "Pasal 22 ayat (1) UUD NRI Tahun 1945 memberi hak kepada Presiden menetapkan Perppu dalam hal ihwal kegentingan yang memaksa. Ayat (2) menegaskan Perppu itu harus mendapat persetujuan DPR dalam persidangan yang berikut, dan ayat (3) mewajibkan Perppu dicabut jika tidak mendapat persetujuan DPR.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Perppu harus terlebih dahulu memperoleh persetujuan tertulis dari DPR sebelum dapat ditetapkan oleh Presiden.",
+          "score": 0,
+          "why": "Keliru: dalam kondisi kegentingan memaksa, Presiden menetapkan Perppu terlebih dahulu, baru meminta persetujuan DPR pada persidangan berikutnya."
+        },
+        {
+          "label": "B",
+          "text": "Perppu harus mendapat persetujuan DPR dalam persidangan yang berikut, dan wajib dicabut apabila tidak memperoleh persetujuan tersebut.",
+          "score": 5,
+          "why": "Paling tepat: sesuai secara eksplisit dengan Pasal 22 ayat (2) dan ayat (3) UUD NRI Tahun 1945."
+        },
+        {
+          "label": "C",
+          "text": "Perppu otomatis berubah menjadi undang-undang setelah 30 hari apabila DPR tidak memberikan tanggapan resmi.",
+          "score": 0,
+          "why": "Keliru: batas 30 hari merupakan ketentuan pengesahan RUU yang telah disetujui bersama dalam Pasal 20 ayat (5), bukan mekanisme Perppu."
+        },
+        {
+          "label": "D",
+          "text": "Perppu harus disahkan bersama oleh MPR dan DPD sebelum mulai berlaku di seluruh wilayah Indonesia.",
+          "score": 0,
+          "why": "Keliru: fungsi persetujuan Perppu berada pada DPR, bukan MPR maupun DPD."
+        },
+        {
+          "label": "E",
+          "text": "Perppu hanya dapat diuji dan dibatalkan oleh Mahkamah Agung karena kedudukannya setara dengan peraturan pemerintah biasa.",
+          "score": 0,
+          "why": "Keliru: kedudukan Perppu setara undang-undang sehingga pengujian terhadap UUD merupakan kewenangan Mahkamah Konstitusi, selain kontrol politik DPR di Pasal 22."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "category": "TWK",
+      "subtopic": "Bahasa Indonesia (EYD V)",
+      "prompt": "Manakah kalimat berikut yang seluruh penulisan ejaan baku dan struktur kalimat efektifnya paling tepat sesuai kaidah EYD Edisi V dan KBBI?",
+      "explanation": "Kalimat efektif harus memiliki struktur minimal subjek dan predikat yang jelas, hemat kata (tidak pleonastis), serta menggunakan ejaan baku KBBI dan EYD Edisi V. Pada pilihan D, kata 'mengimbau' (dari bentuk baku 'imbau'), 'memeriksa' (peluluhan fonem p), 'mengunggah', dan preposisi 'ke portal' seluruhnya tepat dan struktur kalimatnya lengkap.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Dalam rapat koordinasi tersebut membahas jadwal verifikasi berkas yang akan di mulai pada hari Senin.",
+          "score": 0,
+          "why": "Terdapat dua kesalahan: preposisi 'Dalam' di awal menghilangkan subjek kalimat, dan awalan pasif 'di mulai' seharusnya ditulis serangkai menjadi 'dimulai'."
+        },
+        {
+          "label": "B",
+          "text": "Para peserta seleksi wajib menyerahkan fotokopi ijasah yang telah dilegalisir di loket administrasi.",
+          "score": 0,
+          "why": "Bentuk baku menurut KBBI adalah 'ijazah' (bukan 'ijasah') dan 'dilegalisasi' (bukan 'dilegalisir')."
+        },
+        {
+          "label": "C",
+          "text": "Walaupun sudah mengikuti simulasi berulang kali, tetapi sebagian peserta masih kurang teliti membaca soal.",
+          "score": 0,
+          "why": "Penggunaan konjungsi intrakalimat ganda 'Walaupun ... tetapi ...' tidak efektif; cukup menggunakan salah satunya."
+        },
+        {
+          "label": "D",
+          "text": "Panitia seleksi mengimbau seluruh pelamar memeriksa kelengkapan dokumen sebelum mengunggah berkas ke portal resmi.",
+          "score": 5,
+          "why": "Paling tepat: struktur subjek–predikat–objek–pelengkap–keterangan lengkap, hemat, serta seluruh kata baku ('mengimbau', 'memeriksa', 'mengunggah', 'ke portal')."
+        },
+        {
+          "label": "E",
+          "text": "Kementrian terkait telah menyampaikan jadwal terbaru agar supaya seluruh instansi daerah dapat bersiap.",
+          "score": 0,
+          "why": "Bentuk baku adalah 'Kementerian' (bukan 'Kementrian'), dan frasa 'agar supaya' bersifat pleonastis sehingga cukup dipilih salah satu."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "category": "TIU",
+      "subtopic": "Silogisme",
+      "prompt": "Perhatikan tiga premis berikut:\n(1) Semua pegawai unit pelayanan terpadu yang mengikuti pelatihan keamanan data telah mengaktifkan autentikasi dua faktor.\n(2) Sebagian pegawai yang bertugas di loket perizinan adalah pegawai unit pelayanan terpadu yang mengikuti pelatihan keamanan data.\n(3) Tidak ada pegawai yang mengaktifkan autentikasi dua faktor yang menyimpan kata sandi pada catatan terbuka.\n\nKesimpulan yang pasti benar berdasarkan ketiga premis tersebut adalah...",
+      "explanation": "Langkah deduksi:\n1. Dari premis (1) dan (3): semua pegawai unit pelayanan terpadu yang mengikuti pelatihan keamanan data telah mengaktifkan autentikasi dua faktor, sehingga tidak menyimpan kata sandi pada catatan terbuka.\n2. Gabungkan dengan premis (2): sebagian pegawai loket perizinan termasuk kelompok tersebut.\n3. Maka pasti ada sebagian pegawai yang bertugas di loket perizinan yang tidak menyimpan kata sandi pada catatan terbuka.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Semua pegawai yang bertugas di loket perizinan telah mengaktifkan autentikasi dua faktor.",
+          "score": 0,
+          "why": "Keliru: premis (2) hanya menyatakan 'sebagian' pegawai loket perizinan, sehingga tidak boleh digeneralisasi menjadi 'semua'."
+        },
+        {
+          "label": "B",
+          "text": "Sebagian pegawai yang bertugas di loket perizinan tidak menyimpan kata sandi pada catatan terbuka.",
+          "score": 5,
+          "why": "Benar: irisan premis (2) → (1) → (3) menjamin adanya sebagian pegawai loket perizinan yang tidak menyimpan kata sandi pada catatan terbuka."
+        },
+        {
+          "label": "C",
+          "text": "Semua pegawai yang tidak menyimpan kata sandi pada catatan terbuka bertugas di loket perizinan.",
+          "score": 0,
+          "why": "Keliru: membalik pernyataan universal secara tidak sah; pegawai di unit lain juga bisa tidak menyimpan kata sandi pada catatan terbuka."
+        },
+        {
+          "label": "D",
+          "text": "Tidak ada pegawai yang bertugas di loket perizinan yang menyimpan kata sandi pada catatan terbuka.",
+          "score": 0,
+          "why": "Keliru: sisa pegawai loket perizinan yang tidak mengikuti pelatihan tidak diketahui status autentikasi maupun kebiasaan kata sandinya."
+        },
+        {
+          "label": "E",
+          "text": "Semua pegawai yang telah mengaktifkan autentikasi dua faktor pasti mengikuti pelatihan keamanan data.",
+          "score": 0,
+          "why": "Keliru: membalik premis (1) (konversi 'semua A adalah B' tidak berarti 'semua B adalah A')."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "category": "TIU",
+      "subtopic": "Deret Angka",
+      "prompt": "Tentukan dua bilangan berikutnya yang paling tepat untuk melengkapi deret berikut:\n7, 64, 11, 56, 17, 48, 25, 40, ..., ...",
+      "explanation": "Deret terdiri atas dua larik berselang-seling (posisi ganjil dan posisi genap):\n• Larik ganjil (suku ke-1, 3, 5, 7, 9): 7, 11, 17, 25, ... memiliki selisih bertingkat +4, +6, +8, sehingga selisih berikutnya +10 → 25 + 10 = 35.\n• Larik genap (suku ke-2, 4, 6, 8, 10): 64, 56, 48, 40, ... berkurang tetap sebesar -8 → 40 - 8 = 32.\nJadi dua bilangan berikutnya adalah 35 dan 32.",
+      "options": [
+        {
+          "label": "A",
+          "text": "33 dan 32",
+          "score": 0,
+          "why": "Keliru pada larik ganjil: menambahkan +8 lagi (25 + 8 = 33), padahal pola beda naik +2 (+4, +6, +8, +10)."
+        },
+        {
+          "label": "B",
+          "text": "35 dan 34",
+          "score": 0,
+          "why": "Keliru pada larik genap: mengurangi 6 (40 - 6 = 34), padahal pengurangan tetapnya adalah -8."
+        },
+        {
+          "label": "C",
+          "text": "34 dan 32",
+          "score": 0,
+          "why": "Keliru pada larik ganjil: menambahkan +9 (25 + 9 = 34), padahal pola kenaikan selisihnya genap berurutan (+4, +6, +8, +10)."
+        },
+        {
+          "label": "D",
+          "text": "35 dan 32",
+          "score": 5,
+          "why": "Benar: larik ganjil 25 + 10 = 35 dan larik genap 40 - 8 = 32."
+        },
+        {
+          "label": "E",
+          "text": "37 dan 32",
+          "score": 0,
+          "why": "Keliru pada larik ganjil: melompat ke +12 (25 + 12 = 37), melewati kenaikan +10."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "category": "TIU",
+      "subtopic": "Perbandingan Berbalik Nilai",
+      "prompt": "Sebuah proyek rehabilitasi gedung arsip direncanakan selesai dalam 24 hari oleh 15 pekerja dengan laju kerja sama. Setelah dikerjakan selama 8 hari, pekerjaan terpaksa dihentikan selama 4 hari karena pasokan bahan tertunda. Agar proyek tetap selesai tepat pada jadwal semula, berapa banyak tambahan pekerja yang dibutuhkan?",
+      "explanation": "Gunakan metode beban kerja (orang-hari):\n• Total beban kerja = 24 hari × 15 pekerja = 360 orang-hari.\n• Sudah dikerjakan 8 hari = 8 × 15 = 120 orang-hari.\n• Sisa beban kerja = 360 - 120 = 240 orang-hari.\n• Sisa waktu efektif = 24 - 8 - 4 = 12 hari.\n• Total pekerja yang dibutuhkan = 240 / 12 = 20 pekerja.\n• Tambahan pekerja = 20 - 15 = 5 orang.",
+      "options": [
+        {
+          "label": "A",
+          "text": "5 orang",
+          "score": 5,
+          "why": "Benar: sisa beban 240 orang-hari dibagi 12 hari sisa membutuhkan 20 pekerja total, sehingga tambahannya 20 - 15 = 5 orang."
+        },
+        {
+          "label": "B",
+          "text": "4 orang",
+          "score": 0,
+          "why": "Keliru: menyamakan langsung jumlah hari terhenti (4 hari) dengan jumlah tambahan pekerja tanpa menghitung rasio sisa beban."
+        },
+        {
+          "label": "C",
+          "text": "6 orang",
+          "score": 0,
+          "why": "Keliru: menghasilkan 21 pekerja total (21 × 12 = 252 orang-hari), melebihi sisa beban 240 orang-hari."
+        },
+        {
+          "label": "D",
+          "text": "15 orang",
+          "score": 0,
+          "why": "Keliru: 15 orang adalah jumlah pekerja awal sebelum terjadi penundaan."
+        },
+        {
+          "label": "E",
+          "text": "20 orang",
+          "score": 0,
+          "why": "Jebakan klasik: 20 orang adalah total pekerja yang dibutuhkan, sedangkan soal menanyakan 'tambahan pekerja' (20 - 15 = 5)."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "category": "TIU",
+      "subtopic": "Berhitung (Pecahan & Persentase)",
+      "prompt": "Sebuah dinas mengalokasikan anggaran belanja alat tulis. Sebanyak 35% anggaran digunakan untuk kertas dan tinta, lalu 2/5 dari sisanya digunakan untuk pengadaan arsip map. Jika sisa anggaran terakhir sebesar Rp19.500.000, berapakah total anggaran awal yang dialokasikan?",
+      "explanation": "Misalkan anggaran awal = X:\n• Setelah 35% terpakai, sisa tahap 1 = (100% - 35%) × X = 65% × X = 13/20 X.\n• Dari sisa tersebut dipakai 2/5, sehingga tersisa 3/5 dari tahap 1:\n  Sisa akhir = (3/5) × (13/20) X = (39/100) X = 0,39 X.\n• Diketahui 0,39 X = Rp19.500.000.\n• Maka X = Rp19.500.000 / 0,39 = Rp1.950.000.000 / 39 = Rp50.000.000.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Rp30.000.000",
+          "score": 0,
+          "why": "Keliru: hanya membagi Rp19.500.000 dengan 0,65 dan mengabaikan pemakaian 2/5 dari sisa."
+        },
+        {
+          "label": "B",
+          "text": "Rp45.000.000",
+          "score": 0,
+          "why": "Keliru: jika anggaran awal Rp45.000.000, sisa akhirnya adalah 39% × Rp45.000.000 = Rp17.550.000."
+        },
+        {
+          "label": "C",
+          "text": "Rp65.000.000",
+          "score": 0,
+          "why": "Keliru: jika anggaran awal Rp65.000.000, sisa akhirnya adalah 39% × Rp65.000.000 = Rp25.350.000."
+        },
+        {
+          "label": "D",
+          "text": "Rp78.000.000",
+          "score": 0,
+          "why": "Jebakan klasik: menjumlahkan langsung 35% + 40% = 75% dari anggaran awal (sisa 25%), padahal 2/5 (40%) dihitung dari sisanya (65%), bukan dari anggaran awal."
+        },
+        {
+          "label": "E",
+          "text": "Rp50.000.000",
+          "score": 5,
+          "why": "Benar: 39% × Rp50.000.000 = Rp19.500.000 (sisa tahap 1 Rp32.500.000, dikurangi 2/5 yaitu Rp13.000.000, tersisa tepat Rp19.500.000)."
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "category": "TIU",
+      "subtopic": "Penalaran Analitis",
+      "prompt": "Lima berkas layanan — P, Q, R, S, dan T — diverifikasi secara berurutan dari urutan ke-1 hingga ke-5 dengan ketentuan:\n(1) Berkas R diverifikasi tepat sebelum berkas P.\n(2) Ada tepat dua berkas di antara berkas S dan berkas P, dengan S lebih dahulu daripada P.\n(3) Berkas T diverifikasi setelah berkas P.\n\nBerkas manakah yang diverifikasi pada urutan ke-3?",
+      "explanation": "Susun posisi urutan 1 sampai 5:\n• Dari syarat (2), selisih posisi P dan S adalah 3 (ada dua berkas di antaranya dengan S lebih dulu), sehingga pasangan (S, P) hanya mungkin (1, 4) atau (2, 5).\n• Dari syarat (3), T berada setelah P, sehingga P tidak mungkin di posisi ke-5. Akibatnya S = 1, P = 4, dan T = 5.\n• Dari syarat (1), R tepat sebelum P (posisi 4), sehingga R = 3.\n• Posisi tersisa (ke-2) otomatis ditempati Q. Urutan tunggal yang valid adalah: 1-S, 2-Q, 3-R, 4-P, 5-T. Jadi urutan ke-3 adalah Berkas R.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Berkas P",
+          "score": 0,
+          "why": "Keliru: Berkas P berada pada urutan ke-4 karena ada dua berkas di antara S (1) dan P (4), serta T berada setelah P."
+        },
+        {
+          "label": "B",
+          "text": "Berkas Q",
+          "score": 0,
+          "why": "Keliru: Berkas Q menempati satu-satunya kursi tersisa yaitu urutan ke-2."
+        },
+        {
+          "label": "C",
+          "text": "Berkas R",
+          "score": 5,
+          "why": "Benar: urutan tunggal yang memenuhi seluruh ketentuan adalah S (1), Q (2), R (3), P (4), T (5), sehingga urutan ke-3 adalah Berkas R."
+        },
+        {
+          "label": "D",
+          "text": "Berkas S",
+          "score": 0,
+          "why": "Keliru: Berkas S berada pada urutan ke-1."
+        },
+        {
+          "label": "E",
+          "text": "Berkas T",
+          "score": 0,
+          "why": "Keliru: Berkas T diverifikasi setelah P (4), sehingga berada pada urutan ke-5."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "category": "TKP",
+      "subtopic": "Pelayanan Publik",
+      "prompt": "Menjelang jam istirahat siang, seorang warga lanjut usia datang ke loket layanan kependudukan dengan berkas yang kurang satu lampiran fotokopi kartu keluarga. Warga tersebut tampak kebingungan dan mengaku telah menempuh perjalanan jauh dari kecamatan lain. Sikap paling tepat yang Anda lakukan adalah...",
+      "explanation": "Prinsip utama Pelayanan Publik ASN adalah empatik, solutif, tuntas, ramah bagi kelompok rentan (lansia), dan tetap mematuhi standar prosedur tanpa melanggar kelengkapan berkas.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Meminta warga tersebut pulang terlebih dahulu untuk melengkapi berkas dan kembali pada hari kerja berikutnya sesuai prosedur.",
+          "score": 2,
+          "why": "Skor 2: mematuhi prosedur kelengkapan, tetapi terlalu kaku dan kurang berempati terhadap lansia yang menempuh perjalanan jauh."
+        },
+        {
+          "label": "B",
+          "text": "Menjelaskan dengan ramah kekurangan berkas tersebut serta mengarahkan warga ke tempat fotokopi terdekat agar bisa segera kembali setelah jam istirahat.",
+          "score": 4,
+          "why": "Skor 4: komunikatif dan memberi arahan praktis, namun belum mengecek berkas lain secara menyeluruh dan belum memanfaatkan fasilitas prioritas lansia."
+        },
+        {
+          "label": "C",
+          "text": "Menyampaikan bahwa loket segera tutup untuk istirahat dan memintanya menanyakan persyaratan kepada petugas lain di pintu masuk.",
+          "score": 1,
+          "why": "Skor 1: melempar tanggung jawab dan mengabaikan kebutuhan pemohon yang membutuhkan bantuan."
+        },
+        {
+          "label": "D",
+          "text": "Menyapa dengan empati, memeriksa seluruh berkas lain agar tidak ada kekurangan berulang, menjelaskan kekurangan lampiran dengan bahasa sederhana, serta membantu mengarahkan ke layanan bantu fotokopi atau prioritas antrean lansia sesuai ketentuan instansi.",
+          "score": 5,
+          "why": "Skor 5 (Terbaik): empatik, tuntas mencegah warga bolak-balik, komunikatif, proaktif memfasilitasi lansia, dan tetap taat prosedur."
+        },
+        {
+          "label": "E",
+          "text": "Menerima berkasnya sementara sambil mencatat nomor telepon keluarganya agar kekurangan lampiran bisa diantar lain waktu tanpa menjelaskan alur lanjutan secara rinci.",
+          "score": 3,
+          "why": "Skor 3: berniat membantu, tetapi alur penyelesaian kurang transparan dan berpotensi membuat pemohon tetap bingung mengenai kelanjutan berkas."
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "category": "TKP",
+      "subtopic": "Jejaring Kerja",
+      "prompt": "Anda ditunjuk mewakili bidang Anda dalam tim lintas dinas untuk menyusun portal satu data daerah. Pada rapat perdana, perwakilan dari dua dinas lain bersikukuh mempertahankan format tabel masing-masing sehingga diskusi mulai buntu. Langkah yang paling tepat Anda ambil adalah...",
+      "explanation": "Aspek Jejaring Kerja menilai kemampuan membangun sinergi lintas unit, menjembatani perbedaan kepentingan secara konstruktif, dan menghasilkan kesepakatan operasional bersama.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Mendengarkan kedua pendapat tersebut lalu mengusulkan agar pimpinan rapat saja yang memutuskan format tabel secara langsung.",
+          "score": 3,
+          "why": "Skor 3: tetap menjaga ketertiban rapat, tetapi pasif dan belum berinisiatif membangun titik temu antarinstansi."
+        },
+        {
+          "label": "B",
+          "text": "Memetakan kesamaan elemen data dari kedua dinas, mengajak seluruh perwakilan menyepakati standar minimum pertukaran data bersama, serta menawarkan uji coba kecil agar kebutuhan tiap dinas tetap terakomodasi.",
+          "score": 5,
+          "why": "Skor 5 (Terbaik): proaktif menjembatani perbedaan, berbasis solusi bersama, dan menjaga kolaborasi lintas dinas berjalan efektif."
+        },
+        {
+          "label": "C",
+          "text": "Mempertahankan format data bidang Anda sendiri sambil menunggu kedua dinas tersebut menyelesaikan perbedaan mereka.",
+          "score": 2,
+          "why": "Skor 2: menunjukkan ego sektoral dan tidak berkontribusi mencairkan kebuntuan tim."
+        },
+        {
+          "label": "D",
+          "text": "Mengusulkan agar proyek portal satu data ditunda tanpa batas waktu karena tiap dinas memiliki sistem yang tidak mungkin disatukan.",
+          "score": 1,
+          "why": "Skor 1: bersikap pesimistis dan memutus peluang kolaborasi lintas organisasi."
+        },
+        {
+          "label": "E",
+          "text": "Mengajak kedua perwakilan berdiskusi secara tenang setelah rapat guna mendengarkan kendala teknis masing-masing sebelum rapat berikutnya.",
+          "score": 4,
+          "why": "Skor 4: komunikatif dan membangun relasi baik, tetapi belum menawarkan kerangka penyatuan konkret pada forum kerja."
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "category": "TKP",
+      "subtopic": "Sosial Budaya",
+      "prompt": "Anda baru dimutasi ke kantor pelayanan di daerah yang mayoritas masyarakatnya berkomunikasi menggunakan bahasa daerah setempat saat mengurus layanan, sedangkan Anda belum fasih berbahasa daerah tersebut. Sebagian warga merasa canggung ketika Anda menyapa dengan bahasa Indonesia formal. Sikap Anda adalah...",
+      "explanation": "Kompetensi Sosial Budaya mengukur kepekaan terhadap keragaman lokal, kesediaan beradaptasi secara aktif tanpa meninggalkan standar layanan publik, serta kemampuan membangun komunikasi lintas budaya yang inklusif.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Mewajibkan seluruh pemohon layanan berbicara dengan bahasa Indonesia baku karena kantor pemerintah menggunakan bahasa resmi negara.",
+          "score": 1,
+          "why": "Skor 1: kaku, tidak peka terhadap latar sosial budaya masyarakat, dan memperlebar jarak pelayanan."
+        },
+        {
+          "label": "B",
+          "text": "Tetap melayani menggunakan bahasa Indonesia yang ramah dan meminta warga mengulangi ucapannya jika ada kata daerah yang belum Anda pahami.",
+          "score": 3,
+          "why": "Skor 3: tetap sopan, tetapi belum menunjukkan inisiatif belajar budaya lokal maupun kolaborasi untuk memperlancar komunikasi."
+        },
+        {
+          "label": "C",
+          "text": "Meminta bantuan rekan kerja yang memahami bahasa daerah setempat saat melayani warga yang kesulitan, sambil mulai mencatat kosakata dasar layanan.",
+          "score": 4,
+          "why": "Skor 4: sudah adaptif dan kooperatif, namun upaya penguasaan komunikasi hangat secara mandiri dapat diperkuat lagi."
+        },
+        {
+          "label": "D",
+          "text": "Mengusulkan perpindahan tugas ke bagian administrasi belakang agar tidak perlu berinteraksi langsung dengan warga setempat.",
+          "score": 2,
+          "why": "Skor 2: memilih menghindar dari tantangan adaptasi sosial budaya di lingkungan kerja baru."
+        },
+        {
+          "label": "E",
+          "text": "Belajar kosakata sapaan dan istilah layanan dalam bahasa daerah setempat secara aktif, bersikap hangat dengan bahasa Indonesia yang mudah dipahami, serta berkolaborasi dengan rekan lokal agar pelayanan tetap inklusif dan akurat.",
+          "score": 5,
+          "why": "Skor 5 (Terbaik): proaktif beradaptasi dengan budaya lokal, menjaga ketepatan informasi melalui kolaborasi, dan menghadirkan pelayanan inklusif."
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "category": "TKP",
+      "subtopic": "Teknologi Informasi & Komunikasi",
+      "prompt": "Instansi Anda baru menerapkan sistem persuratan elektronik berbasis tanda tangan elektronik untuk menggantikan disposisi kertas. Dua rekan senior di tim Anda mengeluhkan antarmuka sistem baru yang dianggap rumit dan masih mengirim draf surat secara tercetak sehingga alur kerja melambat. Tindakan yang paling tepat adalah...",
+      "explanation": "Aspek TIK menilai kesigapan memanfaatkan sistem digital instansi sekaligus kemampuan membantu rekan kerja beradaptasi secara kolaboratif agar transformasi layanan berjalan merata.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Menggunakan sistem persuratan elektronik secara konsisten, menawarkan pendampingan langkah demi langkah dengan sabar kepada rekan senior, serta menyusun ringkasan panduan praktis agar seluruh tim lancar beradaptasi.",
+          "score": 5,
+          "why": "Skor 5 (Terbaik): teladan dalam pemanfaatan TIK, empatik mendampingi rekan senior, dan memberi solusi berkelanjutan lewat panduan praktis."
+        },
+        {
+          "label": "B",
+          "text": "Tetap menggunakan sistem baru untuk pekerjaan sendiri saja dan membiarkan rekan senior memakai cara lama karena mereka sudah terbiasa.",
+          "score": 2,
+          "why": "Skor 2: mau berubah secara individu tetapi acuh terhadap hambatan alur kerja tim secara keseluruhan."
+        },
+        {
+          "label": "C",
+          "text": "Mengingatkan rekan senior bahwa sistem baru bersifat wajib dan menyarankan mereka membaca manual resmi yang dibagikan bagian sistem informasi.",
+          "score": 3,
+          "why": "Skor 3: patuh pada kebijakan digitalisasi, namun penyampaiannya kurang suportif dan belum membantu mengatasi kesulitan praktis."
+        },
+        {
+          "label": "D",
+          "text": "Membantu mengunggah draf surat rekan senior ke sistem elektronik sambil menunjukkan secara singkat menu utamanya saat ada waktu luang.",
+          "score": 4,
+          "why": "Skor 4: suportif dan menjaga kecepatan kerja, tetapi belum mendorong kemandirian penuh rekan senior melalui panduan terstruktur."
+        },
+        {
+          "label": "E",
+          "text": "Ikut kembali menggunakan disposisi kertas sementara agar tidak menyulitkan rekan senior dan suasana kerja tetap nyaman.",
+          "score": 1,
+          "why": "Skor 1: mundur dari penerapan sistem digital resmi instansi dan menghambat modernisasi kerja."
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "category": "TKP",
+      "subtopic": "Profesionalisme & Anti Radikalisme",
+      "prompt": "Dalam grup percakapan tidak resmi yang berisi sejumlah pegawai satu unit kerja, seseorang membagikan potongan video provokatif yang mengajak memboikot kegiatan kebangsaan instansi dan merendahkan kelompok keyakinan tertentu. Sebagai ASN, respons yang paling tepat adalah...",
+      "explanation": "Aspek Profesionalisme dan Anti Radikalisme menuntut ASN berperan aktif menolak narasi intoleran, menjaga etika komunikasi yang santun, tidak ikut menyebarluaskan provokasi, dan menggunakan jalur pelaporan internal yang tepat.",
+      "options": [
+        {
+          "label": "A",
+          "text": "Mengingatkan anggota grup secara sopan bahwa konten tersebut tidak pantas dibagikan di lingkungan kerja dan meminta pengirim segera menghapusnya.",
+          "score": 4,
+          "why": "Skor 4: bersikap tegas dan beretika di grup, tetapi belum disertai langkah pelaporan prosedural agar indikasi intoleransi tertangani secara kelembagaan."
+        },
+        {
+          "label": "B",
+          "text": "Turut meneruskan potongan video tersebut ke grup pegawai lain sambil menanyakan kebenarannya agar lebih banyak rekan yang tahu.",
+          "score": 1,
+          "why": "Skor 1: justru memperluas penyebaran konten provokatif dan intoleran di lingkungan ASN."
+        },
+        {
+          "label": "C",
+          "text": "Tidak menyebarkan ulang konten tersebut, mengingatkan anggota grup secara santun tentang netralitas, etika ASN, dan toleransi berbangsa, serta melaporkan indikasi penyebaran paham intoleran kepada atasan atau kanal pengawasan internal sesuai prosedur.",
+          "score": 5,
+          "why": "Skor 5 (Terbaik): memutus penyebaran, memberi penguatan nilai kebangsaan secara beretika, dan menempuh jalur pelaporan resmi sesuai ketentuan."
+        },
+        {
+          "label": "D",
+          "text": "Keluar diam-diam dari grup percakapan tersebut agar tidak terlibat dalam perdebatan yang tidak produktif.",
+          "score": 3,
+          "why": "Skor 3: tidak ikut menyebarkan konten, tetapi terlalu pasif dan tidak mengambil peran pencegahan di lingkungan kerja."
+        },
+        {
+          "label": "E",
+          "text": "Mengabaikan unggahan tersebut karena menganggap grup tidak resmi berada di luar urusan kedinasan.",
+          "score": 2,
+          "why": "Skor 2: permisif terhadap penyebaran paham intoleran yang melibatkan sesama aparatur negara."
+        }
+      ]
+    }
+  ]
+}

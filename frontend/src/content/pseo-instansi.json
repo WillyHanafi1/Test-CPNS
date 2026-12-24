@@ -1,0 +1,4287 @@
+{
+  "generatedAt": "2026-12-24",
+  "sourceDataset": "SSCASN BKN (Formasi CPNS Jenjang Sarjana, terdeduplikasi per formasi_id)",
+  "totalDatasetRows": 52529,
+  "totalInstansiInDataset": 537,
+  "items": [
+    {
+      "slug": "kementerian-agama",
+      "name": "Kementerian Agama",
+      "category": "Kementerian",
+      "totalFormasi": 17783,
+      "totalPelamarMs": 308876,
+      "competitionRatio": 17.4,
+      "unitCount": 139,
+      "distinctJabatanCount": 90,
+      "salaryMin": 2785700,
+      "salaryMax": 6104700,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 15837,
+          "pelamarMs": 305918
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 929,
+          "pelamarMs": 1793
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 543,
+          "pelamarMs": 445
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 371,
+          "pelamarMs": 235
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 103,
+          "pelamarMs": 485
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Penghulu Ahli Pertama",
+          "formasi": 3714,
+          "pelamarMs": 12375,
+          "competitionRatio": 3.3,
+          "jabatanSlug": "penghulu-ahli-pertama"
+        },
+        {
+          "name": "Penyuluh Agama Ahli Pertama — Penyuluh Agama Islam",
+          "formasi": 1398,
+          "pelamarMs": 33737,
+          "competitionRatio": 24.1,
+          "jabatanSlug": "penyuluh-agama-ahli-pertama-penyuluh-agama-islam"
+        },
+        {
+          "name": "Pranata Komputer Ahli Pertama",
+          "formasi": 1205,
+          "pelamarMs": 4817,
+          "competitionRatio": 4.0,
+          "jabatanSlug": "pranata-komputer-ahli-pertama"
+        },
+        {
+          "name": "Pengelola Pengadaan Barang/Jasa Ahli Pertama",
+          "formasi": 1003,
+          "pelamarMs": 12494,
+          "competitionRatio": 12.5,
+          "jabatanSlug": "pengelola-pengadaan-barang-jasa-ahli-pertama"
+        },
+        {
+          "name": "Guru Ahli Pertama — Guru Bimbingan Konseling",
+          "formasi": 781,
+          "pelamarMs": 9532,
+          "competitionRatio": 12.2,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Pengawas Jaminan Produk Halal Ahli Pertama",
+          "formasi": 686,
+          "pelamarMs": 15140,
+          "competitionRatio": 22.1,
+          "jabatanSlug": "pengawas-jaminan-produk-halal-ahli-pertama"
+        },
+        {
+          "name": "Guru Ahli Pertama — Guru Penjasorkes",
+          "formasi": 567,
+          "pelamarMs": 5674,
+          "competitionRatio": 10.0,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Guru Ahli Pertama — Guru Kelas",
+          "formasi": 554,
+          "pelamarMs": 35480,
+          "competitionRatio": 64.0,
+          "jabatanSlug": "guru-ahli-pertama-guru-kelas"
+        }
+      ]
+    },
+    {
+      "slug": "kementerian-pekerjaan-umum-dan-perumahan-rakyat",
+      "name": "Kementerian Pekerjaan Umum dan Perumahan Rakyat",
+      "category": "Kementerian",
+      "totalFormasi": 5161,
+      "totalPelamarMs": 23961,
+      "competitionRatio": 4.6,
+      "unitCount": 805,
+      "distinctJabatanCount": 25,
+      "salaryMin": 9400000,
+      "salaryMax": 10300000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 4808,
+          "pelamarMs": 23225
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 111,
+          "pelamarMs": 356
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 98,
+          "pelamarMs": 28
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 86,
+          "pelamarMs": 217
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 57,
+          "pelamarMs": 134
+        },
+        {
+          "label": "Diaspora",
+          "formasi": 1,
+          "pelamarMs": 1
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Penata Kelola Perumahan Ahli Pertama",
+          "formasi": 974,
+          "pelamarMs": 3903,
+          "competitionRatio": 4.0,
+          "jabatanSlug": "penata-kelola-perumahan-ahli-pertama"
+        },
+        {
+          "name": "Analis Pengelolaan Keuangan APBN Ahli Pertama",
+          "formasi": 888,
+          "pelamarMs": 2640,
+          "competitionRatio": 3.0,
+          "jabatanSlug": "analis-pengelolaan-keuangan-apbn-ahli-pertama"
+        },
+        {
+          "name": "Penata Kelola Bangunan Gedung dan Kawasan Permukiman Ahli Pertama",
+          "formasi": 676,
+          "pelamarMs": 4483,
+          "competitionRatio": 6.6,
+          "jabatanSlug": "penata-kelola-bangunan-gedung-dan-kawasan-permukiman-ahli-pertama"
+        },
+        {
+          "name": "Pranata Komputer Ahli Pertama",
+          "formasi": 320,
+          "pelamarMs": 689,
+          "competitionRatio": 2.2,
+          "jabatanSlug": "pranata-komputer-ahli-pertama"
+        },
+        {
+          "name": "Arsiparis Ahli Pertama",
+          "formasi": 317,
+          "pelamarMs": 631,
+          "competitionRatio": 2.0,
+          "jabatanSlug": "arsiparis-ahli-pertama"
+        },
+        {
+          "name": "Pengelola Sumber Daya Air Ahli Pertama",
+          "formasi": 254,
+          "pelamarMs": 2282,
+          "competitionRatio": 9.0,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Pranata Hubungan Masyarakat Ahli Pertama",
+          "formasi": 254,
+          "pelamarMs": 735,
+          "competitionRatio": 2.9,
+          "jabatanSlug": "pranata-hubungan-masyarakat-ahli-pertama"
+        },
+        {
+          "name": "Analis Sumber Daya Manusia Aparatur Ahli Pertama",
+          "formasi": 251,
+          "pelamarMs": 586,
+          "competitionRatio": 2.3,
+          "jabatanSlug": "analis-sumber-daya-manusia-aparatur-ahli-pertama"
+        }
+      ]
+    },
+    {
+      "slug": "kejaksaan-agung",
+      "name": "Kejaksaan Agung",
+      "category": "Lembaga / Badan",
+      "totalFormasi": 4623,
+      "totalPelamarMs": 21371,
+      "competitionRatio": 4.6,
+      "unitCount": 1,
+      "distinctJabatanCount": 17,
+      "salaryMin": 7515650,
+      "salaryMax": 10534350,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 4162,
+          "pelamarMs": 20447
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 263,
+          "pelamarMs": 654
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 110,
+          "pelamarMs": 225
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 84,
+          "pelamarMs": 41
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 4,
+          "pelamarMs": 4
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Jaksa Ahli Pertama",
+          "formasi": 2000,
+          "pelamarMs": 11193,
+          "competitionRatio": 5.6,
+          "jabatanSlug": "jaksa-ahli-pertama"
+        },
+        {
+          "name": "Penilai Pemerintah Ahli Pertama",
+          "formasi": 589,
+          "pelamarMs": 3211,
+          "competitionRatio": 5.5,
+          "jabatanSlug": "penilai-pemerintah-ahli-pertama"
+        },
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 574,
+          "pelamarMs": 2203,
+          "competitionRatio": 3.8,
+          "jabatanSlug": "perencana-ahli-pertama"
+        },
+        {
+          "name": "Arsiparis Ahli Pertama",
+          "formasi": 569,
+          "pelamarMs": 1472,
+          "competitionRatio": 2.6,
+          "jabatanSlug": "arsiparis-ahli-pertama"
+        },
+        {
+          "name": "Pranata Komputer Ahli Pertama",
+          "formasi": 500,
+          "pelamarMs": 1655,
+          "competitionRatio": 3.3,
+          "jabatanSlug": "pranata-komputer-ahli-pertama"
+        },
+        {
+          "name": "Pengelola Pengadaan Barang/Jasa Ahli Pertama",
+          "formasi": 73,
+          "pelamarMs": 349,
+          "competitionRatio": 4.8,
+          "jabatanSlug": "pengelola-pengadaan-barang-jasa-ahli-pertama"
+        },
+        {
+          "name": "Analis Sumber Daya Manusia Aparatur Ahli Pertama",
+          "formasi": 60,
+          "pelamarMs": 194,
+          "competitionRatio": 3.2,
+          "jabatanSlug": "analis-sumber-daya-manusia-aparatur-ahli-pertama"
+        },
+        {
+          "name": "Auditor Ahli Pertama",
+          "formasi": 57,
+          "pelamarMs": 225,
+          "competitionRatio": 3.9,
+          "jabatanSlug": "auditor-ahli-pertama"
+        }
+      ]
+    },
+    {
+      "slug": "kementerian-hukum-dan-hak-asasi-manusia",
+      "name": "Kementerian Hukum dan Hak Asasi Manusia",
+      "category": "Kementerian",
+      "totalFormasi": 1005,
+      "totalPelamarMs": 38213,
+      "competitionRatio": 38.0,
+      "unitCount": 2,
+      "distinctJabatanCount": 9,
+      "salaryMin": 2785700,
+      "salaryMax": 8620850,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 868,
+          "pelamarMs": 37849
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 120,
+          "pelamarMs": 76
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 17,
+          "pelamarMs": 288
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Pranata Komputer Ahli Pertama",
+          "formasi": 421,
+          "pelamarMs": 7169,
+          "competitionRatio": 17.0,
+          "jabatanSlug": "pranata-komputer-ahli-pertama"
+        },
+        {
+          "name": "Analis Kebijakan Ahli Pertama",
+          "formasi": 224,
+          "pelamarMs": 12318,
+          "competitionRatio": 55.0,
+          "jabatanSlug": "analis-kebijakan-ahli-pertama"
+        },
+        {
+          "name": "Analis Sumber Daya Manusia Aparatur Ahli Pertama",
+          "formasi": 115,
+          "pelamarMs": 4910,
+          "competitionRatio": 42.7,
+          "jabatanSlug": "analis-sumber-daya-manusia-aparatur-ahli-pertama"
+        },
+        {
+          "name": "Analis Kekayaan Intelektual Ahli Pertama",
+          "formasi": 97,
+          "pelamarMs": 5889,
+          "competitionRatio": 60.7,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Kurator Keperdataan Ahli Pertama",
+          "formasi": 50,
+          "pelamarMs": 2419,
+          "competitionRatio": 48.4,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Auditor Ahli Pertama",
+          "formasi": 35,
+          "pelamarMs": 3122,
+          "competitionRatio": 89.2,
+          "jabatanSlug": "auditor-ahli-pertama"
+        },
+        {
+          "name": "Pemeriksa Desain Industri Ahli Pertama",
+          "formasi": 25,
+          "pelamarMs": 830,
+          "competitionRatio": 33.2,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Pemeriksa Paten Ahli Pertama",
+          "formasi": 20,
+          "pelamarMs": 1012,
+          "competitionRatio": 50.6,
+          "jabatanSlug": null
+        }
+      ]
+    },
+    {
+      "slug": "badan-kependudukan-dan-keluarga-berencana-nasional",
+      "name": "Badan Kependudukan dan Keluarga Berencana Nasional",
+      "category": "Lembaga / Badan",
+      "totalFormasi": 779,
+      "totalPelamarMs": 25580,
+      "competitionRatio": 32.8,
+      "unitCount": 41,
+      "distinctJabatanCount": 19,
+      "salaryMin": 2785700,
+      "salaryMax": 9024448,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 742,
+          "pelamarMs": 25410
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 20,
+          "pelamarMs": 46
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 11,
+          "pelamarMs": 40
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 6,
+          "pelamarMs": 84
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Penyuluh Keluarga Berencana Ahli Pertama",
+          "formasi": 170,
+          "pelamarMs": 8062,
+          "competitionRatio": 47.4,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Penata Kelola Pemerintahan",
+          "formasi": 125,
+          "pelamarMs": 441,
+          "competitionRatio": 3.5,
+          "jabatanSlug": "penata-kelola-pemerintahan"
+        },
+        {
+          "name": "Penata Kependudukan dan Keluarga Berencana Ahli Pertama",
+          "formasi": 104,
+          "pelamarMs": 10024,
+          "competitionRatio": 96.4,
+          "jabatanSlug": "penata-kependudukan-dan-keluarga-berencana-ahli-pertama"
+        },
+        {
+          "name": "Fasilitator Pemerintahan",
+          "formasi": 67,
+          "pelamarMs": 172,
+          "competitionRatio": 2.6,
+          "jabatanSlug": "fasilitator-pemerintahan"
+        },
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 45,
+          "pelamarMs": 1122,
+          "competitionRatio": 24.9,
+          "jabatanSlug": "perencana-ahli-pertama"
+        },
+        {
+          "name": "Pranata Hubungan Masyarakat Ahli Pertama",
+          "formasi": 45,
+          "pelamarMs": 461,
+          "competitionRatio": 10.2,
+          "jabatanSlug": "pranata-hubungan-masyarakat-ahli-pertama"
+        },
+        {
+          "name": "Penata Kelola Sistem dan Teknologi Informasi",
+          "formasi": 43,
+          "pelamarMs": 627,
+          "competitionRatio": 14.6,
+          "jabatanSlug": "penata-kelola-sistem-dan-teknologi-informasi"
+        },
+        {
+          "name": "Pengelola Pengadaan Barang/Jasa Ahli Pertama",
+          "formasi": 38,
+          "pelamarMs": 2940,
+          "competitionRatio": 77.4,
+          "jabatanSlug": "pengelola-pengadaan-barang-jasa-ahli-pertama"
+        }
+      ]
+    },
+    {
+      "slug": "setjen-komisi-pemilihan-umum",
+      "name": "Setjen Komisi Pemilihan Umum",
+      "category": "Lembaga / Badan",
+      "totalFormasi": 2030,
+      "totalPelamarMs": 18331,
+      "competitionRatio": 9.0,
+      "unitCount": 39,
+      "distinctJabatanCount": 3,
+      "salaryMin": 5500000,
+      "salaryMax": 7500000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 1877,
+          "pelamarMs": 17633
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 65,
+          "pelamarMs": 79
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 47,
+          "pelamarMs": 312
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 30,
+          "pelamarMs": 172
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 11,
+          "pelamarMs": 135
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Penata Kelola Sistem dan Teknologi Informasi",
+          "formasi": 1348,
+          "pelamarMs": 6516,
+          "competitionRatio": 4.8,
+          "jabatanSlug": "penata-kelola-sistem-dan-teknologi-informasi"
+        },
+        {
+          "name": "Penata Kelola Pemilihan Umum Ahli Pertama",
+          "formasi": 642,
+          "pelamarMs": 11381,
+          "competitionRatio": 17.7,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Pranata Komputer Ahli Pertama",
+          "formasi": 40,
+          "pelamarMs": 434,
+          "competitionRatio": 10.8,
+          "jabatanSlug": "pranata-komputer-ahli-pertama"
+        }
+      ]
+    },
+    {
+      "slug": "kementerian-agraria-dan-tata-ruang-badan-pertanahan-nasional",
+      "name": "Kementerian Agraria dan Tata Ruang/Badan Pertanahan Nasional",
+      "category": "Kementerian",
+      "totalFormasi": 1331,
+      "totalPelamarMs": 20625,
+      "competitionRatio": 15.5,
+      "unitCount": 27,
+      "distinctJabatanCount": 7,
+      "salaryMin": 2000000,
+      "salaryMax": 5500000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 1301,
+          "pelamarMs": 20567
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 27,
+          "pelamarMs": 31
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 3,
+          "pelamarMs": 27
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Penata Pertanahan Ahli Pertama",
+          "formasi": 1285,
+          "pelamarMs": 19390,
+          "competitionRatio": 15.1,
+          "jabatanSlug": "penata-pertanahan-ahli-pertama"
+        },
+        {
+          "name": "Penata Kadastral Ahli Pertama",
+          "formasi": 20,
+          "pelamarMs": 81,
+          "competitionRatio": 4.0,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Pranata Komputer Ahli Pertama",
+          "formasi": 15,
+          "pelamarMs": 213,
+          "competitionRatio": 14.2,
+          "jabatanSlug": "pranata-komputer-ahli-pertama"
+        },
+        {
+          "name": "Pengelola Pengadaan Barang/Jasa Ahli Pertama",
+          "formasi": 5,
+          "pelamarMs": 639,
+          "competitionRatio": 127.8,
+          "jabatanSlug": "pengelola-pengadaan-barang-jasa-ahli-pertama"
+        },
+        {
+          "name": "Asesor Sumber Daya Manusia Aparatur Ahli Pertama",
+          "formasi": 3,
+          "pelamarMs": 88,
+          "competitionRatio": 29.3,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 2,
+          "pelamarMs": 142,
+          "competitionRatio": 71.0,
+          "jabatanSlug": "perencana-ahli-pertama"
+        },
+        {
+          "name": "Analis Kebijakan Ahli Pertama",
+          "formasi": 1,
+          "pelamarMs": 72,
+          "competitionRatio": 72.0,
+          "jabatanSlug": "analis-kebijakan-ahli-pertama"
+        }
+      ]
+    },
+    {
+      "slug": "kementerian-pendidikan-kebudayaan-riset-dan-teknologi",
+      "name": "Kementerian Pendidikan, Kebudayaan, Riset dan Teknologi",
+      "category": "Kementerian",
+      "totalFormasi": 966,
+      "totalPelamarMs": 21825,
+      "competitionRatio": 22.6,
+      "unitCount": 440,
+      "distinctJabatanCount": 30,
+      "salaryMin": 2858120,
+      "salaryMax": 8600528,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 903,
+          "pelamarMs": 21324
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 48,
+          "pelamarMs": 432
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 8,
+          "pelamarMs": 10
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 6,
+          "pelamarMs": 12
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 1,
+          "pelamarMs": 47
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Pranata Laboratorium Pendidikan Ahli Pertama",
+          "formasi": 212,
+          "pelamarMs": 4216,
+          "competitionRatio": 19.9,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Arsiparis Ahli Pertama",
+          "formasi": 136,
+          "pelamarMs": 6255,
+          "competitionRatio": 46.0,
+          "jabatanSlug": "arsiparis-ahli-pertama"
+        },
+        {
+          "name": "Penata Kelola Sistem dan Teknologi Informasi",
+          "formasi": 102,
+          "pelamarMs": 491,
+          "competitionRatio": 4.8,
+          "jabatanSlug": "penata-kelola-sistem-dan-teknologi-informasi"
+        },
+        {
+          "name": "Pamong Budaya Ahli Pertama",
+          "formasi": 88,
+          "pelamarMs": 639,
+          "competitionRatio": 7.3,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Pranata Komputer Ahli Pertama",
+          "formasi": 47,
+          "pelamarMs": 143,
+          "competitionRatio": 3.0,
+          "jabatanSlug": "pranata-komputer-ahli-pertama"
+        },
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 46,
+          "pelamarMs": 605,
+          "competitionRatio": 13.2,
+          "jabatanSlug": "perencana-ahli-pertama"
+        },
+        {
+          "name": "Pustakawan Ahli Pertama",
+          "formasi": 45,
+          "pelamarMs": 172,
+          "competitionRatio": 3.8,
+          "jabatanSlug": "pustakawan-ahli-pertama"
+        },
+        {
+          "name": "Analis Sumber Daya Manusia Aparatur Ahli Pertama",
+          "formasi": 41,
+          "pelamarMs": 598,
+          "competitionRatio": 14.6,
+          "jabatanSlug": "analis-sumber-daya-manusia-aparatur-ahli-pertama"
+        }
+      ]
+    },
+    {
+      "slug": "kementerian-komunikasi-dan-informatika",
+      "name": "Kementerian Komunikasi dan Informatika",
+      "category": "Kementerian",
+      "totalFormasi": 2197,
+      "totalPelamarMs": 14129,
+      "competitionRatio": 6.4,
+      "unitCount": 300,
+      "distinctJabatanCount": 29,
+      "salaryMin": 5000000,
+      "salaryMax": 7200000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 1999,
+          "pelamarMs": 13922
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 70,
+          "pelamarMs": 16
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 64,
+          "pelamarMs": 27
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 42,
+          "pelamarMs": 87
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 22,
+          "pelamarMs": 77
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Penata Kelola Pemerintahan",
+          "formasi": 793,
+          "pelamarMs": 710,
+          "competitionRatio": 0.9,
+          "jabatanSlug": "penata-kelola-pemerintahan"
+        },
+        {
+          "name": "Pranata Siaran Ahli Pertama",
+          "formasi": 454,
+          "pelamarMs": 3469,
+          "competitionRatio": 7.6,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Teknisi Siaran Ahli Pertama",
+          "formasi": 328,
+          "pelamarMs": 2218,
+          "competitionRatio": 6.8,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Analis Anggaran Ahli Pertama",
+          "formasi": 80,
+          "pelamarMs": 147,
+          "competitionRatio": 1.8,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Analis Pengelolaan Keuangan APBN Ahli Pertama",
+          "formasi": 65,
+          "pelamarMs": 505,
+          "competitionRatio": 7.8,
+          "jabatanSlug": "analis-pengelolaan-keuangan-apbn-ahli-pertama"
+        },
+        {
+          "name": "Analis Sumber Daya Manusia Aparatur Ahli Pertama",
+          "formasi": 51,
+          "pelamarMs": 353,
+          "competitionRatio": 6.9,
+          "jabatanSlug": "analis-sumber-daya-manusia-aparatur-ahli-pertama"
+        },
+        {
+          "name": "Pranata Hubungan Masyarakat Ahli Pertama",
+          "formasi": 50,
+          "pelamarMs": 1298,
+          "competitionRatio": 26.0,
+          "jabatanSlug": "pranata-hubungan-masyarakat-ahli-pertama"
+        },
+        {
+          "name": "Arsiparis Ahli Pertama",
+          "formasi": 49,
+          "pelamarMs": 314,
+          "competitionRatio": 6.4,
+          "jabatanSlug": "arsiparis-ahli-pertama"
+        }
+      ]
+    },
+    {
+      "slug": "kementerian-kesehatan",
+      "name": "Kementerian Kesehatan",
+      "category": "Kementerian",
+      "totalFormasi": 1311,
+      "totalPelamarMs": 18300,
+      "competitionRatio": 14.0,
+      "unitCount": 406,
+      "distinctJabatanCount": 27,
+      "salaryMin": 2500000,
+      "salaryMax": 70000000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 1244,
+          "pelamarMs": 18018
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 46,
+          "pelamarMs": 19
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 21,
+          "pelamarMs": 263
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Administrator Kesehatan Ahli Pertama",
+          "formasi": 199,
+          "pelamarMs": 5743,
+          "competitionRatio": 28.9,
+          "jabatanSlug": "administrator-kesehatan-ahli-pertama"
+        },
+        {
+          "name": "Auditor Ahli Pertama",
+          "formasi": 108,
+          "pelamarMs": 508,
+          "competitionRatio": 4.7,
+          "jabatanSlug": "auditor-ahli-pertama"
+        },
+        {
+          "name": "Pranata Komputer Ahli Pertama",
+          "formasi": 103,
+          "pelamarMs": 485,
+          "competitionRatio": 4.7,
+          "jabatanSlug": "pranata-komputer-ahli-pertama"
+        },
+        {
+          "name": "Pranata Laboratorium Kesehatan Ahli Pertama",
+          "formasi": 100,
+          "pelamarMs": 1031,
+          "competitionRatio": 10.3,
+          "jabatanSlug": "pranata-laboratorium-kesehatan-ahli-pertama"
+        },
+        {
+          "name": "Analis Pengelolaan Keuangan APBN Ahli Pertama",
+          "formasi": 79,
+          "pelamarMs": 936,
+          "competitionRatio": 11.8,
+          "jabatanSlug": "analis-pengelolaan-keuangan-apbn-ahli-pertama"
+        },
+        {
+          "name": "Nutrisionis Ahli Pertama",
+          "formasi": 64,
+          "pelamarMs": 1637,
+          "competitionRatio": 25.6,
+          "jabatanSlug": "nutrisionis-ahli-pertama"
+        },
+        {
+          "name": "Pranata Hubungan Masyarakat Ahli Pertama",
+          "formasi": 63,
+          "pelamarMs": 597,
+          "competitionRatio": 9.5,
+          "jabatanSlug": "pranata-hubungan-masyarakat-ahli-pertama"
+        },
+        {
+          "name": "Analis Sumber Daya Manusia Aparatur Ahli Pertama",
+          "formasi": 62,
+          "pelamarMs": 326,
+          "competitionRatio": 5.3,
+          "jabatanSlug": "analis-sumber-daya-manusia-aparatur-ahli-pertama"
+        }
+      ]
+    },
+    {
+      "slug": "kementerian-pertanian",
+      "name": "Kementerian Pertanian",
+      "category": "Kementerian",
+      "totalFormasi": 756,
+      "totalPelamarMs": 20891,
+      "competitionRatio": 27.6,
+      "unitCount": 148,
+      "distinctJabatanCount": 34,
+      "salaryMin": 2505600,
+      "salaryMax": 9218052,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 698,
+          "pelamarMs": 20430
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 17,
+          "pelamarMs": 27
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 16,
+          "pelamarMs": 262
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 14,
+          "pelamarMs": 110
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 11,
+          "pelamarMs": 62
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Analis Standardisasi Ahli Pertama",
+          "formasi": 124,
+          "pelamarMs": 3821,
+          "competitionRatio": 30.8,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Penata Kelola Sistem dan Teknologi Informasi",
+          "formasi": 81,
+          "pelamarMs": 1612,
+          "competitionRatio": 19.9,
+          "jabatanSlug": "penata-kelola-sistem-dan-teknologi-informasi"
+        },
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 58,
+          "pelamarMs": 1619,
+          "competitionRatio": 27.9,
+          "jabatanSlug": "perencana-ahli-pertama"
+        },
+        {
+          "name": "Pranata Hubungan Masyarakat Ahli Pertama",
+          "formasi": 54,
+          "pelamarMs": 529,
+          "competitionRatio": 9.8,
+          "jabatanSlug": "pranata-hubungan-masyarakat-ahli-pertama"
+        },
+        {
+          "name": "Analis Sumber Daya Manusia Aparatur Ahli Pertama",
+          "formasi": 51,
+          "pelamarMs": 236,
+          "competitionRatio": 4.6,
+          "jabatanSlug": "analis-sumber-daya-manusia-aparatur-ahli-pertama"
+        },
+        {
+          "name": "Analis Pengelolaan Keuangan APBN Ahli Pertama",
+          "formasi": 46,
+          "pelamarMs": 497,
+          "competitionRatio": 10.8,
+          "jabatanSlug": "analis-pengelolaan-keuangan-apbn-ahli-pertama"
+        },
+        {
+          "name": "Pengawas Benih Tanaman Ahli Pertama",
+          "formasi": 43,
+          "pelamarMs": 2348,
+          "competitionRatio": 54.6,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Pengawas Mutu Hasil Pertanian Ahli Pertama",
+          "formasi": 41,
+          "pelamarMs": 1372,
+          "competitionRatio": 33.5,
+          "jabatanSlug": null
+        }
+      ]
+    },
+    {
+      "slug": "kementerian-lingkungan-hidup-dan-kehutanan",
+      "name": "Kementerian Lingkungan Hidup dan Kehutanan",
+      "category": "Kementerian",
+      "totalFormasi": 931,
+      "totalPelamarMs": 19423,
+      "competitionRatio": 20.9,
+      "unitCount": 329,
+      "distinctJabatanCount": 33,
+      "salaryMin": 5000000,
+      "salaryMax": 8500000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 848,
+          "pelamarMs": 18698
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 34,
+          "pelamarMs": 373
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 26,
+          "pelamarMs": 109
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 20,
+          "pelamarMs": 241
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 3,
+          "pelamarMs": 2
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Polisi Kehutanan Ahli Pertama",
+          "formasi": 208,
+          "pelamarMs": 967,
+          "competitionRatio": 4.6,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Pranata Komputer Ahli Pertama",
+          "formasi": 104,
+          "pelamarMs": 1506,
+          "competitionRatio": 14.5,
+          "jabatanSlug": "pranata-komputer-ahli-pertama"
+        },
+        {
+          "name": "Pengendali Ekosistem Hutan Ahli Pertama",
+          "formasi": 93,
+          "pelamarMs": 2261,
+          "competitionRatio": 24.3,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Pengendali Dampak Lingkungan Ahli Pertama",
+          "formasi": 88,
+          "pelamarMs": 5834,
+          "competitionRatio": 66.3,
+          "jabatanSlug": "pengendali-dampak-lingkungan-ahli-pertama"
+        },
+        {
+          "name": "Penyuluh Kehutanan Ahli Pertama",
+          "formasi": 62,
+          "pelamarMs": 1246,
+          "competitionRatio": 20.1,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Analis Pengelolaan Keuangan APBN Ahli Pertama",
+          "formasi": 48,
+          "pelamarMs": 472,
+          "competitionRatio": 9.8,
+          "jabatanSlug": "analis-pengelolaan-keuangan-apbn-ahli-pertama"
+        },
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 38,
+          "pelamarMs": 645,
+          "competitionRatio": 17.0,
+          "jabatanSlug": "perencana-ahli-pertama"
+        },
+        {
+          "name": "Analis Sumber Daya Manusia Aparatur Ahli Pertama",
+          "formasi": 38,
+          "pelamarMs": 395,
+          "competitionRatio": 10.4,
+          "jabatanSlug": "analis-sumber-daya-manusia-aparatur-ahli-pertama"
+        }
+      ]
+    },
+    {
+      "slug": "badan-pengawas-obat-dan-makanan",
+      "name": "Badan Pengawas Obat dan Makanan",
+      "category": "Lembaga / Badan",
+      "totalFormasi": 586,
+      "totalPelamarMs": 20927,
+      "competitionRatio": 35.7,
+      "unitCount": 4,
+      "distinctJabatanCount": 18,
+      "salaryMin": 5900000,
+      "salaryMax": 10000000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 479,
+          "pelamarMs": 19253
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 77,
+          "pelamarMs": 1436
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 15,
+          "pelamarMs": 185
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 11,
+          "pelamarMs": 15
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 2,
+          "pelamarMs": 38
+        },
+        {
+          "label": "Diaspora",
+          "formasi": 2,
+          "pelamarMs": 0
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Pengawas Farmasi dan Makanan Ahli Pertama",
+          "formasi": 283,
+          "pelamarMs": 13635,
+          "competitionRatio": 48.2,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Penata Kelola Obat dan Makanan",
+          "formasi": 63,
+          "pelamarMs": 2379,
+          "competitionRatio": 37.8,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 59,
+          "pelamarMs": 618,
+          "competitionRatio": 10.5,
+          "jabatanSlug": "perencana-ahli-pertama"
+        },
+        {
+          "name": "Auditor Ahli Pertama",
+          "formasi": 43,
+          "pelamarMs": 1904,
+          "competitionRatio": 44.3,
+          "jabatanSlug": "auditor-ahli-pertama"
+        },
+        {
+          "name": "Analis Pengelolaan Keuangan APBN Ahli Pertama",
+          "formasi": 40,
+          "pelamarMs": 393,
+          "competitionRatio": 9.8,
+          "jabatanSlug": "analis-pengelolaan-keuangan-apbn-ahli-pertama"
+        },
+        {
+          "name": "Pranata Komputer Ahli Pertama",
+          "formasi": 24,
+          "pelamarMs": 188,
+          "competitionRatio": 7.8,
+          "jabatanSlug": "pranata-komputer-ahli-pertama"
+        },
+        {
+          "name": "Analis Kebijakan Ahli Pertama",
+          "formasi": 15,
+          "pelamarMs": 886,
+          "competitionRatio": 59.1,
+          "jabatanSlug": "analis-kebijakan-ahli-pertama"
+        },
+        {
+          "name": "Analis Sumber Daya Manusia Aparatur Ahli Pertama",
+          "formasi": 14,
+          "pelamarMs": 167,
+          "competitionRatio": 11.9,
+          "jabatanSlug": "analis-sumber-daya-manusia-aparatur-ahli-pertama"
+        }
+      ]
+    },
+    {
+      "slug": "pemerintah-provinsi-daerah-khusus-ibukota-jakarta",
+      "name": "Pemerintah Provinsi Daerah Khusus Ibukota Jakarta",
+      "category": "Pemerintah Daerah",
+      "totalFormasi": 1396,
+      "totalPelamarMs": 16413,
+      "competitionRatio": 11.8,
+      "unitCount": 852,
+      "distinctJabatanCount": 59,
+      "salaryMin": 7088560,
+      "salaryMax": 22405700,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 1353,
+          "pelamarMs": 16022
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 24,
+          "pelamarMs": 359
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 19,
+          "pelamarMs": 32
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Penata Kelola Sistem dan Teknologi Informasi",
+          "formasi": 468,
+          "pelamarMs": 1227,
+          "competitionRatio": 2.6,
+          "jabatanSlug": "penata-kelola-sistem-dan-teknologi-informasi"
+        },
+        {
+          "name": "Administrator Kesehatan Ahli Pertama",
+          "formasi": 87,
+          "pelamarMs": 1882,
+          "competitionRatio": 21.6,
+          "jabatanSlug": "administrator-kesehatan-ahli-pertama"
+        },
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 72,
+          "pelamarMs": 1732,
+          "competitionRatio": 24.1,
+          "jabatanSlug": "perencana-ahli-pertama"
+        },
+        {
+          "name": "Teknisi Sarana dan Prasarana",
+          "formasi": 60,
+          "pelamarMs": 457,
+          "competitionRatio": 7.6,
+          "jabatanSlug": "teknisi-sarana-dan-prasarana"
+        },
+        {
+          "name": "Analis Sumber Daya Manusia Aparatur Ahli Pertama",
+          "formasi": 56,
+          "pelamarMs": 693,
+          "competitionRatio": 12.4,
+          "jabatanSlug": "analis-sumber-daya-manusia-aparatur-ahli-pertama"
+        },
+        {
+          "name": "Pranata Komputer Ahli Pertama",
+          "formasi": 49,
+          "pelamarMs": 606,
+          "competitionRatio": 12.4,
+          "jabatanSlug": "pranata-komputer-ahli-pertama"
+        },
+        {
+          "name": "Penata Kelola Layanan Kesehatan",
+          "formasi": 49,
+          "pelamarMs": 236,
+          "competitionRatio": 4.8,
+          "jabatanSlug": "penata-kelola-layanan-kesehatan"
+        },
+        {
+          "name": "Pengelola Pengadaan Barang/Jasa Ahli Pertama",
+          "formasi": 36,
+          "pelamarMs": 857,
+          "competitionRatio": 23.8,
+          "jabatanSlug": "pengelola-pengadaan-barang-jasa-ahli-pertama"
+        }
+      ]
+    },
+    {
+      "slug": "badan-pengawasan-keuangan-dan-pembangunan",
+      "name": "Badan Pengawasan Keuangan dan Pembangunan",
+      "category": "Lembaga / Badan",
+      "totalFormasi": 194,
+      "totalPelamarMs": 22106,
+      "competitionRatio": 113.9,
+      "unitCount": 1,
+      "distinctJabatanCount": 10,
+      "salaryMin": 8500000,
+      "salaryMax": 11500000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 193,
+          "pelamarMs": 22082
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 1,
+          "pelamarMs": 24
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Auditor Ahli Pertama",
+          "formasi": 100,
+          "pelamarMs": 14756,
+          "competitionRatio": 147.6,
+          "jabatanSlug": "auditor-ahli-pertama"
+        },
+        {
+          "name": "Konselor SDM",
+          "formasi": 34,
+          "pelamarMs": 2646,
+          "competitionRatio": 77.8,
+          "jabatanSlug": "konselor-sdm"
+        },
+        {
+          "name": "Analis Sumber Daya Manusia Aparatur Ahli Pertama",
+          "formasi": 20,
+          "pelamarMs": 1172,
+          "competitionRatio": 58.6,
+          "jabatanSlug": "analis-sumber-daya-manusia-aparatur-ahli-pertama"
+        },
+        {
+          "name": "Analis Pengelolaan Keuangan APBN Ahli Pertama",
+          "formasi": 10,
+          "pelamarMs": 977,
+          "competitionRatio": 97.7,
+          "jabatanSlug": "analis-pengelolaan-keuangan-apbn-ahli-pertama"
+        },
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 10,
+          "pelamarMs": 920,
+          "competitionRatio": 92.0,
+          "jabatanSlug": "perencana-ahli-pertama"
+        },
+        {
+          "name": "Asesor Sumber Daya Manusia Aparatur Ahli Pertama",
+          "formasi": 6,
+          "pelamarMs": 717,
+          "competitionRatio": 119.5,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Analis Kebijakan Ahli Pertama",
+          "formasi": 6,
+          "pelamarMs": 392,
+          "competitionRatio": 65.3,
+          "jabatanSlug": "analis-kebijakan-ahli-pertama"
+        },
+        {
+          "name": "Pengelola Pengadaan Barang/Jasa Ahli Pertama",
+          "formasi": 3,
+          "pelamarMs": 240,
+          "competitionRatio": 80.0,
+          "jabatanSlug": "pengelola-pengadaan-barang-jasa-ahli-pertama"
+        }
+      ]
+    },
+    {
+      "slug": "mahkamah-agung-ri",
+      "name": "Mahkamah Agung RI",
+      "category": "Lembaga / Badan",
+      "totalFormasi": 1031,
+      "totalPelamarMs": 17180,
+      "competitionRatio": 16.7,
+      "unitCount": 2,
+      "distinctJabatanCount": 6,
+      "salaryMin": 2785700,
+      "salaryMax": 11192700,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 922,
+          "pelamarMs": 16186
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 103,
+          "pelamarMs": 981
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 4,
+          "pelamarMs": 8
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 2,
+          "pelamarMs": 5
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Analis Perkara Peradilan",
+          "formasi": 827,
+          "pelamarMs": 14379,
+          "competitionRatio": 17.4,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Penata Kelola Sistem dan Teknologi Informasi",
+          "formasi": 85,
+          "pelamarMs": 770,
+          "competitionRatio": 9.1,
+          "jabatanSlug": "penata-kelola-sistem-dan-teknologi-informasi"
+        },
+        {
+          "name": "Penata Keprotokolan",
+          "formasi": 52,
+          "pelamarMs": 344,
+          "competitionRatio": 6.6,
+          "jabatanSlug": "penata-keprotokolan"
+        },
+        {
+          "name": "Auditor Ahli Pertama",
+          "formasi": 40,
+          "pelamarMs": 815,
+          "competitionRatio": 20.4,
+          "jabatanSlug": "auditor-ahli-pertama"
+        },
+        {
+          "name": "Arsiparis Ahli Pertama",
+          "formasi": 21,
+          "pelamarMs": 16,
+          "competitionRatio": 0.8,
+          "jabatanSlug": "arsiparis-ahli-pertama"
+        },
+        {
+          "name": "Pengembang Teknologi Pembelajaran Ahli Pertama",
+          "formasi": 6,
+          "pelamarMs": 856,
+          "competitionRatio": 142.7,
+          "jabatanSlug": "pengembang-teknologi-pembelajaran-ahli-pertama"
+        }
+      ]
+    },
+    {
+      "slug": "kementerian-perencanaan-pembangunan-nasional-bappenas",
+      "name": "Kementerian Perencanaan Pembangunan Nasional/Bappenas",
+      "category": "Kementerian",
+      "totalFormasi": 603,
+      "totalPelamarMs": 17528,
+      "competitionRatio": 29.1,
+      "unitCount": 52,
+      "distinctJabatanCount": 13,
+      "salaryMin": 9500000,
+      "salaryMax": 12500000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 440,
+          "pelamarMs": 15124
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 113,
+          "pelamarMs": 2075
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 35,
+          "pelamarMs": 274
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 15,
+          "pelamarMs": 55
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 401,
+          "pelamarMs": 14221,
+          "competitionRatio": 35.5,
+          "jabatanSlug": "perencana-ahli-pertama"
+        },
+        {
+          "name": "Pranata Komputer Ahli Pertama",
+          "formasi": 75,
+          "pelamarMs": 375,
+          "competitionRatio": 5.0,
+          "jabatanSlug": "pranata-komputer-ahli-pertama"
+        },
+        {
+          "name": "Statistisi Ahli Pertama",
+          "formasi": 72,
+          "pelamarMs": 525,
+          "competitionRatio": 7.3,
+          "jabatanSlug": "statistisi-ahli-pertama"
+        },
+        {
+          "name": "Analis Kebijakan Ahli Pertama",
+          "formasi": 10,
+          "pelamarMs": 1017,
+          "competitionRatio": 101.7,
+          "jabatanSlug": "analis-kebijakan-ahli-pertama"
+        },
+        {
+          "name": "Arsiparis Ahli Pertama",
+          "formasi": 9,
+          "pelamarMs": 358,
+          "competitionRatio": 39.8,
+          "jabatanSlug": "arsiparis-ahli-pertama"
+        },
+        {
+          "name": "Pranata Hubungan Masyarakat Ahli Pertama",
+          "formasi": 8,
+          "pelamarMs": 282,
+          "competitionRatio": 35.2,
+          "jabatanSlug": "pranata-hubungan-masyarakat-ahli-pertama"
+        },
+        {
+          "name": "Analis Data Ilmiah Ahli Pertama",
+          "formasi": 7,
+          "pelamarMs": 255,
+          "competitionRatio": 36.4,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Manggala Informatika Ahli Pertama",
+          "formasi": 7,
+          "pelamarMs": 94,
+          "competitionRatio": 13.4,
+          "jabatanSlug": null
+        }
+      ]
+    },
+    {
+      "slug": "badan-pengawas-pemilihan-umum",
+      "name": "Badan Pengawas Pemilihan Umum",
+      "category": "Lembaga / Badan",
+      "totalFormasi": 1116,
+      "totalPelamarMs": 14124,
+      "competitionRatio": 12.7,
+      "unitCount": 916,
+      "distinctJabatanCount": 13,
+      "salaryMin": 6512120,
+      "salaryMax": 7583524,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 1037,
+          "pelamarMs": 13886
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 36,
+          "pelamarMs": 85
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 32,
+          "pelamarMs": 14
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 8,
+          "pelamarMs": 122
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 3,
+          "pelamarMs": 17
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Penata Kelola Pengawasan Pemilihan Umum Ahli Pertama",
+          "formasi": 620,
+          "pelamarMs": 4296,
+          "competitionRatio": 6.9,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Analis Pengelolaan Keuangan APBN Ahli Pertama",
+          "formasi": 377,
+          "pelamarMs": 5392,
+          "competitionRatio": 14.3,
+          "jabatanSlug": "analis-pengelolaan-keuangan-apbn-ahli-pertama"
+        },
+        {
+          "name": "Auditor Ahli Pertama",
+          "formasi": 39,
+          "pelamarMs": 1023,
+          "competitionRatio": 26.2,
+          "jabatanSlug": "auditor-ahli-pertama"
+        },
+        {
+          "name": "Analis Sumber Daya Manusia Aparatur Ahli Pertama",
+          "formasi": 20,
+          "pelamarMs": 665,
+          "competitionRatio": 33.2,
+          "jabatanSlug": "analis-sumber-daya-manusia-aparatur-ahli-pertama"
+        },
+        {
+          "name": "Pranata Hubungan Masyarakat Ahli Pertama",
+          "formasi": 19,
+          "pelamarMs": 724,
+          "competitionRatio": 38.1,
+          "jabatanSlug": "pranata-hubungan-masyarakat-ahli-pertama"
+        },
+        {
+          "name": "Analis Anggaran Ahli Pertama",
+          "formasi": 10,
+          "pelamarMs": 550,
+          "competitionRatio": 55.0,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Arsiparis Ahli Pertama",
+          "formasi": 7,
+          "pelamarMs": 386,
+          "competitionRatio": 55.1,
+          "jabatanSlug": "arsiparis-ahli-pertama"
+        },
+        {
+          "name": "Pranata Komputer Ahli Pertama",
+          "formasi": 5,
+          "pelamarMs": 603,
+          "competitionRatio": 120.6,
+          "jabatanSlug": "pranata-komputer-ahli-pertama"
+        }
+      ]
+    },
+    {
+      "slug": "pemerintah-provinsi-jawa-timur",
+      "name": "Pemerintah Provinsi Jawa Timur",
+      "category": "Pemerintah Daerah",
+      "totalFormasi": 918,
+      "totalPelamarMs": 14818,
+      "competitionRatio": 16.1,
+      "unitCount": 475,
+      "distinctJabatanCount": 67,
+      "salaryMin": 5215700,
+      "salaryMax": 14773599,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 872,
+          "pelamarMs": 14416
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 37,
+          "pelamarMs": 391
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 9,
+          "pelamarMs": 11
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Penata Kelola Sistem dan Teknologi Informasi",
+          "formasi": 261,
+          "pelamarMs": 396,
+          "competitionRatio": 1.5,
+          "jabatanSlug": "penata-kelola-sistem-dan-teknologi-informasi"
+        },
+        {
+          "name": "Fasilitator Pemerintahan",
+          "formasi": 207,
+          "pelamarMs": 3348,
+          "competitionRatio": 16.2,
+          "jabatanSlug": "fasilitator-pemerintahan"
+        },
+        {
+          "name": "Pengawas Pendataan Statistik",
+          "formasi": 48,
+          "pelamarMs": 868,
+          "competitionRatio": 18.1,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Penata Kelola Kelautan dan Perikanan",
+          "formasi": 41,
+          "pelamarMs": 489,
+          "competitionRatio": 11.9,
+          "jabatanSlug": "penata-kelola-kelautan-dan-perikanan"
+        },
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 25,
+          "pelamarMs": 414,
+          "competitionRatio": 16.6,
+          "jabatanSlug": "perencana-ahli-pertama"
+        },
+        {
+          "name": "Pamong Pemerintahan",
+          "formasi": 21,
+          "pelamarMs": 133,
+          "competitionRatio": 6.3,
+          "jabatanSlug": "pamong-pemerintahan"
+        },
+        {
+          "name": "Pranata Hubungan Masyarakat Ahli Pertama",
+          "formasi": 19,
+          "pelamarMs": 527,
+          "competitionRatio": 27.7,
+          "jabatanSlug": "pranata-hubungan-masyarakat-ahli-pertama"
+        },
+        {
+          "name": "Konselor SDM",
+          "formasi": 18,
+          "pelamarMs": 746,
+          "competitionRatio": 41.4,
+          "jabatanSlug": "konselor-sdm"
+        }
+      ]
+    },
+    {
+      "slug": "pemerintah-provinsi-ntt",
+      "name": "Pemerintah Provinsi NTT",
+      "category": "Pemerintah Daerah",
+      "totalFormasi": 1898,
+      "totalPelamarMs": 7847,
+      "competitionRatio": 4.1,
+      "unitCount": 289,
+      "distinctJabatanCount": 89,
+      "salaryMin": 2485900,
+      "salaryMax": 5261500,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 1850,
+          "pelamarMs": 7837
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 48,
+          "pelamarMs": 10
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Penata Kelola Sistem dan Teknologi Informasi",
+          "formasi": 667,
+          "pelamarMs": 607,
+          "competitionRatio": 0.9,
+          "jabatanSlug": "penata-kelola-sistem-dan-teknologi-informasi"
+        },
+        {
+          "name": "Pranata Komputer Ahli Pertama",
+          "formasi": 245,
+          "pelamarMs": 212,
+          "competitionRatio": 0.9,
+          "jabatanSlug": "pranata-komputer-ahli-pertama"
+        },
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 86,
+          "pelamarMs": 615,
+          "competitionRatio": 7.2,
+          "jabatanSlug": "perencana-ahli-pertama"
+        },
+        {
+          "name": "Arsiparis Ahli Pertama",
+          "formasi": 73,
+          "pelamarMs": 408,
+          "competitionRatio": 5.6,
+          "jabatanSlug": "arsiparis-ahli-pertama"
+        },
+        {
+          "name": "Analis Kebijakan Ahli Pertama",
+          "formasi": 63,
+          "pelamarMs": 257,
+          "competitionRatio": 4.1,
+          "jabatanSlug": "analis-kebijakan-ahli-pertama"
+        },
+        {
+          "name": "Analis Sumber Daya Manusia Aparatur Ahli Pertama",
+          "formasi": 57,
+          "pelamarMs": 371,
+          "competitionRatio": 6.5,
+          "jabatanSlug": "analis-sumber-daya-manusia-aparatur-ahli-pertama"
+        },
+        {
+          "name": "Penyuluh Pertanian Ahli Pertama",
+          "formasi": 36,
+          "pelamarMs": 409,
+          "competitionRatio": 11.4,
+          "jabatanSlug": "penyuluh-pertanian-ahli-pertama"
+        },
+        {
+          "name": "Polisi Kehutanan Ahli Pertama",
+          "formasi": 32,
+          "pelamarMs": 148,
+          "competitionRatio": 4.6,
+          "jabatanSlug": null
+        }
+      ]
+    },
+    {
+      "slug": "kementerian-ketenagakerjaan",
+      "name": "Kementerian Ketenagakerjaan",
+      "category": "Kementerian",
+      "totalFormasi": 799,
+      "totalPelamarMs": 13062,
+      "competitionRatio": 16.3,
+      "unitCount": 149,
+      "distinctJabatanCount": 26,
+      "salaryMin": 6000000,
+      "salaryMax": 8500000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 779,
+          "pelamarMs": 13025
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 20,
+          "pelamarMs": 37
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Penata Kelola Sistem dan Teknologi Informasi",
+          "formasi": 191,
+          "pelamarMs": 672,
+          "competitionRatio": 3.5,
+          "jabatanSlug": "penata-kelola-sistem-dan-teknologi-informasi"
+        },
+        {
+          "name": "Instruktur Ahli Pertama",
+          "formasi": 86,
+          "pelamarMs": 1814,
+          "competitionRatio": 21.1,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Analis Pengelolaan Keuangan APBN Ahli Pertama",
+          "formasi": 80,
+          "pelamarMs": 711,
+          "competitionRatio": 8.9,
+          "jabatanSlug": "analis-pengelolaan-keuangan-apbn-ahli-pertama"
+        },
+        {
+          "name": "Konselor SDM",
+          "formasi": 78,
+          "pelamarMs": 854,
+          "competitionRatio": 10.9,
+          "jabatanSlug": "konselor-sdm"
+        },
+        {
+          "name": "Teknisi Sarana dan Prasarana",
+          "formasi": 72,
+          "pelamarMs": 671,
+          "competitionRatio": 9.3,
+          "jabatanSlug": "teknisi-sarana-dan-prasarana"
+        },
+        {
+          "name": "Penata Kelola Hukum dan Perundang-Undangan",
+          "formasi": 47,
+          "pelamarMs": 44,
+          "competitionRatio": 0.9,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Penguji Keselamatan dan Kesehatan Kerja Ahli Pertama",
+          "formasi": 34,
+          "pelamarMs": 1013,
+          "competitionRatio": 29.8,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Mediator Hubungan Industrial Ahli Pertama",
+          "formasi": 34,
+          "pelamarMs": 670,
+          "competitionRatio": 19.7,
+          "jabatanSlug": null
+        }
+      ]
+    },
+    {
+      "slug": "pemerintah-provinsi-sulawesi-tenggara",
+      "name": "Pemerintah Provinsi Sulawesi Tenggara",
+      "category": "Pemerintah Daerah",
+      "totalFormasi": 896,
+      "totalPelamarMs": 12207,
+      "competitionRatio": 13.6,
+      "unitCount": 111,
+      "distinctJabatanCount": 65,
+      "salaryMin": 3000000,
+      "salaryMax": 5000000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 877,
+          "pelamarMs": 12196
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 19,
+          "pelamarMs": 11
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 77,
+          "pelamarMs": 914,
+          "competitionRatio": 11.9,
+          "jabatanSlug": "perencana-ahli-pertama"
+        },
+        {
+          "name": "Penata Kelola Sistem dan Teknologi Informasi",
+          "formasi": 73,
+          "pelamarMs": 290,
+          "competitionRatio": 4.0,
+          "jabatanSlug": "penata-kelola-sistem-dan-teknologi-informasi"
+        },
+        {
+          "name": "Analis Kebijakan Ahli Pertama",
+          "formasi": 64,
+          "pelamarMs": 445,
+          "competitionRatio": 7.0,
+          "jabatanSlug": "analis-kebijakan-ahli-pertama"
+        },
+        {
+          "name": "Analis Sumber Daya Manusia Aparatur Ahli Pertama",
+          "formasi": 54,
+          "pelamarMs": 451,
+          "competitionRatio": 8.4,
+          "jabatanSlug": "analis-sumber-daya-manusia-aparatur-ahli-pertama"
+        },
+        {
+          "name": "Pranata Komputer Ahli Pertama",
+          "formasi": 51,
+          "pelamarMs": 319,
+          "competitionRatio": 6.3,
+          "jabatanSlug": "pranata-komputer-ahli-pertama"
+        },
+        {
+          "name": "Arsiparis Ahli Pertama",
+          "formasi": 37,
+          "pelamarMs": 323,
+          "competitionRatio": 8.7,
+          "jabatanSlug": "arsiparis-ahli-pertama"
+        },
+        {
+          "name": "Penata Kelola Layanan Kesehatan",
+          "formasi": 32,
+          "pelamarMs": 509,
+          "competitionRatio": 15.9,
+          "jabatanSlug": "penata-kelola-layanan-kesehatan"
+        },
+        {
+          "name": "Administrator Kesehatan Ahli Pertama",
+          "formasi": 27,
+          "pelamarMs": 940,
+          "competitionRatio": 34.8,
+          "jabatanSlug": "administrator-kesehatan-ahli-pertama"
+        }
+      ]
+    },
+    {
+      "slug": "pemerintah-provinsi-jawa-barat",
+      "name": "Pemerintah Provinsi Jawa Barat",
+      "category": "Pemerintah Daerah",
+      "totalFormasi": 345,
+      "totalPelamarMs": 13578,
+      "competitionRatio": 39.4,
+      "unitCount": 130,
+      "distinctJabatanCount": 52,
+      "salaryMin": 3000000,
+      "salaryMax": 5000000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 335,
+          "pelamarMs": 13557
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 10,
+          "pelamarMs": 21
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Fasilitator Pemerintahan",
+          "formasi": 45,
+          "pelamarMs": 2238,
+          "competitionRatio": 49.7,
+          "jabatanSlug": "fasilitator-pemerintahan"
+        },
+        {
+          "name": "Penata Kelola Jalan dan Jembatan Ahli Pertama",
+          "formasi": 34,
+          "pelamarMs": 404,
+          "competitionRatio": 11.9,
+          "jabatanSlug": "penata-kelola-jalan-dan-jembatan-ahli-pertama"
+        },
+        {
+          "name": "Pengendali Organisme Pengganggu Tumbuhan Ahli Pertama",
+          "formasi": 29,
+          "pelamarMs": 354,
+          "competitionRatio": 12.2,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 24,
+          "pelamarMs": 752,
+          "competitionRatio": 31.3,
+          "jabatanSlug": "perencana-ahli-pertama"
+        },
+        {
+          "name": "Penata Kelola Pemerintahan",
+          "formasi": 24,
+          "pelamarMs": 176,
+          "competitionRatio": 7.3,
+          "jabatanSlug": "penata-kelola-pemerintahan"
+        },
+        {
+          "name": "Penata Kelola Sistem dan Teknologi Informasi",
+          "formasi": 21,
+          "pelamarMs": 723,
+          "competitionRatio": 34.4,
+          "jabatanSlug": "penata-kelola-sistem-dan-teknologi-informasi"
+        },
+        {
+          "name": "Auditor Ahli Pertama",
+          "formasi": 11,
+          "pelamarMs": 360,
+          "competitionRatio": 32.7,
+          "jabatanSlug": "auditor-ahli-pertama"
+        },
+        {
+          "name": "Penata Kelola Layanan Kesehatan",
+          "formasi": 10,
+          "pelamarMs": 913,
+          "competitionRatio": 91.3,
+          "jabatanSlug": "penata-kelola-layanan-kesehatan"
+        }
+      ]
+    },
+    {
+      "slug": "kementerian-keuangan",
+      "name": "Kementerian Keuangan",
+      "category": "Kementerian",
+      "totalFormasi": 301,
+      "totalPelamarMs": 11531,
+      "competitionRatio": 38.3,
+      "unitCount": 4,
+      "distinctJabatanCount": 6,
+      "salaryMin": 6208560,
+      "salaryMax": 11243200,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 276,
+          "pelamarMs": 11396
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 19,
+          "pelamarMs": 46
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 3,
+          "pelamarMs": 45
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 3,
+          "pelamarMs": 44
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Penata Kelola Sistem dan Teknologi Informasi",
+          "formasi": 143,
+          "pelamarMs": 2597,
+          "competitionRatio": 18.2,
+          "jabatanSlug": "penata-kelola-sistem-dan-teknologi-informasi"
+        },
+        {
+          "name": "Fasilitator Pemerintahan",
+          "formasi": 52,
+          "pelamarMs": 5289,
+          "competitionRatio": 101.7,
+          "jabatanSlug": "fasilitator-pemerintahan"
+        },
+        {
+          "name": "Pengawas Pendataan Statistik",
+          "formasi": 46,
+          "pelamarMs": 650,
+          "competitionRatio": 14.1,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Fasilitator Penerapan Standar dan Penilaian Kesesuaian",
+          "formasi": 36,
+          "pelamarMs": 1505,
+          "competitionRatio": 41.8,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Konselor SDM",
+          "formasi": 22,
+          "pelamarMs": 1302,
+          "competitionRatio": 59.2,
+          "jabatanSlug": "konselor-sdm"
+        },
+        {
+          "name": "Penata Keprotokolan",
+          "formasi": 2,
+          "pelamarMs": 188,
+          "competitionRatio": 94.0,
+          "jabatanSlug": "penata-keprotokolan"
+        }
+      ]
+    },
+    {
+      "slug": "kementerian-pariwisata-dan-ekonomi-kreatif-badan-pariwisata-dan-ekonomi-kreatif",
+      "name": "Kementerian Pariwisata dan Ekonomi Kreatif/Badan Pariwisata dan Ekonomi Kreatif",
+      "category": "Kementerian",
+      "totalFormasi": 276,
+      "totalPelamarMs": 11604,
+      "competitionRatio": 42.0,
+      "unitCount": 79,
+      "distinctJabatanCount": 22,
+      "salaryMin": 6400000,
+      "salaryMax": 69327000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 255,
+          "pelamarMs": 11422
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 15,
+          "pelamarMs": 167
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 6,
+          "pelamarMs": 15
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Fasilitator Pemerintahan",
+          "formasi": 129,
+          "pelamarMs": 3074,
+          "competitionRatio": 23.8,
+          "jabatanSlug": "fasilitator-pemerintahan"
+        },
+        {
+          "name": "Adyatama Kepariwisataan dan Ekonomi Kreatif Ahli Pertama",
+          "formasi": 24,
+          "pelamarMs": 2712,
+          "competitionRatio": 113.0,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Analis Kebijakan Ahli Pertama",
+          "formasi": 24,
+          "pelamarMs": 1719,
+          "competitionRatio": 71.6,
+          "jabatanSlug": "analis-kebijakan-ahli-pertama"
+        },
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 13,
+          "pelamarMs": 432,
+          "competitionRatio": 33.2,
+          "jabatanSlug": "perencana-ahli-pertama"
+        },
+        {
+          "name": "Analis Pengelolaan Keuangan APBN Ahli Pertama",
+          "formasi": 13,
+          "pelamarMs": 350,
+          "competitionRatio": 26.9,
+          "jabatanSlug": "analis-pengelolaan-keuangan-apbn-ahli-pertama"
+        },
+        {
+          "name": "Pranata Komputer Ahli Pertama",
+          "formasi": 10,
+          "pelamarMs": 305,
+          "competitionRatio": 30.5,
+          "jabatanSlug": "pranata-komputer-ahli-pertama"
+        },
+        {
+          "name": "Pengelola Pengadaan Barang/Jasa Ahli Pertama",
+          "formasi": 9,
+          "pelamarMs": 981,
+          "competitionRatio": 109.0,
+          "jabatanSlug": "pengelola-pengadaan-barang-jasa-ahli-pertama"
+        },
+        {
+          "name": "Penerjemah Ahli Pertama — Penerjemah Bahasa Inggris",
+          "formasi": 9,
+          "pelamarMs": 636,
+          "competitionRatio": 70.7,
+          "jabatanSlug": null
+        }
+      ]
+    },
+    {
+      "slug": "badan-pemeriksa-keuangan",
+      "name": "Badan Pemeriksa Keuangan",
+      "category": "Lembaga / Badan",
+      "totalFormasi": 93,
+      "totalPelamarMs": 12028,
+      "competitionRatio": 129.3,
+      "unitCount": 4,
+      "distinctJabatanCount": 3,
+      "salaryMin": 15000000,
+      "salaryMax": 19000000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 77,
+          "pelamarMs": 11579
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 6,
+          "pelamarMs": 279
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 5,
+          "pelamarMs": 41
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 4,
+          "pelamarMs": 125
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 1,
+          "pelamarMs": 4
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Pemeriksa Ahli Pertama",
+          "formasi": 86,
+          "pelamarMs": 10819,
+          "competitionRatio": 125.8,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Analis Kerja Sama Ahli Pertama",
+          "formasi": 5,
+          "pelamarMs": 916,
+          "competitionRatio": 183.2,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Konselor SDM",
+          "formasi": 2,
+          "pelamarMs": 293,
+          "competitionRatio": 146.5,
+          "jabatanSlug": "konselor-sdm"
+        }
+      ]
+    },
+    {
+      "slug": "pemerintah-kab-bojonegoro",
+      "name": "Pemerintah Kab. Bojonegoro",
+      "category": "Pemerintah Daerah",
+      "totalFormasi": 412,
+      "totalPelamarMs": 9045,
+      "competitionRatio": 22.0,
+      "unitCount": 106,
+      "distinctJabatanCount": 51,
+      "salaryMin": 2500000,
+      "salaryMax": 8845850,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 400,
+          "pelamarMs": 9038
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 12,
+          "pelamarMs": 7
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Penata Kelola Sistem dan Teknologi Informasi",
+          "formasi": 142,
+          "pelamarMs": 155,
+          "competitionRatio": 1.1,
+          "jabatanSlug": "penata-kelola-sistem-dan-teknologi-informasi"
+        },
+        {
+          "name": "Penyuluh Pertanian Ahli Pertama",
+          "formasi": 35,
+          "pelamarMs": 1842,
+          "competitionRatio": 52.6,
+          "jabatanSlug": "penyuluh-pertanian-ahli-pertama"
+        },
+        {
+          "name": "Pamong Pemerintahan",
+          "formasi": 32,
+          "pelamarMs": 374,
+          "competitionRatio": 11.7,
+          "jabatanSlug": "pamong-pemerintahan"
+        },
+        {
+          "name": "Penata Kelola Pemerintahan",
+          "formasi": 28,
+          "pelamarMs": 26,
+          "competitionRatio": 0.9,
+          "jabatanSlug": "penata-kelola-pemerintahan"
+        },
+        {
+          "name": "Auditor Ahli Pertama",
+          "formasi": 20,
+          "pelamarMs": 1051,
+          "competitionRatio": 52.5,
+          "jabatanSlug": "auditor-ahli-pertama"
+        },
+        {
+          "name": "Polisi Pamong Praja Ahli Pertama",
+          "formasi": 13,
+          "pelamarMs": 52,
+          "competitionRatio": 4.0,
+          "jabatanSlug": "polisi-pamong-praja-ahli-pertama"
+        },
+        {
+          "name": "Pengelola Pengadaan Barang/Jasa Ahli Pertama",
+          "formasi": 12,
+          "pelamarMs": 614,
+          "competitionRatio": 51.2,
+          "jabatanSlug": "pengelola-pengadaan-barang-jasa-ahli-pertama"
+        },
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 10,
+          "pelamarMs": 82,
+          "competitionRatio": 8.2,
+          "jabatanSlug": "perencana-ahli-pertama"
+        }
+      ]
+    },
+    {
+      "slug": "pemerintah-kota-ambon",
+      "name": "Pemerintah Kota Ambon",
+      "category": "Pemerintah Daerah",
+      "totalFormasi": 883,
+      "totalPelamarMs": 5963,
+      "competitionRatio": 6.8,
+      "unitCount": 83,
+      "distinctJabatanCount": 62,
+      "salaryMin": 2485900,
+      "salaryMax": 5261500,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 865,
+          "pelamarMs": 5961
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 18,
+          "pelamarMs": 2
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Penyuluh Sosial Ahli Pertama",
+          "formasi": 55,
+          "pelamarMs": 84,
+          "competitionRatio": 1.5,
+          "jabatanSlug": "penyuluh-sosial-ahli-pertama"
+        },
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 37,
+          "pelamarMs": 86,
+          "competitionRatio": 2.3,
+          "jabatanSlug": "perencana-ahli-pertama"
+        },
+        {
+          "name": "Pengelola Pengadaan Barang/Jasa Ahli Pertama",
+          "formasi": 33,
+          "pelamarMs": 562,
+          "competitionRatio": 17.0,
+          "jabatanSlug": "pengelola-pengadaan-barang-jasa-ahli-pertama"
+        },
+        {
+          "name": "Penata Kependudukan dan Keluarga Berencana Ahli Pertama",
+          "formasi": 30,
+          "pelamarMs": 247,
+          "competitionRatio": 8.2,
+          "jabatanSlug": "penata-kependudukan-dan-keluarga-berencana-ahli-pertama"
+        },
+        {
+          "name": "Pengendali Dampak Lingkungan Ahli Pertama",
+          "formasi": 30,
+          "pelamarMs": 176,
+          "competitionRatio": 5.9,
+          "jabatanSlug": "pengendali-dampak-lingkungan-ahli-pertama"
+        },
+        {
+          "name": "Pengawas Lingkungan Hidup Ahli Pertama",
+          "formasi": 30,
+          "pelamarMs": 110,
+          "competitionRatio": 3.7,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Pekerja Sosial Ahli Pertama",
+          "formasi": 29,
+          "pelamarMs": 39,
+          "competitionRatio": 1.3,
+          "jabatanSlug": "pekerja-sosial-ahli-pertama"
+        },
+        {
+          "name": "Pengawas Koperasi Ahli Pertama",
+          "formasi": 28,
+          "pelamarMs": 410,
+          "competitionRatio": 14.6,
+          "jabatanSlug": null
+        }
+      ]
+    },
+    {
+      "slug": "pemerintah-kab-gresik",
+      "name": "Pemerintah Kab. Gresik",
+      "category": "Pemerintah Daerah",
+      "totalFormasi": 390,
+      "totalPelamarMs": 8123,
+      "competitionRatio": 20.8,
+      "unitCount": 222,
+      "distinctJabatanCount": 49,
+      "salaryMin": 2780000,
+      "salaryMax": 3860000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 382,
+          "pelamarMs": 8110
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 8,
+          "pelamarMs": 13
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Penata Kelola Sistem dan Teknologi Informasi",
+          "formasi": 119,
+          "pelamarMs": 605,
+          "competitionRatio": 5.1,
+          "jabatanSlug": "penata-kelola-sistem-dan-teknologi-informasi"
+        },
+        {
+          "name": "Penata Kelola Pemerintahan",
+          "formasi": 82,
+          "pelamarMs": 33,
+          "competitionRatio": 0.4,
+          "jabatanSlug": "penata-kelola-pemerintahan"
+        },
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 18,
+          "pelamarMs": 495,
+          "competitionRatio": 27.5,
+          "jabatanSlug": "perencana-ahli-pertama"
+        },
+        {
+          "name": "Analis Kebijakan Ahli Pertama",
+          "formasi": 13,
+          "pelamarMs": 375,
+          "competitionRatio": 28.8,
+          "jabatanSlug": "analis-kebijakan-ahli-pertama"
+        },
+        {
+          "name": "Penata Kelola Layanan Kesehatan",
+          "formasi": 13,
+          "pelamarMs": 211,
+          "competitionRatio": 16.2,
+          "jabatanSlug": "penata-kelola-layanan-kesehatan"
+        },
+        {
+          "name": "Teknisi Sarana dan Prasarana",
+          "formasi": 11,
+          "pelamarMs": 247,
+          "competitionRatio": 22.5,
+          "jabatanSlug": "teknisi-sarana-dan-prasarana"
+        },
+        {
+          "name": "Arsiparis Ahli Pertama",
+          "formasi": 8,
+          "pelamarMs": 706,
+          "competitionRatio": 88.2,
+          "jabatanSlug": "arsiparis-ahli-pertama"
+        },
+        {
+          "name": "Pengembang Teknologi Pembelajaran Ahli Pertama",
+          "formasi": 8,
+          "pelamarMs": 290,
+          "competitionRatio": 36.2,
+          "jabatanSlug": "pengembang-teknologi-pembelajaran-ahli-pertama"
+        }
+      ]
+    },
+    {
+      "slug": "kementerian-pertahanan",
+      "name": "Kementerian Pertahanan",
+      "category": "Kementerian",
+      "totalFormasi": 1043,
+      "totalPelamarMs": 4681,
+      "competitionRatio": 4.5,
+      "unitCount": 277,
+      "distinctJabatanCount": 22,
+      "salaryMin": 2000000,
+      "salaryMax": 6000000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 1029,
+          "pelamarMs": 4662
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 14,
+          "pelamarMs": 19
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Teknisi Sarana dan Prasarana",
+          "formasi": 346,
+          "pelamarMs": 529,
+          "competitionRatio": 1.5,
+          "jabatanSlug": "teknisi-sarana-dan-prasarana"
+        },
+        {
+          "name": "Fasilitator Bela Negara",
+          "formasi": 129,
+          "pelamarMs": 468,
+          "competitionRatio": 3.6,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Konselor SDM",
+          "formasi": 104,
+          "pelamarMs": 440,
+          "competitionRatio": 4.2,
+          "jabatanSlug": "konselor-sdm"
+        },
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 97,
+          "pelamarMs": 614,
+          "competitionRatio": 6.3,
+          "jabatanSlug": "perencana-ahli-pertama"
+        },
+        {
+          "name": "Bidan Ahli Pertama",
+          "formasi": 89,
+          "pelamarMs": 968,
+          "competitionRatio": 10.9,
+          "jabatanSlug": "bidan-ahli-pertama"
+        },
+        {
+          "name": "Pustakawan Ahli Pertama",
+          "formasi": 74,
+          "pelamarMs": 75,
+          "competitionRatio": 1.0,
+          "jabatanSlug": "pustakawan-ahli-pertama"
+        },
+        {
+          "name": "Pranata Komputer Ahli Pertama",
+          "formasi": 59,
+          "pelamarMs": 157,
+          "competitionRatio": 2.7,
+          "jabatanSlug": "pranata-komputer-ahli-pertama"
+        },
+        {
+          "name": "Sandiman Ahli Pertama",
+          "formasi": 50,
+          "pelamarMs": 213,
+          "competitionRatio": 4.3,
+          "jabatanSlug": null
+        }
+      ]
+    },
+    {
+      "slug": "pemerintah-aceh",
+      "name": "Pemerintah Aceh",
+      "category": "Pemerintah Daerah",
+      "totalFormasi": 327,
+      "totalPelamarMs": 8224,
+      "competitionRatio": 25.1,
+      "unitCount": 89,
+      "distinctJabatanCount": 44,
+      "salaryMin": 3000000,
+      "salaryMax": 3200000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 317,
+          "pelamarMs": 8223
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 10,
+          "pelamarMs": 1
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Penata Kelola Kelautan dan Perikanan",
+          "formasi": 51,
+          "pelamarMs": 1302,
+          "competitionRatio": 25.5,
+          "jabatanSlug": "penata-kelola-kelautan-dan-perikanan"
+        },
+        {
+          "name": "Teknisi Sarana dan Prasarana",
+          "formasi": 49,
+          "pelamarMs": 896,
+          "competitionRatio": 18.3,
+          "jabatanSlug": "teknisi-sarana-dan-prasarana"
+        },
+        {
+          "name": "Pengendali Organisme Pengganggu Tumbuhan Ahli Pertama",
+          "formasi": 40,
+          "pelamarMs": 505,
+          "competitionRatio": 12.6,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Arsiparis Ahli Pertama",
+          "formasi": 20,
+          "pelamarMs": 850,
+          "competitionRatio": 42.5,
+          "jabatanSlug": "arsiparis-ahli-pertama"
+        },
+        {
+          "name": "Pengawas Transportasi Darat",
+          "formasi": 19,
+          "pelamarMs": 217,
+          "competitionRatio": 11.4,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Auditor Ahli Pertama",
+          "formasi": 18,
+          "pelamarMs": 545,
+          "competitionRatio": 30.3,
+          "jabatanSlug": "auditor-ahli-pertama"
+        },
+        {
+          "name": "Konsultan Industri",
+          "formasi": 10,
+          "pelamarMs": 181,
+          "competitionRatio": 18.1,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Pengawas Industri",
+          "formasi": 8,
+          "pelamarMs": 346,
+          "competitionRatio": 43.2,
+          "jabatanSlug": null
+        }
+      ]
+    },
+    {
+      "slug": "pemerintah-kab-luwu-timur",
+      "name": "Pemerintah Kab. Luwu Timur",
+      "category": "Pemerintah Daerah",
+      "totalFormasi": 462,
+      "totalPelamarMs": 7528,
+      "competitionRatio": 16.3,
+      "unitCount": 131,
+      "distinctJabatanCount": 70,
+      "salaryMin": 2700000,
+      "salaryMax": 4000000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 443,
+          "pelamarMs": 7522
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 19,
+          "pelamarMs": 6
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Penata Kelola Sistem dan Teknologi Informasi",
+          "formasi": 95,
+          "pelamarMs": 329,
+          "competitionRatio": 3.5,
+          "jabatanSlug": "penata-kelola-sistem-dan-teknologi-informasi"
+        },
+        {
+          "name": "Penata Kelola Layanan Kesehatan",
+          "formasi": 50,
+          "pelamarMs": 338,
+          "competitionRatio": 6.8,
+          "jabatanSlug": "penata-kelola-layanan-kesehatan"
+        },
+        {
+          "name": "Arsiparis Ahli Pertama",
+          "formasi": 26,
+          "pelamarMs": 477,
+          "competitionRatio": 18.3,
+          "jabatanSlug": "arsiparis-ahli-pertama"
+        },
+        {
+          "name": "Polisi Pamong Praja Ahli Pertama",
+          "formasi": 20,
+          "pelamarMs": 124,
+          "competitionRatio": 6.2,
+          "jabatanSlug": "polisi-pamong-praja-ahli-pertama"
+        },
+        {
+          "name": "Pengelola Pengadaan Barang/Jasa Ahli Pertama",
+          "formasi": 15,
+          "pelamarMs": 877,
+          "competitionRatio": 58.5,
+          "jabatanSlug": "pengelola-pengadaan-barang-jasa-ahli-pertama"
+        },
+        {
+          "name": "Bidan Ahli Pertama",
+          "formasi": 14,
+          "pelamarMs": 215,
+          "competitionRatio": 15.4,
+          "jabatanSlug": "bidan-ahli-pertama"
+        },
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 13,
+          "pelamarMs": 188,
+          "competitionRatio": 14.5,
+          "jabatanSlug": "perencana-ahli-pertama"
+        },
+        {
+          "name": "Analis Kebakaran Ahli Pertama",
+          "formasi": 13,
+          "pelamarMs": 105,
+          "competitionRatio": 8.1,
+          "jabatanSlug": null
+        }
+      ]
+    },
+    {
+      "slug": "pemerintah-kab-barito-utara",
+      "name": "Pemerintah Kab. Barito Utara",
+      "category": "Pemerintah Daerah",
+      "totalFormasi": 1014,
+      "totalPelamarMs": 4117,
+      "competitionRatio": 4.1,
+      "unitCount": 138,
+      "distinctJabatanCount": 43,
+      "salaryMin": 2500000,
+      "salaryMax": 5400000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 981,
+          "pelamarMs": 4116
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 33,
+          "pelamarMs": 1
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Penata Kelola Pemerintahan",
+          "formasi": 364,
+          "pelamarMs": 241,
+          "competitionRatio": 0.7,
+          "jabatanSlug": "penata-kelola-pemerintahan"
+        },
+        {
+          "name": "Teknisi Sarana dan Prasarana",
+          "formasi": 75,
+          "pelamarMs": 168,
+          "competitionRatio": 2.2,
+          "jabatanSlug": "teknisi-sarana-dan-prasarana"
+        },
+        {
+          "name": "Penata Kelola Layanan Kesehatan",
+          "formasi": 73,
+          "pelamarMs": 228,
+          "competitionRatio": 3.1,
+          "jabatanSlug": "penata-kelola-layanan-kesehatan"
+        },
+        {
+          "name": "Penata Kelola Sistem dan Teknologi Informasi",
+          "formasi": 44,
+          "pelamarMs": 292,
+          "competitionRatio": 6.6,
+          "jabatanSlug": "penata-kelola-sistem-dan-teknologi-informasi"
+        },
+        {
+          "name": "Konselor SDM",
+          "formasi": 43,
+          "pelamarMs": 344,
+          "competitionRatio": 8.0,
+          "jabatanSlug": "konselor-sdm"
+        },
+        {
+          "name": "Penata Kelola Kelautan dan Perikanan",
+          "formasi": 33,
+          "pelamarMs": 373,
+          "competitionRatio": 11.3,
+          "jabatanSlug": "penata-kelola-kelautan-dan-perikanan"
+        },
+        {
+          "name": "Pengawas Transportasi Darat",
+          "formasi": 27,
+          "pelamarMs": 103,
+          "competitionRatio": 3.8,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Penata Kelola Pemberdayaan Perempuan dan Perlindungan Anak",
+          "formasi": 20,
+          "pelamarMs": 331,
+          "competitionRatio": 16.6,
+          "jabatanSlug": "penata-kelola-pemberdayaan-perempuan-dan-perlindungan-anak"
+        }
+      ]
+    },
+    {
+      "slug": "pemerintah-provinsi-sumatera-utara",
+      "name": "Pemerintah Provinsi Sumatera Utara",
+      "category": "Pemerintah Daerah",
+      "totalFormasi": 520,
+      "totalPelamarMs": 6535,
+      "competitionRatio": 12.6,
+      "unitCount": 190,
+      "distinctJabatanCount": 53,
+      "salaryMin": 2228560,
+      "salaryMax": 2451416,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 505,
+          "pelamarMs": 6528
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 15,
+          "pelamarMs": 7
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Penata Kelola Sistem dan Teknologi Informasi",
+          "formasi": 91,
+          "pelamarMs": 671,
+          "competitionRatio": 7.4,
+          "jabatanSlug": "penata-kelola-sistem-dan-teknologi-informasi"
+        },
+        {
+          "name": "Pekerja Sosial Ahli Pertama",
+          "formasi": 47,
+          "pelamarMs": 155,
+          "competitionRatio": 3.3,
+          "jabatanSlug": "pekerja-sosial-ahli-pertama"
+        },
+        {
+          "name": "Penyuluh Sosial Ahli Pertama",
+          "formasi": 38,
+          "pelamarMs": 149,
+          "competitionRatio": 3.9,
+          "jabatanSlug": "penyuluh-sosial-ahli-pertama"
+        },
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 32,
+          "pelamarMs": 494,
+          "competitionRatio": 15.4,
+          "jabatanSlug": "perencana-ahli-pertama"
+        },
+        {
+          "name": "Administrator Kesehatan Ahli Pertama",
+          "formasi": 23,
+          "pelamarMs": 634,
+          "competitionRatio": 27.6,
+          "jabatanSlug": "administrator-kesehatan-ahli-pertama"
+        },
+        {
+          "name": "Arsiparis Ahli Pertama",
+          "formasi": 23,
+          "pelamarMs": 68,
+          "competitionRatio": 3.0,
+          "jabatanSlug": "arsiparis-ahli-pertama"
+        },
+        {
+          "name": "Penyuluh Pertanian Ahli Pertama",
+          "formasi": 22,
+          "pelamarMs": 310,
+          "competitionRatio": 14.1,
+          "jabatanSlug": "penyuluh-pertanian-ahli-pertama"
+        },
+        {
+          "name": "Polisi Kehutanan Ahli Pertama",
+          "formasi": 20,
+          "pelamarMs": 70,
+          "competitionRatio": 3.5,
+          "jabatanSlug": null
+        }
+      ]
+    },
+    {
+      "slug": "pemerintah-kab-seluma",
+      "name": "Pemerintah Kab. Seluma",
+      "category": "Pemerintah Daerah",
+      "totalFormasi": 697,
+      "totalPelamarMs": 5523,
+      "competitionRatio": 7.9,
+      "unitCount": 161,
+      "distinctJabatanCount": 73,
+      "salaryMin": 2400000,
+      "salaryMax": 50000000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 682,
+          "pelamarMs": 5522
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 15,
+          "pelamarMs": 1
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Penata Kelola Pemerintahan",
+          "formasi": 92,
+          "pelamarMs": 29,
+          "competitionRatio": 0.3,
+          "jabatanSlug": "penata-kelola-pemerintahan"
+        },
+        {
+          "name": "Pranata Komputer Ahli Pertama",
+          "formasi": 79,
+          "pelamarMs": 143,
+          "competitionRatio": 1.8,
+          "jabatanSlug": "pranata-komputer-ahli-pertama"
+        },
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 58,
+          "pelamarMs": 632,
+          "competitionRatio": 10.9,
+          "jabatanSlug": "perencana-ahli-pertama"
+        },
+        {
+          "name": "Arsiparis Ahli Pertama",
+          "formasi": 41,
+          "pelamarMs": 440,
+          "competitionRatio": 10.7,
+          "jabatanSlug": "arsiparis-ahli-pertama"
+        },
+        {
+          "name": "Penata Kelola Sistem dan Teknologi Informasi",
+          "formasi": 32,
+          "pelamarMs": 42,
+          "competitionRatio": 1.3,
+          "jabatanSlug": "penata-kelola-sistem-dan-teknologi-informasi"
+        },
+        {
+          "name": "Penggerak Swadaya Masyarakat Ahli Pertama",
+          "formasi": 24,
+          "pelamarMs": 312,
+          "competitionRatio": 13.0,
+          "jabatanSlug": "penggerak-swadaya-masyarakat-ahli-pertama"
+        },
+        {
+          "name": "Analis Sumber Daya Manusia Aparatur Ahli Pertama",
+          "formasi": 24,
+          "pelamarMs": 223,
+          "competitionRatio": 9.3,
+          "jabatanSlug": "analis-sumber-daya-manusia-aparatur-ahli-pertama"
+        },
+        {
+          "name": "Analis Keuangan Pusat dan Daerah Ahli Pertama",
+          "formasi": 23,
+          "pelamarMs": 140,
+          "competitionRatio": 6.1,
+          "jabatanSlug": "analis-keuangan-pusat-dan-daerah-ahli-pertama"
+        }
+      ]
+    },
+    {
+      "slug": "pemerintah-kab-tangerang",
+      "name": "Pemerintah Kab. Tangerang",
+      "category": "Pemerintah Daerah",
+      "totalFormasi": 208,
+      "totalPelamarMs": 7954,
+      "competitionRatio": 38.2,
+      "unitCount": 133,
+      "distinctJabatanCount": 45,
+      "salaryMin": 2792900,
+      "salaryMax": 12966705,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 200,
+          "pelamarMs": 7941
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 8,
+          "pelamarMs": 13
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Fasilitator Pemerintahan",
+          "formasi": 31,
+          "pelamarMs": 1499,
+          "competitionRatio": 48.4,
+          "jabatanSlug": "fasilitator-pemerintahan"
+        },
+        {
+          "name": "Tenaga Promosi Kesehatan dan Ilmu Perilaku Ahli Pertama",
+          "formasi": 17,
+          "pelamarMs": 213,
+          "competitionRatio": 12.5,
+          "jabatanSlug": "tenaga-promosi-kesehatan-dan-ilmu-perilaku-ahli-pertama"
+        },
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 15,
+          "pelamarMs": 650,
+          "competitionRatio": 43.3,
+          "jabatanSlug": "perencana-ahli-pertama"
+        },
+        {
+          "name": "Pranata Komputer Ahli Pertama",
+          "formasi": 15,
+          "pelamarMs": 499,
+          "competitionRatio": 33.3,
+          "jabatanSlug": "pranata-komputer-ahli-pertama"
+        },
+        {
+          "name": "Auditor Ahli Pertama",
+          "formasi": 11,
+          "pelamarMs": 681,
+          "competitionRatio": 61.9,
+          "jabatanSlug": "auditor-ahli-pertama"
+        },
+        {
+          "name": "Pengawas Penyelenggaraan Urusan Pemerintahan Daerah Ahli Pertama",
+          "formasi": 10,
+          "pelamarMs": 797,
+          "competitionRatio": 79.7,
+          "jabatanSlug": "pengawas-penyelenggaraan-urusan-pemerintahan-daerah-ahli-pertama"
+        },
+        {
+          "name": "Penata Kelola Layanan Kesehatan",
+          "formasi": 9,
+          "pelamarMs": 241,
+          "competitionRatio": 26.8,
+          "jabatanSlug": "penata-kelola-layanan-kesehatan"
+        },
+        {
+          "name": "Penata Kelola Sistem dan Teknologi Informasi",
+          "formasi": 8,
+          "pelamarMs": 279,
+          "competitionRatio": 34.9,
+          "jabatanSlug": "penata-kelola-sistem-dan-teknologi-informasi"
+        }
+      ]
+    },
+    {
+      "slug": "pemerintah-kota-semarang",
+      "name": "Pemerintah Kota Semarang",
+      "category": "Pemerintah Daerah",
+      "totalFormasi": 73,
+      "totalPelamarMs": 8525,
+      "competitionRatio": 116.8,
+      "unitCount": 59,
+      "distinctJabatanCount": 23,
+      "salaryMin": 4200000,
+      "salaryMax": 8700000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 69,
+          "pelamarMs": 8493
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 3,
+          "pelamarMs": 5
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 1,
+          "pelamarMs": 27
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 12,
+          "pelamarMs": 1649,
+          "competitionRatio": 137.4,
+          "jabatanSlug": "perencana-ahli-pertama"
+        },
+        {
+          "name": "Analis Kebijakan Ahli Pertama",
+          "formasi": 10,
+          "pelamarMs": 1458,
+          "competitionRatio": 145.8,
+          "jabatanSlug": "analis-kebijakan-ahli-pertama"
+        },
+        {
+          "name": "Penata Kelola Bangunan Gedung dan Kawasan Permukiman Ahli Pertama",
+          "formasi": 8,
+          "pelamarMs": 379,
+          "competitionRatio": 47.4,
+          "jabatanSlug": "penata-kelola-bangunan-gedung-dan-kawasan-permukiman-ahli-pertama"
+        },
+        {
+          "name": "Pranata Komputer Ahli Pertama",
+          "formasi": 8,
+          "pelamarMs": 40,
+          "competitionRatio": 5.0,
+          "jabatanSlug": "pranata-komputer-ahli-pertama"
+        },
+        {
+          "name": "Penata Kelola Sistem dan Teknologi Informasi",
+          "formasi": 6,
+          "pelamarMs": 707,
+          "competitionRatio": 117.8,
+          "jabatanSlug": "penata-kelola-sistem-dan-teknologi-informasi"
+        },
+        {
+          "name": "Fasilitator Pemerintahan",
+          "formasi": 4,
+          "pelamarMs": 1245,
+          "competitionRatio": 311.2,
+          "jabatanSlug": "fasilitator-pemerintahan"
+        },
+        {
+          "name": "Analis Ketahanan Pangan Ahli Pertama",
+          "formasi": 4,
+          "pelamarMs": 765,
+          "competitionRatio": 191.2,
+          "jabatanSlug": "analis-ketahanan-pangan-ahli-pertama"
+        },
+        {
+          "name": "Penata Kelola Jalan dan Jembatan Ahli Pertama",
+          "formasi": 3,
+          "pelamarMs": 162,
+          "competitionRatio": 54.0,
+          "jabatanSlug": "penata-kelola-jalan-dan-jembatan-ahli-pertama"
+        }
+      ]
+    },
+    {
+      "slug": "pemerintah-kab-sijunjung",
+      "name": "Pemerintah Kab. Sijunjung",
+      "category": "Pemerintah Daerah",
+      "totalFormasi": 462,
+      "totalPelamarMs": 6272,
+      "competitionRatio": 13.6,
+      "unitCount": 137,
+      "distinctJabatanCount": 54,
+      "salaryMin": 1500000,
+      "salaryMax": 4000000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 448,
+          "pelamarMs": 6269
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 14,
+          "pelamarMs": 3
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Analis Kebijakan Ahli Pertama",
+          "formasi": 50,
+          "pelamarMs": 409,
+          "competitionRatio": 8.2,
+          "jabatanSlug": "analis-kebijakan-ahli-pertama"
+        },
+        {
+          "name": "Pranata Komputer Ahli Pertama",
+          "formasi": 48,
+          "pelamarMs": 436,
+          "competitionRatio": 9.1,
+          "jabatanSlug": "pranata-komputer-ahli-pertama"
+        },
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 32,
+          "pelamarMs": 454,
+          "competitionRatio": 14.2,
+          "jabatanSlug": "perencana-ahli-pertama"
+        },
+        {
+          "name": "Arsiparis Ahli Pertama",
+          "formasi": 31,
+          "pelamarMs": 593,
+          "competitionRatio": 19.1,
+          "jabatanSlug": "arsiparis-ahli-pertama"
+        },
+        {
+          "name": "Pengendali Organisme Pengganggu Tumbuhan Ahli Pertama",
+          "formasi": 23,
+          "pelamarMs": 196,
+          "competitionRatio": 8.5,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Penata Kelola Pemerintahan",
+          "formasi": 17,
+          "pelamarMs": 20,
+          "competitionRatio": 1.2,
+          "jabatanSlug": "penata-kelola-pemerintahan"
+        },
+        {
+          "name": "Administrator Kesehatan Ahli Pertama",
+          "formasi": 15,
+          "pelamarMs": 311,
+          "competitionRatio": 20.7,
+          "jabatanSlug": "administrator-kesehatan-ahli-pertama"
+        },
+        {
+          "name": "Pengawas Mutu Pakan Ahli Pertama",
+          "formasi": 15,
+          "pelamarMs": 133,
+          "competitionRatio": 8.9,
+          "jabatanSlug": null
+        }
+      ]
+    },
+    {
+      "slug": "pemerintah-provinsi-papua-barat-daya",
+      "name": "Pemerintah Provinsi Papua Barat Daya",
+      "category": "Pemerintah Daerah",
+      "totalFormasi": 803,
+      "totalPelamarMs": 4237,
+      "competitionRatio": 5.3,
+      "unitCount": 186,
+      "distinctJabatanCount": 82,
+      "salaryMin": 3483500,
+      "salaryMax": 5250600,
+      "formasiTypes": [
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 659,
+          "pelamarMs": 2812
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 144,
+          "pelamarMs": 1425
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 90,
+          "pelamarMs": 382,
+          "competitionRatio": 4.2,
+          "jabatanSlug": "perencana-ahli-pertama"
+        },
+        {
+          "name": "Arsiparis Ahli Pertama",
+          "formasi": 78,
+          "pelamarMs": 246,
+          "competitionRatio": 3.2,
+          "jabatanSlug": "arsiparis-ahli-pertama"
+        },
+        {
+          "name": "Analis Kebijakan Ahli Pertama",
+          "formasi": 58,
+          "pelamarMs": 158,
+          "competitionRatio": 2.7,
+          "jabatanSlug": "analis-kebijakan-ahli-pertama"
+        },
+        {
+          "name": "Analis Sumber Daya Manusia Aparatur Ahli Pertama",
+          "formasi": 57,
+          "pelamarMs": 229,
+          "competitionRatio": 4.0,
+          "jabatanSlug": "analis-sumber-daya-manusia-aparatur-ahli-pertama"
+        },
+        {
+          "name": "Penata Keprotokolan",
+          "formasi": 54,
+          "pelamarMs": 211,
+          "competitionRatio": 3.9,
+          "jabatanSlug": "penata-keprotokolan"
+        },
+        {
+          "name": "Pranata Komputer Ahli Pertama",
+          "formasi": 36,
+          "pelamarMs": 210,
+          "competitionRatio": 5.8,
+          "jabatanSlug": "pranata-komputer-ahli-pertama"
+        },
+        {
+          "name": "Pranata Hubungan Masyarakat Ahli Pertama",
+          "formasi": 35,
+          "pelamarMs": 150,
+          "competitionRatio": 4.3,
+          "jabatanSlug": "pranata-hubungan-masyarakat-ahli-pertama"
+        },
+        {
+          "name": "Analis Kerja Sama Ahli Pertama",
+          "formasi": 26,
+          "pelamarMs": 93,
+          "competitionRatio": 3.6,
+          "jabatanSlug": null
+        }
+      ]
+    },
+    {
+      "slug": "pemerintah-kab-timor-tengah-selatan",
+      "name": "Pemerintah Kab. Timor Tengah Selatan",
+      "category": "Pemerintah Daerah",
+      "totalFormasi": 885,
+      "totalPelamarMs": 3710,
+      "competitionRatio": 4.2,
+      "unitCount": 295,
+      "distinctJabatanCount": 61,
+      "salaryMin": 2500000,
+      "salaryMax": 3800000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 862,
+          "pelamarMs": 3710
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 23,
+          "pelamarMs": 0
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Penata Kelola Sistem dan Teknologi Informasi",
+          "formasi": 179,
+          "pelamarMs": 183,
+          "competitionRatio": 1.0,
+          "jabatanSlug": "penata-kelola-sistem-dan-teknologi-informasi"
+        },
+        {
+          "name": "Fasilitator Pemerintahan",
+          "formasi": 117,
+          "pelamarMs": 236,
+          "competitionRatio": 2.0,
+          "jabatanSlug": "fasilitator-pemerintahan"
+        },
+        {
+          "name": "Penyuluh Pertanian Ahli Pertama",
+          "formasi": 93,
+          "pelamarMs": 423,
+          "competitionRatio": 4.5,
+          "jabatanSlug": "penyuluh-pertanian-ahli-pertama"
+        },
+        {
+          "name": "Penata Kelola Pemerintahan",
+          "formasi": 67,
+          "pelamarMs": 26,
+          "competitionRatio": 0.4,
+          "jabatanSlug": "penata-kelola-pemerintahan"
+        },
+        {
+          "name": "Pengendali Organisme Pengganggu Tumbuhan Ahli Pertama",
+          "formasi": 55,
+          "pelamarMs": 230,
+          "competitionRatio": 4.2,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Pranata Komputer Ahli Pertama",
+          "formasi": 37,
+          "pelamarMs": 27,
+          "competitionRatio": 0.7,
+          "jabatanSlug": "pranata-komputer-ahli-pertama"
+        },
+        {
+          "name": "Penggerak Swadaya Masyarakat Ahli Pertama",
+          "formasi": 34,
+          "pelamarMs": 237,
+          "competitionRatio": 7.0,
+          "jabatanSlug": "penggerak-swadaya-masyarakat-ahli-pertama"
+        },
+        {
+          "name": "Analis Kebijakan Ahli Pertama",
+          "formasi": 26,
+          "pelamarMs": 67,
+          "competitionRatio": 2.6,
+          "jabatanSlug": "analis-kebijakan-ahli-pertama"
+        }
+      ]
+    },
+    {
+      "slug": "pemerintah-kab-sumba-tengah",
+      "name": "Pemerintah Kab. Sumba Tengah",
+      "category": "Pemerintah Daerah",
+      "totalFormasi": 1064,
+      "totalPelamarMs": 2438,
+      "competitionRatio": 2.3,
+      "unitCount": 214,
+      "distinctJabatanCount": 67,
+      "salaryMin": 2000000,
+      "salaryMax": 50000000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 1034,
+          "pelamarMs": 2400
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 16,
+          "pelamarMs": 1
+        },
+        {
+          "label": "Putra/Putri Daerah Tertinggal",
+          "formasi": 14,
+          "pelamarMs": 37
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Penata Kelola Sistem dan Teknologi Informasi",
+          "formasi": 364,
+          "pelamarMs": 251,
+          "competitionRatio": 0.7,
+          "jabatanSlug": "penata-kelola-sistem-dan-teknologi-informasi"
+        },
+        {
+          "name": "Penata Kelola Pemerintahan",
+          "formasi": 103,
+          "pelamarMs": 63,
+          "competitionRatio": 0.6,
+          "jabatanSlug": "penata-kelola-pemerintahan"
+        },
+        {
+          "name": "Pamong Pemerintahan",
+          "formasi": 90,
+          "pelamarMs": 110,
+          "competitionRatio": 1.2,
+          "jabatanSlug": "pamong-pemerintahan"
+        },
+        {
+          "name": "Fasilitator Pemerintahan",
+          "formasi": 80,
+          "pelamarMs": 103,
+          "competitionRatio": 1.3,
+          "jabatanSlug": "fasilitator-pemerintahan"
+        },
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 38,
+          "pelamarMs": 73,
+          "competitionRatio": 1.9,
+          "jabatanSlug": "perencana-ahli-pertama"
+        },
+        {
+          "name": "Pengawas Perdagangan Ahli Pertama",
+          "formasi": 23,
+          "pelamarMs": 239,
+          "competitionRatio": 10.4,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Arsiparis Ahli Pertama",
+          "formasi": 23,
+          "pelamarMs": 14,
+          "competitionRatio": 0.6,
+          "jabatanSlug": "arsiparis-ahli-pertama"
+        },
+        {
+          "name": "Pustakawan Ahli Pertama",
+          "formasi": 18,
+          "pelamarMs": 11,
+          "competitionRatio": 0.6,
+          "jabatanSlug": "pustakawan-ahli-pertama"
+        }
+      ]
+    },
+    {
+      "slug": "pemerintah-provinsi-bali",
+      "name": "Pemerintah Provinsi Bali",
+      "category": "Pemerintah Daerah",
+      "totalFormasi": 73,
+      "totalPelamarMs": 7190,
+      "competitionRatio": 98.5,
+      "unitCount": 17,
+      "distinctJabatanCount": 9,
+      "salaryMin": 2800000,
+      "salaryMax": 9400000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 71,
+          "pelamarMs": 7187
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 2,
+          "pelamarMs": 3
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Auditor Ahli Pertama",
+          "formasi": 27,
+          "pelamarMs": 4806,
+          "competitionRatio": 178.0,
+          "jabatanSlug": "auditor-ahli-pertama"
+        },
+        {
+          "name": "Pengawas Penyelenggaraan Urusan Pemerintahan Daerah Ahli Pertama",
+          "formasi": 19,
+          "pelamarMs": 1749,
+          "competitionRatio": 92.1,
+          "jabatanSlug": "pengawas-penyelenggaraan-urusan-pemerintahan-daerah-ahli-pertama"
+        },
+        {
+          "name": "Fasilitator Bahasa Isyarat",
+          "formasi": 15,
+          "pelamarMs": 195,
+          "competitionRatio": 13.0,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Pranata Laboratorium Kesehatan Ahli Pertama",
+          "formasi": 6,
+          "pelamarMs": 44,
+          "competitionRatio": 7.3,
+          "jabatanSlug": "pranata-laboratorium-kesehatan-ahli-pertama"
+        },
+        {
+          "name": "Tenaga Sanitasi Lingkungan Ahli Pertama",
+          "formasi": 2,
+          "pelamarMs": 46,
+          "competitionRatio": 23.0,
+          "jabatanSlug": "tenaga-sanitasi-lingkungan-ahli-pertama"
+        },
+        {
+          "name": "Penerjemah Ahli Pertama — Penerjemah Bahasa Inggris",
+          "formasi": 1,
+          "pelamarMs": 205,
+          "competitionRatio": 205.0,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Sandiman Ahli Pertama",
+          "formasi": 1,
+          "pelamarMs": 129,
+          "competitionRatio": 129.0,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Epidemiolog Kesehatan Ahli Pertama",
+          "formasi": 1,
+          "pelamarMs": 14,
+          "competitionRatio": 14.0,
+          "jabatanSlug": "epidemiolog-kesehatan-ahli-pertama"
+        }
+      ]
+    },
+    {
+      "slug": "otorita-ibu-kota-nusantara",
+      "name": "Otorita Ibu Kota Nusantara",
+      "category": "Lembaga / Badan",
+      "totalFormasi": 405,
+      "totalPelamarMs": 5087,
+      "competitionRatio": 12.6,
+      "unitCount": 30,
+      "distinctJabatanCount": 52,
+      "salaryMin": 12000000,
+      "salaryMax": 14500000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 367,
+          "pelamarMs": 4582
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 23,
+          "pelamarMs": 158
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 8,
+          "pelamarMs": 332
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 7,
+          "pelamarMs": 15
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Analis Kebijakan Ahli Pertama",
+          "formasi": 93,
+          "pelamarMs": 1271,
+          "competitionRatio": 13.7,
+          "jabatanSlug": "analis-kebijakan-ahli-pertama"
+        },
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 26,
+          "pelamarMs": 380,
+          "competitionRatio": 14.6,
+          "jabatanSlug": "perencana-ahli-pertama"
+        },
+        {
+          "name": "Arsiparis Ahli Pertama",
+          "formasi": 23,
+          "pelamarMs": 94,
+          "competitionRatio": 4.1,
+          "jabatanSlug": "arsiparis-ahli-pertama"
+        },
+        {
+          "name": "Pranata Komputer Ahli Pertama",
+          "formasi": 18,
+          "pelamarMs": 150,
+          "competitionRatio": 8.3,
+          "jabatanSlug": "pranata-komputer-ahli-pertama"
+        },
+        {
+          "name": "Penata Keprotokolan",
+          "formasi": 17,
+          "pelamarMs": 440,
+          "competitionRatio": 25.9,
+          "jabatanSlug": "penata-keprotokolan"
+        },
+        {
+          "name": "Penata Kelola Bangunan Gedung dan Kawasan Permukiman Ahli Pertama",
+          "formasi": 16,
+          "pelamarMs": 206,
+          "competitionRatio": 12.9,
+          "jabatanSlug": "penata-kelola-bangunan-gedung-dan-kawasan-permukiman-ahli-pertama"
+        },
+        {
+          "name": "Pengelola Sumber Daya Air Ahli Pertama",
+          "formasi": 14,
+          "pelamarMs": 65,
+          "competitionRatio": 4.6,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Analis Pengelolaan Keuangan APBN Ahli Pertama",
+          "formasi": 13,
+          "pelamarMs": 100,
+          "competitionRatio": 7.7,
+          "jabatanSlug": "analis-pengelolaan-keuangan-apbn-ahli-pertama"
+        }
+      ]
+    },
+    {
+      "slug": "pemerintah-kota-medan",
+      "name": "Pemerintah Kota Medan",
+      "category": "Pemerintah Daerah",
+      "totalFormasi": 365,
+      "totalPelamarMs": 5272,
+      "competitionRatio": 14.4,
+      "unitCount": 251,
+      "distinctJabatanCount": 45,
+      "salaryMin": 3000000,
+      "salaryMax": 7000000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 356,
+          "pelamarMs": 5261
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 9,
+          "pelamarMs": 11
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Fasilitator Pemerintahan",
+          "formasi": 183,
+          "pelamarMs": 1698,
+          "competitionRatio": 9.3,
+          "jabatanSlug": "fasilitator-pemerintahan"
+        },
+        {
+          "name": "Pranata Kewilayahan",
+          "formasi": 33,
+          "pelamarMs": 75,
+          "competitionRatio": 2.3,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Penata Kelola Sistem dan Teknologi Informasi",
+          "formasi": 12,
+          "pelamarMs": 263,
+          "competitionRatio": 21.9,
+          "jabatanSlug": "penata-kelola-sistem-dan-teknologi-informasi"
+        },
+        {
+          "name": "Penata Kelola Pengadaan Tanah",
+          "formasi": 12,
+          "pelamarMs": 138,
+          "competitionRatio": 11.5,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 11,
+          "pelamarMs": 140,
+          "competitionRatio": 12.7,
+          "jabatanSlug": "perencana-ahli-pertama"
+        },
+        {
+          "name": "Auditor Ahli Pertama",
+          "formasi": 10,
+          "pelamarMs": 508,
+          "competitionRatio": 50.8,
+          "jabatanSlug": "auditor-ahli-pertama"
+        },
+        {
+          "name": "Analis Kerja Sama Ahli Pertama",
+          "formasi": 9,
+          "pelamarMs": 76,
+          "competitionRatio": 8.4,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Pekerja Sosial Ahli Pertama",
+          "formasi": 8,
+          "pelamarMs": 81,
+          "competitionRatio": 10.1,
+          "jabatanSlug": "pekerja-sosial-ahli-pertama"
+        }
+      ]
+    },
+    {
+      "slug": "kementerian-kelautan-dan-perikanan",
+      "name": "Kementerian Kelautan dan Perikanan",
+      "category": "Kementerian",
+      "totalFormasi": 64,
+      "totalPelamarMs": 6776,
+      "competitionRatio": 105.9,
+      "unitCount": 20,
+      "distinctJabatanCount": 13,
+      "salaryMin": 7100000,
+      "salaryMax": 8500000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 60,
+          "pelamarMs": 6644
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 3,
+          "pelamarMs": 126
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 1,
+          "pelamarMs": 6
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Inspektur Mutu Hasil Perikanan Ahli Pertama",
+          "formasi": 20,
+          "pelamarMs": 1774,
+          "competitionRatio": 88.7,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Analis Akuakultur Ahli Pertama",
+          "formasi": 10,
+          "pelamarMs": 2089,
+          "competitionRatio": 208.9,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Analis Pengusahaan Jasa Kelautan Ahli Pertama",
+          "formasi": 7,
+          "pelamarMs": 456,
+          "competitionRatio": 65.1,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Pengelola Ekosistem Laut dan Pesisir Ahli Pertama",
+          "formasi": 6,
+          "pelamarMs": 668,
+          "competitionRatio": 111.3,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Analis Pasar Hasil Perikanan Ahli Pertama",
+          "formasi": 5,
+          "pelamarMs": 793,
+          "competitionRatio": 158.6,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Pengelola Kesehatan Ikan Ahli Pertama",
+          "formasi": 4,
+          "pelamarMs": 494,
+          "competitionRatio": 123.5,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Pustakawan Ahli Pertama",
+          "formasi": 3,
+          "pelamarMs": 18,
+          "competitionRatio": 6.0,
+          "jabatanSlug": "pustakawan-ahli-pertama"
+        },
+        {
+          "name": "Pembina Mutu Hasil Kelautan dan Perikanan Ahli Pertama",
+          "formasi": 2,
+          "pelamarMs": 148,
+          "competitionRatio": 74.0,
+          "jabatanSlug": null
+        }
+      ]
+    },
+    {
+      "slug": "pemerintah-kab-karawang",
+      "name": "Pemerintah Kab. Karawang",
+      "category": "Pemerintah Daerah",
+      "totalFormasi": 125,
+      "totalPelamarMs": 6299,
+      "competitionRatio": 50.4,
+      "unitCount": 93,
+      "distinctJabatanCount": 22,
+      "salaryMin": 3000000,
+      "salaryMax": 3800000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 121,
+          "pelamarMs": 6297
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 4,
+          "pelamarMs": 2
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Penata Kelola Sistem dan Teknologi Informasi",
+          "formasi": 35,
+          "pelamarMs": 541,
+          "competitionRatio": 15.5,
+          "jabatanSlug": "penata-kelola-sistem-dan-teknologi-informasi"
+        },
+        {
+          "name": "Penata Kelola Pemerintahan",
+          "formasi": 31,
+          "pelamarMs": 269,
+          "competitionRatio": 8.7,
+          "jabatanSlug": "penata-kelola-pemerintahan"
+        },
+        {
+          "name": "Pengelola Pengadaan Barang/Jasa Ahli Pertama",
+          "formasi": 14,
+          "pelamarMs": 2419,
+          "competitionRatio": 172.8,
+          "jabatanSlug": "pengelola-pengadaan-barang-jasa-ahli-pertama"
+        },
+        {
+          "name": "Arsiparis Ahli Pertama",
+          "formasi": 6,
+          "pelamarMs": 1097,
+          "competitionRatio": 182.8,
+          "jabatanSlug": "arsiparis-ahli-pertama"
+        },
+        {
+          "name": "Pengawas Penyelenggaraan Urusan Pemerintahan Daerah Ahli Pertama",
+          "formasi": 5,
+          "pelamarMs": 105,
+          "competitionRatio": 21.0,
+          "jabatanSlug": "pengawas-penyelenggaraan-urusan-pemerintahan-daerah-ahli-pertama"
+        },
+        {
+          "name": "Penata Kelola Jalan dan Jembatan Ahli Pertama",
+          "formasi": 5,
+          "pelamarMs": 86,
+          "competitionRatio": 17.2,
+          "jabatanSlug": "penata-kelola-jalan-dan-jembatan-ahli-pertama"
+        },
+        {
+          "name": "Penggerak Swadaya Masyarakat Ahli Pertama",
+          "formasi": 4,
+          "pelamarMs": 426,
+          "competitionRatio": 106.5,
+          "jabatanSlug": "penggerak-swadaya-masyarakat-ahli-pertama"
+        },
+        {
+          "name": "Penata Kelola Bangunan Gedung dan Kawasan Permukiman Ahli Pertama",
+          "formasi": 4,
+          "pelamarMs": 100,
+          "competitionRatio": 25.0,
+          "jabatanSlug": "penata-kelola-bangunan-gedung-dan-kawasan-permukiman-ahli-pertama"
+        }
+      ]
+    },
+    {
+      "slug": "pemerintah-kab-kendal",
+      "name": "Pemerintah Kab. Kendal",
+      "category": "Pemerintah Daerah",
+      "totalFormasi": 228,
+      "totalPelamarMs": 5587,
+      "competitionRatio": 24.5,
+      "unitCount": 106,
+      "distinctJabatanCount": 32,
+      "salaryMin": 3000000,
+      "salaryMax": 3700000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 216,
+          "pelamarMs": 5549
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 10,
+          "pelamarMs": 17
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 2,
+          "pelamarMs": 21
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Fasilitator Pemerintahan",
+          "formasi": 82,
+          "pelamarMs": 1599,
+          "competitionRatio": 19.5,
+          "jabatanSlug": "fasilitator-pemerintahan"
+        },
+        {
+          "name": "Penyuluh Pertanian Ahli Pertama",
+          "formasi": 30,
+          "pelamarMs": 1022,
+          "competitionRatio": 34.1,
+          "jabatanSlug": "penyuluh-pertanian-ahli-pertama"
+        },
+        {
+          "name": "Auditor Ahli Pertama",
+          "formasi": 25,
+          "pelamarMs": 726,
+          "competitionRatio": 29.0,
+          "jabatanSlug": "auditor-ahli-pertama"
+        },
+        {
+          "name": "Analis Keuangan Pusat dan Daerah Ahli Pertama",
+          "formasi": 13,
+          "pelamarMs": 165,
+          "competitionRatio": 12.7,
+          "jabatanSlug": "analis-keuangan-pusat-dan-daerah-ahli-pertama"
+        },
+        {
+          "name": "Pengawas Penyelenggaraan Urusan Pemerintahan Daerah Ahli Pertama",
+          "formasi": 13,
+          "pelamarMs": 82,
+          "competitionRatio": 6.3,
+          "jabatanSlug": "pengawas-penyelenggaraan-urusan-pemerintahan-daerah-ahli-pertama"
+        },
+        {
+          "name": "Administrator Kesehatan Ahli Pertama",
+          "formasi": 6,
+          "pelamarMs": 503,
+          "competitionRatio": 83.8,
+          "jabatanSlug": "administrator-kesehatan-ahli-pertama"
+        },
+        {
+          "name": "Analis Ketahanan Pangan Ahli Pertama",
+          "formasi": 6,
+          "pelamarMs": 118,
+          "competitionRatio": 19.7,
+          "jabatanSlug": "analis-ketahanan-pangan-ahli-pertama"
+        },
+        {
+          "name": "Polisi Pamong Praja Ahli Pertama",
+          "formasi": 6,
+          "pelamarMs": 71,
+          "competitionRatio": 11.8,
+          "jabatanSlug": "polisi-pamong-praja-ahli-pertama"
+        }
+      ]
+    },
+    {
+      "slug": "badan-pusat-statistik",
+      "name": "Badan Pusat Statistik",
+      "category": "Lembaga / Badan",
+      "totalFormasi": 171,
+      "totalPelamarMs": 5864,
+      "competitionRatio": 34.3,
+      "unitCount": 25,
+      "distinctJabatanCount": 5,
+      "salaryMin": 3029400,
+      "salaryMax": 8454550,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 128,
+          "pelamarMs": 5474
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 19,
+          "pelamarMs": 264
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 14,
+          "pelamarMs": 103
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 6,
+          "pelamarMs": 12
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 4,
+          "pelamarMs": 11
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Auditor Ahli Pertama",
+          "formasi": 86,
+          "pelamarMs": 4043,
+          "competitionRatio": 47.0,
+          "jabatanSlug": "auditor-ahli-pertama"
+        },
+        {
+          "name": "Arsiparis Ahli Pertama",
+          "formasi": 33,
+          "pelamarMs": 553,
+          "competitionRatio": 16.8,
+          "jabatanSlug": "arsiparis-ahli-pertama"
+        },
+        {
+          "name": "Pranata Hubungan Masyarakat Ahli Pertama",
+          "formasi": 26,
+          "pelamarMs": 887,
+          "competitionRatio": 34.1,
+          "jabatanSlug": "pranata-hubungan-masyarakat-ahli-pertama"
+        },
+        {
+          "name": "Asesor Sumber Daya Manusia Aparatur Ahli Pertama",
+          "formasi": 25,
+          "pelamarMs": 378,
+          "competitionRatio": 15.1,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Perekam Medis Ahli Pertama",
+          "formasi": 1,
+          "pelamarMs": 3,
+          "competitionRatio": 3.0,
+          "jabatanSlug": null
+        }
+      ]
+    },
+    {
+      "slug": "kementerian-koperasi-dan-usaha-kecil-dan-menengah",
+      "name": "Kementerian Koperasi dan Usaha Kecil dan Menengah",
+      "category": "Kementerian",
+      "totalFormasi": 116,
+      "totalPelamarMs": 6112,
+      "competitionRatio": 52.7,
+      "unitCount": 29,
+      "distinctJabatanCount": 16,
+      "salaryMin": 5598900,
+      "salaryMax": 9710350,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 103,
+          "pelamarMs": 5988
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 7,
+          "pelamarMs": 67
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 3,
+          "pelamarMs": 13
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 2,
+          "pelamarMs": 38
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 1,
+          "pelamarMs": 6
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Pengembang Kewirausahaan Ahli Pertama",
+          "formasi": 35,
+          "pelamarMs": 1211,
+          "competitionRatio": 34.6,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Analis Kebijakan Ahli Pertama",
+          "formasi": 12,
+          "pelamarMs": 277,
+          "competitionRatio": 23.1,
+          "jabatanSlug": "analis-kebijakan-ahli-pertama"
+        },
+        {
+          "name": "Pengawas Koperasi Ahli Pertama",
+          "formasi": 9,
+          "pelamarMs": 405,
+          "competitionRatio": 45.0,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 8,
+          "pelamarMs": 127,
+          "competitionRatio": 15.9,
+          "jabatanSlug": "perencana-ahli-pertama"
+        },
+        {
+          "name": "Analis Pengelolaan Keuangan APBN Ahli Pertama",
+          "formasi": 7,
+          "pelamarMs": 169,
+          "competitionRatio": 24.1,
+          "jabatanSlug": "analis-pengelolaan-keuangan-apbn-ahli-pertama"
+        },
+        {
+          "name": "Analis Sumber Daya Manusia Aparatur Ahli Pertama",
+          "formasi": 6,
+          "pelamarMs": 392,
+          "competitionRatio": 65.3,
+          "jabatanSlug": "analis-sumber-daya-manusia-aparatur-ahli-pertama"
+        },
+        {
+          "name": "Pranata Hubungan Masyarakat Ahli Pertama",
+          "formasi": 6,
+          "pelamarMs": 259,
+          "competitionRatio": 43.2,
+          "jabatanSlug": "pranata-hubungan-masyarakat-ahli-pertama"
+        },
+        {
+          "name": "Pranata Komputer Ahli Pertama",
+          "formasi": 6,
+          "pelamarMs": 143,
+          "competitionRatio": 23.8,
+          "jabatanSlug": "pranata-komputer-ahli-pertama"
+        }
+      ]
+    },
+    {
+      "slug": "pemerintah-provinsi-papua-tengah",
+      "name": "Pemerintah Provinsi Papua Tengah",
+      "category": "Pemerintah Daerah",
+      "totalFormasi": 536,
+      "totalPelamarMs": 4006,
+      "competitionRatio": 7.5,
+      "unitCount": 87,
+      "distinctJabatanCount": 37,
+      "salaryMin": 3000000,
+      "salaryMax": 8000000,
+      "formasiTypes": [
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 387,
+          "pelamarMs": 2996
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 149,
+          "pelamarMs": 1010
+        }
+      ],
+      "topJabatan": [
+        {
+          "name": "Perencana Ahli Pertama",
+          "formasi": 70,
+          "pelamarMs": 261,
+          "competitionRatio": 3.7,
+          "jabatanSlug": "perencana-ahli-pertama"
+        },
+        {
+          "name": "Penata Kelola Pemerintahan",
+          "formasi": 63,
+          "pelamarMs": 152,
+          "competitionRatio": 2.4,
+          "jabatanSlug": "penata-kelola-pemerintahan"
+        },
+        {
+          "name": "Analis Kebijakan Ahli Pertama",
+          "formasi": 35,
+          "pelamarMs": 349,
+          "competitionRatio": 10.0,
+          "jabatanSlug": "analis-kebijakan-ahli-pertama"
+        },
+        {
+          "name": "Pengembang Teknologi Pembelajaran Ahli Pertama",
+          "formasi": 30,
+          "pelamarMs": 517,
+          "competitionRatio": 17.2,
+          "jabatanSlug": "pengembang-teknologi-pembelajaran-ahli-pertama"
+        },
+        {
+          "name": "Pengelola Pengadaan Barang/Jasa Ahli Pertama",
+          "formasi": 25,
+          "pelamarMs": 336,
+          "competitionRatio": 13.4,
+          "jabatanSlug": "pengelola-pengadaan-barang-jasa-ahli-pertama"
+        },
+        {
+          "name": "Penata Kelola Hukum dan Perundang-Undangan",
+          "formasi": 23,
+          "pelamarMs": 41,
+          "competitionRatio": 1.8,
+          "jabatanSlug": null
+        },
+        {
+          "name": "Penata Keprotokolan",
+          "formasi": 20,
+          "pelamarMs": 110,
+          "competitionRatio": 5.5,
+          "jabatanSlug": "penata-keprotokolan"
+        },
+        {
+          "name": "Penata Kelola Obat dan Makanan",
+          "formasi": 20,
+          "pelamarMs": 89,
+          "competitionRatio": 4.5,
+          "jabatanSlug": null
+        }
+      ]
+    }
+  ]
+}

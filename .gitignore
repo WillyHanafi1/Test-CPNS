@@ -41,6 +41,7 @@ dev.bat
 !/docs/load-reports/**/*.csv
 *.pdf
 !/frontend/public/panduan/*.pdf
+!/frontend/public/panduan/soal/*.pdf
 !/output/**/*.pdf
 
 # Laporan peserta dan versi pribadi. Salinan untuk publik ada di output/soal/.

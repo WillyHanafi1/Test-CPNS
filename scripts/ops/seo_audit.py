@@ -363,7 +363,7 @@ def fetch_gsc_28d_digest() -> dict[str, Any] | None:
     }
 
 
-def run_audit(base_url: str, max_urls: int = 120) -> dict[str, Any]:
+def run_audit(base_url: str, max_urls: int = 250) -> dict[str, Any]:
     origin = base_url.rstrip("/")
     checked_at = datetime.now(timezone.utc).isoformat()
     global_errors: list[str] = []
@@ -578,7 +578,7 @@ def send_webhook_alert(report: dict[str, Any], webhook_url: str) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description="TOCPNS weekly technical SEO audit")
     parser.add_argument("--base-url", default=os.environ.get("SEO_BASE_URL", DEFAULT_BASE_URL))
-    parser.add_argument("--max-urls", type=int, default=120)
+    parser.add_argument("--max-urls", type=int, default=250)
     parser.add_argument("--markdown-out", default="")
     parser.add_argument("--json-out", default="")
     parser.add_argument("--fail-on-error", action="store_true")

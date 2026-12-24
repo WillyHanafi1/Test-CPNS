@@ -312,7 +312,10 @@ export default function KisiKisiSkdPage() {
               </div>
             ))}
           </div>
-          <div>
+          <div className="inline" style={{ flexWrap: "wrap" }}>
+            <Link className="button" href="/panduan/latihan-tiu">
+              Latihan TIU per submateri
+            </Link>
             <Link className="button button-secondary" href="/panduan/cara-cepat-tiu">
               Buka panduan cara cepat TIU <ArrowRight size={16} aria-hidden="true" />
             </Link>
@@ -379,7 +382,10 @@ export default function KisiKisiSkdPage() {
               </tbody>
             </table>
           </div>
-          <div>
+          <div className="inline" style={{ flexWrap: "wrap" }}>
+            <Link className="button" href="/panduan/latihan-tkp">
+              Latihan TKP 6 domain
+            </Link>
             <Link className="button button-secondary" href="/panduan/cara-cepat-tkp">
               Buka panduan cara cepat TKP <ArrowRight size={16} aria-hidden="true" />
             </Link>

@@ -41,6 +41,7 @@ export default function TkpGuidePage() {
         "Pelayanan Publik, Jejaring Kerja, dan Sosial Budaya",
         "Adaptasi TIK, Profesionalisme, dan Anti Radikalisme",
       ]}
+      practiceHref="/panduan/latihan-tkp"
       featuredChapterId="anatomi-skor-5"
       featuredHeading="Contoh bedah selisih Skor 5 vs Skor 4 TKP"
       featuredHeadingId="tkp-skor-5"

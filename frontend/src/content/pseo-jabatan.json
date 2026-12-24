@@ -1,0 +1,4955 @@
+{
+  "generatedAt": "2026-12-24",
+  "sourceDataset": "SSCASN BKN (Formasi CPNS Jenjang Sarjana, terdeduplikasi per formasi_id)",
+  "skbSource": "Lampiran II Pengumuman PENG-09/PANREK/2024 — Materi Pokok SKB dengan CAT BKN",
+  "totalDatasetRows": 52529,
+  "totalJabatanInDataset": 287,
+  "items": [
+    {
+      "slug": "penata-kelola-sistem-dan-teknologi-informasi",
+      "name": "Penata Kelola Sistem dan Teknologi Informasi",
+      "totalFormasi": 10214,
+      "totalPelamarMs": 48620,
+      "competitionRatio": 4.8,
+      "unitCount": 5283,
+      "agencyCount": 301,
+      "salaryMin": 1000000,
+      "salaryMax": 70000000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 9221,
+          "pelamarMs": 47725
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 500,
+          "pelamarMs": 315
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 278,
+          "pelamarMs": 117
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 157,
+          "pelamarMs": 350
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 35,
+          "pelamarMs": 56
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 17,
+          "pelamarMs": 52
+        },
+        {
+          "label": "Putra/Putri Daerah Tertinggal",
+          "formasi": 5,
+          "pelamarMs": 4
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 1,
+          "pelamarMs": 1
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Setjen Komisi Pemilihan Umum",
+          "formasi": 1348,
+          "pelamarMs": 6516,
+          "competitionRatio": 4.8,
+          "instansiSlug": "setjen-komisi-pemilihan-umum"
+        },
+        {
+          "name": "Pemerintah Provinsi NTT",
+          "formasi": 667,
+          "pelamarMs": 607,
+          "competitionRatio": 0.9,
+          "instansiSlug": "pemerintah-provinsi-ntt"
+        },
+        {
+          "name": "Pemerintah Provinsi Daerah Khusus Ibukota Jakarta",
+          "formasi": 468,
+          "pelamarMs": 1227,
+          "competitionRatio": 2.6,
+          "instansiSlug": "pemerintah-provinsi-daerah-khusus-ibukota-jakarta"
+        },
+        {
+          "name": "Pemerintah Kab. Sumba Tengah",
+          "formasi": 364,
+          "pelamarMs": 251,
+          "competitionRatio": 0.7,
+          "instansiSlug": "pemerintah-kab-sumba-tengah"
+        },
+        {
+          "name": "Pemerintah Provinsi Lampung",
+          "formasi": 338,
+          "pelamarMs": 387,
+          "competitionRatio": 1.1,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Provinsi Jawa Timur",
+          "formasi": 261,
+          "pelamarMs": 396,
+          "competitionRatio": 1.5,
+          "instansiSlug": "pemerintah-provinsi-jawa-timur"
+        },
+        {
+          "name": "Kementerian Ketenagakerjaan",
+          "formasi": 191,
+          "pelamarMs": 672,
+          "competitionRatio": 3.5,
+          "instansiSlug": "kementerian-ketenagakerjaan"
+        },
+        {
+          "name": "Pemerintah Kab. Timor Tengah Selatan",
+          "formasi": 179,
+          "pelamarMs": 183,
+          "competitionRatio": 1.0,
+          "instansiSlug": "pemerintah-kab-timor-tengah-selatan"
+        }
+      ],
+      "skbMateri": [
+        {
+          "section": "Kemampuan Umum",
+          "items": [
+            "Kebijakan dan Standar TI",
+            "Manajemen Risiko TI",
+            "Kepatuhan dan Regulasi TI",
+            "Keamanan Siber",
+            "Manajemen Proyek TI",
+            "Manajemen Layanan TI",
+            "Outsourcing dan Vendor Management",
+            "Manajemen Perubahan TI",
+            "Cloud Computing"
+          ]
+        },
+        {
+          "section": "Kemampuan Khusus",
+          "items": [
+            "Manajemen Aset TI",
+            "Strategi dan Perencanaan TI",
+            "Arsitektur Enterprise",
+            "Manajemen Data dan Informasi",
+            "Audit TI dan Pengendalian Internal",
+            "Manajemen Sumber Daya TI",
+            "Pengembangan dan Implementasi Sistem",
+            "Pengelolaan Kinerja TI",
+            "Tata Kelola Privasi Data",
+            "Business Intelligence dan Analitik Data",
+            "Manajemen Infrastruktur TI",
+            "Inovasi dan Transformasi Digital",
+            "Kesinambungan Bisnis dan Pemulihan Bencana TI",
+            "Etika dan Tanggung Jawab Sosial dalam TI",
+            "Manajemen Portofolio TI",
+            "Integrasi Sistem dan Interoperabilitas",
+            "Manajemen Sistem Informasi Kesehatan",
+            "Pengembangan Agile dan Metodologi Scrum",
+            "Kecerdasan Buatan dan Pembelajaran Mesin dan Bisnis"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "pranata-komputer-ahli-pertama",
+      "name": "Pranata Komputer Ahli Pertama",
+      "totalFormasi": 7140,
+      "totalPelamarMs": 47437,
+      "competitionRatio": 6.6,
+      "unitCount": 3262,
+      "agencyCount": 360,
+      "salaryMin": 1000000,
+      "salaryMax": 50000000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 5806,
+          "pelamarMs": 45740
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 586,
+          "pelamarMs": 541
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 301,
+          "pelamarMs": 99
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 187,
+          "pelamarMs": 660
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 180,
+          "pelamarMs": 306
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 46,
+          "pelamarMs": 41
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 23,
+          "pelamarMs": 37
+        },
+        {
+          "label": "Diaspora",
+          "formasi": 9,
+          "pelamarMs": 2
+        },
+        {
+          "label": "Putra/Putri Daerah Tertinggal",
+          "formasi": 2,
+          "pelamarMs": 11
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kementerian Agama",
+          "formasi": 1205,
+          "pelamarMs": 4817,
+          "competitionRatio": 4.0,
+          "instansiSlug": "kementerian-agama"
+        },
+        {
+          "name": "Kejaksaan Agung",
+          "formasi": 500,
+          "pelamarMs": 1655,
+          "competitionRatio": 3.3,
+          "instansiSlug": "kejaksaan-agung"
+        },
+        {
+          "name": "Kementerian Hukum dan Hak Asasi Manusia",
+          "formasi": 421,
+          "pelamarMs": 7169,
+          "competitionRatio": 17.0,
+          "instansiSlug": "kementerian-hukum-dan-hak-asasi-manusia"
+        },
+        {
+          "name": "Kementerian Pekerjaan Umum dan Perumahan Rakyat",
+          "formasi": 320,
+          "pelamarMs": 689,
+          "competitionRatio": 2.2,
+          "instansiSlug": "kementerian-pekerjaan-umum-dan-perumahan-rakyat"
+        },
+        {
+          "name": "Pemerintah Provinsi NTT",
+          "formasi": 245,
+          "pelamarMs": 212,
+          "competitionRatio": 0.9,
+          "instansiSlug": "pemerintah-provinsi-ntt"
+        },
+        {
+          "name": "Pemerintah Provinsi Papua Selatan",
+          "formasi": 150,
+          "pelamarMs": 306,
+          "competitionRatio": 2.0,
+          "instansiSlug": null
+        },
+        {
+          "name": "Kementerian Lingkungan Hidup dan Kehutanan",
+          "formasi": 104,
+          "pelamarMs": 1506,
+          "competitionRatio": 14.5,
+          "instansiSlug": "kementerian-lingkungan-hidup-dan-kehutanan"
+        },
+        {
+          "name": "Kementerian Kesehatan",
+          "formasi": 103,
+          "pelamarMs": 485,
+          "competitionRatio": 4.7,
+          "instansiSlug": "kementerian-kesehatan"
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "perencana-ahli-pertama",
+      "name": "Perencana Ahli Pertama",
+      "totalFormasi": 5736,
+      "totalPelamarMs": 81326,
+      "competitionRatio": 14.2,
+      "unitCount": 3054,
+      "agencyCount": 347,
+      "salaryMin": 1000000,
+      "salaryMax": 50000000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 4588,
+          "pelamarMs": 75810
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 536,
+          "pelamarMs": 1702
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 178,
+          "pelamarMs": 2585
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 133,
+          "pelamarMs": 684
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 133,
+          "pelamarMs": 133
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 96,
+          "pelamarMs": 315
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 67,
+          "pelamarMs": 58
+        },
+        {
+          "label": "Putra/Putri Daerah Tertinggal",
+          "formasi": 5,
+          "pelamarMs": 39
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kejaksaan Agung",
+          "formasi": 574,
+          "pelamarMs": 2203,
+          "competitionRatio": 3.8,
+          "instansiSlug": "kejaksaan-agung"
+        },
+        {
+          "name": "Kementerian Perencanaan Pembangunan Nasional/Bappenas",
+          "formasi": 401,
+          "pelamarMs": 14221,
+          "competitionRatio": 35.5,
+          "instansiSlug": "kementerian-perencanaan-pembangunan-nasional-bappenas"
+        },
+        {
+          "name": "Kementerian Agama",
+          "formasi": 261,
+          "pelamarMs": 1499,
+          "competitionRatio": 5.7,
+          "instansiSlug": "kementerian-agama"
+        },
+        {
+          "name": "Kementerian Pekerjaan Umum dan Perumahan Rakyat",
+          "formasi": 178,
+          "pelamarMs": 774,
+          "competitionRatio": 4.3,
+          "instansiSlug": "kementerian-pekerjaan-umum-dan-perumahan-rakyat"
+        },
+        {
+          "name": "Kementerian Pertahanan",
+          "formasi": 97,
+          "pelamarMs": 614,
+          "competitionRatio": 6.3,
+          "instansiSlug": "kementerian-pertahanan"
+        },
+        {
+          "name": "Pemerintah Provinsi Papua Barat Daya",
+          "formasi": 90,
+          "pelamarMs": 382,
+          "competitionRatio": 4.2,
+          "instansiSlug": "pemerintah-provinsi-papua-barat-daya"
+        },
+        {
+          "name": "Pemerintah Kab. Maluku Tengah",
+          "formasi": 89,
+          "pelamarMs": 206,
+          "competitionRatio": 2.3,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Provinsi NTT",
+          "formasi": 86,
+          "pelamarMs": 615,
+          "competitionRatio": 7.2,
+          "instansiSlug": "pemerintah-provinsi-ntt"
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "auditor-ahli-pertama",
+      "name": "Auditor Ahli Pertama",
+      "totalFormasi": 3486,
+      "totalPelamarMs": 104645,
+      "competitionRatio": 30.0,
+      "unitCount": 927,
+      "agencyCount": 348,
+      "salaryMin": 1000000,
+      "salaryMax": 50000000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 2860,
+          "pelamarMs": 101217
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 272,
+          "pelamarMs": 885
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 112,
+          "pelamarMs": 515
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 88,
+          "pelamarMs": 1006
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 77,
+          "pelamarMs": 74
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 56,
+          "pelamarMs": 850
+        },
+        {
+          "label": "Putra/Putri Daerah Tertinggal",
+          "formasi": 13,
+          "pelamarMs": 85
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 8,
+          "pelamarMs": 13
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kementerian Agama",
+          "formasi": 391,
+          "pelamarMs": 9375,
+          "competitionRatio": 24.0,
+          "instansiSlug": "kementerian-agama"
+        },
+        {
+          "name": "Kementerian Kesehatan",
+          "formasi": 108,
+          "pelamarMs": 508,
+          "competitionRatio": 4.7,
+          "instansiSlug": "kementerian-kesehatan"
+        },
+        {
+          "name": "Badan Pengawasan Keuangan dan Pembangunan",
+          "formasi": 100,
+          "pelamarMs": 14756,
+          "competitionRatio": 147.6,
+          "instansiSlug": "badan-pengawasan-keuangan-dan-pembangunan"
+        },
+        {
+          "name": "Badan Pusat Statistik",
+          "formasi": 86,
+          "pelamarMs": 4043,
+          "competitionRatio": 47.0,
+          "instansiSlug": "badan-pusat-statistik"
+        },
+        {
+          "name": "Kejaksaan Agung",
+          "formasi": 57,
+          "pelamarMs": 225,
+          "competitionRatio": 3.9,
+          "instansiSlug": "kejaksaan-agung"
+        },
+        {
+          "name": "Pemerintah Kab. Sumba Barat",
+          "formasi": 48,
+          "pelamarMs": 556,
+          "competitionRatio": 11.6,
+          "instansiSlug": null
+        },
+        {
+          "name": "Badan Pengawas Obat dan Makanan",
+          "formasi": 43,
+          "pelamarMs": 1904,
+          "competitionRatio": 44.3,
+          "instansiSlug": "badan-pengawas-obat-dan-makanan"
+        },
+        {
+          "name": "Mahkamah Agung RI",
+          "formasi": 40,
+          "pelamarMs": 815,
+          "competitionRatio": 20.4,
+          "instansiSlug": "mahkamah-agung-ri"
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "analis-kebijakan-ahli-pertama",
+      "name": "Analis Kebijakan Ahli Pertama",
+      "totalFormasi": 3870,
+      "totalPelamarMs": 67558,
+      "competitionRatio": 17.5,
+      "unitCount": 1892,
+      "agencyCount": 305,
+      "salaryMin": 1000000,
+      "salaryMax": 34000000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 2688,
+          "pelamarMs": 63620
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 683,
+          "pelamarMs": 1477
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 157,
+          "pelamarMs": 165
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 155,
+          "pelamarMs": 646
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 109,
+          "pelamarMs": 749
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 73,
+          "pelamarMs": 870
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 4,
+          "pelamarMs": 30
+        },
+        {
+          "label": "Putra/Putri Daerah Tertinggal",
+          "formasi": 1,
+          "pelamarMs": 1
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kementerian Hukum dan Hak Asasi Manusia",
+          "formasi": 224,
+          "pelamarMs": 12318,
+          "competitionRatio": 55.0,
+          "instansiSlug": "kementerian-hukum-dan-hak-asasi-manusia"
+        },
+        {
+          "name": "Pemerintah Provinsi Papua Selatan",
+          "formasi": 213,
+          "pelamarMs": 393,
+          "competitionRatio": 1.8,
+          "instansiSlug": null
+        },
+        {
+          "name": "Kementerian Agama",
+          "formasi": 211,
+          "pelamarMs": 6847,
+          "competitionRatio": 32.5,
+          "instansiSlug": "kementerian-agama"
+        },
+        {
+          "name": "Pemerintah Kab. Raja Ampat",
+          "formasi": 148,
+          "pelamarMs": 141,
+          "competitionRatio": 1.0,
+          "instansiSlug": null
+        },
+        {
+          "name": "Otorita Ibu Kota Nusantara",
+          "formasi": 93,
+          "pelamarMs": 1271,
+          "competitionRatio": 13.7,
+          "instansiSlug": "otorita-ibu-kota-nusantara"
+        },
+        {
+          "name": "Pemerintah Kota Sorong",
+          "formasi": 68,
+          "pelamarMs": 65,
+          "competitionRatio": 1.0,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Provinsi Sulawesi Tenggara",
+          "formasi": 64,
+          "pelamarMs": 445,
+          "competitionRatio": 7.0,
+          "instansiSlug": "pemerintah-provinsi-sulawesi-tenggara"
+        },
+        {
+          "name": "Kementerian Pekerjaan Umum dan Perumahan Rakyat",
+          "formasi": 63,
+          "pelamarMs": 460,
+          "competitionRatio": 7.3,
+          "instansiSlug": "kementerian-pekerjaan-umum-dan-perumahan-rakyat"
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "arsiparis-ahli-pertama",
+      "name": "Arsiparis Ahli Pertama",
+      "totalFormasi": 3551,
+      "totalPelamarMs": 44122,
+      "competitionRatio": 12.4,
+      "unitCount": 1821,
+      "agencyCount": 296,
+      "salaryMin": 1000000,
+      "salaryMax": 45575200,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 2756,
+          "pelamarMs": 42317
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 492,
+          "pelamarMs": 1163
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 177,
+          "pelamarMs": 101
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 75,
+          "pelamarMs": 288
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 24,
+          "pelamarMs": 42
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 21,
+          "pelamarMs": 66
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 6,
+          "pelamarMs": 145
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kejaksaan Agung",
+          "formasi": 569,
+          "pelamarMs": 1472,
+          "competitionRatio": 2.6,
+          "instansiSlug": "kejaksaan-agung"
+        },
+        {
+          "name": "Kementerian Pekerjaan Umum dan Perumahan Rakyat",
+          "formasi": 317,
+          "pelamarMs": 631,
+          "competitionRatio": 2.0,
+          "instansiSlug": "kementerian-pekerjaan-umum-dan-perumahan-rakyat"
+        },
+        {
+          "name": "Kementerian Pendidikan, Kebudayaan, Riset dan Teknologi",
+          "formasi": 136,
+          "pelamarMs": 6255,
+          "competitionRatio": 46.0,
+          "instansiSlug": "kementerian-pendidikan-kebudayaan-riset-dan-teknologi"
+        },
+        {
+          "name": "Pemerintah Kab. Sorong Selatan",
+          "formasi": 87,
+          "pelamarMs": 93,
+          "competitionRatio": 1.1,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Provinsi Papua Barat Daya",
+          "formasi": 78,
+          "pelamarMs": 246,
+          "competitionRatio": 3.2,
+          "instansiSlug": "pemerintah-provinsi-papua-barat-daya"
+        },
+        {
+          "name": "Pemerintah Provinsi NTT",
+          "formasi": 73,
+          "pelamarMs": 408,
+          "competitionRatio": 5.6,
+          "instansiSlug": "pemerintah-provinsi-ntt"
+        },
+        {
+          "name": "Pemerintah Kab. Puncak",
+          "formasi": 67,
+          "pelamarMs": 212,
+          "competitionRatio": 3.2,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Deiyai",
+          "formasi": 61,
+          "pelamarMs": 80,
+          "competitionRatio": 1.3,
+          "instansiSlug": null
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "penata-kelola-pemerintahan",
+      "name": "Penata Kelola Pemerintahan",
+      "totalFormasi": 3842,
+      "totalPelamarMs": 8258,
+      "competitionRatio": 2.1,
+      "unitCount": 2125,
+      "agencyCount": 210,
+      "salaryMin": 1000000,
+      "salaryMax": 18085700,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 3135,
+          "pelamarMs": 7555
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 470,
+          "pelamarMs": 603
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 117,
+          "pelamarMs": 7
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 62,
+          "pelamarMs": 55
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 26,
+          "pelamarMs": 10
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 15,
+          "pelamarMs": 7
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 13,
+          "pelamarMs": 12
+        },
+        {
+          "label": "Putra/Putri Daerah Tertinggal",
+          "formasi": 4,
+          "pelamarMs": 9
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kementerian Komunikasi dan Informatika",
+          "formasi": 793,
+          "pelamarMs": 710,
+          "competitionRatio": 0.9,
+          "instansiSlug": "kementerian-komunikasi-dan-informatika"
+        },
+        {
+          "name": "Pemerintah Kab. Barito Utara",
+          "formasi": 364,
+          "pelamarMs": 241,
+          "competitionRatio": 0.7,
+          "instansiSlug": "pemerintah-kab-barito-utara"
+        },
+        {
+          "name": "Badan Kependudukan dan Keluarga Berencana Nasional",
+          "formasi": 125,
+          "pelamarMs": 441,
+          "competitionRatio": 3.5,
+          "instansiSlug": "badan-kependudukan-dan-keluarga-berencana-nasional"
+        },
+        {
+          "name": "Pemerintah Kab. Raja Ampat",
+          "formasi": 113,
+          "pelamarMs": 8,
+          "competitionRatio": 0.1,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Kupang",
+          "formasi": 109,
+          "pelamarMs": 49,
+          "competitionRatio": 0.4,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Sumba Tengah",
+          "formasi": 103,
+          "pelamarMs": 63,
+          "competitionRatio": 0.6,
+          "instansiSlug": "pemerintah-kab-sumba-tengah"
+        },
+        {
+          "name": "Pemerintah Kab. Ciamis",
+          "formasi": 99,
+          "pelamarMs": 383,
+          "competitionRatio": 3.9,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Seluma",
+          "formasi": 92,
+          "pelamarMs": 29,
+          "competitionRatio": 0.3,
+          "instansiSlug": "pemerintah-kab-seluma"
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "fasilitator-pemerintahan",
+      "name": "Fasilitator Pemerintahan",
+      "totalFormasi": 3460,
+      "totalPelamarMs": 46827,
+      "competitionRatio": 13.5,
+      "unitCount": 2173,
+      "agencyCount": 139,
+      "salaryMin": 1000000,
+      "salaryMax": 69327000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 2797,
+          "pelamarMs": 45637
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 472,
+          "pelamarMs": 632
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 91,
+          "pelamarMs": 101
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 44,
+          "pelamarMs": 137
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 32,
+          "pelamarMs": 102
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 17,
+          "pelamarMs": 161
+        },
+        {
+          "label": "Putra/Putri Daerah Tertinggal",
+          "formasi": 5,
+          "pelamarMs": 57
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 2,
+          "pelamarMs": 0
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Pemerintah Kab. Jayawijaya",
+          "formasi": 256,
+          "pelamarMs": 185,
+          "competitionRatio": 0.7,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Manggarai",
+          "formasi": 235,
+          "pelamarMs": 1249,
+          "competitionRatio": 5.3,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Provinsi Jawa Timur",
+          "formasi": 207,
+          "pelamarMs": 3348,
+          "competitionRatio": 16.2,
+          "instansiSlug": "pemerintah-provinsi-jawa-timur"
+        },
+        {
+          "name": "Pemerintah Kota Medan",
+          "formasi": 183,
+          "pelamarMs": 1698,
+          "competitionRatio": 9.3,
+          "instansiSlug": "pemerintah-kota-medan"
+        },
+        {
+          "name": "Badan Pelindungan Pekerja Migran Indonesia",
+          "formasi": 148,
+          "pelamarMs": 332,
+          "competitionRatio": 2.2,
+          "instansiSlug": null
+        },
+        {
+          "name": "Kementerian Pariwisata dan Ekonomi Kreatif/Badan Pariwisata dan Ekonomi Kreatif",
+          "formasi": 129,
+          "pelamarMs": 3074,
+          "competitionRatio": 23.8,
+          "instansiSlug": "kementerian-pariwisata-dan-ekonomi-kreatif-badan-pariwisata-dan-ekonomi-kreatif"
+        },
+        {
+          "name": "Kementerian Sekretariat Negara",
+          "formasi": 126,
+          "pelamarMs": 2065,
+          "competitionRatio": 16.4,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Timor Tengah Selatan",
+          "formasi": 117,
+          "pelamarMs": 236,
+          "competitionRatio": 2.0,
+          "instansiSlug": "pemerintah-kab-timor-tengah-selatan"
+        }
+      ],
+      "skbMateri": [
+        {
+          "section": "Kemampuan Umum",
+          "items": [
+            "Pancasila dan Undang-Undang Dasar 1945",
+            "Macam Sistem Pemerintahan di Indonesia",
+            "Wawasan Nusantara/Kesadaran Nasional"
+          ]
+        },
+        {
+          "section": "Kemampuan Khusus",
+          "items": [
+            "Undang-Undang Nomor 23 Tahun 2014 tentang Pemerintahan Daerah",
+            "Peraturan Pemerintah Nomor 12 Tahun 2017 tentang Pembinaan dan Pengawasan Penyelenggaraan Pemerintahan Daerah",
+            "Peraturan Pemerintah Nomor 18 Tahun 2016 tentang Perangkat Daerah"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "pengelola-pengadaan-barang-jasa-ahli-pertama",
+      "name": "Pengelola Pengadaan Barang/Jasa Ahli Pertama",
+      "totalFormasi": 2580,
+      "totalPelamarMs": 74611,
+      "competitionRatio": 28.9,
+      "unitCount": 384,
+      "agencyCount": 240,
+      "salaryMin": 1000000,
+      "salaryMax": 21505700,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 1823,
+          "pelamarMs": 72866
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 302,
+          "pelamarMs": 127
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 148,
+          "pelamarMs": 238
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 111,
+          "pelamarMs": 83
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 98,
+          "pelamarMs": 725
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 54,
+          "pelamarMs": 128
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 42,
+          "pelamarMs": 437
+        },
+        {
+          "label": "Putra/Putri Daerah Tertinggal",
+          "formasi": 2,
+          "pelamarMs": 7
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kementerian Agama",
+          "formasi": 1003,
+          "pelamarMs": 12494,
+          "competitionRatio": 12.5,
+          "instansiSlug": "kementerian-agama"
+        },
+        {
+          "name": "Kementerian Pekerjaan Umum dan Perumahan Rakyat",
+          "formasi": 224,
+          "pelamarMs": 1540,
+          "competitionRatio": 6.9,
+          "instansiSlug": "kementerian-pekerjaan-umum-dan-perumahan-rakyat"
+        },
+        {
+          "name": "Kejaksaan Agung",
+          "formasi": 73,
+          "pelamarMs": 349,
+          "competitionRatio": 4.8,
+          "instansiSlug": "kejaksaan-agung"
+        },
+        {
+          "name": "Kementerian Kesehatan",
+          "formasi": 47,
+          "pelamarMs": 1445,
+          "competitionRatio": 30.7,
+          "instansiSlug": "kementerian-kesehatan"
+        },
+        {
+          "name": "Badan Kependudukan dan Keluarga Berencana Nasional",
+          "formasi": 38,
+          "pelamarMs": 2940,
+          "competitionRatio": 77.4,
+          "instansiSlug": "badan-kependudukan-dan-keluarga-berencana-nasional"
+        },
+        {
+          "name": "Pemerintah Provinsi Daerah Khusus Ibukota Jakarta",
+          "formasi": 36,
+          "pelamarMs": 857,
+          "competitionRatio": 23.8,
+          "instansiSlug": "pemerintah-provinsi-daerah-khusus-ibukota-jakarta"
+        },
+        {
+          "name": "Pemerintah Kota Ambon",
+          "formasi": 33,
+          "pelamarMs": 562,
+          "competitionRatio": 17.0,
+          "instansiSlug": "pemerintah-kota-ambon"
+        },
+        {
+          "name": "Kementerian Lingkungan Hidup dan Kehutanan",
+          "formasi": 32,
+          "pelamarMs": 2117,
+          "competitionRatio": 66.2,
+          "instansiSlug": "kementerian-lingkungan-hidup-dan-kehutanan"
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "analis-sumber-daya-manusia-aparatur-ahli-pertama",
+      "name": "Analis Sumber Daya Manusia Aparatur Ahli Pertama",
+      "totalFormasi": 2859,
+      "totalPelamarMs": 38164,
+      "competitionRatio": 13.3,
+      "unitCount": 1609,
+      "agencyCount": 304,
+      "salaryMin": 1000000,
+      "salaryMax": 35000000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 2248,
+          "pelamarMs": 36289
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 309,
+          "pelamarMs": 1080
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 105,
+          "pelamarMs": 63
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 87,
+          "pelamarMs": 187
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 75,
+          "pelamarMs": 385
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 17,
+          "pelamarMs": 46
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 16,
+          "pelamarMs": 97
+        },
+        {
+          "label": "Putra/Putri Daerah Tertinggal",
+          "formasi": 2,
+          "pelamarMs": 17
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kementerian Agama",
+          "formasi": 265,
+          "pelamarMs": 2720,
+          "competitionRatio": 10.3,
+          "instansiSlug": "kementerian-agama"
+        },
+        {
+          "name": "Kementerian Pekerjaan Umum dan Perumahan Rakyat",
+          "formasi": 251,
+          "pelamarMs": 586,
+          "competitionRatio": 2.3,
+          "instansiSlug": "kementerian-pekerjaan-umum-dan-perumahan-rakyat"
+        },
+        {
+          "name": "Kementerian Hukum dan Hak Asasi Manusia",
+          "formasi": 115,
+          "pelamarMs": 4910,
+          "competitionRatio": 42.7,
+          "instansiSlug": "kementerian-hukum-dan-hak-asasi-manusia"
+        },
+        {
+          "name": "Pemerintah Kab. Sorong Selatan",
+          "formasi": 72,
+          "pelamarMs": 20,
+          "competitionRatio": 0.3,
+          "instansiSlug": null
+        },
+        {
+          "name": "Kementerian Kesehatan",
+          "formasi": 62,
+          "pelamarMs": 326,
+          "competitionRatio": 5.3,
+          "instansiSlug": "kementerian-kesehatan"
+        },
+        {
+          "name": "Kejaksaan Agung",
+          "formasi": 60,
+          "pelamarMs": 194,
+          "competitionRatio": 3.2,
+          "instansiSlug": "kejaksaan-agung"
+        },
+        {
+          "name": "Pemerintah Provinsi NTT",
+          "formasi": 57,
+          "pelamarMs": 371,
+          "competitionRatio": 6.5,
+          "instansiSlug": "pemerintah-provinsi-ntt"
+        },
+        {
+          "name": "Pemerintah Provinsi Papua Barat Daya",
+          "formasi": 57,
+          "pelamarMs": 229,
+          "competitionRatio": 4.0,
+          "instansiSlug": "pemerintah-provinsi-papua-barat-daya"
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "pranata-hubungan-masyarakat-ahli-pertama",
+      "name": "Pranata Hubungan Masyarakat Ahli Pertama",
+      "totalFormasi": 1882,
+      "totalPelamarMs": 24807,
+      "competitionRatio": 13.2,
+      "unitCount": 946,
+      "agencyCount": 231,
+      "salaryMin": 1000000,
+      "salaryMax": 21505700,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 1567,
+          "pelamarMs": 23945
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 108,
+          "pelamarMs": 378
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 74,
+          "pelamarMs": 201
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 46,
+          "pelamarMs": 21
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 36,
+          "pelamarMs": 34
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 32,
+          "pelamarMs": 88
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 17,
+          "pelamarMs": 130
+        },
+        {
+          "label": "Putra/Putri Daerah Tertinggal",
+          "formasi": 2,
+          "pelamarMs": 10
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kementerian Agama",
+          "formasi": 476,
+          "pelamarMs": 4866,
+          "competitionRatio": 10.2,
+          "instansiSlug": "kementerian-agama"
+        },
+        {
+          "name": "Kementerian Pekerjaan Umum dan Perumahan Rakyat",
+          "formasi": 254,
+          "pelamarMs": 735,
+          "competitionRatio": 2.9,
+          "instansiSlug": "kementerian-pekerjaan-umum-dan-perumahan-rakyat"
+        },
+        {
+          "name": "Kementerian Kesehatan",
+          "formasi": 63,
+          "pelamarMs": 597,
+          "competitionRatio": 9.5,
+          "instansiSlug": "kementerian-kesehatan"
+        },
+        {
+          "name": "Kementerian Pertanian",
+          "formasi": 54,
+          "pelamarMs": 529,
+          "competitionRatio": 9.8,
+          "instansiSlug": "kementerian-pertanian"
+        },
+        {
+          "name": "Kementerian Komunikasi dan Informatika",
+          "formasi": 50,
+          "pelamarMs": 1298,
+          "competitionRatio": 26.0,
+          "instansiSlug": "kementerian-komunikasi-dan-informatika"
+        },
+        {
+          "name": "Pemerintah Kab. Puncak Jaya",
+          "formasi": 50,
+          "pelamarMs": 29,
+          "competitionRatio": 0.6,
+          "instansiSlug": null
+        },
+        {
+          "name": "Badan Kependudukan dan Keluarga Berencana Nasional",
+          "formasi": 45,
+          "pelamarMs": 461,
+          "competitionRatio": 10.2,
+          "instansiSlug": "badan-kependudukan-dan-keluarga-berencana-nasional"
+        },
+        {
+          "name": "Pemerintah Provinsi Papua Barat Daya",
+          "formasi": 35,
+          "pelamarMs": 150,
+          "competitionRatio": 4.3,
+          "instansiSlug": "pemerintah-provinsi-papua-barat-daya"
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "penyuluh-pertanian-ahli-pertama",
+      "name": "Penyuluh Pertanian Ahli Pertama",
+      "totalFormasi": 1703,
+      "totalPelamarMs": 32093,
+      "competitionRatio": 18.8,
+      "unitCount": 275,
+      "agencyCount": 194,
+      "salaryMin": 1500000,
+      "salaryMax": 14973896,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 1435,
+          "pelamarMs": 31238
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 188,
+          "pelamarMs": 586
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 47,
+          "pelamarMs": 203
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 23,
+          "pelamarMs": 8
+        },
+        {
+          "label": "Putra/Putri Daerah Tertinggal",
+          "formasi": 7,
+          "pelamarMs": 24
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 3,
+          "pelamarMs": 34
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Pemerintah Kab. Timor Tengah Selatan",
+          "formasi": 93,
+          "pelamarMs": 423,
+          "competitionRatio": 4.5,
+          "instansiSlug": "pemerintah-kab-timor-tengah-selatan"
+        },
+        {
+          "name": "Pemerintah Kab. Sigi",
+          "formasi": 77,
+          "pelamarMs": 1192,
+          "competitionRatio": 15.5,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Konawe",
+          "formasi": 73,
+          "pelamarMs": 1258,
+          "competitionRatio": 17.2,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Maluku Barat Daya",
+          "formasi": 65,
+          "pelamarMs": 121,
+          "competitionRatio": 1.9,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Sorong Selatan",
+          "formasi": 60,
+          "pelamarMs": 21,
+          "competitionRatio": 0.3,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Berau",
+          "formasi": 45,
+          "pelamarMs": 584,
+          "competitionRatio": 13.0,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Manggarai Barat",
+          "formasi": 43,
+          "pelamarMs": 263,
+          "competitionRatio": 6.1,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Fak-Fak",
+          "formasi": 40,
+          "pelamarMs": 27,
+          "competitionRatio": 0.7,
+          "instansiSlug": null
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "pengawas-penyelenggaraan-urusan-pemerintahan-daerah-ahli-pertama",
+      "name": "Pengawas Penyelenggaraan Urusan Pemerintahan Daerah Ahli Pertama",
+      "totalFormasi": 1503,
+      "totalPelamarMs": 25985,
+      "competitionRatio": 17.3,
+      "unitCount": 572,
+      "agencyCount": 255,
+      "salaryMin": 1000000,
+      "salaryMax": 17500000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 1297,
+          "pelamarMs": 24914
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 117,
+          "pelamarMs": 530
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 36,
+          "pelamarMs": 382
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 36,
+          "pelamarMs": 19
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 13,
+          "pelamarMs": 113
+        },
+        {
+          "label": "Putra/Putri Daerah Tertinggal",
+          "formasi": 3,
+          "pelamarMs": 11
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 1,
+          "pelamarMs": 16
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Pemerintah Kab. Timor Tengah Selatan",
+          "formasi": 23,
+          "pelamarMs": 301,
+          "competitionRatio": 13.1,
+          "instansiSlug": "pemerintah-kab-timor-tengah-selatan"
+        },
+        {
+          "name": "Pemerintah Kab. Minahasa Tenggara",
+          "formasi": 21,
+          "pelamarMs": 179,
+          "competitionRatio": 8.5,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Banyuasin",
+          "formasi": 20,
+          "pelamarMs": 181,
+          "competitionRatio": 9.1,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Provinsi NTT",
+          "formasi": 20,
+          "pelamarMs": 116,
+          "competitionRatio": 5.8,
+          "instansiSlug": "pemerintah-provinsi-ntt"
+        },
+        {
+          "name": "Pemerintah Provinsi Bali",
+          "formasi": 19,
+          "pelamarMs": 1749,
+          "competitionRatio": 92.1,
+          "instansiSlug": "pemerintah-provinsi-bali"
+        },
+        {
+          "name": "Pemerintah Kab. Musi Banyuasin",
+          "formasi": 19,
+          "pelamarMs": 114,
+          "competitionRatio": 6.0,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Barito Selatan",
+          "formasi": 19,
+          "pelamarMs": 111,
+          "competitionRatio": 5.8,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Provinsi Kalimantan Selatan",
+          "formasi": 18,
+          "pelamarMs": 1022,
+          "competitionRatio": 56.8,
+          "instansiSlug": null
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "analis-pengelolaan-keuangan-apbn-ahli-pertama",
+      "name": "Analis Pengelolaan Keuangan APBN Ahli Pertama",
+      "totalFormasi": 2103,
+      "totalPelamarMs": 19556,
+      "competitionRatio": 9.3,
+      "unitCount": 1066,
+      "agencyCount": 34,
+      "salaryMin": 2000000,
+      "salaryMax": 16000000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 1895,
+          "pelamarMs": 19235
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 78,
+          "pelamarMs": 27
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 69,
+          "pelamarMs": 156
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 43,
+          "pelamarMs": 66
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 18,
+          "pelamarMs": 72
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kementerian Pekerjaan Umum dan Perumahan Rakyat",
+          "formasi": 888,
+          "pelamarMs": 2640,
+          "competitionRatio": 3.0,
+          "instansiSlug": "kementerian-pekerjaan-umum-dan-perumahan-rakyat"
+        },
+        {
+          "name": "Badan Pengawas Pemilihan Umum",
+          "formasi": 377,
+          "pelamarMs": 5392,
+          "competitionRatio": 14.3,
+          "instansiSlug": "badan-pengawas-pemilihan-umum"
+        },
+        {
+          "name": "Kementerian Agama",
+          "formasi": 228,
+          "pelamarMs": 3826,
+          "competitionRatio": 16.8,
+          "instansiSlug": "kementerian-agama"
+        },
+        {
+          "name": "Kementerian Ketenagakerjaan",
+          "formasi": 80,
+          "pelamarMs": 711,
+          "competitionRatio": 8.9,
+          "instansiSlug": "kementerian-ketenagakerjaan"
+        },
+        {
+          "name": "Kementerian Kesehatan",
+          "formasi": 79,
+          "pelamarMs": 936,
+          "competitionRatio": 11.8,
+          "instansiSlug": "kementerian-kesehatan"
+        },
+        {
+          "name": "Kementerian Komunikasi dan Informatika",
+          "formasi": 65,
+          "pelamarMs": 505,
+          "competitionRatio": 7.8,
+          "instansiSlug": "kementerian-komunikasi-dan-informatika"
+        },
+        {
+          "name": "Kementerian Lingkungan Hidup dan Kehutanan",
+          "formasi": 48,
+          "pelamarMs": 472,
+          "competitionRatio": 9.8,
+          "instansiSlug": "kementerian-lingkungan-hidup-dan-kehutanan"
+        },
+        {
+          "name": "Kementerian Pertanian",
+          "formasi": 46,
+          "pelamarMs": 497,
+          "competitionRatio": 10.8,
+          "instansiSlug": "kementerian-pertanian"
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "penghulu-ahli-pertama",
+      "name": "Penghulu Ahli Pertama",
+      "totalFormasi": 3714,
+      "totalPelamarMs": 12375,
+      "competitionRatio": 3.3,
+      "unitCount": 34,
+      "agencyCount": 1,
+      "salaryMin": 2785700,
+      "salaryMax": 6104700,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 3660,
+          "pelamarMs": 12281
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 44,
+          "pelamarMs": 92
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 10,
+          "pelamarMs": 2
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kementerian Agama",
+          "formasi": 3714,
+          "pelamarMs": 12375,
+          "competitionRatio": 3.3,
+          "instansiSlug": "kementerian-agama"
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "polisi-pamong-praja-ahli-pertama",
+      "name": "Polisi Pamong Praja Ahli Pertama",
+      "totalFormasi": 1402,
+      "totalPelamarMs": 11447,
+      "competitionRatio": 8.2,
+      "unitCount": 304,
+      "agencyCount": 187,
+      "salaryMin": 1500000,
+      "salaryMax": 15000000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 1245,
+          "pelamarMs": 11094
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 130,
+          "pelamarMs": 255
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 18,
+          "pelamarMs": 82
+        },
+        {
+          "label": "Putra/Putri Daerah Tertinggal",
+          "formasi": 5,
+          "pelamarMs": 12
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 4,
+          "pelamarMs": 4
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Pemerintah Kab. Majalengka",
+          "formasi": 58,
+          "pelamarMs": 640,
+          "competitionRatio": 11.0,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Gunung Mas",
+          "formasi": 45,
+          "pelamarMs": 305,
+          "competitionRatio": 6.8,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kota Lhokseumawe",
+          "formasi": 44,
+          "pelamarMs": 1015,
+          "competitionRatio": 23.1,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Raja Ampat",
+          "formasi": 37,
+          "pelamarMs": 18,
+          "competitionRatio": 0.5,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Minahasa Selatan",
+          "formasi": 25,
+          "pelamarMs": 138,
+          "competitionRatio": 5.5,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Penukal Abab Lematang Ilir",
+          "formasi": 25,
+          "pelamarMs": 49,
+          "competitionRatio": 2.0,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Maluku Barat Daya",
+          "formasi": 25,
+          "pelamarMs": 32,
+          "competitionRatio": 1.3,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Ogan Komering Ulu Timur",
+          "formasi": 24,
+          "pelamarMs": 126,
+          "competitionRatio": 5.2,
+          "instansiSlug": null
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "analis-keuangan-pusat-dan-daerah-ahli-pertama",
+      "name": "Analis Keuangan Pusat dan Daerah Ahli Pertama",
+      "totalFormasi": 1201,
+      "totalPelamarMs": 22631,
+      "competitionRatio": 18.8,
+      "unitCount": 728,
+      "agencyCount": 264,
+      "salaryMin": 1000000,
+      "salaryMax": 21505700,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 911,
+          "pelamarMs": 21478
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 175,
+          "pelamarMs": 656
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 66,
+          "pelamarMs": 281
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 36,
+          "pelamarMs": 19
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 12,
+          "pelamarMs": 179
+        },
+        {
+          "label": "Putra/Putri Daerah Tertinggal",
+          "formasi": 1,
+          "pelamarMs": 18
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Pemerintah Kab. Manokwari Selatan",
+          "formasi": 66,
+          "pelamarMs": 34,
+          "competitionRatio": 0.5,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Provinsi Daerah Khusus Ibukota Jakarta",
+          "formasi": 26,
+          "pelamarMs": 779,
+          "competitionRatio": 30.0,
+          "instansiSlug": "pemerintah-provinsi-daerah-khusus-ibukota-jakarta"
+        },
+        {
+          "name": "Pemerintah Kab. Malaka",
+          "formasi": 24,
+          "pelamarMs": 643,
+          "competitionRatio": 26.8,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Seluma",
+          "formasi": 23,
+          "pelamarMs": 140,
+          "competitionRatio": 6.1,
+          "instansiSlug": "pemerintah-kab-seluma"
+        },
+        {
+          "name": "Pemerintah Provinsi Sulawesi Tenggara",
+          "formasi": 22,
+          "pelamarMs": 239,
+          "competitionRatio": 10.9,
+          "instansiSlug": "pemerintah-provinsi-sulawesi-tenggara"
+        },
+        {
+          "name": "Pemerintah Kab. Keerom",
+          "formasi": 21,
+          "pelamarMs": 0,
+          "competitionRatio": 0.0,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Minahasa Selatan",
+          "formasi": 19,
+          "pelamarMs": 209,
+          "competitionRatio": 11.0,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Jember",
+          "formasi": 16,
+          "pelamarMs": 238,
+          "competitionRatio": 14.9,
+          "instansiSlug": null
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "administrator-kesehatan-ahli-pertama",
+      "name": "Administrator Kesehatan Ahli Pertama",
+      "totalFormasi": 1205,
+      "totalPelamarMs": 28431,
+      "competitionRatio": 23.6,
+      "unitCount": 643,
+      "agencyCount": 153,
+      "salaryMin": 1500000,
+      "salaryMax": 45000000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 916,
+          "pelamarMs": 26922
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 156,
+          "pelamarMs": 715
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 59,
+          "pelamarMs": 490
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 53,
+          "pelamarMs": 26
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 14,
+          "pelamarMs": 254
+        },
+        {
+          "label": "Putra/Putri Daerah Tertinggal",
+          "formasi": 6,
+          "pelamarMs": 22
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 1,
+          "pelamarMs": 2
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kementerian Kesehatan",
+          "formasi": 199,
+          "pelamarMs": 5743,
+          "competitionRatio": 28.9,
+          "instansiSlug": "kementerian-kesehatan"
+        },
+        {
+          "name": "Pemerintah Provinsi Daerah Khusus Ibukota Jakarta",
+          "formasi": 87,
+          "pelamarMs": 1882,
+          "competitionRatio": 21.6,
+          "instansiSlug": "pemerintah-provinsi-daerah-khusus-ibukota-jakarta"
+        },
+        {
+          "name": "Pemerintah Kab. Pegunungan Arfak",
+          "formasi": 79,
+          "pelamarMs": 43,
+          "competitionRatio": 0.5,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Rote Ndao",
+          "formasi": 76,
+          "pelamarMs": 161,
+          "competitionRatio": 2.1,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Provinsi Sulawesi Tenggara",
+          "formasi": 27,
+          "pelamarMs": 940,
+          "competitionRatio": 34.8,
+          "instansiSlug": "pemerintah-provinsi-sulawesi-tenggara"
+        },
+        {
+          "name": "Pemerintah Kab. Badung",
+          "formasi": 26,
+          "pelamarMs": 345,
+          "competitionRatio": 13.3,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Jayawijaya",
+          "formasi": 26,
+          "pelamarMs": 106,
+          "competitionRatio": 4.1,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Provinsi Sumatera Utara",
+          "formasi": 23,
+          "pelamarMs": 634,
+          "competitionRatio": 27.6,
+          "instansiSlug": "pemerintah-provinsi-sumatera-utara"
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "penata-kelola-bangunan-gedung-dan-kawasan-permukiman-ahli-pertama",
+      "name": "Penata Kelola Bangunan Gedung dan Kawasan Permukiman Ahli Pertama",
+      "totalFormasi": 1217,
+      "totalPelamarMs": 12114,
+      "competitionRatio": 10.0,
+      "unitCount": 417,
+      "agencyCount": 185,
+      "salaryMin": 1000000,
+      "salaryMax": 21505700,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 1099,
+          "pelamarMs": 11678
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 54,
+          "pelamarMs": 149
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 22,
+          "pelamarMs": 119
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 20,
+          "pelamarMs": 34
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 11,
+          "pelamarMs": 109
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 10,
+          "pelamarMs": 25
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 1,
+          "pelamarMs": 0
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kementerian Pekerjaan Umum dan Perumahan Rakyat",
+          "formasi": 676,
+          "pelamarMs": 4483,
+          "competitionRatio": 6.6,
+          "instansiSlug": "kementerian-pekerjaan-umum-dan-perumahan-rakyat"
+        },
+        {
+          "name": "Pemerintah Provinsi Daerah Khusus Ibukota Jakarta",
+          "formasi": 29,
+          "pelamarMs": 437,
+          "competitionRatio": 15.1,
+          "instansiSlug": "pemerintah-provinsi-daerah-khusus-ibukota-jakarta"
+        },
+        {
+          "name": "Pemerintah Kota Ambon",
+          "formasi": 22,
+          "pelamarMs": 118,
+          "competitionRatio": 5.4,
+          "instansiSlug": "pemerintah-kota-ambon"
+        },
+        {
+          "name": "Pemerintah Kab. Timor Tengah Selatan",
+          "formasi": 20,
+          "pelamarMs": 215,
+          "competitionRatio": 10.8,
+          "instansiSlug": "pemerintah-kab-timor-tengah-selatan"
+        },
+        {
+          "name": "Otorita Ibu Kota Nusantara",
+          "formasi": 16,
+          "pelamarMs": 206,
+          "competitionRatio": 12.9,
+          "instansiSlug": "otorita-ibu-kota-nusantara"
+        },
+        {
+          "name": "Pemerintah Kota Sorong",
+          "formasi": 12,
+          "pelamarMs": 41,
+          "competitionRatio": 3.4,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Provinsi NTT",
+          "formasi": 10,
+          "pelamarMs": 93,
+          "competitionRatio": 9.3,
+          "instansiSlug": "pemerintah-provinsi-ntt"
+        },
+        {
+          "name": "Pemerintah Kab. Pegunungan Bintang",
+          "formasi": 10,
+          "pelamarMs": 10,
+          "competitionRatio": 1.0,
+          "instansiSlug": null
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "penata-kelola-layanan-kesehatan",
+      "name": "Penata Kelola Layanan Kesehatan",
+      "totalFormasi": 1103,
+      "totalPelamarMs": 13498,
+      "competitionRatio": 12.2,
+      "unitCount": 587,
+      "agencyCount": 115,
+      "salaryMin": 1000000,
+      "salaryMax": 18085700,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 878,
+          "pelamarMs": 13339
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 156,
+          "pelamarMs": 80
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 41,
+          "pelamarMs": 74
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 28,
+          "pelamarMs": 5
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Pemerintah Kab. Raja Ampat",
+          "formasi": 112,
+          "pelamarMs": 44,
+          "competitionRatio": 0.4,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Lembata",
+          "formasi": 75,
+          "pelamarMs": 108,
+          "competitionRatio": 1.4,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Barito Utara",
+          "formasi": 73,
+          "pelamarMs": 228,
+          "competitionRatio": 3.1,
+          "instansiSlug": "pemerintah-kab-barito-utara"
+        },
+        {
+          "name": "Pemerintah Kab. Luwu Timur",
+          "formasi": 50,
+          "pelamarMs": 338,
+          "competitionRatio": 6.8,
+          "instansiSlug": "pemerintah-kab-luwu-timur"
+        },
+        {
+          "name": "Pemerintah Provinsi Daerah Khusus Ibukota Jakarta",
+          "formasi": 49,
+          "pelamarMs": 236,
+          "competitionRatio": 4.8,
+          "instansiSlug": "pemerintah-provinsi-daerah-khusus-ibukota-jakarta"
+        },
+        {
+          "name": "Pemerintah Kab. Kotabaru",
+          "formasi": 34,
+          "pelamarMs": 97,
+          "competitionRatio": 2.9,
+          "instansiSlug": null
+        },
+        {
+          "name": "Kementerian Kesehatan",
+          "formasi": 33,
+          "pelamarMs": 799,
+          "competitionRatio": 24.2,
+          "instansiSlug": "kementerian-kesehatan"
+        },
+        {
+          "name": "Pemerintah Provinsi Sulawesi Tenggara",
+          "formasi": 32,
+          "pelamarMs": 509,
+          "competitionRatio": 15.9,
+          "instansiSlug": "pemerintah-provinsi-sulawesi-tenggara"
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "tenaga-promosi-kesehatan-dan-ilmu-perilaku-ahli-pertama",
+      "name": "Tenaga Promosi Kesehatan dan Ilmu Perilaku Ahli Pertama",
+      "totalFormasi": 1087,
+      "totalPelamarMs": 7513,
+      "competitionRatio": 6.9,
+      "unitCount": 855,
+      "agencyCount": 166,
+      "salaryMin": 1000000,
+      "salaryMax": 30000000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 854,
+          "pelamarMs": 7221
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 160,
+          "pelamarMs": 180
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 53,
+          "pelamarMs": 109
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 19,
+          "pelamarMs": 2
+        },
+        {
+          "label": "Putra/Putri Daerah Tertinggal",
+          "formasi": 1,
+          "pelamarMs": 1
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Pemerintah Kota Surabaya",
+          "formasi": 62,
+          "pelamarMs": 179,
+          "competitionRatio": 2.9,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Kotabaru",
+          "formasi": 54,
+          "pelamarMs": 140,
+          "competitionRatio": 2.6,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Rote Ndao",
+          "formasi": 37,
+          "pelamarMs": 58,
+          "competitionRatio": 1.6,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Mimika",
+          "formasi": 35,
+          "pelamarMs": 42,
+          "competitionRatio": 1.2,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Dogiyai",
+          "formasi": 33,
+          "pelamarMs": 24,
+          "competitionRatio": 0.7,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Provinsi Daerah Khusus Ibukota Jakarta",
+          "formasi": 26,
+          "pelamarMs": 145,
+          "competitionRatio": 5.6,
+          "instansiSlug": "pemerintah-provinsi-daerah-khusus-ibukota-jakarta"
+        },
+        {
+          "name": "Pemerintah Kab. Jayawijaya",
+          "formasi": 26,
+          "pelamarMs": 19,
+          "competitionRatio": 0.7,
+          "instansiSlug": null
+        },
+        {
+          "name": "Kementerian Kesehatan",
+          "formasi": 21,
+          "pelamarMs": 325,
+          "competitionRatio": 15.5,
+          "instansiSlug": "kementerian-kesehatan"
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "bidan-ahli-pertama",
+      "name": "Bidan Ahli Pertama",
+      "totalFormasi": 1105,
+      "totalPelamarMs": 6870,
+      "competitionRatio": 6.2,
+      "unitCount": 614,
+      "agencyCount": 121,
+      "salaryMin": 1000000,
+      "salaryMax": 35000000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 908,
+          "pelamarMs": 6800
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 111,
+          "pelamarMs": 27
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 81,
+          "pelamarMs": 41
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 3,
+          "pelamarMs": 0
+        },
+        {
+          "label": "Putra/Putri Daerah Tertinggal",
+          "formasi": 2,
+          "pelamarMs": 2
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kementerian Pertahanan",
+          "formasi": 89,
+          "pelamarMs": 968,
+          "competitionRatio": 10.9,
+          "instansiSlug": "kementerian-pertahanan"
+        },
+        {
+          "name": "Pemerintah Kab. Kotabaru",
+          "formasi": 74,
+          "pelamarMs": 115,
+          "competitionRatio": 1.6,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Rote Ndao",
+          "formasi": 60,
+          "pelamarMs": 59,
+          "competitionRatio": 1.0,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Manggarai",
+          "formasi": 30,
+          "pelamarMs": 35,
+          "competitionRatio": 1.2,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Dogiyai",
+          "formasi": 27,
+          "pelamarMs": 8,
+          "competitionRatio": 0.3,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Mamberamo Raya",
+          "formasi": 27,
+          "pelamarMs": 4,
+          "competitionRatio": 0.1,
+          "instansiSlug": null
+        },
+        {
+          "name": "Kementerian Kesehatan",
+          "formasi": 26,
+          "pelamarMs": 526,
+          "competitionRatio": 20.2,
+          "instansiSlug": "kementerian-kesehatan"
+        },
+        {
+          "name": "Pemerintah Kab. Halmahera Timur",
+          "formasi": 26,
+          "pelamarMs": 31,
+          "competitionRatio": 1.2,
+          "instansiSlug": null
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "penata-kelola-perumahan-ahli-pertama",
+      "name": "Penata Kelola Perumahan Ahli Pertama",
+      "totalFormasi": 1161,
+      "totalPelamarMs": 6046,
+      "competitionRatio": 5.2,
+      "unitCount": 177,
+      "agencyCount": 79,
+      "salaryMin": 2000000,
+      "salaryMax": 14500000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 1007,
+          "pelamarMs": 5675
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 66,
+          "pelamarMs": 117
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 27,
+          "pelamarMs": 157
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 23,
+          "pelamarMs": 9
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 18,
+          "pelamarMs": 26
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 10,
+          "pelamarMs": 44
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 10,
+          "pelamarMs": 18
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kementerian Pekerjaan Umum dan Perumahan Rakyat",
+          "formasi": 974,
+          "pelamarMs": 3903,
+          "competitionRatio": 4.0,
+          "instansiSlug": "kementerian-pekerjaan-umum-dan-perumahan-rakyat"
+        },
+        {
+          "name": "Pemerintah Kab. Kutai Timur",
+          "formasi": 12,
+          "pelamarMs": 102,
+          "competitionRatio": 8.5,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Sumba Barat",
+          "formasi": 12,
+          "pelamarMs": 34,
+          "competitionRatio": 2.8,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Provinsi Papua Tengah",
+          "formasi": 10,
+          "pelamarMs": 134,
+          "competitionRatio": 13.4,
+          "instansiSlug": "pemerintah-provinsi-papua-tengah"
+        },
+        {
+          "name": "Pemerintah Kota Ambon",
+          "formasi": 10,
+          "pelamarMs": 82,
+          "competitionRatio": 8.2,
+          "instansiSlug": "pemerintah-kota-ambon"
+        },
+        {
+          "name": "Otorita Ibu Kota Nusantara",
+          "formasi": 10,
+          "pelamarMs": 49,
+          "competitionRatio": 4.9,
+          "instansiSlug": "otorita-ibu-kota-nusantara"
+        },
+        {
+          "name": "Pemerintah Kab. Mamberamo Tengah",
+          "formasi": 10,
+          "pelamarMs": 20,
+          "competitionRatio": 2.0,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Luwu Timur",
+          "formasi": 8,
+          "pelamarMs": 366,
+          "competitionRatio": 45.8,
+          "instansiSlug": "pemerintah-kab-luwu-timur"
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "penggerak-swadaya-masyarakat-ahli-pertama",
+      "name": "Penggerak Swadaya Masyarakat Ahli Pertama",
+      "totalFormasi": 945,
+      "totalPelamarMs": 12276,
+      "competitionRatio": 13.0,
+      "unitCount": 514,
+      "agencyCount": 182,
+      "salaryMin": 1000000,
+      "salaryMax": 21505700,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 710,
+          "pelamarMs": 11946
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 188,
+          "pelamarMs": 230
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 24,
+          "pelamarMs": 74
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 18,
+          "pelamarMs": 5
+        },
+        {
+          "label": "Putra/Putri Daerah Tertinggal",
+          "formasi": 3,
+          "pelamarMs": 20
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 1,
+          "pelamarMs": 1
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 1,
+          "pelamarMs": 0
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Pemerintah Kab. Raja Ampat",
+          "formasi": 107,
+          "pelamarMs": 46,
+          "competitionRatio": 0.4,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Ende",
+          "formasi": 70,
+          "pelamarMs": 639,
+          "competitionRatio": 9.1,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kota Sorong",
+          "formasi": 45,
+          "pelamarMs": 42,
+          "competitionRatio": 0.9,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Timor Tengah Selatan",
+          "formasi": 34,
+          "pelamarMs": 237,
+          "competitionRatio": 7.0,
+          "instansiSlug": "pemerintah-kab-timor-tengah-selatan"
+        },
+        {
+          "name": "Pemerintah Kota Padang",
+          "formasi": 25,
+          "pelamarMs": 252,
+          "competitionRatio": 10.1,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Seluma",
+          "formasi": 24,
+          "pelamarMs": 312,
+          "competitionRatio": 13.0,
+          "instansiSlug": "pemerintah-kab-seluma"
+        },
+        {
+          "name": "Pemerintah Kota Ambon",
+          "formasi": 20,
+          "pelamarMs": 120,
+          "competitionRatio": 6.0,
+          "instansiSlug": "pemerintah-kota-ambon"
+        },
+        {
+          "name": "Pemerintah Kab. Halmahera Utara",
+          "formasi": 20,
+          "pelamarMs": 98,
+          "competitionRatio": 4.9,
+          "instansiSlug": null
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "teknisi-sarana-dan-prasarana",
+      "name": "Teknisi Sarana dan Prasarana",
+      "totalFormasi": 1040,
+      "totalPelamarMs": 6718,
+      "competitionRatio": 6.5,
+      "unitCount": 411,
+      "agencyCount": 73,
+      "salaryMin": 1000000,
+      "salaryMax": 18085700,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 964,
+          "pelamarMs": 6586
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 39,
+          "pelamarMs": 57
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 19,
+          "pelamarMs": 41
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 10,
+          "pelamarMs": 22
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 5,
+          "pelamarMs": 4
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 2,
+          "pelamarMs": 3
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 1,
+          "pelamarMs": 5
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kementerian Pertahanan",
+          "formasi": 346,
+          "pelamarMs": 529,
+          "competitionRatio": 1.5,
+          "instansiSlug": "kementerian-pertahanan"
+        },
+        {
+          "name": "Pemerintah Kab. Barito Utara",
+          "formasi": 75,
+          "pelamarMs": 168,
+          "competitionRatio": 2.2,
+          "instansiSlug": "pemerintah-kab-barito-utara"
+        },
+        {
+          "name": "Kementerian Ketenagakerjaan",
+          "formasi": 72,
+          "pelamarMs": 671,
+          "competitionRatio": 9.3,
+          "instansiSlug": "kementerian-ketenagakerjaan"
+        },
+        {
+          "name": "Pemerintah Provinsi Daerah Khusus Ibukota Jakarta",
+          "formasi": 60,
+          "pelamarMs": 457,
+          "competitionRatio": 7.6,
+          "instansiSlug": "pemerintah-provinsi-daerah-khusus-ibukota-jakarta"
+        },
+        {
+          "name": "Badan Kepegawaian Negara",
+          "formasi": 52,
+          "pelamarMs": 332,
+          "competitionRatio": 6.4,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Aceh",
+          "formasi": 49,
+          "pelamarMs": 896,
+          "competitionRatio": 18.3,
+          "instansiSlug": "pemerintah-aceh"
+        },
+        {
+          "name": "Pemerintah Kota Ambon",
+          "formasi": 27,
+          "pelamarMs": 176,
+          "competitionRatio": 6.5,
+          "instansiSlug": "pemerintah-kota-ambon"
+        },
+        {
+          "name": "Badan Keamanan Laut RI",
+          "formasi": 22,
+          "pelamarMs": 51,
+          "competitionRatio": 2.3,
+          "instansiSlug": null
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "penyuluh-agama-ahli-pertama-penyuluh-agama-islam",
+      "name": "Penyuluh Agama Ahli Pertama — Penyuluh Agama Islam",
+      "totalFormasi": 1398,
+      "totalPelamarMs": 33737,
+      "competitionRatio": 24.1,
+      "unitCount": 34,
+      "agencyCount": 1,
+      "salaryMin": 2785700,
+      "salaryMax": 6104700,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 1386,
+          "pelamarMs": 33731
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 12,
+          "pelamarMs": 6
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kementerian Agama",
+          "formasi": 1398,
+          "pelamarMs": 33737,
+          "competitionRatio": 24.1,
+          "instansiSlug": "kementerian-agama"
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "penata-keprotokolan",
+      "name": "Penata Keprotokolan",
+      "totalFormasi": 786,
+      "totalPelamarMs": 13386,
+      "competitionRatio": 17.0,
+      "unitCount": 282,
+      "agencyCount": 203,
+      "salaryMin": 1000000,
+      "salaryMax": 18085700,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 635,
+          "pelamarMs": 12525
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 114,
+          "pelamarMs": 553
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 16,
+          "pelamarMs": 268
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 7,
+          "pelamarMs": 16
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 7,
+          "pelamarMs": 5
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 5,
+          "pelamarMs": 19
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 2,
+          "pelamarMs": 0
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Setjen Dewan Perwakilan Daerah",
+          "formasi": 78,
+          "pelamarMs": 441,
+          "competitionRatio": 5.7,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Provinsi Papua Barat Daya",
+          "formasi": 54,
+          "pelamarMs": 211,
+          "competitionRatio": 3.9,
+          "instansiSlug": "pemerintah-provinsi-papua-barat-daya"
+        },
+        {
+          "name": "Mahkamah Agung RI",
+          "formasi": 52,
+          "pelamarMs": 344,
+          "competitionRatio": 6.6,
+          "instansiSlug": "mahkamah-agung-ri"
+        },
+        {
+          "name": "Sekretariat Jenderal DPR RI",
+          "formasi": 37,
+          "pelamarMs": 740,
+          "competitionRatio": 20.0,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Provinsi Papua Tengah",
+          "formasi": 20,
+          "pelamarMs": 110,
+          "competitionRatio": 5.5,
+          "instansiSlug": "pemerintah-provinsi-papua-tengah"
+        },
+        {
+          "name": "Pemerintah Kab. Barito Utara",
+          "formasi": 18,
+          "pelamarMs": 201,
+          "competitionRatio": 11.2,
+          "instansiSlug": "pemerintah-kab-barito-utara"
+        },
+        {
+          "name": "Otorita Ibu Kota Nusantara",
+          "formasi": 17,
+          "pelamarMs": 440,
+          "competitionRatio": 25.9,
+          "instansiSlug": "otorita-ibu-kota-nusantara"
+        },
+        {
+          "name": "Pemerintah Provinsi Sulawesi Tenggara",
+          "formasi": 17,
+          "pelamarMs": 296,
+          "competitionRatio": 17.4,
+          "instansiSlug": "pemerintah-provinsi-sulawesi-tenggara"
+        }
+      ],
+      "skbMateri": [
+        {
+          "section": "Kemampuan Umum",
+          "items": [
+            "Kedudukan, tugas, fungsi, dan wewenang Lembaga Negara dalam layanan keprotokolan dalam peraturan perundang-undangan",
+            "Pengetahuan dan pemahaman dasar mengenai konsep keprotokolan berdasarkan peraturan perundangundangan",
+            "Pemahaman dasar mengenai konsep pengamanan yang berkaitan dengan administrasi/protokoler berdasarkan peraturan perundang-undangan"
+          ]
+        },
+        {
+          "section": "Kemampuan Khusus",
+          "items": [
+            "Pelayanan keprotokolan terkait tata tempat sesuai dengan peraturan perundang-undangan di bidang keprotokolan",
+            "Pelayanan keprotokolan terkait tata upacara sesuai dengan peraturan perundang-undangan di bidang keprotokolan",
+            "Pelayanan keprotokolan terkait tata penghormatan sesuai dengan peraturan perundang-undangan di bidang keprotokolan",
+            "Pelayanan keprotokolan terkait tata cara Protokol Internasional sesuai dengan peraturan perundangundangan di bidang keprotokolan",
+            "Protokol Kepresidenan dan Pejabat Negara/Presiden/Pemerintah lainnya"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "nutrisionis-ahli-pertama",
+      "name": "Nutrisionis Ahli Pertama",
+      "totalFormasi": 852,
+      "totalPelamarMs": 7156,
+      "competitionRatio": 8.4,
+      "unitCount": 640,
+      "agencyCount": 175,
+      "salaryMin": 1000000,
+      "salaryMax": 30000000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 637,
+          "pelamarMs": 7027
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 107,
+          "pelamarMs": 49
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 91,
+          "pelamarMs": 74
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 15,
+          "pelamarMs": 4
+        },
+        {
+          "label": "Putra/Putri Daerah Tertinggal",
+          "formasi": 2,
+          "pelamarMs": 2
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kementerian Kesehatan",
+          "formasi": 64,
+          "pelamarMs": 1637,
+          "competitionRatio": 25.6,
+          "instansiSlug": "kementerian-kesehatan"
+        },
+        {
+          "name": "Pemerintah Kab. Dogiyai",
+          "formasi": 34,
+          "pelamarMs": 3,
+          "competitionRatio": 0.1,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Kotabaru",
+          "formasi": 28,
+          "pelamarMs": 102,
+          "competitionRatio": 3.6,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Rote Ndao",
+          "formasi": 27,
+          "pelamarMs": 26,
+          "competitionRatio": 1.0,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Labuhanbatu Utara",
+          "formasi": 21,
+          "pelamarMs": 104,
+          "competitionRatio": 5.0,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Mamberamo Raya",
+          "formasi": 21,
+          "pelamarMs": 1,
+          "competitionRatio": 0.0,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Provinsi Papua Tengah",
+          "formasi": 20,
+          "pelamarMs": 16,
+          "competitionRatio": 0.8,
+          "instansiSlug": "pemerintah-provinsi-papua-tengah"
+        },
+        {
+          "name": "Pemerintah Kab. Manggarai",
+          "formasi": 17,
+          "pelamarMs": 21,
+          "competitionRatio": 1.2,
+          "instansiSlug": null
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "jaksa-ahli-pertama",
+      "name": "Jaksa Ahli Pertama",
+      "totalFormasi": 2000,
+      "totalPelamarMs": 11193,
+      "competitionRatio": 5.6,
+      "unitCount": 1,
+      "agencyCount": 1,
+      "salaryMin": 8544850,
+      "salaryMax": 10534350,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 1773,
+          "pelamarMs": 10585
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 200,
+          "pelamarMs": 521
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 27,
+          "pelamarMs": 87
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kejaksaan Agung",
+          "formasi": 2000,
+          "pelamarMs": 11193,
+          "competitionRatio": 5.6,
+          "instansiSlug": "kejaksaan-agung"
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "pustakawan-ahli-pertama",
+      "name": "Pustakawan Ahli Pertama",
+      "totalFormasi": 835,
+      "totalPelamarMs": 5625,
+      "competitionRatio": 6.7,
+      "unitCount": 402,
+      "agencyCount": 195,
+      "salaryMin": 1000000,
+      "salaryMax": 21505700,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 722,
+          "pelamarMs": 5547
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 46,
+          "pelamarMs": 14
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 21,
+          "pelamarMs": 20
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 17,
+          "pelamarMs": 11
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 14,
+          "pelamarMs": 7
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 8,
+          "pelamarMs": 17
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 7,
+          "pelamarMs": 9
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kementerian Agama",
+          "formasi": 128,
+          "pelamarMs": 831,
+          "competitionRatio": 6.5,
+          "instansiSlug": "kementerian-agama"
+        },
+        {
+          "name": "Kementerian Pertahanan",
+          "formasi": 74,
+          "pelamarMs": 75,
+          "competitionRatio": 1.0,
+          "instansiSlug": "kementerian-pertahanan"
+        },
+        {
+          "name": "Kementerian Pendidikan, Kebudayaan, Riset dan Teknologi",
+          "formasi": 45,
+          "pelamarMs": 172,
+          "competitionRatio": 3.8,
+          "instansiSlug": "kementerian-pendidikan-kebudayaan-riset-dan-teknologi"
+        },
+        {
+          "name": "Kejaksaan Agung",
+          "formasi": 37,
+          "pelamarMs": 20,
+          "competitionRatio": 0.5,
+          "instansiSlug": "kejaksaan-agung"
+        },
+        {
+          "name": "Perpustakaan Nasional RI",
+          "formasi": 24,
+          "pelamarMs": 568,
+          "competitionRatio": 23.7,
+          "instansiSlug": null
+        },
+        {
+          "name": "Kementerian Pertanian",
+          "formasi": 24,
+          "pelamarMs": 223,
+          "competitionRatio": 9.3,
+          "instansiSlug": "kementerian-pertanian"
+        },
+        {
+          "name": "Kementerian Kesehatan",
+          "formasi": 24,
+          "pelamarMs": 138,
+          "competitionRatio": 5.8,
+          "instansiSlug": "kementerian-kesehatan"
+        },
+        {
+          "name": "Pemerintah Kab. Maluku Barat Daya",
+          "formasi": 20,
+          "pelamarMs": 5,
+          "competitionRatio": 0.2,
+          "instansiSlug": null
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "statistisi-ahli-pertama",
+      "name": "Statistisi Ahli Pertama",
+      "totalFormasi": 756,
+      "totalPelamarMs": 9852,
+      "competitionRatio": 13.0,
+      "unitCount": 357,
+      "agencyCount": 164,
+      "salaryMin": 1000000,
+      "salaryMax": 21505700,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 636,
+          "pelamarMs": 9577
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 61,
+          "pelamarMs": 196
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 32,
+          "pelamarMs": 14
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 15,
+          "pelamarMs": 57
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 4,
+          "pelamarMs": 7
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 4,
+          "pelamarMs": 1
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 2,
+          "pelamarMs": 0
+        },
+        {
+          "label": "Diaspora",
+          "formasi": 2,
+          "pelamarMs": 0
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kementerian Agama",
+          "formasi": 229,
+          "pelamarMs": 3317,
+          "competitionRatio": 14.5,
+          "instansiSlug": "kementerian-agama"
+        },
+        {
+          "name": "Kementerian Perencanaan Pembangunan Nasional/Bappenas",
+          "formasi": 72,
+          "pelamarMs": 525,
+          "competitionRatio": 7.3,
+          "instansiSlug": "kementerian-perencanaan-pembangunan-nasional-bappenas"
+        },
+        {
+          "name": "Kejaksaan Agung",
+          "formasi": 45,
+          "pelamarMs": 272,
+          "competitionRatio": 6.0,
+          "instansiSlug": "kejaksaan-agung"
+        },
+        {
+          "name": "Badan Pangan Nasional",
+          "formasi": 24,
+          "pelamarMs": 299,
+          "competitionRatio": 12.5,
+          "instansiSlug": null
+        },
+        {
+          "name": "Kementerian Ketenagakerjaan",
+          "formasi": 20,
+          "pelamarMs": 388,
+          "competitionRatio": 19.4,
+          "instansiSlug": "kementerian-ketenagakerjaan"
+        },
+        {
+          "name": "Kementerian Pertanian",
+          "formasi": 12,
+          "pelamarMs": 98,
+          "competitionRatio": 8.2,
+          "instansiSlug": "kementerian-pertanian"
+        },
+        {
+          "name": "Pemerintah Kota Ambon",
+          "formasi": 10,
+          "pelamarMs": 146,
+          "competitionRatio": 14.6,
+          "instansiSlug": "pemerintah-kota-ambon"
+        },
+        {
+          "name": "Kementerian Perindustrian",
+          "formasi": 10,
+          "pelamarMs": 60,
+          "competitionRatio": 6.0,
+          "instansiSlug": null
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "pamong-pemerintahan",
+      "name": "Pamong Pemerintahan",
+      "totalFormasi": 865,
+      "totalPelamarMs": 4482,
+      "competitionRatio": 5.2,
+      "unitCount": 629,
+      "agencyCount": 70,
+      "salaryMin": 1000000,
+      "salaryMax": 16000000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 649,
+          "pelamarMs": 4217
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 167,
+          "pelamarMs": 215
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 39,
+          "pelamarMs": 49
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 10,
+          "pelamarMs": 1
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Pemerintah Kab. Raja Ampat",
+          "formasi": 108,
+          "pelamarMs": 14,
+          "competitionRatio": 0.1,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Sumba Tengah",
+          "formasi": 90,
+          "pelamarMs": 110,
+          "competitionRatio": 1.2,
+          "instansiSlug": "pemerintah-kab-sumba-tengah"
+        },
+        {
+          "name": "Pemerintah Kab. Manggarai Barat",
+          "formasi": 55,
+          "pelamarMs": 142,
+          "competitionRatio": 2.6,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Kutai Barat",
+          "formasi": 37,
+          "pelamarMs": 175,
+          "competitionRatio": 4.7,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Bojonegoro",
+          "formasi": 32,
+          "pelamarMs": 374,
+          "competitionRatio": 11.7,
+          "instansiSlug": "pemerintah-kab-bojonegoro"
+        },
+        {
+          "name": "Pemerintah Kab. Sanggau",
+          "formasi": 31,
+          "pelamarMs": 75,
+          "competitionRatio": 2.4,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Nduga",
+          "formasi": 28,
+          "pelamarMs": 37,
+          "competitionRatio": 1.3,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Asahan",
+          "formasi": 25,
+          "pelamarMs": 185,
+          "competitionRatio": 7.4,
+          "instansiSlug": null
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "penata-kelola-pemberdayaan-perempuan-dan-perlindungan-anak",
+      "name": "Penata Kelola Pemberdayaan Perempuan dan Perlindungan Anak",
+      "totalFormasi": 618,
+      "totalPelamarMs": 14755,
+      "competitionRatio": 23.9,
+      "unitCount": 334,
+      "agencyCount": 187,
+      "salaryMin": 1000000,
+      "salaryMax": 13275700,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 507,
+          "pelamarMs": 14414
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 63,
+          "pelamarMs": 177
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 22,
+          "pelamarMs": 22
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 16,
+          "pelamarMs": 76
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 9,
+          "pelamarMs": 56
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 1,
+          "pelamarMs": 10
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Lembaga Perlindungan Saksi dan Korban",
+          "formasi": 31,
+          "pelamarMs": 1241,
+          "competitionRatio": 40.0,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Provinsi NTT",
+          "formasi": 25,
+          "pelamarMs": 250,
+          "competitionRatio": 10.0,
+          "instansiSlug": "pemerintah-provinsi-ntt"
+        },
+        {
+          "name": "Pemerintah Kab. Barito Utara",
+          "formasi": 20,
+          "pelamarMs": 331,
+          "competitionRatio": 16.6,
+          "instansiSlug": "pemerintah-kab-barito-utara"
+        },
+        {
+          "name": "Pemerintah Kab. Lahat",
+          "formasi": 19,
+          "pelamarMs": 94,
+          "competitionRatio": 4.9,
+          "instansiSlug": null
+        },
+        {
+          "name": "Kementerian Pemberdayaan Perempuan dan Perlindungan Anak",
+          "formasi": 18,
+          "pelamarMs": 1073,
+          "competitionRatio": 59.6,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Kaimana",
+          "formasi": 14,
+          "pelamarMs": 8,
+          "competitionRatio": 0.6,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Nagan Raya",
+          "formasi": 12,
+          "pelamarMs": 327,
+          "competitionRatio": 27.2,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Manggarai",
+          "formasi": 12,
+          "pelamarMs": 183,
+          "competitionRatio": 15.2,
+          "instansiSlug": null
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "penata-kependudukan-dan-keluarga-berencana-ahli-pertama",
+      "name": "Penata Kependudukan dan Keluarga Berencana Ahli Pertama",
+      "totalFormasi": 557,
+      "totalPelamarMs": 19211,
+      "competitionRatio": 34.5,
+      "unitCount": 252,
+      "agencyCount": 151,
+      "salaryMin": 1000000,
+      "salaryMax": 21505700,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 467,
+          "pelamarMs": 18804
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 35,
+          "pelamarMs": 50
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 33,
+          "pelamarMs": 174
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 14,
+          "pelamarMs": 115
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 8,
+          "pelamarMs": 68
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Badan Kependudukan dan Keluarga Berencana Nasional",
+          "formasi": 104,
+          "pelamarMs": 10024,
+          "competitionRatio": 96.4,
+          "instansiSlug": "badan-kependudukan-dan-keluarga-berencana-nasional"
+        },
+        {
+          "name": "Pemerintah Kota Ambon",
+          "formasi": 30,
+          "pelamarMs": 247,
+          "competitionRatio": 8.2,
+          "instansiSlug": "pemerintah-kota-ambon"
+        },
+        {
+          "name": "Pemerintah Kab. Halmahera Timur",
+          "formasi": 17,
+          "pelamarMs": 63,
+          "competitionRatio": 3.7,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Lamongan",
+          "formasi": 15,
+          "pelamarMs": 475,
+          "competitionRatio": 31.7,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Musi Rawas",
+          "formasi": 14,
+          "pelamarMs": 158,
+          "competitionRatio": 11.3,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Sumba Tengah",
+          "formasi": 12,
+          "pelamarMs": 77,
+          "competitionRatio": 6.4,
+          "instansiSlug": "pemerintah-kab-sumba-tengah"
+        },
+        {
+          "name": "Pemerintah Kab. Ogan Komering Ulu Timur",
+          "formasi": 11,
+          "pelamarMs": 153,
+          "competitionRatio": 13.9,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Seluma",
+          "formasi": 11,
+          "pelamarMs": 103,
+          "competitionRatio": 9.4,
+          "instansiSlug": "pemerintah-kab-seluma"
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "penata-pertanahan-ahli-pertama",
+      "name": "Penata Pertanahan Ahli Pertama",
+      "totalFormasi": 1285,
+      "totalPelamarMs": 19390,
+      "competitionRatio": 15.1,
+      "unitCount": 27,
+      "agencyCount": 1,
+      "salaryMin": 2000000,
+      "salaryMax": 5500000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 1255,
+          "pelamarMs": 19332
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 27,
+          "pelamarMs": 31
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 3,
+          "pelamarMs": 27
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kementerian Agraria dan Tata Ruang/Badan Pertanahan Nasional",
+          "formasi": 1285,
+          "pelamarMs": 19390,
+          "competitionRatio": 15.1,
+          "instansiSlug": "kementerian-agraria-dan-tata-ruang-badan-pertanahan-nasional"
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "pekerja-sosial-ahli-pertama",
+      "name": "Pekerja Sosial Ahli Pertama",
+      "totalFormasi": 665,
+      "totalPelamarMs": 2955,
+      "competitionRatio": 4.4,
+      "unitCount": 342,
+      "agencyCount": 176,
+      "salaryMin": 1000000,
+      "salaryMax": 35000000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 576,
+          "pelamarMs": 2874
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 47,
+          "pelamarMs": 61
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 24,
+          "pelamarMs": 7
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 16,
+          "pelamarMs": 11
+        },
+        {
+          "label": "Putra/Putri Daerah Tertinggal",
+          "formasi": 2,
+          "pelamarMs": 2
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kementerian Sosial",
+          "formasi": 97,
+          "pelamarMs": 646,
+          "competitionRatio": 6.7,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Provinsi Sumatera Utara",
+          "formasi": 47,
+          "pelamarMs": 155,
+          "competitionRatio": 3.3,
+          "instansiSlug": "pemerintah-provinsi-sumatera-utara"
+        },
+        {
+          "name": "Pemerintah Kota Ambon",
+          "formasi": 29,
+          "pelamarMs": 39,
+          "competitionRatio": 1.3,
+          "instansiSlug": "pemerintah-kota-ambon"
+        },
+        {
+          "name": "Pemerintah Provinsi NTT",
+          "formasi": 20,
+          "pelamarMs": 35,
+          "competitionRatio": 1.8,
+          "instansiSlug": "pemerintah-provinsi-ntt"
+        },
+        {
+          "name": "Kementerian Kesehatan",
+          "formasi": 14,
+          "pelamarMs": 115,
+          "competitionRatio": 8.2,
+          "instansiSlug": "kementerian-kesehatan"
+        },
+        {
+          "name": "Pemerintah Provinsi Sulawesi Tenggara",
+          "formasi": 13,
+          "pelamarMs": 102,
+          "competitionRatio": 7.8,
+          "instansiSlug": "pemerintah-provinsi-sulawesi-tenggara"
+        },
+        {
+          "name": "Pemerintah Provinsi Daerah Khusus Ibukota Jakarta",
+          "formasi": 11,
+          "pelamarMs": 124,
+          "competitionRatio": 11.3,
+          "instansiSlug": "pemerintah-provinsi-daerah-khusus-ibukota-jakarta"
+        },
+        {
+          "name": "Pemerintah Kab. Timor Tengah Selatan",
+          "formasi": 11,
+          "pelamarMs": 6,
+          "competitionRatio": 0.5,
+          "instansiSlug": "pemerintah-kab-timor-tengah-selatan"
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "tenaga-sanitasi-lingkungan-ahli-pertama",
+      "name": "Tenaga Sanitasi Lingkungan Ahli Pertama",
+      "totalFormasi": 643,
+      "totalPelamarMs": 4687,
+      "competitionRatio": 7.3,
+      "unitCount": 532,
+      "agencyCount": 143,
+      "salaryMin": 1000000,
+      "salaryMax": 21505700,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 487,
+          "pelamarMs": 4521
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 105,
+          "pelamarMs": 94
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 50,
+          "pelamarMs": 70
+        },
+        {
+          "label": "Putra/Putri Daerah Tertinggal",
+          "formasi": 1,
+          "pelamarMs": 2
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kementerian Kesehatan",
+          "formasi": 32,
+          "pelamarMs": 702,
+          "competitionRatio": 21.9,
+          "instansiSlug": "kementerian-kesehatan"
+        },
+        {
+          "name": "Pemerintah Kab. Tolikara",
+          "formasi": 28,
+          "pelamarMs": 9,
+          "competitionRatio": 0.3,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Lahat",
+          "formasi": 27,
+          "pelamarMs": 55,
+          "competitionRatio": 2.0,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Dogiyai",
+          "formasi": 23,
+          "pelamarMs": 9,
+          "competitionRatio": 0.4,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Mamberamo Raya",
+          "formasi": 22,
+          "pelamarMs": 11,
+          "competitionRatio": 0.5,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Kapuas",
+          "formasi": 19,
+          "pelamarMs": 65,
+          "competitionRatio": 3.4,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Provinsi Daerah Khusus Ibukota Jakarta",
+          "formasi": 15,
+          "pelamarMs": 127,
+          "competitionRatio": 8.5,
+          "instansiSlug": "pemerintah-provinsi-daerah-khusus-ibukota-jakarta"
+        },
+        {
+          "name": "Pemerintah Kab. Labuhanbatu Utara",
+          "formasi": 15,
+          "pelamarMs": 73,
+          "competitionRatio": 4.9,
+          "instansiSlug": null
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "penata-kelola-kelautan-dan-perikanan",
+      "name": "Penata Kelola Kelautan dan Perikanan",
+      "totalFormasi": 580,
+      "totalPelamarMs": 8572,
+      "competitionRatio": 14.8,
+      "unitCount": 274,
+      "agencyCount": 130,
+      "salaryMin": 1000000,
+      "salaryMax": 13275700,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 488,
+          "pelamarMs": 8304
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 67,
+          "pelamarMs": 200
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 14,
+          "pelamarMs": 62
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 11,
+          "pelamarMs": 6
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Pemerintah Aceh",
+          "formasi": 51,
+          "pelamarMs": 1302,
+          "competitionRatio": 25.5,
+          "instansiSlug": "pemerintah-aceh"
+        },
+        {
+          "name": "Pemerintah Provinsi Jawa Timur",
+          "formasi": 41,
+          "pelamarMs": 489,
+          "competitionRatio": 11.9,
+          "instansiSlug": "pemerintah-provinsi-jawa-timur"
+        },
+        {
+          "name": "Pemerintah Kab. Barito Utara",
+          "formasi": 33,
+          "pelamarMs": 373,
+          "competitionRatio": 11.3,
+          "instansiSlug": "pemerintah-kab-barito-utara"
+        },
+        {
+          "name": "Pemerintah Provinsi Sulawesi Tengah",
+          "formasi": 29,
+          "pelamarMs": 456,
+          "competitionRatio": 15.7,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Provinsi Sulawesi Tenggara",
+          "formasi": 27,
+          "pelamarMs": 478,
+          "competitionRatio": 17.7,
+          "instansiSlug": "pemerintah-provinsi-sulawesi-tenggara"
+        },
+        {
+          "name": "Pemerintah Provinsi Kalimantan Tengah",
+          "formasi": 22,
+          "pelamarMs": 230,
+          "competitionRatio": 10.5,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Maluku Barat Daya",
+          "formasi": 19,
+          "pelamarMs": 74,
+          "competitionRatio": 3.9,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Manokwari Selatan",
+          "formasi": 16,
+          "pelamarMs": 6,
+          "competitionRatio": 0.4,
+          "instansiSlug": null
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "guru-ahli-pertama-guru-kelas",
+      "name": "Guru Ahli Pertama — Guru Kelas",
+      "totalFormasi": 554,
+      "totalPelamarMs": 35480,
+      "competitionRatio": 64.0,
+      "unitCount": 32,
+      "agencyCount": 1,
+      "salaryMin": 2785700,
+      "salaryMax": 6104700,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 519,
+          "pelamarMs": 35438
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 35,
+          "pelamarMs": 42
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kementerian Agama",
+          "formasi": 554,
+          "pelamarMs": 35480,
+          "competitionRatio": 64.0,
+          "instansiSlug": "kementerian-agama"
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "penyuluh-sosial-ahli-pertama",
+      "name": "Penyuluh Sosial Ahli Pertama",
+      "totalFormasi": 563,
+      "totalPelamarMs": 6551,
+      "competitionRatio": 11.6,
+      "unitCount": 276,
+      "agencyCount": 166,
+      "salaryMin": 1000000,
+      "salaryMax": 21505700,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 463,
+          "pelamarMs": 6381
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 65,
+          "pelamarMs": 93
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 21,
+          "pelamarMs": 32
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 12,
+          "pelamarMs": 32
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 2,
+          "pelamarMs": 13
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Pemerintah Kota Ambon",
+          "formasi": 55,
+          "pelamarMs": 84,
+          "competitionRatio": 1.5,
+          "instansiSlug": "pemerintah-kota-ambon"
+        },
+        {
+          "name": "Kementerian Sosial",
+          "formasi": 40,
+          "pelamarMs": 603,
+          "competitionRatio": 15.1,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Provinsi Sumatera Utara",
+          "formasi": 38,
+          "pelamarMs": 149,
+          "competitionRatio": 3.9,
+          "instansiSlug": "pemerintah-provinsi-sumatera-utara"
+        },
+        {
+          "name": "Pemerintah Provinsi Daerah Khusus Ibukota Jakarta",
+          "formasi": 18,
+          "pelamarMs": 118,
+          "competitionRatio": 6.6,
+          "instansiSlug": "pemerintah-provinsi-daerah-khusus-ibukota-jakarta"
+        },
+        {
+          "name": "Pemerintah Kab. Halmahera Timur",
+          "formasi": 16,
+          "pelamarMs": 42,
+          "competitionRatio": 2.6,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Pegunungan Bintang",
+          "formasi": 14,
+          "pelamarMs": 12,
+          "competitionRatio": 0.9,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Provinsi Sulawesi Tenggara",
+          "formasi": 10,
+          "pelamarMs": 274,
+          "competitionRatio": 27.4,
+          "instansiSlug": "pemerintah-provinsi-sulawesi-tenggara"
+        },
+        {
+          "name": "Pemerintah Kab. Banggai Kepulauan",
+          "formasi": 10,
+          "pelamarMs": 156,
+          "competitionRatio": 15.6,
+          "instansiSlug": null
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "pranata-laboratorium-kesehatan-ahli-pertama",
+      "name": "Pranata Laboratorium Kesehatan Ahli Pertama",
+      "totalFormasi": 576,
+      "totalPelamarMs": 5006,
+      "competitionRatio": 8.7,
+      "unitCount": 396,
+      "agencyCount": 161,
+      "salaryMin": 1000000,
+      "salaryMax": 21505700,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 475,
+          "pelamarMs": 4917
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 59,
+          "pelamarMs": 44
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 32,
+          "pelamarMs": 45
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 9,
+          "pelamarMs": 0
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 1,
+          "pelamarMs": 0
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kementerian Kesehatan",
+          "formasi": 100,
+          "pelamarMs": 1031,
+          "competitionRatio": 10.3,
+          "instansiSlug": "kementerian-kesehatan"
+        },
+        {
+          "name": "Pemerintah Kab. Tolikara",
+          "formasi": 28,
+          "pelamarMs": 8,
+          "competitionRatio": 0.3,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Provinsi Sulawesi Tenggara",
+          "formasi": 16,
+          "pelamarMs": 179,
+          "competitionRatio": 11.2,
+          "instansiSlug": "pemerintah-provinsi-sulawesi-tenggara"
+        },
+        {
+          "name": "Pemerintah Kab. Badung",
+          "formasi": 11,
+          "pelamarMs": 50,
+          "competitionRatio": 4.5,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Mamberamo Raya",
+          "formasi": 11,
+          "pelamarMs": 10,
+          "competitionRatio": 0.9,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Barito Utara",
+          "formasi": 10,
+          "pelamarMs": 23,
+          "competitionRatio": 2.3,
+          "instansiSlug": "pemerintah-kab-barito-utara"
+        },
+        {
+          "name": "Pemerintah Kab. Buru Selatan",
+          "formasi": 10,
+          "pelamarMs": 15,
+          "competitionRatio": 1.5,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Kotabaru",
+          "formasi": 9,
+          "pelamarMs": 35,
+          "competitionRatio": 3.9,
+          "instansiSlug": null
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "penata-kelola-jalan-dan-jembatan-ahli-pertama",
+      "name": "Penata Kelola Jalan dan Jembatan Ahli Pertama",
+      "totalFormasi": 554,
+      "totalPelamarMs": 7283,
+      "competitionRatio": 13.1,
+      "unitCount": 256,
+      "agencyCount": 130,
+      "salaryMin": 1000000,
+      "salaryMax": 15000000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 495,
+          "pelamarMs": 6998
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 28,
+          "pelamarMs": 99
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 20,
+          "pelamarMs": 127
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 4,
+          "pelamarMs": 18
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 3,
+          "pelamarMs": 24
+        },
+        {
+          "label": "Putra/Putri Daerah Tertinggal",
+          "formasi": 2,
+          "pelamarMs": 9
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 1,
+          "pelamarMs": 8
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 1,
+          "pelamarMs": 0
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kementerian Pekerjaan Umum dan Perumahan Rakyat",
+          "formasi": 213,
+          "pelamarMs": 2246,
+          "competitionRatio": 10.5,
+          "instansiSlug": "kementerian-pekerjaan-umum-dan-perumahan-rakyat"
+        },
+        {
+          "name": "Pemerintah Provinsi Jawa Barat",
+          "formasi": 34,
+          "pelamarMs": 404,
+          "competitionRatio": 11.9,
+          "instansiSlug": "pemerintah-provinsi-jawa-barat"
+        },
+        {
+          "name": "Pemerintah Provinsi Jawa Timur",
+          "formasi": 17,
+          "pelamarMs": 645,
+          "competitionRatio": 37.9,
+          "instansiSlug": "pemerintah-provinsi-jawa-timur"
+        },
+        {
+          "name": "Otorita Ibu Kota Nusantara",
+          "formasi": 8,
+          "pelamarMs": 65,
+          "competitionRatio": 8.1,
+          "instansiSlug": "otorita-ibu-kota-nusantara"
+        },
+        {
+          "name": "Pemerintah Kota Ambon",
+          "formasi": 8,
+          "pelamarMs": 58,
+          "competitionRatio": 7.2,
+          "instansiSlug": "pemerintah-kota-ambon"
+        },
+        {
+          "name": "Pemerintah Kab. Pegunungan Bintang",
+          "formasi": 8,
+          "pelamarMs": 15,
+          "competitionRatio": 1.9,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Muna Barat",
+          "formasi": 7,
+          "pelamarMs": 124,
+          "competitionRatio": 17.7,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Provinsi NTT",
+          "formasi": 6,
+          "pelamarMs": 182,
+          "competitionRatio": 30.3,
+          "instansiSlug": "pemerintah-provinsi-ntt"
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "pengendali-dampak-lingkungan-ahli-pertama",
+      "name": "Pengendali Dampak Lingkungan Ahli Pertama",
+      "totalFormasi": 470,
+      "totalPelamarMs": 12806,
+      "competitionRatio": 27.2,
+      "unitCount": 224,
+      "agencyCount": 157,
+      "salaryMin": 1000000,
+      "salaryMax": 21505700,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 415,
+          "pelamarMs": 12328
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 25,
+          "pelamarMs": 154
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 8,
+          "pelamarMs": 209
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 7,
+          "pelamarMs": 21
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 6,
+          "pelamarMs": 66
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 4,
+          "pelamarMs": 20
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 4,
+          "pelamarMs": 4
+        },
+        {
+          "label": "Putra/Putri Daerah Tertinggal",
+          "formasi": 1,
+          "pelamarMs": 4
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kementerian Lingkungan Hidup dan Kehutanan",
+          "formasi": 88,
+          "pelamarMs": 5834,
+          "competitionRatio": 66.3,
+          "instansiSlug": "kementerian-lingkungan-hidup-dan-kehutanan"
+        },
+        {
+          "name": "Pemerintah Kota Ambon",
+          "formasi": 30,
+          "pelamarMs": 176,
+          "competitionRatio": 5.9,
+          "instansiSlug": "pemerintah-kota-ambon"
+        },
+        {
+          "name": "Pemerintah Kab. Lingga",
+          "formasi": 10,
+          "pelamarMs": 37,
+          "competitionRatio": 3.7,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Sumba Tengah",
+          "formasi": 9,
+          "pelamarMs": 69,
+          "competitionRatio": 7.7,
+          "instansiSlug": "pemerintah-kab-sumba-tengah"
+        },
+        {
+          "name": "Pemerintah Kab. Banyuasin",
+          "formasi": 7,
+          "pelamarMs": 240,
+          "competitionRatio": 34.3,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Provinsi Sulawesi Tenggara",
+          "formasi": 7,
+          "pelamarMs": 144,
+          "competitionRatio": 20.6,
+          "instansiSlug": "pemerintah-provinsi-sulawesi-tenggara"
+        },
+        {
+          "name": "Pemerintah Kab. Sumba Barat",
+          "formasi": 7,
+          "pelamarMs": 50,
+          "competitionRatio": 7.1,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kota Surakarta",
+          "formasi": 6,
+          "pelamarMs": 254,
+          "competitionRatio": 42.3,
+          "instansiSlug": null
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "penilai-pemerintah-ahli-pertama",
+      "name": "Penilai Pemerintah Ahli Pertama",
+      "totalFormasi": 687,
+      "totalPelamarMs": 4314,
+      "competitionRatio": 6.3,
+      "unitCount": 50,
+      "agencyCount": 36,
+      "salaryMin": 2000000,
+      "salaryMax": 21505700,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 580,
+          "pelamarMs": 4092
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 51,
+          "pelamarMs": 117
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 29,
+          "pelamarMs": 45
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 20,
+          "pelamarMs": 54
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 7,
+          "pelamarMs": 6
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kejaksaan Agung",
+          "formasi": 589,
+          "pelamarMs": 3211,
+          "competitionRatio": 5.5,
+          "instansiSlug": "kejaksaan-agung"
+        },
+        {
+          "name": "Pemerintah Kota Serang",
+          "formasi": 13,
+          "pelamarMs": 496,
+          "competitionRatio": 38.2,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Pegunungan Bintang",
+          "formasi": 13,
+          "pelamarMs": 10,
+          "competitionRatio": 0.8,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Dogiyai",
+          "formasi": 10,
+          "pelamarMs": 13,
+          "competitionRatio": 1.3,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Lembata",
+          "formasi": 7,
+          "pelamarMs": 42,
+          "competitionRatio": 6.0,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Provinsi Papua Pegunungan",
+          "formasi": 6,
+          "pelamarMs": 16,
+          "competitionRatio": 2.7,
+          "instansiSlug": null
+        },
+        {
+          "name": "Otorita Ibu Kota Nusantara",
+          "formasi": 5,
+          "pelamarMs": 27,
+          "competitionRatio": 5.4,
+          "instansiSlug": "otorita-ibu-kota-nusantara"
+        },
+        {
+          "name": "Pemerintah Kab. Deiyai",
+          "formasi": 3,
+          "pelamarMs": 12,
+          "competitionRatio": 4.0,
+          "instansiSlug": null
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "pengembang-teknologi-pembelajaran-ahli-pertama",
+      "name": "Pengembang Teknologi Pembelajaran Ahli Pertama",
+      "totalFormasi": 420,
+      "totalPelamarMs": 15319,
+      "competitionRatio": 36.5,
+      "unitCount": 194,
+      "agencyCount": 84,
+      "salaryMin": 2000000,
+      "salaryMax": 50000000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 310,
+          "pelamarMs": 14518
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 45,
+          "pelamarMs": 160
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 23,
+          "pelamarMs": 382
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 14,
+          "pelamarMs": 11
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 12,
+          "pelamarMs": 28
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 11,
+          "pelamarMs": 148
+        },
+        {
+          "label": "Putra/Putri Daerah Tertinggal",
+          "formasi": 4,
+          "pelamarMs": 70
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 1,
+          "pelamarMs": 2
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kementerian Agama",
+          "formasi": 109,
+          "pelamarMs": 1596,
+          "competitionRatio": 14.6,
+          "instansiSlug": "kementerian-agama"
+        },
+        {
+          "name": "Pemerintah Provinsi Papua Tengah",
+          "formasi": 30,
+          "pelamarMs": 517,
+          "competitionRatio": 17.2,
+          "instansiSlug": "pemerintah-provinsi-papua-tengah"
+        },
+        {
+          "name": "Kementerian Pendidikan, Kebudayaan, Riset dan Teknologi",
+          "formasi": 24,
+          "pelamarMs": 144,
+          "competitionRatio": 6.0,
+          "instansiSlug": "kementerian-pendidikan-kebudayaan-riset-dan-teknologi"
+        },
+        {
+          "name": "Pemerintah Provinsi Daerah Khusus Ibukota Jakarta",
+          "formasi": 17,
+          "pelamarMs": 43,
+          "competitionRatio": 2.5,
+          "instansiSlug": "pemerintah-provinsi-daerah-khusus-ibukota-jakarta"
+        },
+        {
+          "name": "Lembaga Administrasi Negara",
+          "formasi": 16,
+          "pelamarMs": 207,
+          "competitionRatio": 12.9,
+          "instansiSlug": null
+        },
+        {
+          "name": "Kementerian Pertanian",
+          "formasi": 14,
+          "pelamarMs": 2649,
+          "competitionRatio": 189.2,
+          "instansiSlug": "kementerian-pertanian"
+        },
+        {
+          "name": "Pemerintah Kab. Seluma",
+          "formasi": 13,
+          "pelamarMs": 209,
+          "competitionRatio": 16.1,
+          "instansiSlug": "pemerintah-kab-seluma"
+        },
+        {
+          "name": "Kementerian Kesehatan",
+          "formasi": 11,
+          "pelamarMs": 66,
+          "competitionRatio": 6.0,
+          "instansiSlug": "kementerian-kesehatan"
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "pengawas-jaminan-produk-halal-ahli-pertama",
+      "name": "Pengawas Jaminan Produk Halal Ahli Pertama",
+      "totalFormasi": 698,
+      "totalPelamarMs": 15739,
+      "competitionRatio": 22.5,
+      "unitCount": 39,
+      "agencyCount": 4,
+      "salaryMin": 2000000,
+      "salaryMax": 6104700,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 680,
+          "pelamarMs": 15661
+        },
+        {
+          "label": "Putra/Putri Papua & Papua Barat",
+          "formasi": 10,
+          "pelamarMs": 1
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 5,
+          "pelamarMs": 58
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 3,
+          "pelamarMs": 19
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kementerian Agama",
+          "formasi": 686,
+          "pelamarMs": 15140,
+          "competitionRatio": 22.1,
+          "instansiSlug": "kementerian-agama"
+        },
+        {
+          "name": "Pemerintah Provinsi Sulawesi Tenggara",
+          "formasi": 10,
+          "pelamarMs": 570,
+          "competitionRatio": 57.0,
+          "instansiSlug": "pemerintah-provinsi-sulawesi-tenggara"
+        },
+        {
+          "name": "Pemerintah Kab. Seram Bagian Timur",
+          "formasi": 1,
+          "pelamarMs": 15,
+          "competitionRatio": 15.0,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Bengkayang",
+          "formasi": 1,
+          "pelamarMs": 14,
+          "competitionRatio": 14.0,
+          "instansiSlug": null
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "analis-ketahanan-pangan-ahli-pertama",
+      "name": "Analis Ketahanan Pangan Ahli Pertama",
+      "totalFormasi": 432,
+      "totalPelamarMs": 10328,
+      "competitionRatio": 23.9,
+      "unitCount": 232,
+      "agencyCount": 174,
+      "salaryMin": 1000000,
+      "salaryMax": 50000000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 341,
+          "pelamarMs": 9914
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 49,
+          "pelamarMs": 214
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 19,
+          "pelamarMs": 44
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 17,
+          "pelamarMs": 3
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 3,
+          "pelamarMs": 41
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 2,
+          "pelamarMs": 51
+        },
+        {
+          "label": "Putra/Putri Daerah Tertinggal",
+          "formasi": 1,
+          "pelamarMs": 61
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Badan Pangan Nasional",
+          "formasi": 18,
+          "pelamarMs": 1631,
+          "competitionRatio": 90.6,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Barito Utara",
+          "formasi": 13,
+          "pelamarMs": 59,
+          "competitionRatio": 4.5,
+          "instansiSlug": "pemerintah-kab-barito-utara"
+        },
+        {
+          "name": "Pemerintah Kab. Ende",
+          "formasi": 13,
+          "pelamarMs": 34,
+          "competitionRatio": 2.6,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kota Ambon",
+          "formasi": 12,
+          "pelamarMs": 96,
+          "competitionRatio": 8.0,
+          "instansiSlug": "pemerintah-kota-ambon"
+        },
+        {
+          "name": "Pemerintah Kab. Puncak Jaya",
+          "formasi": 11,
+          "pelamarMs": 7,
+          "competitionRatio": 0.6,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Sorong Selatan",
+          "formasi": 10,
+          "pelamarMs": 8,
+          "competitionRatio": 0.8,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Lembata",
+          "formasi": 9,
+          "pelamarMs": 42,
+          "competitionRatio": 4.7,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Simalungun",
+          "formasi": 8,
+          "pelamarMs": 231,
+          "competitionRatio": 28.9,
+          "instansiSlug": null
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "penata-perizinan-ahli-pertama",
+      "name": "Penata Perizinan Ahli Pertama",
+      "totalFormasi": 443,
+      "totalPelamarMs": 6702,
+      "competitionRatio": 15.1,
+      "unitCount": 189,
+      "agencyCount": 171,
+      "salaryMin": 1000000,
+      "salaryMax": 21505700,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 356,
+          "pelamarMs": 6480
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 43,
+          "pelamarMs": 133
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 21,
+          "pelamarMs": 16
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 17,
+          "pelamarMs": 46
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 5,
+          "pelamarMs": 27
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 1,
+          "pelamarMs": 0
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Pemerintah Kab. Pegunungan Bintang",
+          "formasi": 14,
+          "pelamarMs": 14,
+          "competitionRatio": 1.0,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Pemalang",
+          "formasi": 10,
+          "pelamarMs": 321,
+          "competitionRatio": 32.1,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Lamongan",
+          "formasi": 10,
+          "pelamarMs": 187,
+          "competitionRatio": 18.7,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Lebong",
+          "formasi": 10,
+          "pelamarMs": 115,
+          "competitionRatio": 11.5,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Provinsi Papua Tengah",
+          "formasi": 10,
+          "pelamarMs": 60,
+          "competitionRatio": 6.0,
+          "instansiSlug": "pemerintah-provinsi-papua-tengah"
+        },
+        {
+          "name": "Pemerintah Kota Bengkulu",
+          "formasi": 9,
+          "pelamarMs": 102,
+          "competitionRatio": 11.3,
+          "instansiSlug": null
+        },
+        {
+          "name": "Otorita Ibu Kota Nusantara",
+          "formasi": 9,
+          "pelamarMs": 61,
+          "competitionRatio": 6.8,
+          "instansiSlug": "otorita-ibu-kota-nusantara"
+        },
+        {
+          "name": "Pemerintah Kab. Banyuasin",
+          "formasi": 7,
+          "pelamarMs": 262,
+          "competitionRatio": 37.4,
+          "instansiSlug": null
+        }
+      ],
+      "skbMateri": []
+    },
+    {
+      "slug": "konselor-sdm",
+      "name": "Konselor SDM",
+      "totalFormasi": 439,
+      "totalPelamarMs": 10184,
+      "competitionRatio": 23.2,
+      "unitCount": 233,
+      "agencyCount": 86,
+      "salaryMin": 1000000,
+      "salaryMax": 17000000,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 422,
+          "pelamarMs": 10032
+        },
+        {
+          "label": "Lulusan Terbaik (Cum Laude)",
+          "formasi": 8,
+          "pelamarMs": 102
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 4,
+          "pelamarMs": 7
+        },
+        {
+          "label": "Putra/Putri Kalimantan",
+          "formasi": 2,
+          "pelamarMs": 40
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 2,
+          "pelamarMs": 3
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 1,
+          "pelamarMs": 0
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kementerian Pertahanan",
+          "formasi": 104,
+          "pelamarMs": 440,
+          "competitionRatio": 4.2,
+          "instansiSlug": "kementerian-pertahanan"
+        },
+        {
+          "name": "Kementerian Ketenagakerjaan",
+          "formasi": 78,
+          "pelamarMs": 854,
+          "competitionRatio": 10.9,
+          "instansiSlug": "kementerian-ketenagakerjaan"
+        },
+        {
+          "name": "Pemerintah Kab. Barito Utara",
+          "formasi": 43,
+          "pelamarMs": 344,
+          "competitionRatio": 8.0,
+          "instansiSlug": "pemerintah-kab-barito-utara"
+        },
+        {
+          "name": "Badan Pengawasan Keuangan dan Pembangunan",
+          "formasi": 34,
+          "pelamarMs": 2646,
+          "competitionRatio": 77.8,
+          "instansiSlug": "badan-pengawasan-keuangan-dan-pembangunan"
+        },
+        {
+          "name": "Kementerian Keuangan",
+          "formasi": 22,
+          "pelamarMs": 1302,
+          "competitionRatio": 59.2,
+          "instansiSlug": "kementerian-keuangan"
+        },
+        {
+          "name": "Pemerintah Provinsi Jawa Timur",
+          "formasi": 18,
+          "pelamarMs": 746,
+          "competitionRatio": 41.4,
+          "instansiSlug": "pemerintah-provinsi-jawa-timur"
+        },
+        {
+          "name": "Pemerintah Provinsi Sulawesi Tengah",
+          "formasi": 5,
+          "pelamarMs": 96,
+          "competitionRatio": 19.2,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Bolaang Mongondow Utara",
+          "formasi": 5,
+          "pelamarMs": 36,
+          "competitionRatio": 7.2,
+          "instansiSlug": null
+        }
+      ],
+      "skbMateri": [
+        {
+          "section": "Kemampuan Umum",
+          "items": [
+            "Regulasi mengenai kepegawaian",
+            "Undang-Undang Nomor 20 Tahun 2023 tentang ASN",
+            "Peraturan Pemerintah Nomor 11 Tahun 2017 jo. Peraturan Pemerintah Nomor 17 Tahun 2020 tentang Manajemen PNS",
+            "Peraturan Pemerintah Nomor 79 Tahun 2021 tentang Upaya Administratif dan BPASN",
+            "Peraturan Menteri PANRB Nomor 1 Tahun 2023 tentang Jabatan Fungsional",
+            "Undang-Undang Nomor 30 Tahun 2014 tentang Administrasi Pemerintahan",
+            "Peraturan Pemerintah Nomor 42 Tahun 2004 tentang Pembinaan Jiwa Korps dan Kode Etik PNS",
+            "Peraturan Pemerintah Nomor 10 Tahun 1983 jo. Peraturan Pemerintah Nomor 45 Tahun 1990 tentang Izin Perkawinan dan Perceraian Bagi PNS",
+            "Undang-Undang Nomor 11 Tahun 1969 tentang Pensiun Pegawai dan Pensiun Janda/Duda Pegawai"
+          ]
+        },
+        {
+          "section": "Kemampuan Khusus",
+          "items": [
+            "Teori motivasi",
+            "Teori hierarki kebutuhan",
+            "Teori kinerja",
+            "Teori pelayanan dan Teori kepuasan pelanggan",
+            "Teori manajemen",
+            "Unsur-unsur manajemen",
+            "Teori human capital",
+            "Peraturan Pemerintah Nomor 94 Tahun 2021 tentang Disiplin PNS",
+            "Peraturan Pemerintah Nomor 49 Tahun 2018 tentang Manajemen PPPK",
+            "Peraturan Pemerintah Nomor 30 Tahun 2019 tentang Penilaian Kinerja PNS",
+            "Peraturan Pemerintah Nomor 11 Tahun 2017 jo. Peraturan Pemerintah Nomor 17 Tahun 2020 tentang Manajemen PNS",
+            "Peraturan LAN Nomor 15 Tahun 2020 tentang Pengembangan Kompetensi PPPK",
+            "SE Menteri PANRB Nomor 28 Tahun 2021 tentang Pengembangan Kompetensi bagi PNS Melalui Jalur Pendidikan",
+            "Undang-Undang Nomor 20 Tahun 2023 tentang ASN",
+            "Peraturan BKN Nomor 24 Tahun 2017 jo. Peraturan BKN Nomor 7 Tahun 2021 tentang Tata Cara Pemberian Cuti PNS",
+            "Peraturan BKN Nomor 5 Tahun 2019 tentang Tata Cara Pelaksanaan Mutasi",
+            "Kosep dasar bimbingan dan konseling",
+            "Tujuan. Prinsip, asas dan fungsi bimbingan dan konseling",
+            "Ragam bimbingan dan konseling menurut masalah",
+            "Kualitas pribadi konselor",
+            "Keterampilan pendekatan strategi dan teknik dalam bimbingan dan konseling",
+            "Manajemen konflik",
+            "Strategi revolusi konflik dan bentuk intervensi konflik",
+            "Peraturan Menteri PANRB Nomor 22 Tahun 2021 tentang Pola Karier PNS"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "epidemiolog-kesehatan-ahli-pertama",
+      "name": "Epidemiolog Kesehatan Ahli Pertama",
+      "totalFormasi": 495,
+      "totalPelamarMs": 3725,
+      "competitionRatio": 7.5,
+      "unitCount": 390,
+      "agencyCount": 132,
+      "salaryMin": 1000000,
+      "salaryMax": 21505700,
+      "formasiTypes": [
+        {
+          "label": "Umum",
+          "formasi": 418,
+          "pelamarMs": 3648
+        },
+        {
+          "label": "Orang Asli Papua (OAP)",
+          "formasi": 52,
+          "pelamarMs": 38
+        },
+        {
+          "label": "Umum (Non-OAP)",
+          "formasi": 17,
+          "pelamarMs": 38
+        },
+        {
+          "label": "Penyandang Disabilitas",
+          "formasi": 8,
+          "pelamarMs": 1
+        }
+      ],
+      "topInstansi": [
+        {
+          "name": "Kementerian Kesehatan",
+          "formasi": 25,
+          "pelamarMs": 413,
+          "competitionRatio": 16.5,
+          "instansiSlug": "kementerian-kesehatan"
+        },
+        {
+          "name": "Pemerintah Kab. Lahat",
+          "formasi": 25,
+          "pelamarMs": 58,
+          "competitionRatio": 2.3,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Rote Ndao",
+          "formasi": 24,
+          "pelamarMs": 46,
+          "competitionRatio": 1.9,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Tambrauw",
+          "formasi": 23,
+          "pelamarMs": 0,
+          "competitionRatio": 0.0,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Berau",
+          "formasi": 14,
+          "pelamarMs": 59,
+          "competitionRatio": 4.2,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Kab. Sorong Selatan",
+          "formasi": 14,
+          "pelamarMs": 9,
+          "competitionRatio": 0.6,
+          "instansiSlug": null
+        },
+        {
+          "name": "Pemerintah Provinsi Sulawesi Tenggara",
+          "formasi": 12,
+          "pelamarMs": 228,
+          "competitionRatio": 19.0,
+          "instansiSlug": "pemerintah-provinsi-sulawesi-tenggara"
+        },
+        {
+          "name": "Pemerintah Kab. Buru Selatan",
+          "formasi": 12,
+          "pelamarMs": 19,
+          "competitionRatio": 1.6,
+          "instansiSlug": null
+        }
+      ],
+      "skbMateri": []
+    }
+  ]
+}

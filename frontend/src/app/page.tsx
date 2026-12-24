@@ -82,10 +82,13 @@ export default async function Home() {
             TIU, dan TKP berdurasi 100 menit lengkap dengan pembahasan per opsi
             dan evaluasi ambang batas.
           </p>
-          <div className="inline">
+          <div className="inline" style={{ flexWrap: "wrap" }}>
             <Link className="button" href="/catalog">
               Coba paket gratis
               <ArrowRight size={17} />
+            </Link>
+            <Link className="button button-secondary" href="/simulasi-gratis">
+              Mini Tryout Tanpa Login
             </Link>
             <Link className="button button-secondary" href="/catalog/upgrade">
               Lihat TOCPNS Pro
@@ -243,32 +246,46 @@ export default async function Home() {
         <div className="package-grid">
           {[
             {
+              href: "/simulasi-gratis",
+              badge: "15 Soal · 15 Menit",
+              title: "Mini Tryout CAT Tanpa Login",
+              description:
+                "Langsung rasakan simulasi 5 TWK, 5 TIU, dan 5 TKP di browser tanpa daftar akun, lengkap pembahasan.",
+            },
+            {
               href: "/alat/kalkulator-passing-grade-cpns",
               badge: "Alat Gratis",
               title: "Kalkulator Passing Grade 2026",
               description:
-                "Hitung skor TWK, TIU, TKP untuk jalur umum dan khusus, plus cek syarat pemakaian nilai SKD 2024.",
+                "Hitung skor TWK, TIU, TKP untuk 6 jalur resmi KepmenPANRB 674/2026, plus cek syarat nilai SKD 2024.",
             },
             {
-              href: "/panduan/passing-grade-cpns-2026",
-              badge: "KepmenPANRB 674/2026",
-              title: "Tabel Ambang Batas Resmi",
+              href: "/panduan/bank-soal-pdf",
+              badge: "14 PDF Gratis",
+              title: "Bank Soal & Drill PDF SKD",
               description:
-                "Rincian nilai ambang batas jalur umum, Cumlaude, Diaspora, Disabilitas, dan Putra/Putri Papua.",
+                "Unduh kumpulan PDF panduan cara cepat serta drill soal TWK, TIU, TKP dan pembahasan lengkap.",
             },
             {
-              href: "/panduan/kisi-kisi-skd-twk-tiu-tkp",
-              badge: "110 Soal · 100 Menit",
-              title: "Kisi-Kisi TWK, TIU & TKP",
+              href: "/panduan/skor-aman-skd-cpns",
+              badge: "Riset Data Resmi",
+              title: "Analisis Skor Aman 3× Formasi",
               description:
-                "Peta lengkap 5 materi TWK, 10 subtes TIU (verbal, numerik, figural), dan 6 domain TKP.",
+                "Pelajari jarak antara passing grade 311 dan skor aman menembus SKB berdasarkan data agregat resmi.",
             },
             {
-              href: "/panduan/latihan-twk",
-              badge: "Latihan Tanpa Login",
-              title: "Latihan TWK per Submateri",
+              href: "/panduan/latihan-tiu",
+              badge: "Latihan Mandiri",
+              title: "Latihan TWK, TIU & TKP per Topik",
               description:
-                "Enam sesi mandiri 10 soal untuk membandingkan dua opsi mirip dan mengulang soal ragu.",
+                "Pilih submateri deret angka, pekerja, silogisme, atau studi kasus TKP 6 domain tanpa batas waktu.",
+            },
+            {
+              href: "/formasi",
+              badge: "50 Instansi & SKB",
+              title: "Data Formasi & Keketatan SSCASN",
+              description:
+                "Bandingkan kuota, jumlah pelamar MS, rasio keketatan, rentang gaji, dan kisi-kisi SKB jabatan populer.",
             },
           ].map((item) => (
             <Link
