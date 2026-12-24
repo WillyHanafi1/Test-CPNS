@@ -7,10 +7,10 @@ Pilih paket, unduh PDF, lalu buka dengan pembaca PDF yang mendukung formulir unt
 | SKD | [Latihan lintas materi](soal/latihan-skd-16-soal.pdf) | 16 soal interaktif, target 15 menit |
 | SKD | [Delapan submateri](pdf/latihan-skd-40-soal.pdf) | 40 soal, lembar jawab, dan pembahasan |
 | SKD | [Panduan tips & trik SKD (Edisi 2)](soal/panduan-tips-trik-skd-cpns-2026.pdf) | 8 halaman KaTeX: strategi 100 menit & Hard-Cap 90 dtk, UUD/Pancasila/HOTS nilai & KECUALI, 4-lapis deret sulit, 6 kasus pekerja/laju kerja, KABATAKU pecahan, meja melingkar, & TKP A-S-S-P anti-skor-1 |
-| SKD | [Drill target 30 soal (Paket 1)](soal/latihan-drill-target-skd-30-soal.pdf) | 30 soal (10 TWK, 10 TIU KaTeX, 10 TKP), kunci cepat, & pembahasan detail per opsi |
-| SKD | [Drill deret, pekerja & HOTS 35 soal (Paket 2)](soal/latihan-drill-skd-paket-2-deret-pekerja-hots-35-soal.pdf) | 35 soal terverifikasi per soal (10 TWK HOTS/KECUALI, 15 TIU deret sulit & 6 kasus pekerja KaTeX, 10 TKP anti-skor-1 & preventif), kunci cepat, & pembahasan detail per opsi |
+| SKD | [Drill target 30 soal (Paket 1)](soal/latihan-drill-target-skd-30-soal.pdf) | 30 soal polos bebas *spoiler* (10 TWK, 10 TIU KaTeX, 10 TKP), kunci cepat, & label pola + pembahasan detail per opsi di Bagian II–III |
+| SKD | [Drill deret, pekerja & HOTS 35 soal (Paket 2)](soal/latihan-drill-skd-paket-2-deret-pekerja-hots-35-soal.pdf) | 35 soal polos bebas *spoiler* terverifikasi per soal (10 TWK, 15 TIU KaTeX, 10 TKP), kunci cepat, & label pola + pembahasan detail per opsi di Bagian II–III |
 | TIU | [Bank soal TIU](soal/bank-soal-tiu-super-cepat-50-soal.pdf) | 50 soal verbal, numerik, dan figural |
-| TIU | [Rasio](soal/latihan-rasio-lengkap-10-situasi-cpns-2026.pdf) | 10 situasi dengan pembahasan |
+| TIU | [Rasio](soal/latihan-rasio-lengkap-10-situasi-cpns-2026.pdf) | 10 situasi soal polos bebas *spoiler* dengan label pola & pembahasan KaTeX |
 | TIU | [Perbandingan dinamis](soal/soal-dan-pembahasan-perbandingan-dinamis-cpns-2026.pdf) | 5 soal perubahan rasio |
 | TWK | [Atlas visual](soal/atlas-visual-twk-cpns-2026.pdf) | Sejarah, lembaga negara, konsep, dan 16 soal interaktif |
 | TWK | [Lima kasus](soal/latihan-twk-5-kasus.pdf) | 5 soal dengan pembahasan pilihan jawaban |
