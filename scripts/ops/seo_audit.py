@@ -29,6 +29,8 @@ DEFAULT_BASE_URL = "https://tocpns.my.id"
 USER_AGENT = "TOCPNS-SEO-Audit/1.0 (+https://tocpns.my.id)"
 REQUIRED_DISALLOW_PATHS = ("/api/", "/admin/", "/dashboard", "/exam/", "/session/")
 AI_WORD_RE = re.compile(r"\bai\b", re.IGNORECASE)
+INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow"
+INDEXNOW_KEY_RE = re.compile(r"^[a-zA-Z0-9-]{8,128}$")
 
 
 @dataclass
@@ -551,7 +553,117 @@ def format_markdown(report: dict[str, Any]) -> str:
             ]
         )
 
+    indexnow = report.get("indexnow")
+    if isinstance(indexnow, dict):
+        lines.extend(["## IndexNow", ""])
+        if indexnow.get("skipped"):
+            lines.append(f"- _{indexnow.get('reason', 'Dilewati.')}_")
+        elif indexnow.get("ok"):
+            lines.append(
+                f"- **Berhasil (HTTP {indexnow.get('status')}):** {indexnow.get('submitted', 0)} URL dikirim "
+                f"(`{indexnow.get('key_location')}`)"
+            )
+        else:
+            lines.append(
+                f"- **Gagal (HTTP {indexnow.get('status', 0)}):** "
+                f"{indexnow.get('error') or indexnow.get('reason') or 'tidak diketahui'}"
+            )
+        lines.append("")
+
     return "\n".join(lines)
+
+
+def build_indexnow_payload(
+    base_url: str, key: str, urls: list[str]
+) -> dict[str, Any]:
+    cleaned_key = key.strip()
+    if not INDEXNOW_KEY_RE.match(cleaned_key):
+        raise ValueError("INDEXNOW_KEY harus terdiri dari 8-128 karakter alfanumerik atau tanda hubung.")
+    origin = base_url.rstrip("/")
+    parsed_origin = urlsplit(origin)
+    host = parsed_origin.netloc
+    if not parsed_origin.scheme or not host:
+        raise ValueError(f"base_url tidak valid untuk IndexNow: {base_url!r}")
+
+    deduped_urls: list[str] = []
+    seen: set[str] = set()
+    for raw_url in urls:
+        cleaned = raw_url.strip()
+        if not cleaned or cleaned in seen:
+            continue
+        if urlsplit(cleaned).netloc != host:
+            continue
+        seen.add(cleaned)
+        deduped_urls.append(cleaned)
+        if len(deduped_urls) >= 10_000:
+            break
+
+    return {
+        "host": host,
+        "key": cleaned_key,
+        "keyLocation": f"{origin}/indexnow-key.txt",
+        "urlList": deduped_urls,
+    }
+
+
+def ping_indexnow(
+    base_url: str, key: str, urls: list[str], timeout: float = 15.0
+) -> dict[str, Any]:
+    cleaned_key = (key or "").strip()
+    if not cleaned_key:
+        return {
+            "enabled": False,
+            "skipped": True,
+            "reason": "INDEXNOW_KEY tidak diatur; ping IndexNow dilewati.",
+        }
+
+    payload = build_indexnow_payload(base_url, cleaned_key, urls)
+    if not payload["urlList"]:
+        return {
+            "enabled": True,
+            "ok": False,
+            "submitted": 0,
+            "key_location": payload["keyLocation"],
+            "reason": "Tidak ada URL valid untuk dikirim ke IndexNow.",
+        }
+
+    req = Request(
+        INDEXNOW_ENDPOINT,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Content-Type": "application/json; charset=utf-8",
+            "User-Agent": USER_AGENT,
+        },
+        method="POST",
+    )
+    try:
+        with urlopen(req, timeout=timeout) as resp:
+            status = int(resp.status)
+            return {
+                "enabled": True,
+                "ok": 200 <= status < 300,
+                "status": status,
+                "submitted": len(payload["urlList"]),
+                "key_location": payload["keyLocation"],
+            }
+    except HTTPError as exc:
+        return {
+            "enabled": True,
+            "ok": False,
+            "status": int(exc.code),
+            "submitted": len(payload["urlList"]),
+            "key_location": payload["keyLocation"],
+            "error": str(exc),
+        }
+    except (URLError, TimeoutError, OSError) as exc:
+        return {
+            "enabled": True,
+            "ok": False,
+            "status": 0,
+            "submitted": len(payload["urlList"]),
+            "key_location": payload["keyLocation"],
+            "error": str(exc),
+        }
 
 
 def send_webhook_alert(report: dict[str, Any], webhook_url: str) -> None:
@@ -582,9 +694,19 @@ def main() -> int:
     parser.add_argument("--markdown-out", default="")
     parser.add_argument("--json-out", default="")
     parser.add_argument("--fail-on-error", action="store_true")
+    parser.add_argument(
+        "--ping-indexnow",
+        action="store_true",
+        help="Submit audited HTTP 200 sitemap URLs to IndexNow when INDEXNOW_KEY is set",
+    )
     args = parser.parse_args()
 
     report = run_audit(args.base_url, max_urls=args.max_urls)
+    if args.ping_indexnow:
+        indexnow_key = os.environ.get("INDEXNOW_KEY", "").strip()
+        ok_urls = [page["url"] for page in report["pages"] if page.get("status") == 200]
+        report["indexnow"] = ping_indexnow(args.base_url, indexnow_key, ok_urls)
+
     markdown = format_markdown(report)
 
     if args.markdown_out:

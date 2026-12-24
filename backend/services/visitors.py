@@ -35,8 +35,11 @@ ONLINE_ZSET_KEY = "visitors:online:v1"
 ONLINE_WINDOW_SECONDS = 300  # 5 minutes active window
 PUBLIC_VISITORS_CACHE_KEY = "visitors:public_summary:v1"
 PUBLIC_VISITORS_CACHE_TTL = 15
-ADMIN_VISITORS_CACHE_PREFIX = "visitors:admin_analytics:v1:"
+ADMIN_VISITORS_CACHE_PREFIX = "visitors:admin_analytics:v2:"
 ADMIN_VISITORS_CACHE_TTL = 30
+TRAFFIC_SOURCES_HASH_PREFIX = "visitors:sources:v1:"
+LANDING_PAGES_HASH_PREFIX = "visitors:landing:v1:"
+ATTRIBUTION_HASH_TTL = 100 * 86400  # 100 days (~covers max 90-day analytics window)
 
 _BOT_PATTERN = re.compile(
     r"(googlebot|bingbot|yandex|baiduspider|ahrefsbot|semrushbot|mj12bot|dotbot|"
@@ -56,7 +59,9 @@ _NUMERIC_SEGMENT_RE = re.compile(r"/\d+(?=/|$)")
 ALLOWED_PUBLIC_PATHS = frozenset({
     "/",
     "/account",
+    "/alat/kalkulator-passing-grade-cpns",
     "/analytics",
+    "/belajar",
     "/beranda/desain",
     "/catalog",
     "/catalog/[id]",
@@ -69,24 +74,162 @@ ALLOWED_PUBLIC_PATHS = frozenset({
     "/exam/[id]/review",
     "/faq",
     "/forgot-password",
+    "/formasi",
+    "/formasi/[slug]",
     "/history",
+    "/kisi-kisi-skb",
+    "/kisi-kisi-skb/[slug]",
     "/leaderboard",
     "/login",
+    "/panduan/bank-soal-pdf",
+    "/panduan/cara-cepat-tiu",
+    "/panduan/cara-cepat-tkp",
+    "/panduan/cara-cepat-twk",
+    "/panduan/deret-angka-tiu-cpns",
+    "/panduan/jebakan-skor-1-tkp-cpns",
     "/panduan/kisi-kisi-skd-twk-tiu-tkp",
+    "/panduan/latihan-tiu",
+    "/panduan/latihan-tkp",
+    "/panduan/latihan-twk",
+    "/panduan/pasal-uud-1945-twk-cpns",
     "/panduan/passing-grade-cpns-2026",
+    "/panduan/skor-aman-skd-cpns",
+    "/panduan/soal-perbandingan-pekerja-tiu",
     "/payment/failed",
     "/payment/success",
     "/privacy",
+    "/referral",
     "/register",
     "/reset-password",
     "/session/[id]",
     "/session/[id]/result",
     "/session/[id]/review",
+    "/simulasi-gratis",
     "/support",
+    "/tentang",
     "/terms",
     "/tips",
     "/ujian/desain",
 })
+
+_GOOGLE_HOST_RE = re.compile(r"^(?:[a-z0-9-]+\.)*google\.[a-z]{2,}(?:\.[a-z]{2,})?$")
+_YANDEX_HOST_RE = re.compile(r"^(?:[a-z0-9-]+\.)*yandex\.[a-z]{2,}(?:\.[a-z]{2,})?$")
+
+_SELF_REFERRAL_HOSTS = frozenset({
+    "tocpns.my.id",
+    "localhost",
+    "127.0.0.1",
+    "0.0.0.0",
+})
+
+_UTM_SOURCE_CHANNEL_MAP: dict[str, str] = {
+    "google": "organic_google",
+    "bing": "organic_bing",
+    "duckduckgo": "organic_bing",
+    "yahoo": "organic_bing",
+    "ecosia": "organic_bing",
+    "yandex": "organic_bing",
+    "chatgpt": "ai_search",
+    "openai": "ai_search",
+    "perplexity": "ai_search",
+    "claude": "ai_search",
+    "gemini": "ai_search",
+    "copilot": "ai_search",
+    "tiktok": "social_tiktok",
+    "instagram": "social_instagram",
+    "ig": "social_instagram",
+    "youtube": "social_youtube",
+    "yt": "social_youtube",
+    "x": "social_x",
+    "twitter": "social_x",
+    "telegram": "messaging",
+    "whatsapp": "messaging",
+    "wa": "messaging",
+    "facebook": "messaging",
+    "fb": "messaging",
+}
+
+
+def _host_matches(host: str, domain: str) -> bool:
+    return host == domain or host.endswith("." + domain)
+
+
+def _normalize_referrer_host(raw_host: str | None) -> str:
+    if not raw_host:
+        return ""
+    host = raw_host.strip().lower()
+    if not host:
+        return ""
+    if "://" in host:
+        host = host.split("://", 1)[1]
+    host = host.split("/", 1)[0].split("?", 1)[0].split("#", 1)[0]
+    host = host.split(":", 1)[0].rstrip(".")
+    if not host:
+        return ""
+    if any(_host_matches(host, own) for own in _SELF_REFERRAL_HOSTS):
+        return ""
+    return host[:128]
+
+
+def classify_traffic_source(
+    referrer_host: str | None,
+    utm_source: str | None = None,
+) -> str:
+    """Classify acquisition channel into bounded privacy-safe buckets."""
+    clean_utm = (utm_source or "").strip().lower()[:64]
+    if clean_utm in _UTM_SOURCE_CHANNEL_MAP:
+        return _UTM_SOURCE_CHANNEL_MAP[clean_utm]
+
+    host = _normalize_referrer_host(referrer_host)
+    if host:
+        # Check answer engines before generic google.* so gemini.google.com maps to ai_search
+        if any(
+            _host_matches(host, d)
+            for d in (
+                "chatgpt.com",
+                "perplexity.ai",
+                "claude.ai",
+                "gemini.google.com",
+                "copilot.microsoft.com",
+            )
+        ):
+            return "ai_search"
+        if "googlequicksearchbox" in host or _GOOGLE_HOST_RE.match(host):
+            return "organic_google"
+        if (
+            any(
+                _host_matches(host, d)
+                for d in ("bing.com", "duckduckgo.com", "yahoo.com", "ecosia.org")
+            )
+            or _YANDEX_HOST_RE.match(host)
+        ):
+            return "organic_bing"
+        if _host_matches(host, "tiktok.com"):
+            return "social_tiktok"
+        if _host_matches(host, "instagram.com"):
+            return "social_instagram"
+        if _host_matches(host, "youtube.com") or _host_matches(host, "youtu.be"):
+            return "social_youtube"
+        if any(_host_matches(host, d) for d in ("x.com", "twitter.com", "t.co")):
+            return "social_x"
+        if any(
+            _host_matches(host, d)
+            for d in (
+                "t.me",
+                "telegram.org",
+                "whatsapp.com",
+                "wa.me",
+                "facebook.com",
+                "fb.com",
+            )
+        ):
+            return "messaging"
+        return "referral_web"
+
+    if clean_utm:
+        return "referral_web"
+
+    return "direct"
 
 
 def is_bot_user_agent(user_agent: str | None) -> bool:
@@ -128,6 +271,14 @@ def normalize_visit_path(raw_path: str | None) -> str | None:
         path = "/".join(parts)
     elif path.startswith("/catalog/") and path not in {"/catalog/upgrade"}:
         path = "/catalog/[id]"
+    elif path.startswith("/formasi/"):
+        parts = path.split("/")
+        if len(parts) == 3 and parts[2]:
+            path = "/formasi/[slug]"
+    elif path.startswith("/kisi-kisi-skb/"):
+        parts = path.split("/")
+        if len(parts) == 3 and parts[2]:
+            path = "/kisi-kisi-skb/[slug]"
 
     normalized = path[:120]
     if normalized not in ALLOWED_PUBLIC_PATHS:
@@ -165,6 +316,17 @@ def _dialect_insert(db: AsyncSession, model: Any):
     if dialect == "sqlite":
         return sqlite_insert(model)
     return pg_insert(model)
+
+
+async def _hincrby(r: Any, key: str, field: str, amount: int = 1) -> None:
+    """Increment a Redis hash field safely (supports MockRedisService without hincrby)."""
+    if hasattr(r, "hincrby"):
+        await r.hincrby(key, field, amount)
+        return
+    if hasattr(r, "hget") and hasattr(r, "hset"):
+        current = await r.hget(key, field)
+        new_value = (int(current) if current is not None else 0) + amount
+        await r.hset(key, field, str(new_value))
 
 
 async def _touch_online_presence(visitor_hash: str, now_ts: float) -> int | None:
@@ -219,6 +381,8 @@ async def record_visit(
     user_agent: str,
     raw_path: str | None,
     heartbeat: bool = False,
+    referrer_host: str | None = None,
+    utm_source: str | None = None,
 ) -> dict[str, Any]:
     """Record a public page visit or active heartbeat safely and atomically."""
     if is_bot_user_agent(user_agent):
@@ -294,8 +458,22 @@ async def record_visit(
 
     await db.commit()
 
-    # Invalidate short summary caches on new visitor so counters feel responsive
+    # Record privacy-safe daily acquisition source & entry landing page in Redis hashes
+    # and invalidate short summary caches on new visitor so counters feel responsive.
     if is_new_today:
+        source_channel = classify_traffic_source(referrer_host, utm_source)
+        try:
+            r = redis_service.redis
+            sources_key = f"{TRAFFIC_SOURCES_HASH_PREFIX}{today.isoformat()}"
+            landing_key = f"{LANDING_PAGES_HASH_PREFIX}{today.isoformat()}"
+            await _hincrby(r, sources_key, source_channel, 1)
+            await _hincrby(r, landing_key, path, 1)
+            if hasattr(r, "expire"):
+                await r.expire(sources_key, ATTRIBUTION_HASH_TTL)
+                await r.expire(landing_key, ATTRIBUTION_HASH_TTL)
+        except Exception:
+            pass
+
         try:
             await redis_service.delete_cache(PUBLIC_VISITORS_CACHE_KEY)
             await redis_service.clear_pattern(f"{ADMIN_VISITORS_CACHE_PREFIX}*")
@@ -355,7 +533,12 @@ async def get_admin_visitor_analytics(db: AsyncSession, days: int = 30) -> dict[
     clamped_days = max(7, min(int(days), 90))
     cache_key = f"{ADMIN_VISITORS_CACHE_PREFIX}{clamped_days}"
     cached = await redis_service.get_cache(cache_key)
-    if isinstance(cached, dict) and "daily_trend" in cached:
+    if (
+        isinstance(cached, dict)
+        and "daily_trend" in cached
+        and "traffic_sources" in cached
+        and "top_landing_pages" in cached
+    ):
         cached["online_now"] = await get_online_count(db)
         return cached
 
@@ -450,6 +633,62 @@ async def get_admin_visitor_analytics(db: AsyncSession, days: int = 30) -> dict[
         for row in top_pages_rows
     ]
 
+    # Acquisition traffic sources aggregated from daily Redis hashes
+    source_totals: dict[str, int] = {}
+    try:
+        r = redis_service.redis
+        if hasattr(r, "hgetall"):
+            for offset in range(clamped_days):
+                d = range_start + timedelta(days=offset)
+                raw_sources = await r.hgetall(
+                    f"{TRAFFIC_SOURCES_HASH_PREFIX}{d.isoformat()}"
+                )
+                if isinstance(raw_sources, dict):
+                    for src_key, raw_count in raw_sources.items():
+                        src = (
+                            src_key.decode("utf-8")
+                            if isinstance(src_key, bytes)
+                            else str(src_key)
+                        )
+                        try:
+                            cnt = int(raw_count)
+                        except (TypeError, ValueError):
+                            cnt = 0
+                        if cnt > 0:
+                            source_totals[src] = source_totals.get(src, 0) + cnt
+    except Exception:
+        source_totals = {}
+
+    traffic_sources = [
+        {"source": src, "visitors": cnt}
+        for src, cnt in sorted(
+            source_totals.items(), key=lambda item: (-item[1], item[0])
+        )
+    ]
+
+    # Durable entry landing pages queried directly from SiteVisitorDaily.first_path
+    landing_rows = (
+        await db.execute(
+            select(
+                SiteVisitorDaily.first_path,
+                func.count(SiteVisitorDaily.visitor_hash).label("visitors"),
+            )
+            .where(
+                SiteVisitorDaily.visit_date >= range_start,
+                SiteVisitorDaily.visit_date <= today,
+                SiteVisitorDaily.first_path.is_not(None),
+            )
+            .group_by(SiteVisitorDaily.first_path)
+            .order_by(func.count(SiteVisitorDaily.visitor_hash).desc())
+            .limit(10)
+        )
+    ).all()
+    top_landing_pages = [
+        {"path": row.first_path, "visitors": int(row.visitors or 0)}
+        for row in landing_rows
+        if row.first_path
+    ]
+
     payload = {
         "online_now": int(online_now),
         "today_visitors": int(today_visitors),
@@ -461,6 +700,8 @@ async def get_admin_visitor_analytics(db: AsyncSession, days: int = 30) -> dict[
         "total_pageviews": int(total_pageviews),
         "daily_trend": daily_trend,
         "top_pages": top_pages,
+        "traffic_sources": traffic_sources,
+        "top_landing_pages": top_landing_pages,
     }
     await redis_service.set_cache(cache_key, payload, expire=ADMIN_VISITORS_CACHE_TTL)
     return payload

@@ -56,6 +56,30 @@ const STATIC_ROUTES: {
     priority: 0.88,
   },
   {
+    path: "/panduan/deret-angka-tiu-cpns",
+    lastModified: CONTENT_DATES.deretAngkaTiu,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  },
+  {
+    path: "/panduan/soal-perbandingan-pekerja-tiu",
+    lastModified: CONTENT_DATES.pekerjaTiu,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  },
+  {
+    path: "/panduan/pasal-uud-1945-twk-cpns",
+    lastModified: CONTENT_DATES.pasalUudTwk,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  },
+  {
+    path: "/panduan/jebakan-skor-1-tkp-cpns",
+    lastModified: CONTENT_DATES.jebakanSkor1Tkp,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  },
+  {
     path: "/formasi",
     lastModified: CONTENT_DATES.formasiHub,
     changeFrequency: "monthly",

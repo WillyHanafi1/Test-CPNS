@@ -153,6 +153,10 @@ test("sitemap.ts includes evergreen panduan routes and uses stable ISO timestamp
   assert.ok(urls.includes("https://tocpns.my.id/panduan/latihan-tkp"));
   assert.ok(urls.includes("https://tocpns.my.id/panduan/bank-soal-pdf"));
   assert.ok(urls.includes("https://tocpns.my.id/panduan/skor-aman-skd-cpns"));
+  assert.ok(urls.includes("https://tocpns.my.id/panduan/deret-angka-tiu-cpns"));
+  assert.ok(urls.includes("https://tocpns.my.id/panduan/soal-perbandingan-pekerja-tiu"));
+  assert.ok(urls.includes("https://tocpns.my.id/panduan/pasal-uud-1945-twk-cpns"));
+  assert.ok(urls.includes("https://tocpns.my.id/panduan/jebakan-skor-1-tkp-cpns"));
   assert.ok(urls.includes("https://tocpns.my.id/formasi"));
   assert.ok(urls.includes("https://tocpns.my.id/kisi-kisi-skb"));
   assert.ok(urls.includes("https://tocpns.my.id/tentang"));

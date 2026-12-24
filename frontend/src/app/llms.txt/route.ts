@@ -29,6 +29,10 @@ export function GET() {
 - [Latihan TIU per Submateri](https://tocpns.my.id/panduan/latihan-tiu): Lima sesi mandiri tanpa login (30 soal) meliputi silogisme, analitis, berhitung, deret angka, dan perbandingan pekerja.
 - [Cara Cepat TKP CPNS](https://tocpns.my.id/panduan/cara-cepat-tkp): Rangkuman PDF gratis kompas Skor 5 vs Skor 4, aturan prioritas dilema ganda, dan bedah 6 domain resmi TKP.
 - [Latihan TKP 6 Domain](https://tocpns.my.id/panduan/latihan-tkp): Enam sesi studi kasus tanpa login (30 soal) dengan bobot skor 5 hingga 1 dan pembahasan pembeda opsi.
+- [Cara Cepat Deret Angka TIU CPNS](https://tocpns.my.id/panduan/deret-angka-tiu-cpns): Metode 4-lapis (selisih langsung, bertingkat, larik, kombinasi) plus aturan Hard-Cap dan 6 contoh soal terverifikasi.
+- [Rumus Cepat Soal Pekerja & Perbandingan Berbalik Nilai TIU](https://tocpns.my.id/panduan/soal-perbandingan-pekerja-tiu): Bedah 6 varian soal pekerja (terhenti, 3 variabel, laju gabungan, pipa isi-kuras, dan pembulatan ke atas) beserta 6 contoh soal.
+- [Pasal Kunci UUD 1945 TWK & Anti-Jebakan KECUALI](https://tocpns.my.id/panduan/pasal-uud-1945-twk-cpns): Rangkuman pasal sering keluar Amandemen I-IV, pasangan pasal rawan tertukar (Grasi vs Amnesti, MA vs MK), protokol KECUALI, dan 5 contoh HOTS.
+- [Cara Bedakan Skor 5 vs 4 & Hindari Jebakan Skor 1 TKP](https://tocpns.my.id/panduan/jebakan-skor-1-tkp-cpns): Kompas A-S-S-P, tabel 6 domain resmi TKP, aturan dilema ganda, dan 5 studi kasus berperingkat Skor 5 hingga 1.
 
 ## Data Formasi SSCASN & Kisi-Kisi SKB
 - [Direktori Formasi & Keketatan 50 Instansi CPNS](https://tocpns.my.id/formasi): Agregasi data resmi SSCASN (kuota, jumlah pelamar MS, rasio keketatan, dan rentang gaji) pada 50 instansi terbesar.

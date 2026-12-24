@@ -348,6 +348,95 @@ export default function TipsCpnsPage() {
                 <ArrowRight size={14} aria-hidden="true" />
               </Link>
             </article>
+            <article className="panel stack" style={{ padding: 20 }}>
+              <span className="eyebrow" style={{ margin: 0 }}>RISET DATA RESMI</span>
+              <h3>Analisis Skor Aman 3× Formasi</h3>
+              <p className="muted" style={{ fontSize: 14 }}>
+                Bandingkan ambang batas 311 dengan skor aman tembus SKB berdasarkan data agregat 27.419 peserta hadir.
+              </p>
+              <Link
+                className="button button-small button-secondary"
+                href="/panduan/skor-aman-skd-cpns"
+              >
+                Baca riset skor aman
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </article>
+            <article className="panel stack" style={{ padding: 20 }}>
+              <span className="eyebrow" style={{ margin: 0 }}>14 PDF GRATIS</span>
+              <h3>Bank Soal &amp; Drill PDF SKD</h3>
+              <p className="muted" style={{ fontSize: 14 }}>
+                Unduh kumpulan PDF panduan cara cepat, drill soal polos tanpa spoiler, dan pembahasan lengkap TWK, TIU, TKP.
+              </p>
+              <Link
+                className="button button-small button-secondary"
+                href="/panduan/bank-soal-pdf"
+              >
+                Buka perpustakaan PDF
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+            </article>
+          </div>
+        </section>
+
+        <section className="panel stack" aria-labelledby="bedah-submateri-kunci">
+          <h2 id="bedah-submateri-kunci">Bedah mendalam submateri paling sering keluar</h2>
+          <div
+            className="two-column"
+            style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: 14 }}
+          >
+            {[
+              {
+                href: "/panduan/deret-angka-tiu-cpns",
+                eyebrow: "TIU NUMERIK",
+                title: "Deret Angka Metode 4-Lapis",
+                desc: "Deteksi selisih langsung, bertingkat, larik, dan kombinasi operasi dalam 15 detik.",
+              },
+              {
+                href: "/panduan/soal-perbandingan-pekerja-tiu",
+                eyebrow: "TIU SOAL CERITA",
+                title: "6 Kasus Pekerja & Laju Kerja",
+                desc: "Berbalik nilai, proyek terhenti, 3 variabel, pipa isi-kuras, hingga jebakan ceil.",
+              },
+              {
+                href: "/panduan/pasal-uud-1945-twk-cpns",
+                eyebrow: "TWK PILAR NEGARA",
+                title: "Pasal Kunci UUD 1945 & KECUALI",
+                desc: "Rangkuman Amandemen I–IV, pasangan pasal rawan tertukar, dan protokol anti-jebakan.",
+              },
+              {
+                href: "/panduan/jebakan-skor-1-tkp-cpns",
+                eyebrow: "TKP 6 DOMAIN",
+                title: "Skor 5 vs 4 & Anti-Jebakan Skor 1",
+                desc: "Kompas A-S-S-P, aturan dilema ganda, dan 5 studi kasus berperingkat Skor 5–1.",
+              },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="panel stack"
+                style={{ padding: 18, textDecoration: "none", color: "inherit" }}
+              >
+                <span className="eyebrow" style={{ margin: 0 }}>{item.eyebrow}</span>
+                <h3 style={{ margin: 0, fontSize: 16 }}>{item.title}</h3>
+                <p className="muted" style={{ margin: 0, fontSize: 13 }}>{item.desc}</p>
+              </Link>
+            ))}
+          </div>
+          <div className="inline" style={{ flexWrap: "wrap" }}>
+            <Link className="button button-small" href="/simulasi-gratis">
+              Mini Tryout 15 Soal Tanpa Login
+              <ArrowRight size={14} aria-hidden="true" />
+            </Link>
+            <Link className="button button-small button-secondary" href="/alat/kalkulator-passing-grade-cpns">
+              Kalkulator Passing Grade
+            </Link>
+            <Link className="button button-small button-secondary" href="/formasi">
+              Data Formasi 50 Instansi
+            </Link>
+            <Link className="button button-small button-secondary" href="/kisi-kisi-skb">
+              Kisi-Kisi SKB 50 Jabatan
+            </Link>
           </div>
         </section>
 

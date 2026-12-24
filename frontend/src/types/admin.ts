@@ -284,6 +284,16 @@ export interface VisitorTopPage {
   pageviews: number;
 }
 
+export interface VisitorTrafficSource {
+  source: string;
+  visitors: number;
+}
+
+export interface VisitorLandingPage {
+  path: string;
+  visitors: number;
+}
+
 export interface AdminVisitorAnalytics {
   online_now: number;
   today_visitors: number;
@@ -295,4 +305,6 @@ export interface AdminVisitorAnalytics {
   total_pageviews: number;
   daily_trend: VisitorDailyPoint[];
   top_pages: VisitorTopPage[];
+  traffic_sources?: VisitorTrafficSource[];
+  top_landing_pages?: VisitorLandingPage[];
 }

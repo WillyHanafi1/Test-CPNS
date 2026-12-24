@@ -1,3 +1,5 @@
+from typing import Optional
+
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, Field
 from sqlalchemy import select, func
@@ -17,6 +19,8 @@ PUBLIC_STATS_CACHE_TTL = 3600
 class VisitBeaconRequest(BaseModel):
     path: str = Field(default="/", max_length=256)
     heartbeat: bool = False
+    referrer_host: Optional[str] = Field(default=None, max_length=128)
+    utm_source: Optional[str] = Field(default=None, max_length=64)
 
 
 @router.get("/stats")
@@ -92,6 +96,8 @@ async def track_visit(
         user_agent=user_agent,
         raw_path=body.path,
         heartbeat=body.heartbeat,
+        referrer_host=body.referrer_host,
+        utm_source=body.utm_source,
     )
 
 

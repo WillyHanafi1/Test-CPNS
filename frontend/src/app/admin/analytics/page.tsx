@@ -46,21 +46,57 @@ import type {
 
 const PAGE_LABELS: Record<string, string> = {
   "/": "Beranda",
+  "/alat/kalkulator-passing-grade-cpns": "Kalkulator Passing Grade CPNS",
+  "/belajar": "Pusat Belajar SKD",
   "/catalog": "Katalog paket soal",
   "/catalog/[id]": "Detail & persiapan paket",
   "/catalog/upgrade": "Halaman TOCPNS Pro",
   "/dashboard": "Beranda peserta",
   "/donasi": "Halaman donasi",
   "/faq": "Bantuan & FAQ",
+  "/formasi": "Direktori Formasi CPNS",
+  "/formasi/[slug]": "Detail Formasi Instansi",
   "/history": "Riwayat ujian",
+  "/kisi-kisi-skb": "Kisi-Kisi SKB CPNS",
+  "/kisi-kisi-skb/[slug]": "Detail Kisi-Kisi SKB",
   "/leaderboard": "Peringkat nasional",
   "/login": "Masuk akun",
+  "/panduan/bank-soal-pdf": "Bank Soal SKD PDF",
+  "/panduan/cara-cepat-tiu": "Cara Cepat TIU",
+  "/panduan/cara-cepat-tkp": "Cara Cepat TKP",
+  "/panduan/cara-cepat-twk": "Cara Cepat TWK",
+  "/panduan/deret-angka-tiu-cpns": "Panduan Deret Angka TIU",
+  "/panduan/jebakan-skor-1-tkp-cpns": "Jebakan Skor 1 TKP",
+  "/panduan/kisi-kisi-skd-twk-tiu-tkp": "Kisi-Kisi SKD TWK TIU TKP",
+  "/panduan/latihan-tiu": "Latihan Soal TIU",
+  "/panduan/latihan-tkp": "Latihan Soal TKP",
+  "/panduan/latihan-twk": "Latihan Soal TWK",
+  "/panduan/pasal-uud-1945-twk-cpns": "Pasal UUD 1945 TWK",
+  "/panduan/passing-grade-cpns-2026": "Passing Grade CPNS 2026",
+  "/panduan/skor-aman-skd-cpns": "Skor Aman SKD CPNS",
+  "/panduan/soal-perbandingan-pekerja-tiu": "Soal Perbandingan Pekerja TIU",
+  "/referral": "Program Referral",
   "/register": "Daftar akun",
   "/session/[id]": "Ruang ujian CAT",
   "/session/[id]/result": "Hasil ujian",
   "/session/[id]/review": "Pembahasan ujian",
+  "/simulasi-gratis": "Simulasi CAT Gratis",
   "/support": "Kontak & bantuan",
+  "/tentang": "Tentang TOCPNS",
   "/tips": "Tips CPNS",
+};
+
+const TRAFFIC_SOURCE_LABELS: Record<string, string> = {
+  organic_google: "Google Organik",
+  organic_bing: "Bing & Mesin Pencari Lain",
+  ai_search: "Mesin Jawaban",
+  social_tiktok: "TikTok",
+  social_instagram: "Instagram",
+  social_youtube: "YouTube",
+  social_x: "X / Twitter",
+  messaging: "Telegram / WhatsApp / FB",
+  referral_web: "Referral Web",
+  direct: "Langsung (Direct)",
 };
 
 const CHART_COLORS = [
@@ -102,6 +138,13 @@ export default function AnalyticsAdmin() {
   const maxAttempts = topAttempted[0]?.attempts || 1;
   const topPages = (vis?.top_pages ?? []).filter((page) => donationsEnabled || !page.path.startsWith("/donasi"));
   const maxPageviews = topPages[0]?.pageviews || 1;
+  const trafficSources = vis?.traffic_sources ?? [];
+  const totalSourceVisitors = trafficSources.reduce((acc, item) => acc + item.visitors, 0);
+  const maxSourceVisitors = trafficSources[0]?.visitors || 1;
+  const topLandingPages = (vis?.top_landing_pages ?? []).filter(
+    (page) => donationsEnabled || !page.path.startsWith("/donasi"),
+  );
+  const maxLandingVisitors = topLandingPages[0]?.visitors || 1;
 
   return (
     <div className="space-y-6">
@@ -423,6 +466,141 @@ export default function AnalyticsAdmin() {
                           />
                         </div>
                         <span className="text-[11px] font-mono text-muted">
+                          {item.path}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Sumber Trafik & Halaman Pendaratan SEO */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <div className="rounded-2xl border border-line bg-surface p-5">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 className="text-sm font-semibold text-ink">
+                  Sumber Trafik Akuisisi ({days} hari)
+                </h3>
+                <p className="text-xs text-muted">
+                  Saluran masuk pengunjung unik (referrer domain & UTM ramah privasi)
+                </p>
+              </div>
+              {totalSourceVisitors > 0 && (
+                <AdminBadge tone="neutral">
+                  {totalSourceVisitors.toLocaleString("id-ID")} sesi unik
+                </AdminBadge>
+              )}
+            </div>
+            {visitors.loading ? (
+              <div className="space-y-2.5">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <div
+                    key={i}
+                    className="h-9 rounded-lg bg-surface-subtle animate-pulse"
+                  />
+                ))}
+              </div>
+            ) : trafficSources.length === 0 ? (
+              <div className="rounded-xl border border-dashed border-line bg-surface-subtle/40 p-6 text-center text-xs text-muted">
+                Belum ada atribusi sumber trafik pada rentang {days} hari ini.
+              </div>
+            ) : (
+              <div className="space-y-2.5">
+                {trafficSources.map((item) => {
+                  const widthPct = Math.max(
+                    6,
+                    Math.round((item.visitors / maxSourceVisitors) * 100),
+                  );
+                  const sharePct =
+                    totalSourceVisitors > 0
+                      ? Math.round((item.visitors / totalSourceVisitors) * 100)
+                      : 0;
+                  const isOrganic =
+                    item.source === "organic_google" ||
+                    item.source === "organic_bing" ||
+                    item.source === "ai_search";
+                  return (
+                    <div key={item.source} className="space-y-1">
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <span className="truncate font-medium text-ink">
+                          {TRAFFIC_SOURCE_LABELS[item.source] ?? item.source}
+                        </span>
+                        <span className="shrink-0 font-semibold text-ink tabular-nums">
+                          {item.visitors.toLocaleString("id-ID")}{" "}
+                          <span className="font-normal text-muted">
+                            ({sharePct}%)
+                          </span>
+                        </span>
+                      </div>
+                      <div className="h-1.5 w-full rounded-full bg-surface-hover overflow-hidden">
+                        <div
+                          className={`h-full rounded-full ${
+                            isOrganic ? "bg-success-solid" : "bg-accent-solid"
+                          }`}
+                          style={{ width: `${widthPct}%` }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          <div className="rounded-2xl border border-line bg-surface p-5">
+            <div className="mb-4">
+              <h3 className="text-sm font-semibold text-ink">
+                Halaman Pendaratan SEO ({days} hari)
+              </h3>
+              <p className="text-xs text-muted">
+                Halaman pertama yang dibuka pengunjung unik harian
+              </p>
+            </div>
+            {visitors.loading ? (
+              <div className="space-y-2.5">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <div
+                    key={i}
+                    className="h-10 rounded-lg bg-surface-subtle animate-pulse"
+                  />
+                ))}
+              </div>
+            ) : topLandingPages.length === 0 ? (
+              <div className="rounded-xl border border-dashed border-line bg-surface-subtle/40 p-6 text-center text-xs text-muted">
+                Belum ada halaman pendaratan tercatat pada rentang waktu ini.
+              </div>
+            ) : (
+              <div className="space-y-2.5">
+                {topLandingPages.map((item) => {
+                  const widthPct = Math.max(
+                    6,
+                    Math.round((item.visitors / maxLandingVisitors) * 100),
+                  );
+                  return (
+                    <div key={item.path} className="space-y-1">
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <span
+                          className="truncate font-medium text-ink"
+                          title={item.path}
+                        >
+                          {PAGE_LABELS[item.path] ?? item.path}
+                        </span>
+                        <span className="shrink-0 font-semibold text-ink tabular-nums">
+                          {item.visitors.toLocaleString("id-ID")} pengunjung
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <div className="h-1.5 flex-1 rounded-full bg-surface-hover overflow-hidden">
+                          <div
+                            className="h-full rounded-full bg-success-solid"
+                            style={{ width: `${widthPct}%` }}
+                          />
+                        </div>
+                        <span className="text-[11px] font-mono text-muted truncate max-w-[45%]">
                           {item.path}
                         </span>
                       </div>

@@ -132,6 +132,44 @@ class SeoAuditTests(unittest.TestCase):
         self.assertIn("OK (404)", md)
         self.assertIn("GSC_SERVICE_ACCOUNT_JSON", md)
 
+    def test_build_indexnow_payload_filters_host_and_deduplicates(self):
+        payload = seo_audit.build_indexnow_payload(
+            "https://tocpns.my.id/",
+            "abcd1234-ef56-7890",
+            [
+                "https://tocpns.my.id/",
+                "https://tocpns.my.id/simulasi-gratis",
+                "https://tocpns.my.id/simulasi-gratis",
+                "https://other.example.com/ignored",
+            ],
+        )
+        self.assertEqual(payload["host"], "tocpns.my.id")
+        self.assertEqual(payload["key"], "abcd1234-ef56-7890")
+        self.assertEqual(payload["keyLocation"], "https://tocpns.my.id/indexnow-key.txt")
+        self.assertEqual(
+            payload["urlList"],
+            [
+                "https://tocpns.my.id/",
+                "https://tocpns.my.id/simulasi-gratis",
+            ],
+        )
+
+        with self.assertRaises(ValueError):
+            seo_audit.build_indexnow_payload(
+                "https://tocpns.my.id",
+                "short",
+                ["https://tocpns.my.id/"],
+            )
+
+    def test_ping_indexnow_skips_cleanly_when_key_unset(self):
+        res = seo_audit.ping_indexnow(
+            "https://tocpns.my.id",
+            "",
+            ["https://tocpns.my.id/"],
+        )
+        self.assertFalse(res["enabled"])
+        self.assertTrue(res["skipped"])
+
 
 if __name__ == "__main__":
     unittest.main()
