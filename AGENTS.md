@@ -15,7 +15,8 @@ Pemilik proyek adalah developer sekaligus peserta CPNS yang rutin mengerjakan tr
 1. **Baca konteks & riwayat lokal (bukan publik)**:
    - Baca profil akun peserta di `output/pribadi/review-profile.md` (email, `user_id`, `project_id` Supabase, target skor).
    - Baca log evaluasi sebelumnya di `output/pribadi/exam-review-log.md` agar analisis bersifat longitudinal dan mengecek apakah kelemahan ujian sebelumnya sudah membaik atau kambuh.
-   - **Privasi mutlak**: Jangan pernah menuliskan email, identitas, nilai, jawaban, atau laporan pribadi ke berkas yang dilacak Git (`AGENTS.md`, `output/soal/`, `docs/`, dll.). Simpan seluruh profil dan laporan pribadi hanya di `output/pribadi/` (diabaikan Git).
+   - Jika `output/pribadi/review-profile.md` atau `exam-review-log.md` belum ada di perangkat kerja saat ini (karena diabaikan Git), temukan akun pemilik secara *read-only* melalui Supabase lalu buat ulang kedua berkas lokal tersebut di `output/pribadi/`.
+   - **Privasi mutlak**: Jangan pernah menuliskan email, identitas, `user_id`, nilai, jawaban, atau laporan pribadi ke berkas yang dilacak Git (`AGENTS.md`, `output/soal/`, `output/README.md`, `docs/`, dll.). Simpan seluruh profil dan laporan pribadi hanya di `output/pribadi/` (diabaikan Git).
 
 2. **Ambil & verifikasi data terbaru dari database**:
    - Query seluruh sesi selesai non-preview (`status = 'finished'` dan `COALESCE(is_preview, false) = false`) milik akun pada `review-profile.md`, urut berdasarkan `start_time ASC` (Ujian #1, #2, #3, dst.).
@@ -25,11 +26,16 @@ Pemilik proyek adalah developer sekaligus peserta CPNS yang rutin mengerjakan tr
 3. **Wajib sajikan analisis 6 dimensi secara mendalam**:
    - **Tren lintas ujian (#1 → terbaru)**: perbandingan skor `TWK`, `TIU`, `TKP`, total, jumlah kosong, durasi, delta antar-ujian, dan jarak ke target skor.
    - **Peta submateri (`sub_category`)**: per ujian dan kumulatif (persentase skor maksimal, poin hilang, tren naik/turun/stagnan).
-   - **Bedah akar masalah per soal salah/kosong/suboptimal**: jangan hanya angka — klasifikasikan pola kesalahan konsep/nalar pada setiap soal TWK salah/kosong, TIU salah/kosong, dan TKP skor ≤ 3 (atau revisi merugikan).
-   - **Audit waktu & perilaku pengerjaan** (dari `exam_session_analytics` & `exam_question_analytics`): urutan segmen, distribusi waktu per segmen, soal penyedot waktu (≥ 2 menit), jawaban terburu-buru (≤ 20 detik dengan poin < 5), dampak revisi (`improved`, `worsened`, `net` per segmen), serta efektivitas *skip/revisit*.
-   - **Audit tindak lanjut dari ujian sebelumnya**: evaluasi langsung apakah target perbaikan dari review sebelumnya tercapai atau masih berulang.
-   - **Rencana latihan terukur**: prioritas drill per submateri + aturan eksekusi waktu/strategi + target skor konkret untuk ujian berikutnya.
+   - **Bedah akar masalah per soal salah/kosong/suboptimal**: jangan hanya angka — klasifikasikan pola kesalahan konsep/nalar pada setiap soal TWK salah/kosong (termasuk deteksi jebakan kata `KECUALI`/`BUKAN`, preposisi pembunuh subjek, dan HOTS nilai), TIU salah/kosong atau lambat (khususnya klasifikasi pola **Deret Angka** 4-lapis dan 6 varian **Pekerja/Laju Kerja/Berbalik Nilai**), serta TKP skor ≤ 3 atau revisi merugikan (wajib tampilkan distribusi skor `5/4/3/2/1` dan audit khusus setiap **jebakan skor 1**).
+   - **Audit waktu & perilaku pengerjaan** (dari `exam_session_analytics` & `exam_question_analytics`): urutan segmen, distribusi waktu per segmen, soal penyedot waktu (≥ 2 menit, pisahkan mana yang benar vs mana yang membakar waktu untuk 0 poin), jawaban terburu-buru (≤ 20 detik dengan poin < 5), dampak revisi (`improved`, `worsened`, `net` per segmen — termasuk deteksi *revisi bolak-balik* yang sempat mengklik kunci benar lalu meninggalkannya), serta efektivitas *skip/revisit*.
+   - **Audit tindak lanjut dari ujian sebelumnya**: evaluasi langsung apakah target perbaikan dari review sebelumnya tercapai, sebagian kambuh, atau muncul kelemahan baru.
+   - **Rencana latihan terukur**: prioritas drill per submateri + aturan eksekusi waktu/strategi + target skor & target perilaku konkret untuk ujian berikutnya.
 
-4. **Perbarui log berkelanjutan**:
+4. **Perbarui log berkelanjutan & materi belajar publik (jika diminta)**:
    - Tambahkan hasil analisis ujian terbaru dan pembaruan peta kelemahan ke `output/pribadi/exam-review-log.md` agar siap dipakai sebagai baseline untuk ujian berikutnya.
    - Review ujian bersifat *read-only* terhadap database produksi; jangan mengubah skema/data DB atau melakukan deployment.
+   - Apabila pemilik juga meminta pembaruan **panduan tips & trik** atau **PDF drill soal** di `output/soal/`:
+     - Pastikan materi 100% publik & bebas data pribadi (tanpa nama, email, skor, atau riwayat peserta).
+     - Gunakan pipeline HTML + KaTeX → PDF yang bersih agar rumus matematika tidak bertabrakan dan tata letak rapi.
+     - **Wajib verifikasi soal per soal secara independen** sebelum publikasi (hitung ulang seluruh matematika/deret/analitis dengan skrip/solver, cek ketepatan hukum/KBBI VI/EYD V untuk TWK, cek kejelasan tangga skor `5→1` TKP, pastikan keseimbangan kunci `A–E` tanpa siklus, konsistensi soal vs kunci vs pembahasan, serta inspeksi visual halaman PDF hasil render).
+     - Perbarui daftar pada `output/README.md`, lalu commit dan push ke `origin/main` pada tugas yang sama.
