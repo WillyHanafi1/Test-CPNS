@@ -69,9 +69,7 @@ export default async function Home() {
       <JsonLd data={buildFaqJsonLd(HOME_FAQS)} />
       <section className="hero-home">
         <div>
-          <span className="badge hero-label">
-            Simulasi CAT SKD CPNS 2026 · KepmenPANRB 674/2026
-          </span>
+          <span className="badge hero-label">Ruang latihan CPNS</span>
           <h1 style={{ marginTop: 24 }}>
             Latihan terarah.
             <br />

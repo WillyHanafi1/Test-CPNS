@@ -1,9 +1,9 @@
-name: Weekly SEO Audit
+name: Daily SEO Audit
 
 on:
   schedule:
-    # Every Monday at 01:00 UTC (08:00 WIB)
-    - cron: '0 1 * * 1'
+    # Every day at 19:00 UTC (02:00 WIB) for automated technical checks & 28-day GSC snapshots
+    - cron: '0 19 * * *'
   workflow_dispatch:
 
 permissions:
