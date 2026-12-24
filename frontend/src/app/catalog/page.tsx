@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import CatalogClient from "./CatalogClient";
 import JsonLd from "@/components/JsonLd";
 import {
@@ -24,7 +25,8 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default async function CatalogPage() {
-  const initialPackages = await fetchPublicPackages(12);
+  const allPackages = await fetchPublicPackages(100);
+  const initialPackages = allPackages.slice(0, 12);
 
   const collectionJsonLd = {
     "@context": "https://schema.org",
@@ -34,12 +36,12 @@ export default async function CatalogPage() {
       "Daftar paket simulasi CAT SKD CPNS (TWK, TIU, TKP) lengkap dengan soal penalaran HOTS dan pembahasan.",
     url: canonicalUrl("/catalog"),
     inLanguage: "id-ID",
-    ...(initialPackages.length > 0
+    ...(allPackages.length > 0
       ? {
           mainEntity: {
             "@type": "ItemList",
-            numberOfItems: initialPackages.length,
-            itemListElement: initialPackages.map((pkg, idx) => ({
+            numberOfItems: allPackages.length,
+            itemListElement: allPackages.map((pkg, idx) => ({
               "@type": "ListItem",
               position: idx + 1,
               name: pkg.title,
@@ -59,7 +61,45 @@ export default async function CatalogPage() {
         ])}
       />
       <JsonLd data={collectionJsonLd} />
-      <CatalogClient initialPackages={initialPackages} />
+      <CatalogClient
+        initialPackages={initialPackages}
+        directorySlot={
+          allPackages.length > 12 ? (
+            <nav
+              aria-label="Indeks lengkap paket soal SKD CPNS"
+              className="panel stack"
+              style={{ marginTop: 28 }}
+            >
+              <details>
+                <summary style={{ cursor: "pointer", fontWeight: 650 }}>
+                  Indeks lengkap {allPackages.length} paket simulasi SKD CPNS
+                </summary>
+                <ul
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns:
+                      "repeat(auto-fill, minmax(min(100%, 220px), 1fr))",
+                    gap: "8px 16px",
+                    marginTop: 14,
+                    paddingLeft: 18,
+                  }}
+                >
+                  {allPackages.map((pkg) => (
+                    <li key={pkg.id}>
+                      <Link
+                        className="markdown-link"
+                        href={`/catalog/${pkg.id}`}
+                      >
+                        {pkg.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </nav>
+          ) : null
+        }
+      />
     </>
   );
 }

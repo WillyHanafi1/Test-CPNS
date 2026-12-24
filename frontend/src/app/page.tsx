@@ -69,15 +69,18 @@ export default async function Home() {
       <JsonLd data={buildFaqJsonLd(HOME_FAQS)} />
       <section className="hero-home">
         <div>
-          <span className="badge hero-label">Ruang latihan CPNS</span>
+          <span className="badge hero-label">
+            Simulasi CAT SKD CPNS 2026 · KepmenPANRB 674/2026
+          </span>
           <h1 style={{ marginTop: 24 }}>
             Latihan terarah.
             <br />
             <span style={{ color: "var(--accent)" }}>Langkah lebih yakin.</span>
           </h1>
           <p className="muted">
-            Latihan SKD dengan soal penalaran (HOTS) dan pembahasan. Simulasikan
-            ujian CAT dan lihat nilai TWK, TIU, serta TKP.
+            Simulasi CAT SKD CPNS 2026 dengan 110 soal penalaran (HOTS) TWK,
+            TIU, dan TKP berdurasi 100 menit lengkap dengan pembahasan per opsi
+            dan evaluasi ambang batas.
           </p>
           <div className="inline">
             <Link className="button" href="/catalog">
@@ -221,6 +224,68 @@ export default async function Home() {
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </article>
+        </div>
+      </section>
+
+      <section className="home-section stack" aria-labelledby="panduan-alat-gratis">
+        <div className="between" style={{ flexWrap: "wrap", gap: 8 }}>
+          <div>
+            <h2 id="panduan-alat-gratis">Panduan & alat gratis SKD CPNS 2026</h2>
+            <p className="muted" style={{ marginTop: 6 }}>
+              Bisa langsung dipakai tanpa masuk akun untuk memetakan ambang
+              batas, kisi-kisi resmi, dan cara cepat pengerjaan.
+            </p>
+          </div>
+          <Link className="button button-small button-secondary" href="/tips">
+            Semua panduan
+          </Link>
+        </div>
+        <div className="package-grid">
+          {[
+            {
+              href: "/alat/kalkulator-passing-grade-cpns",
+              badge: "Alat Gratis",
+              title: "Kalkulator Passing Grade 2026",
+              description:
+                "Hitung skor TWK, TIU, TKP untuk jalur umum dan khusus, plus cek syarat pemakaian nilai SKD 2024.",
+            },
+            {
+              href: "/panduan/passing-grade-cpns-2026",
+              badge: "KepmenPANRB 674/2026",
+              title: "Tabel Ambang Batas Resmi",
+              description:
+                "Rincian nilai ambang batas jalur umum, Cumlaude, Diaspora, Disabilitas, dan Putra/Putri Papua.",
+            },
+            {
+              href: "/panduan/kisi-kisi-skd-twk-tiu-tkp",
+              badge: "110 Soal · 100 Menit",
+              title: "Kisi-Kisi TWK, TIU & TKP",
+              description:
+                "Peta lengkap 5 materi TWK, 10 subtes TIU (verbal, numerik, figural), dan 6 domain TKP.",
+            },
+            {
+              href: "/panduan/latihan-twk",
+              badge: "Latihan Tanpa Login",
+              title: "Latihan TWK per Submateri",
+              description:
+                "Enam sesi mandiri 10 soal untuk membandingkan dua opsi mirip dan mengulang soal ragu.",
+            },
+          ].map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="panel stack"
+              style={{ textDecoration: "none", color: "inherit" }}
+            >
+              <span className="badge badge-neutral" style={{ alignSelf: "flex-start" }}>
+                {item.badge}
+              </span>
+              <h3 style={{ margin: 0 }}>{item.title}</h3>
+              <p className="muted" style={{ margin: 0 }}>
+                {item.description}
+              </p>
+            </Link>
+          ))}
         </div>
       </section>
 

@@ -31,6 +31,8 @@ const geistMono = Geist_Mono({
 
 const googleSiteVerification =
   process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+const bingSiteVerification =
+  process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION?.trim();
 
 export const viewport: Viewport = {
   colorScheme: "light dark",
@@ -72,10 +74,13 @@ export const metadata: Metadata = {
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
   },
-  ...(googleSiteVerification
+  ...(googleSiteVerification || bingSiteVerification
     ? {
         verification: {
-          google: googleSiteVerification,
+          ...(googleSiteVerification ? { google: googleSiteVerification } : {}),
+          ...(bingSiteVerification
+            ? { other: { "msvalidate.01": bingSiteVerification } }
+            : {}),
         },
       }
     : {}),

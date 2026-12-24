@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 const seo = await import("../src/lib/seo");
+const passingGrade = await import("../src/lib/passing-grade");
 const robotsModule = await import("../src/app/robots");
 const manifestModule = await import("../src/app/manifest");
 const sitemapModule = await import("../src/app/sitemap");
@@ -145,9 +146,84 @@ test("sitemap.ts includes evergreen panduan routes and uses stable ISO timestamp
   const second = await sitemapModule.default();
   const urls = first.map((item) => item.url);
   assert.ok(urls.includes("https://tocpns.my.id/panduan/passing-grade-cpns-2026"));
+  assert.ok(urls.includes("https://tocpns.my.id/alat/kalkulator-passing-grade-cpns"));
   assert.ok(urls.includes("https://tocpns.my.id/panduan/kisi-kisi-skd-twk-tiu-tkp"));
+  assert.ok(urls.includes("https://tocpns.my.id/tentang"));
   assert.equal(first[0].lastModified, second[0].lastModified);
   assert.match(String(first[0].lastModified), /\+07:00$/);
+});
+
+test("resolveOrgSameAs filters invalid schemes and buildAboutPageJsonLd / buildCalculatorAppJsonLd contain no AI claims", () => {
+  assert.deepEqual(
+    seo.resolveOrgSameAs("https://t.me/tocpns, http://insecure.example, invalid, https://youtube.com/@tocpns"),
+    ["https://t.me/tocpns", "https://youtube.com/@tocpns"],
+  );
+  const about = seo.buildAboutPageJsonLd();
+  const calc = seo.buildCalculatorAppJsonLd();
+  assert.equal(about["@type"], "AboutPage");
+  assert.equal(calc["@type"], "WebApplication");
+  assert.equal(calc.isAccessibleForFree, true);
+  assert.equal(/\bai\b/.test(JSON.stringify([about, calc]).toLowerCase()), false);
+});
+
+test("passing-grade calculator evaluates KepmenPANRB 674/2026 tracks and SKD 2024 reuse rules accurately", () => {
+  const umumPass = passingGrade.evaluatePassingGrade({
+    trackId: "umum",
+    twk: 65,
+    tiu: 80,
+    tkp: 166,
+  });
+  assert.equal(umumPass.status, "passed");
+  assert.equal(umumPass.total, 311);
+
+  const umumFailOne = passingGrade.evaluatePassingGrade({
+    trackId: "umum",
+    twk: 60,
+    tiu: 150,
+    tkp: 200,
+  });
+  assert.equal(umumFailOne.status, "failed");
+  assert.deepEqual(umumFailOne.failedLabels, ["TWK"]);
+
+  const cumlaudePass = passingGrade.evaluatePassingGrade({
+    trackId: "cumlaude",
+    twk: 50,
+    tiu: 85,
+    tkp: 180,
+  });
+  assert.equal(cumlaudePass.status, "passed");
+  assert.equal(cumlaudePass.total, 315);
+
+  const disabilitasFail = passingGrade.evaluatePassingGrade({
+    trackId: "disabilitas",
+    twk: 100,
+    tiu: 55,
+    tkp: 180,
+  });
+  assert.equal(disabilitasFail.status, "failed");
+  assert.deepEqual(disabilitasFail.failedLabels, ["TIU"]);
+
+  const olahragawan = passingGrade.evaluatePassingGrade({
+    trackId: "olahragawan",
+    twk: 60,
+    tiu: 60,
+    tkp: 150,
+  });
+  assert.equal(olahragawan.status, "relative");
+
+  assert.deepEqual(
+    passingGrade.evaluateSkd2024Reuse(true, [
+      "same_nik",
+      "same_education",
+      "pass_admin",
+      "not_taking_2026",
+    ]),
+    { eligible: true, missingCount: 0 },
+  );
+  assert.deepEqual(
+    passingGrade.evaluateSkd2024Reuse(false, ["same_nik", "same_education"]),
+    { eligible: false, missingCount: 3 },
+  );
 });
 
 test("donation visibility follows the runtime switch in the public config, sitemap and text directory", async () => {

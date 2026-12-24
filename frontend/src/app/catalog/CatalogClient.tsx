@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 import Link from "next/link";
 import { Sparkles } from "lucide-react";
 import AppShell, {
@@ -14,8 +14,10 @@ import { useAuth } from "@/context/AuthContext";
 
 export default function CatalogClient({
   initialPackages = [],
+  directorySlot = null,
 }: {
   initialPackages?: PackageInfo[];
+  directorySlot?: ReactNode;
 }) {
   const { user } = useAuth();
   const [search, setSearch] = useState("");
@@ -125,6 +127,7 @@ export default function CatalogClient({
           </button>
         </div>
       )}
+      {directorySlot}
     </AppShell>
   );
 }

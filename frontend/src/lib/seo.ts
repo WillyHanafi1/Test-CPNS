@@ -33,15 +33,17 @@ export const DEFAULT_DESCRIPTION =
  * JSON-LD Article schema, and sitemap <lastmod>. Update only on meaningful content revisions.
  */
 export const CONTENT_DATES = {
-  home: "2026-12-02T12:00:00+07:00",
-  catalog: "2026-12-02T12:00:00+07:00",
+  home: "2026-12-24T19:00:00+07:00",
+  catalog: "2026-12-24T19:00:00+07:00",
   upgrade: "2026-12-02T12:00:00+07:00",
   tipsPublished: "2026-11-28T09:00:00+07:00",
   tipsModified: "2026-12-13T09:00:00+07:00",
   passingGradePublished: "2026-12-02T18:00:00+07:00",
-  passingGradeModified: "2026-12-02T18:00:00+07:00",
+  passingGradeModified: "2026-12-24T19:00:00+07:00",
   kisiKisiPublished: "2026-12-02T18:00:00+07:00",
   kisiKisiModified: "2026-12-13T09:00:00+07:00",
+  tentang: "2026-12-24T19:00:00+07:00",
+  kalkulatorPassingGrade: "2026-12-24T19:00:00+07:00",
   faq: "2026-12-02T12:00:00+07:00",
   donasi: "2026-11-25T12:00:00+07:00",
   support: "2026-11-25T12:00:00+07:00",
@@ -194,7 +196,23 @@ export function buildWebSiteJsonLd() {
   };
 }
 
+export function resolveOrgSameAs(raw?: string): string[] {
+  const input = raw ?? process.env.NEXT_PUBLIC_ORG_SAME_AS ?? "";
+  return input
+    .split(",")
+    .map((entry) => entry.trim())
+    .filter((entry) => {
+      try {
+        const parsed = new URL(entry);
+        return parsed.protocol === "https:";
+      } catch {
+        return false;
+      }
+    });
+}
+
 export function buildOrganizationJsonLd() {
+  const sameAs = resolveOrgSameAs();
   return {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
@@ -204,6 +222,7 @@ export function buildOrganizationJsonLd() {
     url: SITE_URL,
     logo: `${SITE_URL}/icon`,
     email: SUPPORT_EMAIL,
+    ...(sameAs.length ? { sameAs } : {}),
     areaServed: {
       "@type": "Country",
       name: "Indonesia",
@@ -218,6 +237,48 @@ export function buildOrganizationJsonLd() {
         url: canonicalUrl("/support"),
       },
     ],
+  };
+}
+
+export function buildAboutPageJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "@id": `${canonicalUrl("/tentang")}#about`,
+    name: `Tentang ${SITE_NAME} — Metodologi & Standar Kurasi Soal SKD CPNS`,
+    description:
+      "Profil independen TOCPNS, sumber rujukan resmi KepmenPANRB 674/2026, serta proses kurasi dan verifikasi soal latihan CAT SKD CPNS.",
+    url: canonicalUrl("/tentang"),
+    inLanguage: "id-ID",
+    mainEntity: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+  };
+}
+
+export function buildCalculatorAppJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": `${canonicalUrl("/alat/kalkulator-passing-grade-cpns")}#tool`,
+    name: "Kalkulator Passing Grade SKD CPNS 2026 — TOCPNS",
+    url: canonicalUrl("/alat/kalkulator-passing-grade-cpns"),
+    description:
+      "Hitung otomatis skor TWK, TIU, TKP, status nilai ambang batas KepmenPANRB 674/2026 untuk jalur umum maupun kebutuhan khusus, serta cek syarat pemakaian nilai SKD 2024.",
+    applicationCategory: "EducationalApplication",
+    operatingSystem: "Web",
+    inLanguage: "id-ID",
+    isAccessibleForFree: true,
+    offers: {
+      "@type": "Offer",
+      price: 0,
+      priceCurrency: "IDR",
+      availability: "https://schema.org/InStock",
+      url: canonicalUrl("/alat/kalkulator-passing-grade-cpns"),
+    },
+    publisher: {
+      "@id": `${SITE_URL}/#organization`,
+    },
   };
 }
 

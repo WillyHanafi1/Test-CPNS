@@ -19,12 +19,13 @@ function resolveServerApiBase(): string | null {
 async function fetchPublicJson<T>(
   path: string,
   revalidateSeconds = 300,
+  timeoutMs = 2500,
 ): Promise<T | null> {
   const base = resolveServerApiBase();
   if (!base) return null;
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 2500);
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const response = await fetch(`${base}/api/v1${path}`, {
       signal: controller.signal,
@@ -48,18 +49,53 @@ export const fetchPublicPackages = cache(
     const data = await fetchPublicJson<PackageInfo[]>(
       `/packages?limit=${safeLimit}&skip=0`,
       300,
+      6000,
     );
     return Array.isArray(data) ? data : [];
   },
 );
 
+export type PublicPackageLookupResult =
+  | { status: "ok"; pack: PackageInfo }
+  | { status: "not_found" }
+  | { status: "unavailable" };
+
+export const fetchPublicPackageResult = cache(
+  async (id: string): Promise<PublicPackageLookupResult> => {
+    if (!UUID_PATTERN.test(id)) return { status: "not_found" };
+
+    const base = resolveServerApiBase();
+    if (!base) return { status: "unavailable" };
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 2500);
+    try {
+      const response = await fetch(
+        `${base}/api/v1/packages/${encodeURIComponent(id)}`,
+        {
+          signal: controller.signal,
+          next: { revalidate: 300 },
+          headers: {
+            Accept: "application/json",
+          },
+        },
+      );
+      if (response.status === 404) return { status: "not_found" };
+      if (!response.ok) return { status: "unavailable" };
+      const pack = (await response.json()) as PackageInfo;
+      return { status: "ok", pack };
+    } catch {
+      return { status: "unavailable" };
+    } finally {
+      clearTimeout(timer);
+    }
+  },
+);
+
 export const fetchPublicPackage = cache(
   async (id: string): Promise<PackageInfo | null> => {
-    if (!UUID_PATTERN.test(id)) return null;
-    return fetchPublicJson<PackageInfo>(
-      `/packages/${encodeURIComponent(id)}`,
-      300,
-    );
+    const result = await fetchPublicPackageResult(id);
+    return result.status === "ok" ? result.pack : null;
   },
 );
 

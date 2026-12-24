@@ -413,10 +413,13 @@ export default function PassingGradeCpns2026Page() {
               otomatis rincian skor TWK, TIU, TKP serta status ambang batasnya.
             </p>
           </div>
-          <div className="inline">
-            <Link className="button" href="/catalog">
-              Mulai paket gratis
+          <div className="inline" style={{ flexWrap: "wrap" }}>
+            <Link className="button" href="/alat/kalkulator-passing-grade-cpns">
+              Buka Kalkulator Passing Grade
               <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <Link className="button button-secondary" href="/catalog">
+              Mulai paket gratis
             </Link>
             <Link
               className="button button-secondary"

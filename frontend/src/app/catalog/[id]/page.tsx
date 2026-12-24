@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import PackageDetailClient from "./PackageDetailClient";
 import JsonLd from "@/components/JsonLd";
 import {
   buildBreadcrumbJsonLd,
+  buildNoIndexMetadata,
   buildPackageJsonLd,
   buildPageMetadata,
 } from "@/lib/seo";
-import { fetchPublicPackage } from "@/lib/server-api";
+import { fetchPublicPackageResult } from "@/lib/server-api";
 import { packageAccessLabel } from "@/lib/referrals";
 
 type Props = {
@@ -15,9 +17,13 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const pack = await fetchPublicPackage(id);
+  const result = await fetchPublicPackageResult(id);
 
-  if (!pack) {
+  if (result.status === "not_found") {
+    return buildNoIndexMetadata("Paket Tidak Ditemukan");
+  }
+
+  if (result.status === "unavailable") {
     return buildPageMetadata({
       title: "Detail Paket Tryout SKD CPNS",
       description:
@@ -26,6 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     });
   }
 
+  const { pack } = result;
   const accessLabel = packageAccessLabel(pack);
   const description =
     pack.description?.trim() ||
@@ -47,7 +54,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PackageDetailPage({ params }: Props) {
   const { id } = await params;
-  const pack = await fetchPublicPackage(id);
+  const result = await fetchPublicPackageResult(id);
+
+  if (result.status === "not_found") {
+    notFound();
+  }
+
+  const pack = result.status === "ok" ? result.pack : null;
 
   return (
     <>
