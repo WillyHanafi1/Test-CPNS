@@ -10,6 +10,10 @@ import {
   whatsappHref,
 } from "@/lib/contact";
 import {
+  kepmenpanrb674Href,
+  OFFICIAL_REGULATION_URLS,
+} from "@/lib/references";
+import {
   buildAboutPageJsonLd,
   buildBreadcrumbJsonLd,
   buildOrganizationJsonLd,
@@ -57,16 +61,16 @@ const EDITORIAL_STANDARDS = [
 
 const OFFICIAL_REFERENCES = [
   {
-    label: "KepmenPANRB Nomor 674 Tahun 2026 (PDF JDIH MenPANRB)",
-    href: "https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf",
+    label: "KepmenPANRB Nomor 674 Tahun 2026 (Salinan Resmi JDIH MenPANRB · PDF)",
+    href: kepmenpanrb674Href(),
   },
   {
     label: "Portal Resmi SSCASN BKN",
-    href: "https://sscasn.bkn.go.id/",
+    href: OFFICIAL_REGULATION_URLS.sscasn,
   },
   {
     label: "Simulasi CAT Resmi BKN",
-    href: "https://cat.bkn.go.id/",
+    href: OFFICIAL_REGULATION_URLS.catBkn,
   },
 ] as const;
 

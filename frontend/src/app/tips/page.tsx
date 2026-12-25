@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, ExternalLink, Flame, Lightbulb } from "lucide-rea
 import AppShell from "@/components/AppShell";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
+import { kepmenpanrb674Href } from "@/lib/references";
 import {
   buildBreadcrumbJsonLd,
   buildPageMetadata,
@@ -176,11 +177,12 @@ export default function TipsCpnsPage() {
             </div>
             <a
               className="badge badge-green"
-              href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+              href={kepmenpanrb674Href()}
+              title="Buka salinan resmi PDF KepmenPANRB Nomor 674 Tahun 2026"
               target="_blank"
               rel="noopener noreferrer"
             >
-              KepmenPANRB 674/2026
+              KepmenPANRB 674/2026 (PDF)
               <ExternalLink size={12} aria-hidden="true" />
             </a>
           </div>

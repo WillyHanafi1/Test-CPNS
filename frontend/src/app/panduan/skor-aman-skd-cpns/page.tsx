@@ -4,6 +4,7 @@ import { ArrowRight, Check, ExternalLink } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
+import { kepmenpanrb674Href } from "@/lib/references";
 import {
   buildArticleJsonLd,
   buildBreadcrumbJsonLd,
@@ -317,12 +318,12 @@ export default function SkorAmanSkdCpnsPage() {
         <time dateTime={PUBLISHED_DATE}>24 Desember 2026</time> · Rujukan
         aturan:{" "}
         <a
-          href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+          href={kepmenpanrb674Href()}
           target="_blank"
           rel="noopener noreferrer"
           className="markdown-link"
         >
-          KepmenPANRB 674/2026 (JDIH)
+          KepmenPANRB 674/2026 (Salinan Resmi JDIH · PDF)
           <ExternalLink
             size={12}
             aria-hidden="true"

@@ -4,6 +4,7 @@ import { ArrowRight, Check, ExternalLink } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
+import { kepmenpanrb674Href } from "@/lib/references";
 import {
   buildArticleJsonLd,
   buildBreadcrumbJsonLd,
@@ -154,12 +155,12 @@ export default function PassingGradeCpns2026Page() {
         </time>{" "}
         · Sumber resmi:{" "}
         <a
-          href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+          href={kepmenpanrb674Href()}
           target="_blank"
           rel="noopener noreferrer"
           className="markdown-link"
         >
-          KepmenPANRB Nomor 674 Tahun 2026 (PDF JDIH)
+          KepmenPANRB Nomor 674 Tahun 2026 (Salinan Resmi JDIH · PDF)
           <ExternalLink
             size={12}
             aria-hidden="true"

@@ -353,10 +353,13 @@ function renderKeysPage(data, pageNumber, config) {
     .join("");
 
   const sourcesHtml = data.sources
-    .map(
-      ([title, url]) =>
-        `<li><a href="${escapeHtml(url)}">${escapeHtml(title)}</a></li>`
-    )
+    .map(([title, url]) => {
+      const resolvedUrl =
+        typeof url === "string" && url.startsWith("/")
+          ? `https://tocpns.my.id${url}`
+          : url;
+      return `<li><a href="${escapeHtml(resolvedUrl)}">${escapeHtml(title)}</a></li>`;
+    })
     .join("");
 
   const ctaPath = escapeHtml(config.ctaPath ?? "tocpns.my.id/catalog");

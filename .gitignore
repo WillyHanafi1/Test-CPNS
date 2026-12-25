@@ -40,6 +40,7 @@ dev.bat
 *.csv
 !/docs/load-reports/**/*.csv
 *.pdf
+!/frontend/public/dokumen/*.pdf
 !/frontend/public/panduan/*.pdf
 !/frontend/public/panduan/soal/*.pdf
 !/output/**/*.pdf

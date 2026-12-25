@@ -5,7 +5,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import MarkdownRenderer from "@/components/ui/MarkdownRenderer";
 import { dateLabel } from "@/lib/api";
-import { buildArticleJsonLd, buildBreadcrumbJsonLd } from "@/lib/seo";
+import { buildArticleJsonLd, buildBreadcrumbJsonLd, SITE_URL } from "@/lib/seo";
 import styles from "./guide.module.css";
 
 export interface GuideTier {
@@ -447,12 +447,16 @@ export default function GuidePageView({
             <ul className="prose-list muted" style={{ fontSize: 14 }}>
               {guide.sources.map((entry, idx) => {
                 const [label, detail] = entry;
-                const isUrl = Boolean(detail && /^https?:\/\//i.test(detail));
+                const isUrl = Boolean(detail && /^(?:https?:\/\/|\/)/i.test(detail));
+                const href =
+                  detail && detail.startsWith(`${SITE_URL}/dokumen/`)
+                    ? detail.slice(SITE_URL.length)
+                    : detail;
                 return (
                   <li key={`${label}-${idx}`}>
-                    {isUrl ? (
+                    {isUrl && href ? (
                       <a
-                        href={detail}
+                        href={href}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="markdown-link"

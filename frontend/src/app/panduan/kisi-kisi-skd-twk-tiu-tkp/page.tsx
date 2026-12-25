@@ -4,6 +4,7 @@ import { ArrowRight, Check, ExternalLink } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
+import { kepmenpanrb674Href } from "@/lib/references";
 import {
   buildArticleJsonLd,
   buildBreadcrumbJsonLd,
@@ -214,12 +215,12 @@ export default function KisiKisiSkdPage() {
         <time dateTime={CONTENT_DATES.kisiKisiModified}>13 Desember 2026</time> ·
         Sumber resmi:{" "}
         <a
-          href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf"
+          href={kepmenpanrb674Href()}
           target="_blank"
           rel="noopener noreferrer"
           className="markdown-link"
         >
-          KepmenPANRB Nomor 674 Tahun 2026 (Lampiran I)
+          KepmenPANRB Nomor 674 Tahun 2026 (Salinan Resmi · Lampiran I)
           <ExternalLink
             size={12}
             aria-hidden="true"

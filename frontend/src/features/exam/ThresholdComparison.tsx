@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, ChartNoAxesCombined } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { api, dateLabel, type SessionInfo } from "@/lib/api";
+import { kepmenpanrb674Href } from "@/lib/references";
 import { useResource } from "@/lib/useResource";
 import type { ExamScores } from "./evaluation";
 import {
@@ -268,7 +269,7 @@ function Benchmark(props: Context) {
         Pilihan acuan hanya untuk belajar. Skor, durasi, status dan peringkat
         paket tetap sama. Memenuhi ambang tidak menjamin kelulusan seleksi.{" "}
         <a
-          href="https://data-jdih.menpan.go.id/dokumen/2026kepmenpanrb674.pdf#page=23"
+          href={kepmenpanrb674Href(23)}
           target="_blank"
           rel="noopener noreferrer"
         >
