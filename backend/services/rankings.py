@@ -1,8 +1,10 @@
-"""One private, version-aware leaderboard shared by current and legacy routes.
+"""One private, package-level leaderboard shared by current and legacy routes.
 
 Ranking policy (CAT BKN best practice):
-- Uses each participant's FIRST finished non-preview attempt per package revision
-  so repeat practice after reading discussions cannot inflate the leaderboard.
+- Uses each participant's FIRST finished non-preview attempt per package across
+  editorial revisions (or per specific revision when revision_id is explicitly
+  requested) so editorial fixes never wipe out real participant rankings and
+  repeat practice after reading discussions cannot inflate the leaderboard.
 - Prioritizes participants who passed Passing Grade (is_passed=True) ahead of
   those who have not passed, then orders by total_score, TKP, TIU, and TWK.
 - Caches the shared Top-50 snapshot in Redis with a short TTL and invalidates
@@ -21,13 +23,13 @@ from backend.models.models import ExamSession, Package, PackageRevision, UserPro
 
 logger = logging.getLogger(__name__)
 
-RANKING_CACHE_PREFIX = "ranking:v2"
+RANKING_CACHE_PREFIX = "ranking:v3"
 RANKING_CACHE_TTL = 45
 MAX_RANKING_LIMIT = 50
 RANKING_INVALIDATE_DEBOUNCE_SECONDS = 3.0
 _last_ranking_invalidation: dict[tuple[str, str], float] = {}
 RANKING_NOTICE = (
-    "Peringkat dihitung dari percobaan pertama setiap peserta pada versi paket yang sama. "
+    "Peringkat dihitung dari percobaan pertama setiap peserta pada paket ini. "
     "Peserta yang lulus Passing Grade diurutkan lebih dahulu. Bukan peringkat seleksi resmi."
 )
 
@@ -44,20 +46,25 @@ _GENERIC_NAMES = frozenset({"kamu", "google user", "peserta", "user", "admin", "
 _WORD_RE = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ]+")
 
 
-def ranking_cache_key(package_id, revision_id) -> str:
-    return f"{RANKING_CACHE_PREFIX}:{package_id}:{revision_id}"
+def ranking_cache_key(package_id, revision_id=None) -> str:
+    scope = str(revision_id) if revision_id else "all"
+    return f"{RANKING_CACHE_PREFIX}:{package_id}:{scope}"
 
 
 async def invalidate_ranking_cache(package_id, revision_id=None) -> None:
-    """Best-effort invalidation when a participant finishes a revision.
+    """Best-effort invalidation when a participant finishes an attempt.
 
-    Falls back to a loop-local Redis client if the shared singleton was bound to
-    a previously closed Celery task event loop.
+    Invalidates both the package-wide leaderboard cache and (if provided) the
+    revision-specific cache. Falls back to a loop-local Redis client if the
+    shared singleton was bound to a previously closed Celery task event loop.
     """
-    if not package_id or not revision_id:
+    if not package_id:
         return
+    keys = [ranking_cache_key(package_id, None)]
+    if revision_id:
+        keys.insert(0, ranking_cache_key(package_id, revision_id))
     if settings.ENV == "production":
-        debounce_key = (str(package_id), str(revision_id))
+        debounce_key = (str(package_id), str(revision_id or "all"))
         now = time.monotonic()
         last = _last_ranking_invalidation.get(debounce_key)
         if last is not None and (now - last) < RANKING_INVALIDATE_DEBOUNCE_SECONDS:
@@ -65,9 +72,9 @@ async def invalidate_ranking_cache(package_id, revision_id=None) -> None:
         if len(_last_ranking_invalidation) >= 256:
             _last_ranking_invalidation.clear()
         _last_ranking_invalidation[debounce_key] = now
-    key = ranking_cache_key(package_id, revision_id)
     try:
-        await redis_service.delete_cache(key)
+        for key in keys:
+            await redis_service.delete_cache(key)
     except RuntimeError:
         client = None
         try:
@@ -77,7 +84,8 @@ async def invalidate_ranking_cache(package_id, revision_id=None) -> None:
                 socket_timeout=3,
                 socket_connect_timeout=3,
             )
-            await client.delete(key)
+            for key in keys:
+                await client.delete(key)
         except Exception as exc:
             logger.warning("Ranking cache fallback invalidation failed: %s", type(exc).__name__)
         finally:
@@ -129,17 +137,26 @@ async def ranking(db, package_id, user_id, revision_id=None, limit=50):
         raise HTTPException(404, "Paket tidak ditemukan.")
     target = revision_id or package.published_revision_id
     empty = {'rows': [], 'current_user': None, 'total_participants': 0, 'revision_id': target,
-             'notice': 'Peringkat tersedia setelah ada hasil pada versi latihan ini.'}
-    if not target:
+             'notice': 'Peringkat tersedia setelah ada peserta yang menyelesaikan paket ini.'}
+    if revision_id is not None:
+        revision = await db.scalar(select(PackageRevision.id).where(
+            PackageRevision.id == revision_id, PackageRevision.package_id == package.id))
+        if not revision:
+            raise HTTPException(404, "Versi latihan tidak ditemukan.")
+    elif not target:
         return empty
-    revision = await db.scalar(select(PackageRevision.id).where(
-        PackageRevision.id == target, PackageRevision.package_id == package.id))
-    if not revision:
-        raise HTTPException(404, "Versi latihan tidak ditemukan.")
 
     limit = max(1, min(limit, MAX_RANKING_LIMIT))
     viewer_id_str = str(user_id)
-    cache_key = ranking_cache_key(package.id, target)
+    cache_key = ranking_cache_key(package.id, revision_id)
+
+    session_filters = [
+        ExamSession.package_id == package.id,
+        ExamSession.status == "finished",
+        ExamSession.is_preview.is_(False),
+    ]
+    if revision_id is not None:
+        session_filters.append(ExamSession.revision_id == revision_id)
 
     cached = await redis_service.get_cache(cache_key)
     if isinstance(cached, dict) and isinstance(cached.get("top"), list) and cached.get("total_participants", 0) > 0:
@@ -156,13 +173,7 @@ async def ranking(db, package_id, user_id, revision_id=None, limit=50):
         # Viewer is not in Top 50: check quickly if they have any finished attempt at all.
         has_finished = await db.scalar(
             select(ExamSession.id)
-            .where(
-                ExamSession.package_id == package.id,
-                ExamSession.revision_id == target,
-                ExamSession.user_id == user_id,
-                ExamSession.status == "finished",
-                ExamSession.is_preview.is_(False),
-            )
+            .where(*session_filters, ExamSession.user_id == user_id)
             .limit(1)
         )
         if not has_finished:
@@ -174,7 +185,7 @@ async def ranking(db, package_id, user_id, revision_id=None, limit=50):
                 "notice": RANKING_NOTICE,
             }
 
-    # First finished attempt per participant for this package revision.
+    # First finished attempt per participant for this package (or requested revision).
     # COALESCE prevents NULL scores from sorting ahead of real scores in PostgreSQL DESC order.
     first_attempt_order = [ExamSession.start_time.asc(), ExamSession.id.asc()]
     passed_rank = case((ExamSession.is_passed.is_(True), 1), else_=0)
@@ -188,12 +199,7 @@ async def ranking(db, package_id, user_id, revision_id=None, limit=50):
         func.row_number()
         .over(partition_by=ExamSession.user_id, order_by=first_attempt_order)
         .label("attempt_rank"),
-    ).where(
-        ExamSession.package_id == package.id,
-        ExamSession.revision_id == target,
-        ExamSession.status == "finished",
-        ExamSession.is_preview.is_(False),
-    ).subquery()
+    ).where(*session_filters).subquery()
 
     # Passing Grade priority, then total score -> TKP -> TIU -> TWK.
     scores = [

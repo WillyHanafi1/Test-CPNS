@@ -41,7 +41,7 @@ test("result shows split left-rail rank board with 3-color subtest bars without 
     }
     if (url.pathname.endsWith("/exam/ranking/to1")) {
       rankingRequests++;
-      expect(url.searchParams.get("revision_id")).toBe("v1");
+      expect(url.searchParams.get("revision_id")).toBeNull();
       if (state === "failed") return route.fulfill({ status: 503, json: {}, headers });
       const only = { ...mine, rank: 1, score: 395 };
       data =
@@ -74,7 +74,7 @@ test("result shows split left-rail rank board with 3-color subtest bars without 
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 
   await page.getByRole("link", { name: "Lihat Leaderboard Lengkap" }).click();
-  await expect(page).toHaveURL(/\/leaderboard\?package_id=to1&revision_id=v1/);
+  await expect(page).toHaveURL(/\/leaderboard\?package_id=to1$/);
   await expect(page.getByLabel("Ringkasan peringkatmu")).toContainText("#67");
 
   state = "alone";

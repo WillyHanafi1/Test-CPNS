@@ -15,17 +15,17 @@ type Ranking = {
 
 export function ResultRanking({
   packageId,
-  revisionId,
+  revisionId: _revisionId,
   score,
   isPassed,
 }: {
   packageId: string;
-  revisionId: string;
+  revisionId?: string;
   score: number;
   isPassed?: boolean;
 }) {
   const { user } = useAuth();
-  const query = new URLSearchParams({ revision_id: revisionId, limit: "10" });
+  const query = new URLSearchParams({ limit: "10" });
   const { data, error, reload } = useResource<Ranking>(
     `/exam/ranking/${encodeURIComponent(packageId)}?${query}`,
   );
@@ -51,7 +51,6 @@ export function ResultRanking({
 
   const fullHref = `/leaderboard?${new URLSearchParams({
     package_id: packageId,
-    revision_id: revisionId,
   })}`;
 
   return (
@@ -63,7 +62,7 @@ export function ResultRanking({
       <div className={styles.rankSectionHeader}>
         <h2 id="result-leaderboard-heading">Leaderboard Paket Ini</h2>
         <p className="muted">
-          Posisimu dibandingkan peserta lain pada versi paket yang sama.
+          Posisimu dibandingkan peserta lain pada paket ini.
         </p>
       </div>
       <SplitRankBoard

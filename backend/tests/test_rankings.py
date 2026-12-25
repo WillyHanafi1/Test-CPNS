@@ -355,4 +355,70 @@ async def test_invalidate_ranking_cache_recovers_from_closed_loop_runtime_error(
     monkeypatch.setattr("backend.services.rankings.aioredis.from_url", lambda *a, **kw: FakeClient())
 
     await invalidate_ranking_cache("pkg-1", "rev-1")
-    assert called_fallback == [ranking_cache_key("pkg-1", "rev-1")]
+    assert called_fallback == [
+        ranking_cache_key("pkg-1", "rev-1"),
+        ranking_cache_key("pkg-1", None),
+    ]
+
+
+async def test_package_level_ranking_preserves_participants_across_revisions(
+    db_session, test_package_with_questions
+):
+    rev1 = await _publish(db_session, test_package_with_questions)
+    u_old = User(email="oldrev@example.test", hashed_password="x")
+    u_new = User(email="newrev@example.test", hashed_password="x")
+    db_session.add_all([u_old, u_new])
+    await db_session.flush()
+    db_session.add_all([
+        UserProfile(user_id=u_old.id, full_name="Dina Kusuma"),
+        UserProfile(user_id=u_new.id, full_name="Eko Wijaya"),
+    ])
+    t0 = datetime(2026, 12, 1, 8, 0, tzinfo=timezone.utc)
+
+    # u_old finishes on rev1 (score 420)
+    db_session.add(_make_session(
+        u_old, test_package_with_questions, rev1.id,
+        total=420, twk=100, tiu=130, tkp=190, is_passed=True, start_time=t0,
+    ))
+    await db_session.commit()
+
+    # Editorial edit -> publish new revision rev2
+    q_first = await db_session.scalar(
+        select(Question).where(
+            Question.package_id == test_package_with_questions.id,
+            Question.number == 1,
+        )
+    )
+    q_first.content = q_first.content + " (revisi redaksi)"
+    await db_session.flush()
+    rev2 = await _publish(db_session, test_package_with_questions)
+    assert rev2.id != rev1.id
+
+    # u_old repeats on rev2 with higher score 520 -> first-attempt lock must keep 420!
+    db_session.add(_make_session(
+        u_old, test_package_with_questions, rev2.id,
+        total=520, twk=140, tiu=165, tkp=215, is_passed=True,
+        start_time=t0 + timedelta(days=2),
+    ))
+    # u_new finishes first attempt on rev2 (score 460)
+    db_session.add(_make_session(
+        u_new, test_package_with_questions, rev2.id,
+        total=460, twk=110, tiu=150, tkp=200, is_passed=True,
+        start_time=t0 + timedelta(days=2, minutes=5),
+    ))
+    await db_session.commit()
+
+    # Default package-level ranking (revision_id=None) must show BOTH participants!
+    res = await ranking(db_session, test_package_with_questions.id, u_new.id)
+    assert res["total_participants"] == 2
+    assert [(r["rank"], r["name"], r["score"]) for r in res["rows"]] == [
+        (1, "Kamu", 460),
+        (2, "Dina K.", 420),
+    ]
+    assert res["revision_id"] == rev2.id
+    assert await redis_service.get_cache(ranking_cache_key(test_package_with_questions.id, None)) is not None
+
+    # Explicit revision_id still scopes to that single revision if requested.
+    res_rev1_only = await ranking(db_session, test_package_with_questions.id, u_old.id, rev1.id)
+    assert res_rev1_only["total_participants"] == 1
+    assert res_rev1_only["current_user"]["score"] == 420

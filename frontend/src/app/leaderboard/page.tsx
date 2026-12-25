@@ -44,7 +44,7 @@ function Ranking() {
   return (
     <AppShell
       title="Leaderboard"
-      description="Bandingkan skor percobaan pertama peserta pada versi paket yang sama."
+      description="Bandingkan skor percobaan pertama peserta pada setiap paket latihan."
     >
       {packages.loading || authLoading ? (
         <Loading />
@@ -88,7 +88,7 @@ function Ranking() {
             <ErrorPanel message={ranking.error} retry={ranking.reload} />
           ) : !ranking.data?.rows.length ? (
             <section className="panel">
-              <EmptyState title="Belum ada skor untuk versi tryout ini." />
+              <EmptyState title="Belum ada skor untuk paket tryout ini." />
             </section>
           ) : (
             <div className="stack">
