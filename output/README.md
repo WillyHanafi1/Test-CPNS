@@ -14,6 +14,7 @@ Pilih paket, unduh PDF, lalu buka dengan pembaca PDF yang mendukung formulir unt
 | TIU | [Soal cerita lengkap 8 kategori (40 soal)](soal/latihan-tiu-soal-cerita-lengkap-8-kategori-40-soal.pdf) | 40 soal polos bebas *spoiler* & diacak (8 kategori × 5 variasi: proyek/pekerja, mobil susul & berpapasan, aritmetika sosial, rasio dinamis & skala, statistika, himpunan/SPL, peluang/kombinatorika, geometri/debit), kunci cepat + peta *Cuotiben*, & pembahasan KaTeX per kategori |
 | TIU | [Rasio](soal/latihan-rasio-lengkap-10-situasi-cpns-2026.pdf) | 10 situasi soal polos bebas *spoiler* dengan label pola & pembahasan KaTeX |
 | TIU | [Perbandingan dinamis](soal/soal-dan-pembahasan-perbandingan-dinamis-cpns-2026.pdf) | 5 soal perubahan rasio |
+| TWK | [Seri Fokus #1: Bahasa Indonesia (20 soal)](soal/fokus-1-twk-bahasa-indonesia-20-soal.pdf) | Mode A (*Deep-Focus Mastery*): Playbook Mini 2 halaman (EYD V, 24 kata baku KBBI VI, peluluhan K-T-S-P, preposisi pembunuh subjek, evaluasi paragraf + 4 *worked examples*), 20 soal polos bebas *spoiler* teracak (4 sub-pola × 5 soal), kunci cepat, Error Log A/B/C/D, & pembahasan 4-lapis |
 | TWK | [Atlas visual](soal/atlas-visual-twk-cpns-2026.pdf) | Sejarah, lembaga negara, konsep, dan 16 soal interaktif |
 | TWK | [Lima kasus](soal/latihan-twk-5-kasus.pdf) | 5 soal dengan pembahasan pilihan jawaban |
 | TWK | [Peta belajar](soal/peta-belajar-twk.pdf) | Tanya jawab singkat dalam satu halaman |
