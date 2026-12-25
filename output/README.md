@@ -15,6 +15,7 @@ Pilih paket, unduh PDF, lalu buka dengan pembaca PDF yang mendukung formulir unt
 | TIU | [Rasio](soal/latihan-rasio-lengkap-10-situasi-cpns-2026.pdf) | 10 situasi soal polos bebas *spoiler* dengan label pola & pembahasan KaTeX |
 | TIU | [Perbandingan dinamis](soal/soal-dan-pembahasan-perbandingan-dinamis-cpns-2026.pdf) | 5 soal perubahan rasio |
 | TWK | [Seri Fokus #1: Bahasa Indonesia (20 soal)](soal/fokus-1-twk-bahasa-indonesia-20-soal.pdf) | Mode A (*Deep-Focus Mastery*): Playbook Mini 2 halaman (EYD V, 24 kata baku KBBI VI, peluluhan K-T-S-P, preposisi pembunuh subjek, evaluasi paragraf + 4 *worked examples*), 20 soal polos bebas *spoiler* teracak (4 sub-pola × 5 soal), kunci cepat, Error Log A/B/C/D, & pembahasan 4-lapis |
+| TWK | [Seri Fokus #2: Empat Konsensus Kebangsaan (20 soal)](soal/fokus-2-twk-empat-konsensus-kebangsaan-20-soal.pdf) | Mode A (*Deep-Focus Mastery*): Playbook Konstitusi 2 halaman (Pancasila dasar/instrumental/praksis, Pasal 14/20/7B UUD 1945, Hierarki UU 12/2011 & MK vs MA, 6 urusan absolut NKRI UU 23/2014, Bhinneka & multi-pernyataan 1–6 + 4 *worked examples*), 20 soal polos bebas *spoiler* teracak (4 × 5 soal), kunci cepat, Error Log A/B/C/D, & pembahasan 4-lapis |
 | TWK | [Atlas visual](soal/atlas-visual-twk-cpns-2026.pdf) | Sejarah, lembaga negara, konsep, dan 16 soal interaktif |
 | TWK | [Lima kasus](soal/latihan-twk-5-kasus.pdf) | 5 soal dengan pembahasan pilihan jawaban |
 | TWK | [Peta belajar](soal/peta-belajar-twk.pdf) | Tanya jawab singkat dalam satu halaman |
