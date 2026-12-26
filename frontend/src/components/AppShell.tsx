@@ -16,6 +16,7 @@ import {
   Lightbulb,
   Trophy,
   BarChart3,
+  ScanEye,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -67,6 +68,7 @@ export default function AppShell({
     ? [
         { href: "/dashboard", title: "Beranda", icon: Home },
         { href: "/catalog", title: "Paket Soal", icon: BookOpen },
+        { href: "/latihan", title: "Latihan", icon: ScanEye },
         { href: "/leaderboard", title: "Leaderboard", icon: Trophy },
         { href: "/history", title: "Riwayat", icon: History },
         { href: "/analytics", title: "Statistik", icon: BarChart3 },
@@ -80,6 +82,7 @@ export default function AppShell({
       ]
     : [
         { href: "/catalog", title: "Paket Soal", icon: BookOpen },
+        { href: "/latihan", title: "Latihan", icon: ScanEye },
         { href: "/catalog/upgrade", title: "Paket Pro", icon: UserRound },
         { href: "/referral", title: invitationTitle, icon: Gift },
         { href: "/tips", title: "Tips CPNS", icon: Lightbulb },
@@ -133,6 +136,7 @@ export default function AppShell({
           </div>
         </div>
         <nav className="mobile-header-links" aria-label="Navigasi singkat">
+          <Link href="/latihan" aria-current={active("/latihan") ? "page" : undefined}>Latihan</Link>
           {user ? (
             <>
               <Link

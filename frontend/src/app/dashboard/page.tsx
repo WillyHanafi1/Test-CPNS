@@ -92,6 +92,15 @@ export default function Dashboard() {
             </Link>
           </section>
           {!active && <LearningCard key={user.id} />}
+          {!active && (
+            <section className="panel between">
+              <h2>Latihan mandiri</h2>
+              <div className="inline">
+                <Link href="/latihan" className="button button-secondary">Kecermatan psikotes</Link>
+                <Link href="/latihan/skb-ptk" className="button button-secondary">SKB CAT PTK</Link>
+              </div>
+            </section>
+          )}
           <ReferralWidget />
           <div className="two-column">
             <section className="panel">

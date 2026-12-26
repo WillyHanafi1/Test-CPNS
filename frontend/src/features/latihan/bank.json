@@ -1,0 +1,910 @@
+[
+  [
+    [
+      "Survei kemudahan pelaporan hanya muncul setelah tanda terima terbit. Apa kelemahan terbesar jika hasilnya dipakai untuk menilai semua pengguna?",
+      "Pengguna yang gagal tidak terwakili",
+      "Pengguna yang kembali berpotensi mengisi survei lebih dari sekali",
+      "Respons bisa berubah saat jam sibuk",
+      "Responden bisa enggan memberi nilai rendah",
+      "Sebagian jawaban mungkin tidak lengkap",
+      "Pengguna yang berhenti di tengah proses tidak pernah melihat survei. Menambah responden dari layar yang sama tidak memperluas cakupan."
+    ],
+    [
+      "Tujuan pelatihan ialah mengurangi permohonan yang dikembalikan. Mana indikator hasil yang paling langsung?",
+      "Proporsi permohonan yang dikembalikan",
+      "Jumlah berkas yang ditelaah petugas terlatih",
+      "Jumlah peserta pelatihan",
+      "Persentase petugas yang lulus uji kompetensi",
+      "Rerata waktu memeriksa kelengkapan",
+      "Ukur perubahan pada berkas yang masuk. Kehadiran dan panduan mengukur pelaksanaan kegiatan."
+    ],
+    [
+      "Tingkat keberhasilan naik dari 60% ke 75% di kantor uji, sementara kantor pembanding naik dari 50% ke 58%. Berapa estimasi selisih perubahan dalam poin persentase?",
+      "7",
+      "8",
+      "15",
+      "17",
+      "25",
+      "Perubahan kantor uji 15 poin dikurangi perubahan pembanding 8 poin. Selisih akhir 17 poin mengabaikan kondisi awal."
+    ],
+    [
+      "Kantor A menyelesaikan 90 dari 100 kasus tepat waktu. Kantor B menyelesaikan 40 dari 50. Berapa persentase gabungan, dibulatkan satu desimal?",
+      "86,7%",
+      "85,0%",
+      "83,3%",
+      "88,0%",
+      "90,0%",
+      "Gabungkan 130 dari 150. Rata-rata sederhana 85% menyamakan bobot dua kantor yang berbeda ukuran."
+    ],
+    [
+      "Dua program mempunyai tujuan tunggal yang sama. A menelan Rp120 juta untuk 600 penyelesaian tambahan, B Rp90 juta untuk 360. Mana simpulan biaya per kasus tambahan?",
+      "A lebih murah Rp50 ribu",
+      "B lebih murah Rp50 ribu",
+      "Keduanya Rp200 ribu",
+      "A lebih murah Rp30 ribu",
+      "B lebih murah Rp30 ribu",
+      "Biaya satuan A Rp200 ribu dan B Rp250 ribu. Anggaran total B lebih kecil tetapi biaya per hasilnya lebih besar."
+    ],
+    [
+      "Setelah notifikasi baru terbit, keterlambatan turun. Pada saat yang sama tenggat diperpanjang. Apa yang paling membatasi klaim dampak notifikasi?",
+      "Ada perubahan lain yang dapat memengaruhi hasil",
+      "Belum ada rincian biaya per penerima pesan",
+      "Jumlah notifikasi belum dilaporkan",
+      "Format notifikasi belum diuji keterbacaannya",
+      "Survei kepuasan dilakukan sesudah program",
+      "Perpanjangan tenggat juga bisa menurunkan keterlambatan. Perbandingan sebelum dan sesudah saja belum memisahkan dampaknya."
+    ],
+    [
+      "Program diumumkan di tiga kota. Pimpinan ingin memahami mengapa petugas tidak mengikuti alur baru. Kajian pertama yang paling tepat?",
+      "Amati pelaksanaan dan wawancarai petugas",
+      "Bandingkan target tahunan dengan capaian di tiga kota",
+      "Ukur biaya pelaksanaan per kasus",
+      "Survei kepuasan pengguna yang selesai dilayani",
+      "Bandingkan jumlah pelatihan antarkota",
+      "Pertanyaan menyasar mekanisme pelaksanaan. Indikator agregat tidak menunjukkan bagian alur yang terhambat."
+    ],
+    [
+      "Empat pengguna menunggu 4, 5, 6 dan 85 menit. Berapa median untuk menggambarkan pengalaman tengah?",
+      "5,5 menit",
+      "25 menit",
+      "6 menit",
+      "45 menit",
+      "5 menit",
+      "Untuk jumlah genap, rata-ratakan dua observasi tengah. Nilai 25 adalah rata-rata seluruh observasi yang terpengaruh pencilan."
+    ],
+    [
+      "Batas biaya mutlak 100 juta. Di antara opsi yang memenuhi batas, pilih manfaat terbesar. Mana yang dipilih? Angka menunjukkan biaya dalam juta lalu manfaat.",
+      "100 dan 92",
+      "105 dan 99",
+      "99 dan 91",
+      "80 dan 88",
+      "101 dan 96",
+      "Saring biaya di atas 100 terlebih dahulu. Biaya tepat 100 memenuhi batas dan memberi manfaat 92."
+    ],
+    [
+      "Dalam penilaian dengan bobot mutu 60% dan jangkauan 40%, program P mendapat nilai 80 dan 95. Berapa nilai tertimbangnya?",
+      "86",
+      "87,5",
+      "89",
+      "83",
+      "91",
+      "Bobot dihitung sesuai urutan, yaitu 0,6 × 80 + 0,4 × 95. Nilai 89 menukar bobot."
+    ],
+    [
+      "Pimpinan menanyakan apakah pilihan program berubah jika biaya operasional naik 20%. Analisis apa yang menjawab langsung?",
+      "Analisis sensitivitas",
+      "Analisis efektivitas biaya dasar",
+      "Analisis titik impas volume",
+      "Evaluasi proses pelaksanaan",
+      "Analisis distribusi manfaat",
+      "Ubah satu asumsi biaya dan hitung ulang peringkat agar diketahui ketahanan keputusan."
+    ],
+    [
+      "Peserta bebas memilih ikut pendampingan. Peserta yang lebih termotivasi cenderung mendaftar dan lebih patuh sejak awal. Ancaman utama perbandingan akhir?",
+      "Bias seleksi",
+      "Kesalahan pembulatan",
+      "Bias ingatan",
+      "Efek musiman",
+      "Kesalahan entri ganda",
+      "Motivasi memengaruhi keikutsertaan sekaligus hasil. Perbedaan akhir dapat mencerminkan keadaan awal."
+    ],
+    [
+      "Uji pesan dibagi acak per wajib pajak, tetapi satu pengguna bisa masuk dua kelompok jika membuka aplikasi dua kali. Perbaikan paling langsung?",
+      "Tetapkan kelompok tetap per pengguna",
+      "Tambah variasi pesan",
+      "Acak ulang di setiap kunjungan",
+      "Batasi analisis pada kunjungan terakhir",
+      "Samakan jam pengiriman",
+      "Unit pengacakan adalah pengguna. Penetapan tetap mencegah orang yang sama mengalami kedua perlakuan."
+    ],
+    [
+      "Capaian 72% dengan target 80%. Berapa persen target yang telah tercapai?",
+      "90%",
+      "8%",
+      "72%",
+      "92%",
+      "111,1%",
+      "Rasio capaian terhadap target adalah 72 dibagi 80. Delapan adalah selisih dalam poin persentase."
+    ],
+    [
+      "Untuk memantau beban layanan pada hari paling sibuk, pimpinan ingin nilai yang tidak dilampaui oleh sekitar 95% durasi. Ukuran mana yang diminta?",
+      "Persentil ke-95",
+      "Median",
+      "Rata-rata terpangkas",
+      "Nilai maksimum",
+      "Simpangan baku",
+      "Persentil menggambarkan posisi dalam distribusi. Maksimum hanya mewakili satu ujung ekstrem."
+    ],
+    [
+      "Rancangan masalah berbunyi “kita kekurangan aplikasi baru”. Revisi mana yang dapat diuji tanpa mengunci solusi?",
+      "Sebanyak 28% berkas perlu entri ulang pada Mei",
+      "Kita harus menghapus formulir kertas bulan depan",
+      "Unit memerlukan satu portal baru",
+      "Pengadaan pemindai baru perlu dipercepat",
+      "Semua permohonan wajib masuk lewat aplikasi",
+      "Proporsi entri ulang menunjukkan gejala terukur sekaligus membuka pilihan perbaikan proses maupun perangkat."
+    ],
+    [
+      "Angka tahunan turun setelah definisi kasus diubah. Apa langkah sebelum menafsirkan tren?",
+      "Hitung ulang seri dengan definisi setara",
+      "Pisahkan seri tahunan berdasarkan unit pelapor",
+      "Bandingkan persentase perubahan antarperiode",
+      "Ratakan nilai sebelum dan sesudah perubahan",
+      "Sajikan tren dalam skala logaritmik",
+      "Perubahan definisi dapat menciptakan patahan semu. Rentang waktu yang lebih panjang tidak memulihkan kesetaraan."
+    ],
+    [
+      "Proyek biaya 240 juta menghasilkan manfaat moneter 300 juta pada periode yang sama tanpa diskonto. Berapa rasio manfaat terhadap biaya?",
+      "1,25",
+      "0,8",
+      "0,25",
+      "1,8",
+      "0,6",
+      "Rasio manfaat terhadap biaya adalah 300/240. Nilai 0,25 menghitung manfaat bersih relatif terhadap biaya."
+    ],
+    [
+      "Sebuah percontohan hanya melibatkan kota dengan internet stabil. Apa yang paling perlu diuji sebelum diperluas ke desa?",
+      "Kinerja pada koneksi terbatas",
+      "Penerimaan pengguna di kota dengan trafik tertinggi",
+      "Biaya per transaksi di lokasi percontohan",
+      "Kepuasan pengguna lama terhadap fitur baru",
+      "Ketersediaan petugas di pusat dukungan kota",
+      "Kondisi koneksi dapat mengubah efektivitas intervensi. Uji konteks yang berbeda sebelum menggeneralisasi."
+    ],
+    [
+      "Indikator keluhan per seribu transaksi dipakai lintas kantor. Mana pembagi yang sepadan untuk keluhan bulan April terkait transaksi April?",
+      "Jumlah transaksi April di kantor yang sama",
+      "Jumlah pengguna unik yang aktif di kantor itu sepanjang April",
+      "Jumlah transaksi yang selesai tanpa keluhan",
+      "Jumlah transaksi seluruh kantor pada April",
+      "Jumlah hari layanan aktif selama April",
+      "Penyebut harus mencakup populasi asal keluhan dalam periode dan wilayah yang sama."
+    ],
+    [
+      "Kantor uji dan pembanding menunjukkan tren sangat berbeda selama enam bulan sebelum program. Asumsi apa yang paling diragukan dalam estimasi selisih perubahan?",
+      "Tren paralel tanpa program",
+      "Kesamaan tingkat awal persis",
+      "Ukuran sampel harus identik",
+      "Semua nilai harus positif",
+      "Biaya program harus sama",
+      "Selisih perubahan memakai tren pembanding untuk memperkirakan keadaan tanpa intervensi. Tingkat awal dapat berbeda."
+    ],
+    [
+      "Dua metode punya manfaat setara. A berbiaya tetap 60 juta dan 10 ribu per transaksi, B tanpa biaya tetap dan 25 ribu per transaksi. Pada volume berapa biaya sama?",
+      "4.000",
+      "2.400",
+      "6.000",
+      "1.714",
+      "1.500",
+      "Selisih biaya variabel Rp15 ribu menutup biaya tetap Rp60 juta setelah 4.000 transaksi."
+    ],
+    [
+      "Pimpinan memiliki waktu dua menit untuk memilih salah satu dari tiga alternatif. Isi halaman pertama yang paling berguna?",
+      "Rekomendasi, bukti utama dan risiko tiap pilihan",
+      "Uraian lengkap metodologi penilaian tiga alternatif",
+      "Kronologi rapat lengkap",
+      "Rincian anggaran masing-masing pelaksana",
+      "Catatan pendapat narasumber menurut unit",
+      "Ringkasan keputusan perlu memperjelas tindakan dan konsekuensi. Rincian teknis bisa dilampirkan."
+    ],
+    [
+      "Belum ada program serupa. Tim menyusun rantai kegiatan, keluaran, hasil dan asumsi penghubung. Produk apa yang disusun?",
+      "Teori perubahan",
+      "Daftar risiko residual",
+      "Matriks retensi arsip",
+      "Neraca biaya historis",
+      "Peta jabatan",
+      "Teori perubahan menjelaskan mekanisme yang diharapkan menghubungkan kegiatan dengan perubahan hasil."
+    ],
+    [
+      "Hasil survei menyatakan 96% puas dari 25 responden. Berapa orang tidak menyatakan puas?",
+      "1",
+      "2",
+      "4",
+      "6",
+      "24",
+      "Sebanyak 0,96 × 25 = 24 orang puas. Sisanya satu orang, tanpa menyimpulkan alasan mereka."
+    ]
+  ],
+  [
+    [
+      "Mandat tim hanya menyiapkan bahan keputusan. Dua opsi memiliki konsekuensi berbeda. Produk yang sesuai mandat?",
+      "Telaahan alternatif beserta rekomendasi",
+      "Penetapan opsi terpilih dan jadwal pelaksanaan",
+      "Surat pengesahan opsi yang paling hemat",
+      "Instruksi pelaksanaan uji terbatas",
+      "Persetujuan anggaran untuk dua opsi",
+      "Rekomendasi memberikan dasar bagi pejabat berwenang. Mandat penyiapan bahan tidak memberi kewenangan menetapkan."
+    ],
+    [
+      "Draf mencantumkan tiga lampiran, tetapi berkas pengiriman hanya berisi dua. Apa tindakan pengendalian sebelum dikirim?",
+      "Cocokkan daftar dan lengkapi berkas final",
+      "Ubah angka tiga menjadi dua secara sepihak",
+      "Susulkan lampiran setelah tanda terima",
+      "Hapus semua rujukan lampiran",
+      "Gunakan salinan lama yang bernomor sama",
+      "Kesesuaian isi dan kelengkapan harus diperiksa pada versi yang disetujui, termasuk lampirannya."
+    ],
+    [
+      "Dua versi memo bertanggal sama memuat angka berbeda. Apa bukti paling kuat untuk menentukan versi acuan?",
+      "Riwayat persetujuan dan versi pada register resmi",
+      "Waktu pengiriman terakhir ke seluruh anggota tim penyusun",
+      "Nomor versi pada nama salinan di komputer penyusun",
+      "Tanggal terakhir berkas dicetak",
+      "Tanggal pembaruan tabel di dalam memo",
+      "Waktu salin dan nama berkas bisa berubah tanpa persetujuan. Register menghubungkan versi dengan otorisasi."
+    ],
+    [
+      "Notula dibutuhkan untuk menagih pelaksanaan hasil rapat lintas unit. Bagian mana paling menentukan?",
+      "Keputusan, penanggung jawab dan tenggat",
+      "Unit yang hadir, usulan dan urutan pembahasan",
+      "Nama pemimpin rapat, agenda dan notulis",
+      "Daftar tanggapan dan tanggal pertemuan",
+      "Rekap perbedaan pendapat tiap unit",
+      "Tindak lanjut memerlukan kejelasan tindakan, pemilik tugas dan waktu penyelesaian."
+    ],
+    [
+      "SOP fiktif menetapkan pemeriksa dan pemberi persetujuan harus berbeda. Pejabat kedua sedang cuti. Pilihan yang memenuhi aturan?",
+      "Gunakan pengganti berwenang yang berbeda dari pemeriksa",
+      "Minta persetujuan unit lain tanpa penunjukan",
+      "Pemeriksa memakai dua peran",
+      "Catat hasil pemeriksaan sebagai persetujuan sementara",
+      "Gunakan paraf teknis sebagai pengganti keputusan",
+      "Pengganti perlu sah dan tetap menjaga pemisahan peran."
+    ],
+    [
+      "Manakah kalimat yang membedakan bukti dari dugaan penyebab?",
+      "Antrean naik 12%. Dampak jadwal baru perlu diuji.",
+      "Kenaikan antrean 12% membuktikan jadwal baru kurang tepat.",
+      "Antrean naik 12% akibat pergantian jadwal.",
+      "Perubahan jadwal membuat antrean naik hingga 12%.",
+      "Kenaikan 12% dipicu pergeseran jam layanan.",
+      "Data kenaikan terukur dapat dilaporkan tanpa menyatakan hubungan sebab yang belum diuji."
+    ],
+    [
+      "Sebuah memo mengutip ketentuan yang sudah diubah dua kali. Apa yang perlu dicatat agar dasar usulan dapat diperiksa?",
+      "Pasal yang berlaku, perubahan dan tanggal penerapan",
+      "Nomor ketentuan awal beserta seluruh latar belakang pembentukannya",
+      "Ringkasan perubahan pertama dan catatan rapat",
+      "Tanggal terbit naskah awal dan unit pemrakarsa",
+      "Judul peraturan terbaru dan lokasi sosialisasi",
+      "Pembaca perlu melacak bunyi dan keberlakuan ketentuan pada tanggal kasus."
+    ],
+    [
+      "Dalam prosedur contoh, disposisi masuk harus terlacak sampai ditutup. Bukti mana yang menunjukkan penugasan selesai?",
+      "Hasil kerja tertaut dengan verifikasi penyelesaian",
+      "Tanda terima disposisi dan waktu penerusan ke unit pelaksana",
+      "Catatan penjadwalan tugas pada kalender unit",
+      "Rekap kehadiran rapat tindak lanjut",
+      "Konfirmasi kesediaan pelaksana memenuhi tenggat",
+      "Penerimaan tugas belum menunjukkan keluaran memenuhi permintaan. Tautkan bukti kerja dan verifikasi."
+    ],
+    [
+      "Unit meminta pendapat atas rancangan yang memuat data terbatas. Penerima hanya perlu menilai format. Apa yang dibagikan?",
+      "Salinan tersamarkan melalui kanal yang disetujui",
+      "Versi asli dengan cap terbatas di setiap halaman",
+      "Naskah asli ke semua calon pemeriksa",
+      "Akses baca sementara ke seluruh direktori sumber",
+      "Cetakan bernomor yang memuat identitas lengkap",
+      "Tujuan pemeriksaan format dapat dipenuhi tanpa membuka isi sensitif."
+    ],
+    [
+      "Tim membutuhkan bukti tertulis bahwa alat sudah diserahkan, termasuk jumlah, kondisi dan tanda tangan kedua pihak. Pilih dokumen yang sesuai.",
+      "Berita acara serah terima",
+      "Surat tugas pemeriksaan barang",
+      "Daftar inventaris usulan",
+      "Nota dinas penunjukan pengelola",
+      "Laporan pemeriksaan kondisi alat",
+      "Berita acara mendokumentasikan peristiwa serah terima. Surat tugas hanya memberi penugasan."
+    ],
+    [
+      "Surat internal meminta penerima “segera memproses”. Mana perbaikan instruksi paling terukur?",
+      "Kirim rekap tervalidasi ke sekretariat sebelum 12 Mei pukul 15.00",
+      "Sampaikan perkembangan pekerjaan kepada sekretariat sesegera mungkin",
+      "Koordinasikan pengumpulan rekap sesuai kebutuhan pimpinan",
+      "Tindak lanjuti rekap prioritas dengan cermat dan segera",
+      "Usahakan rekap dapat terkirim dalam waktu dekat",
+      "Keluaran, tujuan pengiriman dan tenggat dapat diperiksa secara objektif."
+    ],
+    [
+      "Draf harus selesai dalam 8 hari kerja. Telaah 3 hari dan verifikasi 4 hari dapat berjalan paralel. Persetujuan butuh 2 hari setelah keduanya selesai. Berapa sisa waktu?",
+      "2 hari",
+      "1 hari",
+      "3 hari",
+      "4 hari",
+      "Tidak ada",
+      "Dua pekerjaan paralel memerlukan maksimum 4 hari. Tambahkan 2 hari persetujuan sehingga tersisa 2 hari."
+    ],
+    [
+      "Dokumen yang sudah ditandatangani ternyata salah mencantumkan satu angka substantif. Penerima sudah membacanya. Cara menjaga jejak koreksi?",
+      "Terbitkan koreksi berwenang yang merujuk naskah awal dan beri tahu penerima",
+      "Terbitkan angka revisi melalui catatan internal unit penyusun",
+      "Timpa berkas lama tanpa catatan",
+      "Catat selisih pada register tanpa mengirim koreksi ke penerima",
+      "Kirim versi kerja terbaru sebelum disahkan untuk menggantikan salinan lama",
+      "Koreksi harus dapat dihubungkan ke dokumen asal dan diketahui pihak yang telah menerima versi salah."
+    ],
+    [
+      "Dalam matriks RACI, peran manakah yang dimintai pertimbangan dua arah sebelum keputusan?",
+      "Consulted",
+      "Informed",
+      "Accountable",
+      "Responsible",
+      "Observer",
+      "Consulted memberi masukan. Informed menerima informasi, sedangkan Accountable bertanggung jawab akhir."
+    ],
+    [
+      "Dalam tabel kendali, 40 dokumen selesai, 10 dikembalikan dan 5 belum diperiksa. Status saling lepas. Berapa proporsi selesai dari seluruh berkas?",
+      "72,7%",
+      "80,0%",
+      "90,9%",
+      "75,0%",
+      "66,7%",
+      "Seluruh berkas berjumlah 55. Pembagi 50 hanya memasukkan berkas yang telah diperiksa."
+    ],
+    [
+      "Penelaah memiliki hubungan usaha dengan salah satu pengusul. Mekanisme apa paling menjaga independensi evaluasi?",
+      "Ungkap hubungan dan ajukan pengalihan penilaian terkait",
+      "Tetap menilai dengan menyertakan catatan hubungan pada lampiran hasil",
+      "Minta rekan menandatangani ulang penilaian yang sama",
+      "Ubah bobot usulan terkait setelah evaluasi awal",
+      "Keluarkan usulan terkait tanpa proses pemeriksaan",
+      "Pemindahan evaluasi melalui prosedur yang jelas mengurangi pengaruh kepentingan pada keputusan."
+    ],
+    [
+      "Bagian mana dalam telaahan paling tepat memuat langkah yang diusulkan kepada pengambil keputusan?",
+      "Saran",
+      "Fakta",
+      "Persoalan",
+      "Daftar pustaka",
+      "Identitas penyusun",
+      "Saran merumuskan tindakan yang diturunkan dari analisis. Fakta menjelaskan keadaan yang dapat dibuktikan."
+    ],
+    [
+      "Satu unit meminta pemusnahan berkas karena ruang penuh. Apa acuan awal yang relevan untuk menilai kelayakannya?",
+      "Jadwal retensi, status perkara dan prosedur persetujuan",
+      "Tahun pembuatan, jumlah salinan dan kondisi fisik",
+      "Ukuran berkas dan kapasitas ruang",
+      "Biaya penyimpanan dan status digitalisasi",
+      "Tanggal pemindaian dan jenis media cadangan",
+      "Kebutuhan ruang tidak menentukan berakhirnya masa simpan maupun kewajiban mempertahankan bukti."
+    ],
+    [
+      "Dua istilah berbeda dipakai untuk objek sama dalam draf SOP. Tindakan editorial yang mengurangi ambiguitas?",
+      "Tetapkan satu definisi dan terapkan konsisten",
+      "Pertahankan dua istilah dengan contoh penggunaan berbeda",
+      "Tambahkan singkatan baru pada lampiran akhir",
+      "Jelaskan padanan istilah hanya saat sosialisasi",
+      "Batasi penyamaan istilah pada judul bab",
+      "Definisi dan penggunaan konsisten mencegah pembaca menafsirkan dua objek berbeda."
+    ],
+    [
+      "Permintaan data mencakup Januari sampai Maret. Unit A memakai tanggal masuk, B tanggal selesai. Sebelum konsolidasi, apa yang harus disepakati?",
+      "Peristiwa penentu periode laporan",
+      "Jadwal pengiriman laporan dari seluruh unit",
+      "Jenis pemisah tanggal pada berkas",
+      "Frekuensi pembaruan rekapitulasi",
+      "Format identitas pengirim laporan",
+      "Tanggal masuk dan selesai membentuk populasi berbeda. Menyamakan format berkas tidak menyamakan cakupan."
+    ],
+    [
+      "Rapat menjaring tanggapan atas draf. Bagaimana menunjukkan bahwa masukan sungguh dipertimbangkan?",
+      "Buat matriks masukan, keputusan dan alasan",
+      "Rekap kehadiran beserta durasi tanggapan setiap pihak",
+      "Catat jumlah komentar menurut kelompok peserta",
+      "Susun daftar keberatan berdasarkan unit",
+      "Publikasikan rekaman seluruh diskusi",
+      "Matriks memungkinkan penelusuran dari usulan ke perubahan atau alasan penolakannya."
+    ],
+    [
+      "Aturan contoh berlaku mulai 1 Juli untuk permohonan yang diterima sejak tanggal itu. Berkas masuk 30 Juni dan selesai 2 Juli. Acuan mana yang tepat?",
+      "Ketentuan lama berdasarkan tanggal masuk",
+      "Ketentuan baru berdasarkan tanggal selesai",
+      "Ketentuan baru berdasarkan bulan pelaporan",
+      "Gabungan kedua ketentuan",
+      "Aturan saat pembayaran terdekat",
+      "Pemicu yang dinyatakan adalah penerimaan. Penyelesaian setelah 1 Juli tidak mengubah tanggal tersebut."
+    ],
+    [
+      "Satu nomor surat tercatat untuk dua naskah berbeda. Langkah pertama agar konflik dapat ditelusuri?",
+      "Tahan pengiriman dan periksa register penerbitan",
+      "Terbitkan nomor tambahan tanpa menautkan riwayat nomor awal",
+      "Kirim keduanya dengan penanda subjek berbeda",
+      "Tentukan naskah resmi dari waktu cetak terakhir",
+      "Ubah nomor pada salinan penerima saja",
+      "Rekonsiliasi register mendahului koreksi resmi sehingga identitas naskah tetap terlacak."
+    ],
+    [
+      "Pimpinan ingin membaca hanya perubahan penting dari draf sebelumnya. Lampiran apa paling efisien?",
+      "Tabel sebelum, sesudah dan alasan",
+      "Ringkasan isi draf lama per bab",
+      "Daftar pokok bahasan rapat",
+      "Indeks seluruh dokumen pendukung",
+      "Rekap jumlah perubahan per unit",
+      "Perbandingan berdampingan menunjukkan substansi serta alasan perubahan tanpa mencari selisih manual."
+    ],
+    [
+      "Sebuah rekomendasi mensyaratkan anggaran yang belum disetujui. Apa cara paling akurat menuliskannya?",
+      "Nyatakan syarat pendanaan dan opsi bila belum tersedia",
+      "Masukkan seluruh biaya sebagai komitmen tahun berjalan",
+      "Nyatakan pendanaan sudah pasti",
+      "Tulis rencana kegiatan tanpa ketergantungan pada anggaran",
+      "Gunakan nilai usulan terakhir sebagai plafon definitif",
+      "Prasyarat penting perlu terlihat agar pengambil keputusan dapat memperkirakan kelayakan tindakan."
+    ]
+  ],
+  [
+    [
+      "Pengguna menerima pesan yang meminta OTP untuk aktivasi Coretax. Tanggapan paling aman?",
+      "Rahasiakan OTP dan verifikasi melalui kanal resmi DJP",
+      "Cocokkan nama pengirim dengan foto profil sebelum memakai tautannya",
+      "Minta pengirim membuktikan identitas lewat balasan pesan",
+      "Verifikasi pada nomor bantuan yang tercantum di pesan itu",
+      "Tunggu pengirim menelepon kembali untuk memastikan",
+      "Pengirim dapat meniru identitas petugas. Gunakan kanal resmi yang dibuka sendiri tanpa membagikan kode."
+    ],
+    [
+      "Pelapor mengirim tangkapan layar berisi identitas untuk menanyakan pesan galat di forum terbuka. Langkah moderator?",
+      "Batasi paparan dan arahkan ke kanal privat resmi",
+      "Tutup kolom komentar dan biarkan unggahan sebagai bukti insiden",
+      "Arahkan ke kanal resmi tanpa membatasi unggahan lama",
+      "Salin tampilan lengkap ke forum bantuan terbatas",
+      "Tunda moderasi sampai petugas teknis mengonfirmasi",
+      "Penanganan harus menghentikan paparan data terlebih dahulu. Gunakan deskripsi galat tersamarkan untuk diskusi umum."
+    ],
+    [
+      "Dua kanal mencatat tiket berbeda untuk transaksi sama. Satu tiket sudah selesai. Bagaimana menghitung masalah unik?",
+      "Tautkan kedua tiket ke satu kasus induk",
+      "Hitung masing-masing sebagai masalah baru",
+      "Hapus riwayat kanal kedua",
+      "Hitung tiket yang belum selesai saja",
+      "Gunakan jumlah pesan balasan",
+      "Satu kasus dapat memiliki beberapa kontak. Hubungan induk menjaga jejak tanpa menghitung ganda."
+    ],
+    [
+      "Tiket pembayaran menampilkan status menunggu, tetapi saldo sudah terpotong. Langkah awal sebelum menyarankan transaksi baru?",
+      "Cocokkan referensi dengan catatan pembayaran resmi",
+      "Jadikan riwayat saldo sebagai bukti final penerimaan sistem",
+      "Klasifikasikan sebagai gagal setelah sesi berakhir",
+      "Kirim instruksi pembayaran baru dengan nominal sama",
+      "Tutup tiket berdasarkan bukti dari pengguna",
+      "Status antarsistem bisa terlambat. Rekonsiliasi referensi mencegah tindakan ganda."
+    ],
+    [
+      "Dari 1.000 pengguna, 800 lolos verifikasi, 720 mengisi formulir dan 684 menerima bukti. Di tahap mana kehilangan absolut terbesar?",
+      "Awal ke verifikasi",
+      "Verifikasi ke pengisian",
+      "Pengisian ke bukti",
+      "Semua tahap sama",
+      "Tidak bisa ditentukan",
+      "Selisih berurutan adalah 200, 80 dan 36. Awal ke verifikasi perlu ditelaah lebih dahulu."
+    ],
+    [
+      "Target internal 90% dari 240 tiket selesai hari ini. Sudah selesai 192. Berapa tambahan minimal?",
+      "24",
+      "22",
+      "48",
+      "18",
+      "26",
+      "Target 216 tiket. Kurangi 192 yang sudah selesai."
+    ],
+    [
+      "Pengelola ingin mengukur penyelesaian pada kontak pertama. Indikator mana paling dekat?",
+      "Proporsi kasus selesai pada kontak awal tanpa tindak lanjut",
+      "Durasi rata-rata sejak tiket dibuka hingga dijawab",
+      "Jumlah balasan otomatis",
+      "Persentase tiket yang ditangani tanpa alih unit",
+      "Jumlah tanda terima yang berhasil diterbitkan",
+      "Respons cepat bisa hanya tanda terima. Ukur penyelesaian masalah pada interaksi pertama."
+    ],
+    [
+      "Waktu tunggu daring membaik, tetapi loket makin padat. Apa pengukuran paling tepat untuk mendeteksi perpindahan beban?",
+      "Volume dan waktu tunggu kedua kanal pada periode setara",
+      "Perubahan rata-rata durasi seluruh kanal dalam satu angka bulanan",
+      "Jumlah pengguna unik portal sesudah perubahan",
+      "Jumlah petugas yang melayani pada jam puncak",
+      "Volume pengaduan di kanal daring saat ini",
+      "Kenaikan satu kanal bisa mencerminkan hambatan di kanal lain. Periksa perubahan volume bersama durasinya."
+    ],
+    [
+      "Pengguna pembaca layar tidak mengetahui letak kolom salah. Perubahan paling langsung?",
+      "Hubungkan pesan kesalahan teks ke kolom terkait",
+      "Tambahkan ringkasan jumlah kolom salah di bagian bawah halaman",
+      "Tonjolkan label kolom dengan garis tepi tambahan",
+      "Gunakan ikon peringatan di samping kolom",
+      "Tampilkan pesan umum saat gagal mengirim",
+      "Pesan yang terasosiasi dengan kolom memberi petunjuk yang dapat dibaca teknologi bantu tanpa bergantung warna."
+    ],
+    [
+      "Unit ingin mengetahui apakah panduan mandiri mengurangi kebutuhan bantuan. Ukuran yang paling dekat?",
+      "Kontak bantuan per 100 transaksi sejenis",
+      "Proporsi tampilan panduan yang dibaca hingga selesai",
+      "Jumlah pengunjung halaman bantuan per hari",
+      "Rerata durasi membaca per pengguna",
+      "Frekuensi panduan dibagikan petugas",
+      "Normalisasi terhadap volume transaksi menjaga keterbandingan. Tayangan hanya menunjukkan jangkauan."
+    ],
+    [
+      "Pada puncak pelaporan terjadi gangguan sebagian layanan. Isi pengumuman apa paling membantu pengguna?",
+      "Fungsi terdampak, alternatif sah dan waktu pembaruan",
+      "Kronologi temuan teknis dan rincian tindakan antartim pemulihan",
+      "Jadwal perawatan terakhir dan kapasitas normal",
+      "Jumlah keluhan yang telah diterima pusat layanan",
+      "Perkiraan pemulihan tanpa penjelasan cakupan",
+      "Pengguna perlu tahu tindakan yang tersedia dan kapan akan mendapat kabar berikutnya."
+    ],
+    [
+      "Sistem menerima 75 tiket per jam dan tim menyelesaikan 62 per jam. Jika mulai dengan 40 tiket, berapa antrean setelah 3 jam?",
+      "79",
+      "39",
+      "53",
+      "146",
+      "101",
+      "Pertambahan bersih 13 per jam. Saldo akhir 40 + 3 × 13."
+    ],
+    [
+      "Perwakilan badan meminta rincian akun melalui telepon. Informasi identitas badan tersedia publik. Apa syarat sebelum membuka rincian?",
+      "Verifikasi identitas dan hak perwakilan sesuai prosedur",
+      "Cocokkan alamat badan dengan data registrasi dan profil publik",
+      "Periksa surat tugas tanpa memverifikasi pembawanya",
+      "Verifikasi penelepon tanpa mengecek mandat badan",
+      "Cocokkan nomor telepon kantor dengan direktori",
+      "Mengetahui informasi publik tidak membuktikan kewenangan bertindak untuk badan."
+    ],
+    [
+      "Formulir menerima tanggal 31 April. Pemeriksaan mana yang hilang?",
+      "Validasi tanggal kalender",
+      "Pemeriksaan keunikan nomor",
+      "Pemeriksaan jumlah kolom",
+      "Pemeriksaan ukuran berkas",
+      "Pemeriksaan bahasa",
+      "Susunan digit benar belum menjamin tanggal ada di kalender. April memiliki 30 hari."
+    ],
+    [
+      "Petugas menyatakan semua pengguna telah dilayani karena semua tiket ditutup. Audit mana paling baik untuk menguji klaim?",
+      "Periksa sampel bukti penyelesaian dan pembukaan ulang",
+      "Cocokkan jumlah tiket ditutup dengan laporan harian",
+      "Hitung persentase penerimaan tiket",
+      "Periksa persentase tiket yang ditutup oleh supervisor",
+      "Verifikasi waktu respons pertama dari log",
+      "Status administratif tidak selalu mencerminkan masalah selesai. Bukti dan kontak ulang membantu menguji hasil."
+    ],
+    [
+      "Setiap loket menyelesaikan 8 kasus per jam. Untuk menuntaskan 145 kasus dalam 4 jam dengan laju tetap, berapa loket minimal?",
+      "5",
+      "4",
+      "6",
+      "8",
+      "3",
+      "Satu loket menangani 32 kasus. Empat hanya menangani 128 sehingga perlu lima."
+    ],
+    [
+      "Pengguna menekan kirim dua kali karena halaman tidak berubah. Perbaikan mana paling membantu pengguna mengetahui hasil kiriman pertama?",
+      "Tampilkan status proses dan referensi saat diterima",
+      "Aktifkan tombol kembali beberapa detik setelah permintaan dikirim",
+      "Tampilkan pengingat untuk tidak mengulang transaksi",
+      "Perpanjang waktu tunggu sebelum pesan kesalahan",
+      "Minta pengguna mengecek riwayat setelah keluar",
+      "Status yang terlihat mengurangi ketidakpastian. Nomor referensi memungkinkan penelusuran lanjutan."
+    ],
+    [
+      "Sebagian pengguna mengira tombol simpan draf sudah mengirim permohonan. Apa perbaikan paling terarah?",
+      "Bedakan status draf dan terkirim beserta langkah berikut",
+      "Satukan halaman penyimpanan dan pengiriman dengan satu label konfirmasi",
+      "Tambahkan panduan umum pada layar pertama",
+      "Beri warna berbeda pada tombol tanpa mengubah teks",
+      "Ubah urutan tombol menurut frekuensi penggunaan",
+      "Masalah berasal dari makna tindakan. Nyatakan akibat dan langkah tersisa pada titik keputusan."
+    ],
+    [
+      "Dalam simulasi layanan, 15 dari 60 pengaduan terkait akses. Bulan berikutnya 18 dari 90. Bagaimana proporsinya berubah?",
+      "Turun 5 poin persentase",
+      "Naik 3 poin persentase",
+      "Naik 5 poin persentase",
+      "Turun 20 poin persentase",
+      "Tetap",
+      "Jumlah naik tetapi bagiannya turun dari 25% ke 20%. Bedakan perubahan relatif dan poin persentase."
+    ],
+    [
+      "Satu kantor mencoba pengingat dengan bahasa sederhana. Cara menguji pemahaman instruksi?",
+      "Minta pengguna menjelaskan kembali langkah dan mencobanya",
+      "Bandingkan panjang paragraf dan jumlah istilah",
+      "Ukur tingkat kepuasan terhadap materi",
+      "Ukur durasi rata-rata kunjungan ke halaman",
+      "Minta petugas mengulas kelengkapan istilah",
+      "Penjelasan dan tindakan pengguna memperlihatkan apakah maksud instruksi dipahami."
+    ],
+    [
+      "Antrean diprioritaskan menurut dampak. Kasus mana paling layak ditangani dahulu saat tenggat yang sama?",
+      "Seluruh pengguna tidak dapat menyelesaikan pengiriman",
+      "Daftar bantuan terlambat diperbarui untuk seluruh pengguna",
+      "Satu kantor tidak menerima salinan rekap harian",
+      "Pencarian riwayat melambat bagi sebagian pemohon",
+      "Panduan cetak tidak dapat diunduh di satu wilayah",
+      "Gangguan menyeluruh pada fungsi inti menghambat penyelesaian paling banyak pengguna."
+    ],
+    [
+      "Tim ingin memetakan tahapan yang memaksa pengguna berpindah dari kanal daring ke loket. Artefak mana paling sesuai?",
+      "Peta perjalanan pengguna lintas kanal",
+      "Diagram struktur fungsi penyelenggara layanan",
+      "Matriks tanggung jawab pegawai",
+      "Daftar kapasitas tiap kanal",
+      "Laporan rata-rata kepuasan per unit",
+      "Peta perjalanan memperlihatkan titik perpindahan, hambatan dan tujuan di setiap tahap."
+    ],
+    [
+      "Data transaksi berasal dari waktu UTC, sedangkan rekap layanan memakai WIB. Apa langkah sebelum menghitung jumlah per hari?",
+      "Samakan zona waktu sebelum pengelompokan tanggal",
+      "Kelompokkan sesuai tanggal sumber lalu ubah zona pada judul laporan",
+      "Ubah hanya format tanggal menjadi tahun-bulan-hari",
+      "Agregasikan per hari lalu geser jam awal grafik",
+      "Urutkan catatan berdasarkan waktu penerimaan",
+      "Konversi dapat menggeser tanggal transaksi. Agregasi lebih dahulu bisa menempatkan kasus di hari yang salah."
+    ],
+    [
+      "Sistem antrean memanggil nomor hanya lewat pengeras suara. Perubahan mana paling langsung membantu pengunjung dengan hambatan pendengaran?",
+      "Tampilkan nomor dan loket secara visual bersamaan",
+      "Sediakan nomor antrean cetak dengan estimasi waktu tanpa tampilan panggilan",
+      "Ulangi panggilan nomor dalam dua bahasa",
+      "Tambah pengeras suara di sisi ruang tunggu",
+      "Berikan petunjuk lokasi loket pada pintu masuk",
+      "Kanal visual menyediakan informasi yang setara tanpa bergantung pada pendengaran."
+    ],
+    [
+      "Dalam simulasi, 30% dari 400 permohonan memerlukan bantuan. Panduan mengurangi jumlah yang perlu bantuan sebesar seperempat pada volume sama. Berapa yang masih perlu bantuan?",
+      "90",
+      "100",
+      "30",
+      "120",
+      "20",
+      "Semula 120 permohonan perlu bantuan. Setelah berkurang seperempat, tersisa 90."
+    ]
+  ],
+  [
+    [
+      "Petugas sementara hanya memerlukan akses baca satu wilayah selama dua minggu. Pemberian akses yang sesuai?",
+      "Baca wilayah terkait dengan kedaluwarsa otomatis",
+      "Hak ubah satu wilayah selama dua minggu",
+      "Baca nasional selama sebulan",
+      "Baca satu wilayah tanpa masa berakhir",
+      "Hak salin nasional dengan persetujuan bulanan",
+      "Batasi fungsi, cakupan dan periode sesuai kebutuhan tugas."
+    ],
+    [
+      "Cadangan dibuat setiap hari tetapi belum pernah dipulihkan. Pengujian apa yang memberi bukti terbaik kesiapan pemulihan?",
+      "Pulihkan di lingkungan terisolasi dan validasi hasil",
+      "Cocokkan daftar berkas cadangan dengan daftar sumber tiap malam",
+      "Periksa status pekerjaan dan laporan kapasitas",
+      "Pantau durasi proses salin berkala",
+      "Bandingkan jumlah cadangan antarlokasi",
+      "Keberadaan berkas belum menjamin data lengkap dan dapat dipakai kembali."
+    ],
+    [
+      "Sistem A menyimpan kode kantor dengan nol di depan, B membaca sebagai bilangan. Banyak relasi gagal. Perbaikan kontrak data?",
+      "Sepakati tipe teks dan panjang kode yang baku",
+      "Gunakan tipe angka yang lebih besar untuk seluruh kode",
+      "Samakan format tampilan pada dasbor penerima",
+      "Tambah indeks pencarian berdasarkan nilai angka",
+      "Urutkan catatan berdasarkan nama kantor",
+      "Kode adalah identitas. Representasi numerik dapat menghilangkan nol awal yang bermakna."
+    ],
+    [
+      "Unit mensyaratkan kehilangan data paling banyak 15 menit setelah gangguan. Parameter apa yang dinyatakan?",
+      "RPO",
+      "RTO",
+      "MTTR",
+      "Waktu respons rata-rata",
+      "Kapasitas puncak",
+      "RPO membatasi seberapa jauh data boleh mundur. RTO menyasar waktu pemulihan layanan."
+    ],
+    [
+      "Target layanan harus pulih maksimal dua jam setelah gangguan. Parameter yang sesuai?",
+      "RTO",
+      "RPO",
+      "Persentase duplikasi",
+      "Volume harian",
+      "Masa retensi",
+      "Batas durasi pemulihan adalah RTO. Frekuensi cadangan saja tidak menentukan seberapa cepat layanan pulih."
+    ],
+    [
+      "Layanan harus tersedia 99,9% selama 30 hari penuh tanpa pengecualian. Berapa menit gangguan maksimal?",
+      "43,2",
+      "4,32",
+      "432",
+      "72",
+      "30",
+      "Sebanyak 0,1% dari 30 × 24 × 60 menit adalah 43,2 menit."
+    ],
+    [
+      "Perubahan aplikasi berisiko menghambat transaksi. Apa persiapan terpenting agar versi sebelumnya dapat dipulihkan jika rilis gagal?",
+      "Uji prosedur kembali ke versi lama beserta kompatibilitas data",
+      "Atur pemantauan galat dan pemberitahuan ke pengguna",
+      "Uji kapasitas pemrosesan pada jam tersibuk",
+      "Lakukan pengujian beban hanya pada versi terbaru",
+      "Siapkan panduan eskalasi dan daftar tim siaga",
+      "Pemulihan membutuhkan versi yang tersedia dan data yang tetap dapat digunakan."
+    ],
+    [
+      "Satu permintaan terkirim ulang saat jaringan terputus. Persyaratan apa yang mencegah pencatatan transaksi ganda?",
+      "Pemrosesan idempoten dengan pengenal permintaan tetap",
+      "Pencatatan setiap percobaan ulang dengan pengenal yang berbeda",
+      "Perpanjangan batas tunggu respons jaringan",
+      "Validasi penulisan nominal pada formulir",
+      "Pembatasan jumlah pengiriman per menit",
+      "Permintaan yang sama dikenali sebagai operasi yang telah diproses. Pengulangan tidak menambah transaksi."
+    ],
+    [
+      "Unit ingin menelusuri siapa yang mengubah status dan kapan. Data audit yang paling relevan?",
+      "Aktor, waktu, objek serta status sebelum dan sesudah",
+      "Jumlah perubahan per pengguna dan ringkasan status bulanan",
+      "Peran pengguna, unit dan total transaksi harian",
+      "Waktu masuk, durasi sesi dan perangkat",
+      "Status terakhir, waktu ekspor dan ukuran tabel",
+      "Audit perubahan membutuhkan pelaku dan konteks transisi, bukan sekadar jumlah aktivitas."
+    ],
+    [
+      "Setelah pengendalian diterapkan, masih ada kemungkinan keterlambatan. Apa istilah untuk risiko tersisa?",
+      "Risiko residual",
+      "Risiko sebelum pengendalian",
+      "Toleransi risiko",
+      "Dampak maksimum",
+      "Selera risiko",
+      "Risiko inheren dinilai sebelum pengendalian. Risiko residual tetap ada sesudahnya."
+    ],
+    [
+      "Dua unit memakai istilah pengguna aktif dengan definisi berbeda. Instrumen tata kelola apa paling tepat?",
+      "Glosarium data dengan definisi dan penanggung jawab",
+      "Katalog lokasi tabel dan jadwal pengiriman data masing-masing unit",
+      "Format pertukaran berkas dan kode wilayah",
+      "Diagram hubungan antarserver penyedia",
+      "Laporan kecepatan pemrosesan data",
+      "Kesepakatan definisi menangani perbedaan makna yang tidak bisa diselesaikan lewat pemindahan data."
+    ],
+    [
+      "Pengembangan formulir perlu contoh data untuk menguji batas panjang kolom. Pilihan paling hemat paparan data pribadi?",
+      "Data sintetis dengan panjang dan pola yang relevan",
+      "Rekaman transaksi terbaru dengan akses terbatas pada tim penguji",
+      "Salinan acak dari sepuluh akun produksi",
+      "Data pemohon yang sudah tidak aktif",
+      "Arsip formulir pegawai dengan izin atasan",
+      "Uji panjang dan pola tidak membutuhkan identitas nyata. Data buatan juga dapat mencakup nilai batas."
+    ],
+    [
+      "Migrasi mencatat jumlah baris sama pada sistem lama dan baru. Apa pemeriksaan tambahan paling kuat untuk memastikan isi?",
+      "Rekonsiliasi nilai per kunci dan total kendali",
+      "Pemeriksaan waktu pembuatan dan jumlah tabel",
+      "Ulangi hitung jumlah baris",
+      "Perbandingan struktur dan nama kolom",
+      "Penghitungan ulang jumlah baris total",
+      "Jumlah baris yang sama masih memungkinkan perubahan nilai atau penggantian identitas."
+    ],
+    [
+      "Tiga layanan bergantung pada satu penyedia autentikasi tanpa cadangan. Risiko arsitektur apa paling tampak?",
+      "Titik kegagalan tunggal",
+      "Duplikasi informasi",
+      "Ketidaksamaan font",
+      "Kelebihan kapasitas",
+      "Ketidaksesuaian satuan biaya",
+      "Satu kegagalan dependensi dapat menghentikan semua layanan yang bergantung padanya."
+    ],
+    [
+      "Dari 20.000 permintaan, 240 gagal. Berapa tingkat keberhasilan?",
+      "98,8%",
+      "99,2%",
+      "98,0%",
+      "97,6%",
+      "99,8%",
+      "Tingkat gagal 240/20.000 = 1,2%. Kurangi dari 100%."
+    ],
+    [
+      "Kecepatan rata-rata stabil, namun sebagian kecil pengguna menunggu sangat lama. Apa metrik pelengkap paling tepat?",
+      "Persentil ke-99 waktu respons",
+      "Median waktu respons seluruh pengguna",
+      "Jumlah transaksi per jam",
+      "Rerata respons pada hari kerja",
+      "Persentase pemakaian kapasitas",
+      "Persentil tinggi memperlihatkan ekor distribusi yang bisa tersembunyi dalam rata-rata."
+    ],
+    [
+      "Tim perlu memastikan layanan tetap berjalan ketika kontrak vendor berakhir. Ketentuan mana paling langsung mengurangi ketergantungan?",
+      "Ekspor data standar, dokumentasi dan rencana transisi teruji",
+      "Diskon biaya penyimpanan pada masa transisi",
+      "Perpanjangan kontrak otomatis",
+      "Peningkatan jumlah petugas teknis vendor",
+      "Pelaporan kepatuhan bulanan selama kontrak",
+      "Portabilitas dan kemampuan serah terima memungkinkan pergantian penyedia tanpa kehilangan kendali data."
+    ],
+    [
+      "Untuk mengurangi dampak rilis baru, tim ingin membatasi pengguna terdampak sambil memantau galat. Strategi apa yang sesuai?",
+      "Luncurkan bertahap ke sebagian kecil pengguna",
+      "Rilis serentak dengan pengawasan insiden secara langsung",
+      "Perpanjang pengujian internal sebelum rilis serentak",
+      "Jadwalkan rilis penuh pada waktu paling sepi",
+      "Aktifkan pelaporan otomatis setelah rilis penuh",
+      "Peluncuran bertahap membatasi dampak dan memungkinkan penghentian perluasan jika hasil memburuk."
+    ],
+    [
+      "Pengguna pindah unit, namun masih memiliki akses jabatan sebelumnya. Proses apa yang perlu diperbaiki?",
+      "Peninjauan dan pencabutan akses saat mutasi",
+      "Peninjauan tingkat pemakaian lisensi aplikasi setiap kuartal",
+      "Penggantian identitas pengguna pada direktori",
+      "Verifikasi berkala informasi profil pribadi",
+      "Peningkatan frekuensi autentikasi ulang",
+      "Perubahan peran perlu diikuti penghapusan hak yang tidak lagi diperlukan."
+    ],
+    [
+      "Kapasitas pemrosesan 1.200 transaksi per menit. Beban naik 25% dari 1.040. Berapa kekurangan kapasitas per menit?",
+      "100",
+      "160",
+      "260",
+      "40",
+      "300",
+      "Beban baru 1.300 transaksi. Selisih terhadap kapasitas adalah 100."
+    ],
+    [
+      "Laporan harus menunjukkan tabel sumber dan transformasi yang menghasilkan setiap angka. Dokumentasi apa yang diminta?",
+      "Jejak asal dan transformasi data",
+      "Kamus istilah dan klasifikasi kerahasiaan",
+      "Daftar tabel menurut unit pemilik",
+      "Katalog hak akses pengguna",
+      "Laporan ketersediaan sistem",
+      "Jejak asal data menghubungkan hasil dengan sumber dan langkah pembentukannya."
+    ],
+    [
+      "Tim ingin memastikan perubahan format respons tidak memutus aplikasi mitra. Uji mana paling langsung?",
+      "Uji kontrak antara penyedia dan konsumen data",
+      "Uji kemudahan navigasi portal penerima",
+      "Uji pemulihan salinan basis data mitra",
+      "Uji penyimpanan arsip hasil ekspor",
+      "Uji pergantian server cadangan",
+      "Uji kontrak memeriksa kesesuaian struktur dan jenis nilai dengan harapan aplikasi penerima."
+    ],
+    [
+      "Pemilik layanan ingin petugas kembali bekerja saat sistem utama terganggu lama. Dokumen apa yang menjelaskan proses alternatif dan prioritas fungsi?",
+      "Rencana kesinambungan layanan",
+      "Rencana pemulihan perangkat keras",
+      "Katalog ketergantungan aplikasi",
+      "Daftar aset dan lisensi",
+      "Laporan analisis dampak gangguan",
+      "Rencana kesinambungan mencakup kelangsungan fungsi penting selama gangguan, termasuk cara kerja sementara."
+    ],
+    [
+      "Rata-rata 40 kejadian per tahun menimbulkan kerugian Rp2 juta per kejadian. Pengendalian menurunkan frekuensi 75% dengan dampak tetap. Berapa estimasi kerugian tahunan tersisa?",
+      "Rp20 juta",
+      "Rp60 juta",
+      "Rp30 juta",
+      "Rp10 juta",
+      "Rp80 juta",
+      "Frekuensi tersisa 10 kejadian. Kalikan Rp2 juta untuk tiap kejadian. Rp60 juta adalah pengurangan, bukan sisa."
+    ],
+    [
+      "Setelah gangguan selesai, tim menyepakati lima perbaikan. Apa ukuran tindak lanjut yang paling kuat?",
+      "Perbaikan selesai dan efektivitasnya diuji ulang",
+      "Banyaknya perubahan yang lolos persetujuan awal",
+      "Banyaknya halaman laporan insiden",
+      "Proporsi tindakan berstatus selesai di dasbor",
+      "Waktu rata-rata menutup tugas tindak lanjut",
+      "Pengujian ulang memeriksa apakah tindakan mengatasi risiko semula. Laporan hanya merekam rencana."
+    ]
+  ]
+]

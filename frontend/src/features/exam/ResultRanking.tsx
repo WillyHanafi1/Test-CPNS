@@ -15,7 +15,6 @@ type Ranking = {
 
 export function ResultRanking({
   packageId,
-  revisionId: _revisionId,
   score,
   isPassed,
 }: {
