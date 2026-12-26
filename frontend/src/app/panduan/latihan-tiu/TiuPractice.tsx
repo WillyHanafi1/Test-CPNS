@@ -175,7 +175,7 @@ export default function TiuPractice() {
             className="markdown-link"
             href={`/panduan/cara-cepat-tiu#bab-${topic.chapter}`}
           >
-            Baca kembali materi {topic.name}
+            Baca materi terkait di panduan TIU
           </Link>
           <h3>Tinjau jawaban</h3>
           {items.map((entry, i) => (
@@ -208,7 +208,7 @@ export default function TiuPractice() {
           value={responses.length}
           max={items.length}
         />
-        <h2 className={styles.prompt}>{question.prompt}</h2>
+        <h2 className={styles.prompt} style={{ whiteSpace: "pre-line" }}>{question.prompt}</h2>
         {response ? (
           <>
             <strong
@@ -296,9 +296,10 @@ export default function TiuPractice() {
         <>
           <h2>Pilih submateri TIU</h2>
           <p className="muted">
-            Lima submateri inti TIU HOTS (30 soal terverifikasi) tanpa perlu
-            login. Urutan soal dan opsi diacak setiap sesi. Sesi tanpa batas
-            waktu ini tidak masuk riwayat atau peringkat tryout.
+            Latih 30 soal inti dan 10 soal pengayaan tanpa login. Dua sesi
+            pengayaan melatih variasi penalaran, tanpa jaminan format itu akan
+            muncul di SKD. Soal dan opsi diacak setiap sesi. Latihan ini bebas
+            batas waktu dan tidak masuk peringkat atau riwayat tryout.
           </p>
           <div className={styles.grid}>
             {sessions.map((topic, i) => (

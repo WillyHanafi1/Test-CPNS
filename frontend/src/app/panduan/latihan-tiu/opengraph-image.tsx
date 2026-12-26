@@ -1,7 +1,7 @@
 import { createOgCard } from "@/lib/og-card";
 
 export const alt =
-  "Latihan TIU CPNS 2026 per Submateri — 30 Soal HOTS Gratis Tanpa Login";
+  "Latihan TIU CPNS 2026 per Submateri — 40 Soal Gratis Tanpa Login";
 export const size = {
   width: 1200,
   height: 630,
@@ -12,9 +12,9 @@ export default function TiuPracticeOpenGraphImage() {
   return createOgCard({
     badge: "Latihan Interaktif · TIU 2026",
     headline: "Latihan TIU per Submateri.",
-    accentLine: "30 Soal HOTS · Rumus Cepat.",
+    accentLine: "40 Soal · Rumus Cepat.",
     subtitle:
-      "Uji silogisme, penalaran analitis, berhitung pecahan, deret angka, dan perbandingan pekerja tanpa login dengan pembahasan jebakan langsung.",
-    pills: ["Tanpa Login", "5 Submateri Inti", "Ulangi Salah & Ragu"],
+      "Dari silogisme dan deret angka hingga pengayaan kecukupan data dan optimasi belanja. Periksa alasan setiap pilihan.",
+    pills: ["Tanpa Login", "5 Sesi Inti + 2 Pengayaan", "Ulangi Salah & Ragu"],
   });
 }

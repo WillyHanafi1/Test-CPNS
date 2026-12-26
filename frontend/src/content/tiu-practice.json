@@ -878,5 +878,301 @@
         "trick": "Samakan angka variabel penghubung B menjadi 4 → A:B:C = 3:4:10 (jumlah 17), lalu 4/17 × 340 juta = 80 juta."
       }
     ]
+  },
+  {
+    "id": "kecukupan-data",
+    "name": "Pengayaan · Kecukupan data",
+    "chapter": "data",
+    "description": "Uji setiap pernyataan secara terpisah, lalu gabungkan bila perlu. Temukan kapan jawabannya sudah pasti.",
+    "questions": [
+      {
+        "prompt": "Pedagang menjual seluruh stok dalam satu transaksi. Berapa rupiah labanya jika laba sama dengan hasil penjualan dikurangi modal?\n\n(1) Hasil penjualan sebesar 125% dari modal.\n(2) Jumlah modal dan hasil penjualan Rp900.000.\n\nManakah penilaian yang tepat tentang kecukupan data tersebut?",
+        "options": [
+          {
+            "text": "Pernyataan (1) saja cukup, tetapi (2) saja tidak cukup.",
+            "why": "Modal Rp400.000 atau Rp800.000 sama-sama mungkin. Labanya berbeda, yakni Rp100.000 atau Rp200.000."
+          },
+          {
+            "text": "Pernyataan (2) saja cukup, tetapi (1) saja tidak cukup.",
+            "why": "Modal Rp300.000 dengan penjualan Rp600.000 juga memenuhi jumlah itu, tetapi labanya berbeda dari pasangan Rp400.000 dan Rp500.000."
+          },
+          {
+            "text": "Keduanya bersama-sama cukup, tetapi masing-masing saja tidak cukup.",
+            "why": "Rasionya 4 : 5 dan jumlahnya Rp900.000. Modal Rp400.000 dan hasil penjualan Rp500.000 memberi laba Rp100.000."
+          },
+          {
+            "text": "Masing-masing pernyataan saja sudah cukup.",
+            "why": "Persentase saja menentukan laba relatif. Jumlah saja belum menentukan selisih kedua nilai."
+          },
+          {
+            "text": "Kedua pernyataan bersama-sama masih belum cukup.",
+            "why": "Setelah nilai satu bagian diketahui, selisihnya tunggal, yaitu Rp100.000."
+          }
+        ],
+        "answer": 2,
+        "near": 0,
+        "trick": "Ubah modal dan hasil penjualan menjadi 4 dan 5 bagian. Sembilan bagian bernilai Rp900.000. Labanya satu bagian."
+      },
+      {
+        "prompt": "Peti memuat tepat 52 buah yang seluruhnya berupa apel atau pir. Apakah jumlah apel lebih dari 30?\n\n(1) Jumlah apel setidaknya dua kali jumlah pir.\n(2) Selisih mutlak jumlah apel dan pir adalah 20.\n\nManakah penilaian yang tepat tentang kecukupan data tersebut?",
+        "options": [
+          {
+            "text": "Pernyataan (1) saja cukup, tetapi (2) saja tidak cukup.",
+            "why": "Dengan paling banyak 17 pir, ada sedikitnya 35 apel. Sebaliknya, selisih 20 masih memungkinkan 16 atau 36 apel."
+          },
+          {
+            "text": "Pernyataan (2) saja cukup, tetapi (1) saja tidak cukup.",
+            "why": "Jika ada 16 apel dan 36 pir, jawabannya tidak. Jika jumlahnya dipertukarkan, jawabannya ya."
+          },
+          {
+            "text": "Keduanya bersama-sama cukup, tetapi masing-masing saja tidak cukup.",
+            "why": "Batas dari (1) sudah menjamin lebih dari 30 apel tanpa perlu mengetahui selisih."
+          },
+          {
+            "text": "Masing-masing pernyataan saja sudah cukup.",
+            "why": "Pernyataan (2) belum memberi tahu jenis buah yang lebih banyak."
+          },
+          {
+            "text": "Kedua pernyataan bersama-sama masih belum cukup.",
+            "why": "Pasangan 36 apel dan 16 pir memenuhi keduanya. Jawaban ya bahkan sudah pasti dari (1)."
+          }
+        ],
+        "answer": 0,
+        "near": 2,
+        "trick": "Pada pertanyaan ya atau tidak, periksa apakah jawabannya tetap di seluruh kemungkinan. Jumlah persisnya boleh berubah."
+      },
+      {
+        "prompt": "Sebuah kebun berbentuk persegi panjang dengan panjang lebih besar daripada lebarnya. Berapa luas kebun itu?\n\n(1) Keliling kebun 64 meter.\n(2) Jumlah panjang dan lebar kebun 32 meter.\n\nManakah penilaian yang tepat tentang kecukupan data tersebut?",
+        "options": [
+          {
+            "text": "Pernyataan (1) saja cukup, tetapi (2) saja tidak cukup.",
+            "why": "Keliling 64 m cocok dengan ukuran 20 m × 12 m maupun 18 m × 14 m. Luasnya berbeda."
+          },
+          {
+            "text": "Pernyataan (2) saja cukup, tetapi (1) saja tidak cukup.",
+            "why": "Jumlah sisi berdekatan belum menentukan hasil kalinya. Contohnya 20 × 12 dan 18 × 14."
+          },
+          {
+            "text": "Keduanya bersama-sama cukup, tetapi masing-masing saja tidak cukup.",
+            "why": "Membagi keliling dengan dua menghasilkan persis pernyataan (2). Tidak ada kendala kedua."
+          },
+          {
+            "text": "Masing-masing pernyataan saja sudah cukup.",
+            "why": "Masing-masing menyisakan banyak kemungkinan ukuran, meskipun panjang harus melebihi lebar."
+          },
+          {
+            "text": "Kedua pernyataan bersama-sama masih belum cukup.",
+            "why": "Kedua ukuran 20 m × 12 m dan 18 m × 14 m memenuhi seluruh syarat. Luasnya 240 m² dan 252 m²."
+          }
+        ],
+        "answer": 4,
+        "near": 2,
+        "trick": "Sederhanakan dulu kedua informasi. Dua kalimat bisa menyatakan satu persamaan yang sama."
+      },
+      {
+        "prompt": "Satu kelas berisi tepat 40 peserta. Setiap peserta menyerahkan satu karya atau tidak menyerahkan karya. Berapa peserta yang menyerahkan karya?\n\n(1) Sebanyak 15% peserta tidak menyerahkan karya.\n(2) Jumlah peserta yang menyerahkan karya lebih banyak 28 orang daripada yang tidak menyerahkan.\n\nManakah penilaian yang tepat tentang kecukupan data tersebut?",
+        "options": [
+          {
+            "text": "Pernyataan (1) saja cukup, tetapi (2) saja tidak cukup.",
+            "why": "Memang ada 34 pengumpul dari (1), tetapi (2) juga memberi hasil itu secara mandiri."
+          },
+          {
+            "text": "Pernyataan (2) saja cukup, tetapi (1) saja tidak cukup.",
+            "why": "Selisih cukup jika total diketahui. Persentase peserta yang tidak mengumpulkan juga cukup dengan total yang sama."
+          },
+          {
+            "text": "Keduanya bersama-sama cukup, tetapi masing-masing saja tidak cukup.",
+            "why": "Total 40 sudah tersedia di batang soal sehingga tidak perlu menggabungkan kedua informasi."
+          },
+          {
+            "text": "Masing-masing pernyataan saja sudah cukup.",
+            "why": "Dari (1), enam orang tidak mengumpulkan sehingga 34 mengumpulkan. Dari (2), banyak pengumpul adalah (40 + 28) ÷ 2 = 34."
+          },
+          {
+            "text": "Kedua pernyataan bersama-sama masih belum cukup.",
+            "why": "Tidak ada dua jawaban yang mungkin. Kedua cara secara terpisah memberi 34 orang."
+          }
+        ],
+        "answer": 3,
+        "near": 0,
+        "trick": "Mulai ulang dari total 40 untuk setiap pernyataan. Gunakan komplemen untuk persentase dan setengah jumlah ditambah setengah selisih untuk dua kelompok."
+      },
+      {
+        "prompt": "Sebuah mesin mencetak label dengan laju tetap tanpa jeda. Berapa menit waktu yang diperlukan untuk mencetak 450 label?\n\n(1) Setelah sebagian waktu kerja berlalu, mesin masih harus mencetak 180 dari 450 label.\n(2) Dalam 8 menit pertama, mesin menghasilkan 120 label.\n\nManakah penilaian yang tepat tentang kecukupan data tersebut?",
+        "options": [
+          {
+            "text": "Pernyataan (1) saja cukup, tetapi (2) saja tidak cukup.",
+            "why": "Ketika 270 label selesai, bisa saja telah berlalu 18 menit atau 27 menit. Laju belum tunggal."
+          },
+          {
+            "text": "Pernyataan (2) saja cukup, tetapi (1) saja tidak cukup.",
+            "why": "Lajunya 120 ÷ 8 = 15 label per menit. Waktu yang diperlukan 450 ÷ 15 = 30 menit. Sisa 180 label saja tidak memberi laju."
+          },
+          {
+            "text": "Keduanya bersama-sama cukup, tetapi masing-masing saja tidak cukup.",
+            "why": "Informasi sisa label tidak dibutuhkan. Target dan satu pengukuran laju sudah tersedia."
+          },
+          {
+            "text": "Masing-masing pernyataan saja sudah cukup.",
+            "why": "Pada (1), waktu untuk mencetak 270 label belum diberikan sehingga laju belum dapat dihitung."
+          },
+          {
+            "text": "Kedua pernyataan bersama-sama masih belum cukup.",
+            "why": "Begitu laju diketahui, waktu seluruh pekerjaan dapat dihitung karena mesin tidak berhenti."
+          }
+        ],
+        "answer": 1,
+        "near": 2,
+        "trick": "Cari pasangan jumlah dan waktu yang saling bersesuaian. Banyak label yang selesai saja belum menunjukkan laju."
+      },
+      {
+        "prompt": "Tiga kotak P, Q, dan R masing-masing berisi sejumlah kelereng. Kotak manakah yang berisi kelereng paling banyak?\n\n(1) P berisi tujuh kelereng lebih banyak daripada Q.\n(2) Q berisi empat kelereng lebih sedikit daripada R.\n\nManakah penilaian yang tepat tentang kecukupan data tersebut?",
+        "options": [
+          {
+            "text": "Pernyataan (1) saja cukup, tetapi (2) saja tidak cukup.",
+            "why": "Jika P berisi 17 dan Q berisi 10, R bisa berisi 12 atau 20. Pemenangnya berubah."
+          },
+          {
+            "text": "Pernyataan (2) saja cukup, tetapi (1) saja tidak cukup.",
+            "why": "Jika Q berisi 10 dan R berisi 14, P bisa berisi 9 atau 17. Urutan teratas belum pasti."
+          },
+          {
+            "text": "Keduanya bersama-sama cukup, tetapi masing-masing saja tidak cukup.",
+            "why": "Isi P sama dengan isi Q ditambah 7, sedangkan isi R sama dengan isi Q ditambah 4. P mengungguli R sebanyak 3 dan juga mengungguli Q."
+          },
+          {
+            "text": "Masing-masing pernyataan saja sudah cukup.",
+            "why": "Setiap pernyataan sendiri masih membiarkan satu kotak bebas mengungguli dua kotak lainnya."
+          },
+          {
+            "text": "Kedua pernyataan bersama-sama masih belum cukup.",
+            "why": "Jumlah persisnya memang belum diketahui, tetapi kotak terbanyak tetap P."
+          }
+        ],
+        "answer": 2,
+        "near": 4,
+        "trick": "Jadikan Q sebagai patokan bersama. Untuk menentukan peringkat, cukup bandingkan selisih terhadap patokan."
+      }
+    ]
+  },
+  {
+    "id": "optimasi-belanja",
+    "name": "Pengayaan · Optimasi belanja",
+    "chapter": "rasio",
+    "description": "Tentukan kombinasi terbaik saat ada batas stok, ongkos kirim, anggaran, atau diskon bertingkat.",
+    "questions": [
+      {
+        "prompt": "Panitia membutuhkan sedikitnya 47 map. Pak kecil berisi 8 map seharga Rp29.000 dan pak besar berisi 13 map seharga Rp44.000. Stok pak besar hanya tiga. Jika pak harus dibeli utuh, berapa biaya minimum?",
+        "options": [
+          {
+            "text": "Rp132.000",
+            "why": "Tiga pak besar hanya menghasilkan 39 map. Masih kurang delapan map."
+          },
+          {
+            "text": "Rp161.000",
+            "why": "Satu pak kecil dan tiga pak besar memberi 8 + 39 = 47 map. Biayanya Rp29.000 + Rp132.000 = Rp161.000."
+          },
+          {
+            "text": "Rp174.000",
+            "why": "Enam pak kecil menghasilkan 48 map. Mengganti lima pak kecil dengan tiga pak besar menghemat Rp13.000 dan tetap memenuhi kebutuhan."
+          },
+          {
+            "text": "Rp175.000",
+            "why": "Tiga pak kecil dan dua pak besar memberi 50 map. Membeli satu pak besar lagi dan mengurangi dua pak kecil lebih murah."
+          },
+          {
+            "text": "Rp189.000",
+            "why": "Lima pak kecil dan satu pak besar memberi 53 map. Biaya lima pak kecil saja Rp145.000, lalu masih perlu Rp44.000 untuk pak besar."
+          }
+        ],
+        "answer": 1,
+        "near": 2,
+        "trick": "Untuk 0, 1, 2, dan 3 pak besar, kebutuhan minimum pak kecil berturut-turut 6, 5, 3, dan 1. Total dalam ribuan rupiah adalah 174, 189, 175, dan 161."
+      },
+      {
+        "prompt": "Sekolah perlu sedikitnya 36 kuas. Toko P menjual pak isi 6 seharga Rp21.000 dengan ongkir Rp6.000 per pesanan. Toko Q menjual pak isi 10 seharga Rp32.000 dengan ongkir Rp12.000 per pesanan. Setiap toko yang dipakai menerima satu pesanan. Berapa total termurah termasuk ongkir jika hanya tersedia pak utuh?",
+        "options": [
+          {
+            "text": "Rp117.000",
+            "why": "Satu pak P dan tiga pak Q tepat 36 kuas, tetapi Rp117.000 belum mencakup dua ongkir."
+          },
+          {
+            "text": "Rp135.000",
+            "why": "Campuran satu pak P dan tiga pak Q terkena dua ongkir. Harga barang lebih murah, tetapi totalnya Rp3.000 di atas pesanan dari P saja."
+          },
+          {
+            "text": "Rp140.000",
+            "why": "Empat pak Q menghasilkan 40 kuas. Harga per kuas rendah, tetapi kelebihan empat kuas dan ongkir menaikkan biaya."
+          },
+          {
+            "text": "Rp126.000",
+            "why": "Enam pak P berharga Rp126.000 sebelum ongkir. Tambahkan Rp6.000 sekali."
+          },
+          {
+            "text": "Rp132.000",
+            "why": "Enam pak P memberi tepat 36 kuas dengan biaya 6 × Rp21.000 + Rp6.000 = Rp132.000."
+          }
+        ],
+        "answer": 4,
+        "near": 1,
+        "trick": "Untuk 0 sampai 4 pak Q, beli minimal 6, 5, 3, 1, atau 0 pak P. Total termasuk ongkir dalam ribuan rupiah adalah 132, 155, 145, 135, dan 140. Pak Q kelima tidak diperlukan."
+      },
+      {
+        "prompt": "Dengan anggaran Rp150.000, perpustakaan membeli bundel buku cerita dan sains. Satu bundel cerita berisi 7 buku seharga Rp23.000. Satu bundel sains berisi 11 buku seharga Rp35.000. Setidaknya satu bundel utuh dari setiap jenis harus dibeli. Berapa jumlah buku terbanyak?",
+        "options": [
+          {
+            "text": "46 buku",
+            "why": "Lima bundel cerita dan satu bundel sains menghabiskan tepat Rp150.000 dan menghasilkan 35 + 11 = 46 buku."
+          },
+          {
+            "text": "44 buku",
+            "why": "Empat bundel sains menghasilkan 44 buku, tetapi anggaran sisanya tidak cukup untuk bundel cerita wajib."
+          },
+          {
+            "text": "47 buku",
+            "why": "Dua bundel cerita dan tiga bundel sains memberi tepat 47 buku, tetapi biayanya Rp46.000 + Rp105.000 = Rp151.000. Anggaran terlampaui Rp1.000."
+          },
+          {
+            "text": "43 buku",
+            "why": "Tiga bundel cerita dan dua bundel sains menghabiskan Rp139.000. Dua bundel cerita tambahan sebagai pengganti satu bundel sains memberi tiga buku lagi."
+          },
+          {
+            "text": "40 buku",
+            "why": "Satu bundel cerita dan tiga bundel sains memberi 40 buku. Sisa Rp22.000 tidak cukup membeli satu bundel lagi, tetapi komposisinya bisa diubah."
+          }
+        ],
+        "answer": 0,
+        "near": 3,
+        "trick": "Setelah menyisihkan biaya satu bundel cerita, paling banyak tiga bundel sains dapat dibeli. Untuk 1, 2, atau 3 bundel sains, maksimum bundel cerita adalah 5, 3, atau 1. Bandingkan 46, 43, dan 40 buku."
+      },
+      {
+        "prompt": "Sanggar membutuhkan sedikitnya 38 lembar kain. Pak kecil berisi 5 lembar seharga Rp19.000. Pak besar berisi 9 lembar seharga Rp33.000. Jika membeli minimal tiga pak besar, harga setiap pak besar turun menjadi Rp27.000. Stok pak besar empat dan pak harus dibeli utuh. Berapa biaya terendah?",
+        "options": [
+          {
+            "text": "Rp108.000",
+            "why": "Empat pak besar dengan diskon hanya berisi 36 lembar. Dua lembar yang kurang harus dipenuhi dengan satu pak utuh."
+          },
+          {
+            "text": "Rp138.000",
+            "why": "Tiga pak besar dan tiga pak kecil menghasilkan 42 lembar. Mengganti dua pak kecil dengan satu pak besar menghemat Rp11.000."
+          },
+          {
+            "text": "Rp142.000",
+            "why": "Dua pak besar dan empat pak kecil tepat 38 lembar, tetapi belum berhak atas harga diskon."
+          },
+          {
+            "text": "Rp127.000",
+            "why": "Empat pak besar berharga Rp108.000 setelah diskon. Tambahkan satu pak kecil Rp19.000 untuk memperoleh 41 lembar."
+          },
+          {
+            "text": "Rp152.000",
+            "why": "Delapan pak kecil memberi 40 lembar tanpa diskon. Memakai pak besar yang mendapat potongan lebih hemat."
+          }
+        ],
+        "answer": 3,
+        "near": 2,
+        "trick": "Untuk 0 sampai 4 pak besar, perlu minimal 8, 6, 4, 3, atau 1 pak kecil. Hitung lagi harga seluruh pak besar begitu ambang diskon tercapai. Total dalam ribuan rupiah adalah 152, 147, 142, 138, dan 127."
+      }
+    ]
   }
 ]

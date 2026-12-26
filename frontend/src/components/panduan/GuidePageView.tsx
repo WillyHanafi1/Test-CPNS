@@ -334,7 +334,7 @@ export default function GuidePageView({
           </p>
           {practiceHref && (
             <Link className="button" href={practiceHref}>
-              Latihan TWK per submateri{" "}
+              Latihan {guideId.toUpperCase()} per submateri{" "}
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
           )}
@@ -515,7 +515,7 @@ export default function GuidePageView({
           <div className="inline">
             {practiceHref && (
               <Link className="button button-secondary" href={practiceHref}>
-                Pilih sesi TWK
+                Pilih sesi {guideId.toUpperCase()}
               </Link>
             )}
             <Link className="button" href="/catalog">

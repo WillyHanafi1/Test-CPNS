@@ -719,7 +719,7 @@ export default function DeretAngkaTiuCpnsPage() {
               className="button button-small button-secondary"
               href="/panduan/latihan-tiu"
             >
-              Latihan 30 Soal TIU Gratis{" "}
+              Latihan 40 Soal TIU Gratis{" "}
               <ArrowRight size={14} aria-hidden="true" />
             </Link>
             <Link

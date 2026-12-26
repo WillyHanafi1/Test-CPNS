@@ -8,7 +8,7 @@ import TiuPractice from "./TiuPractice";
 
 const title = "Latihan TIU per submateri";
 const description =
-  "Latihan gratis 30 soal TIU HOTS per submateri tanpa login: silogisme, analitis, berhitung cepat, deret angka, dan laju pekerja lengkap dengan rumus cepat.";
+  "Latihan gratis 40 soal TIU tanpa login. Lima sesi inti dan dua sesi pengayaan tentang kecukupan data dan optimasi belanja, lengkap dengan pembahasan tiap opsi.";
 const path = "/panduan/latihan-tiu";
 
 export const metadata = buildPageMetadata({

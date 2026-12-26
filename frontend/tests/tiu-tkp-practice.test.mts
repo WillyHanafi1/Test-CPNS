@@ -9,10 +9,10 @@ import tkpGuide from "../src/content/tkp-guide.json" with { type: "json" };
 
 const STANDALONE_AI = /\bAI\b/i;
 
-test("TIU practice sessions have 5 submateri, 30 valid questions, balanced answers, and valid chapters", () => {
+test("TIU practice sessions have 5 core and 2 enrichment sessions, 40 valid questions, balanced answers, and valid chapters", () => {
   const chapters = new Set(tiuGuide.chapters.map((chapter) => chapter.id));
-  assert.equal(tiuSessions.length, 5);
-  assert.equal(new Set(tiuSessions.map((topic) => topic.id)).size, 5);
+  assert.equal(tiuSessions.length, 7);
+  assert.equal(new Set(tiuSessions.map((topic) => topic.id)).size, 7);
 
   const prompts = new Set<string>();
   const answerCounts = new Map<number, number>();
@@ -21,7 +21,7 @@ test("TIU practice sessions have 5 submateri, 30 valid questions, balanced answe
     assert.ok(topic.name.trim(), topic.id);
     assert.ok(topic.description.trim(), topic.id);
     assert.ok(chapters.has(topic.chapter), `Invalid TIU chapter: ${topic.chapter}`);
-    assert.equal(topic.questions.length, 6, topic.id);
+    assert.equal(topic.questions.length, topic.id === "optimasi-belanja" ? 4 : 6, topic.id);
 
     for (const question of topic.questions) {
       const { prompt, options, answer, near, trick } = question;
@@ -49,12 +49,12 @@ test("TIU practice sessions have 5 submateri, 30 valid questions, balanced answe
     }
   }
 
-  assert.equal(prompts.size, 30);
+  assert.equal(prompts.size, 40);
   for (let i = 0; i < 5; i++) {
     assert.equal(
       answerCounts.get(i),
-      6,
-      `Expected 6 TIU answers at index ${i}, got ${answerCounts.get(i)}`,
+      8,
+      `Expected 8 TIU answers at index ${i}, got ${answerCounts.get(i)}`,
     );
   }
 });
