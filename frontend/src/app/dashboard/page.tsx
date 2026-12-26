@@ -93,12 +93,19 @@ export default function Dashboard() {
           </section>
           {!active && <LearningCard key={user.id} />}
           {!active && (
-            <section className="panel between">
-              <h2>Latihan mandiri</h2>
-              <div className="inline">
-                <Link href="/latihan" className="button button-secondary">Kecermatan psikotes</Link>
-                <Link href="/latihan/simulasi" className="button button-secondary">Simulasi psikotes</Link>
-                <Link href="/latihan/skb-ptk" className="button button-secondary">SKB CAT PTK</Link>
+            <section className="panel stack">
+              <div className="between" style={{ flexWrap: "wrap" }}>
+                <h2>Latihan SKD</h2>
+                <div className="inline">
+                  <Link href="/latihan/skd" className="button">Pilih materi</Link>
+                  <Link href="/panduan/bank-soal-pdf" className="button button-secondary">Bank soal PDF</Link>
+                </div>
+              </div>
+              <div className="inline" style={{fontSize: 14}}>
+                <span className="muted">Persiapan SKB</span>
+                <Link href="/latihan">Psikotes</Link>
+                <Link href="/latihan/simulasi">Simulasi psikotes</Link>
+                <Link href="/latihan/skb-ptk">SKB CAT PTK</Link>
               </div>
             </section>
           )}

@@ -16,7 +16,7 @@ import {
   Lightbulb,
   Trophy,
   BarChart3,
-  ScanEye,
+  NotebookPen,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -60,15 +60,35 @@ export default function AppShell({
       window.removeEventListener("offline", update);
     };
   }, []);
-  const active = (href: string) =>
-    path === href ||
-    path.startsWith(href + "/") ||
-    (href === "/tips" && path.startsWith("/panduan/"));
+  const studyingSkd =
+    path === "/latihan/skd" ||
+    path === "/simulasi-gratis" ||
+    path === "/belajar" ||
+    path === "/panduan/bank-soal-pdf" ||
+    path.startsWith("/panduan/latihan-");
+  const practice = {
+    href: "/latihan/skd",
+    title: "Latihan SKD",
+    icon: NotebookPen,
+  };
+  const active = (href: string) => {
+    if (href === practice.href) return studyingSkd;
+    return (
+      path === href ||
+      path.startsWith(href + "/") ||
+      (href === "/tips" && !studyingSkd && path.startsWith("/panduan/"))
+    );
+  };
+  const mobilePractice = (
+    <Link href={practice.href} aria-current={studyingSkd ? "page" : undefined}>
+      {practice.title}
+    </Link>
+  );
   const navigation = user
     ? [
         { href: "/dashboard", title: "Beranda", icon: Home },
         { href: "/catalog", title: "Paket Soal", icon: BookOpen },
-        { href: "/latihan", title: "Latihan", icon: ScanEye },
+        practice,
         { href: "/leaderboard", title: "Leaderboard", icon: Trophy },
         { href: "/history", title: "Riwayat", icon: History },
         { href: "/analytics", title: "Statistik", icon: BarChart3 },
@@ -82,7 +102,7 @@ export default function AppShell({
       ]
     : [
         { href: "/catalog", title: "Paket Soal", icon: BookOpen },
-        { href: "/latihan", title: "Latihan", icon: ScanEye },
+        practice,
         { href: "/catalog/upgrade", title: "Paket Pro", icon: UserRound },
         { href: "/referral", title: invitationTitle, icon: Gift },
         { href: "/tips", title: "Tips CPNS", icon: Lightbulb },
@@ -136,9 +156,9 @@ export default function AppShell({
           </div>
         </div>
         <nav className="mobile-header-links" aria-label="Navigasi singkat">
-          <Link href="/latihan" aria-current={active("/latihan") ? "page" : undefined}>Latihan</Link>
           {user ? (
             <>
+              {mobilePractice}
               <Link
                 href="/analytics"
                 aria-current={active("/analytics") ? "page" : undefined}
@@ -183,6 +203,7 @@ export default function AppShell({
               >
                 Paket Soal
               </Link>
+              {mobilePractice}
               <Link
                 href="/catalog/upgrade"
                 aria-current={active("/catalog/upgrade") ? "page" : undefined}
@@ -266,6 +287,8 @@ export default function AppShell({
             <Link href="/panduan/latihan-tkp">Latihan TKP</Link>
             <Link href="/formasi">Data Formasi</Link>
             <Link href="/kisi-kisi-skb">Kisi-Kisi SKB</Link>
+            <Link href="/latihan">Psikotes</Link>
+            <Link href="/latihan/skb-ptk">SKB CAT PTK</Link>
             <Link href="/tentang">Tentang</Link>
             <Link href="/faq">Bantuan</Link>
             <Link href="/support">Kontak</Link>

@@ -46,6 +46,7 @@ export const CONTENT_DATES = {
   kalkulatorPassingGrade: "2026-12-24T19:00:00+07:00",
   simulasiGratis: "2026-12-24T19:30:00+07:00",
   latihanTiu: "2026-12-24T19:30:00+07:00",
+  latihanSkd: "2026-12-26T19:00:00+07:00",
   latihanTkp: "2026-12-24T19:30:00+07:00",
   bankSoalPdf: "2026-12-24T19:30:00+07:00",
   skorAmanSkd: "2026-12-24T19:30:00+07:00",

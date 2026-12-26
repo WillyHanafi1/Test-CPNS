@@ -17,6 +17,7 @@ const STATIC_ROUTES: {
 }[] = [
   { path: "/", lastModified: CONTENT_DATES.home, changeFrequency: "weekly", priority: 1.0 },
   { path: "/simulasi-gratis", lastModified: CONTENT_DATES.simulasiGratis, changeFrequency: "weekly", priority: 0.95 },
+  { path: "/latihan/skd", lastModified: CONTENT_DATES.latihanSkd, changeFrequency: "weekly", priority: 0.9 },
   { path: "/catalog", lastModified: CONTENT_DATES.catalog, changeFrequency: "daily", priority: 0.95 },
   { path: "/tips", lastModified: CONTENT_DATES.tipsModified, changeFrequency: "monthly", priority: 0.9 },
   { path: "/panduan/cara-cepat-twk", lastModified: twkGuide.published, changeFrequency: "monthly", priority: 0.85 },

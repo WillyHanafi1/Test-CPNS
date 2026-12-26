@@ -272,11 +272,11 @@ export default async function Home() {
                 "Pelajari jarak antara passing grade 311 dan skor aman menembus SKB berdasarkan data agregat resmi.",
             },
             {
-              href: "/panduan/latihan-tiu",
+              href: "/latihan/skd",
               badge: "Latihan Mandiri",
               title: "Latihan TWK, TIU & TKP per Topik",
               description:
-                "Pilih submateri deret angka, pekerja, silogisme, atau studi kasus TKP 6 domain tanpa batas waktu.",
+                "Pilih latihan wawasan kebangsaan, penalaran dan hitungan, atau studi kasus dari enam domain TKP.",
             },
             {
               href: "/formasi",
