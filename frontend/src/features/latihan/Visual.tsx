@@ -25,14 +25,14 @@ import {
 } from "./logic";
 import { History, Stats, format, stamp, useRecord, useTop } from "./Lab";
 import s from "./lab.module.css";
-const profiles = [
+export const profiles = [
   [3, 20],
   [5, 60],
   [5, 120],
 ];
 type Config = { task: Exercise; mode: Mode; size: number; profile: number };
 type Method = "Tombol" | "Klik / sentuh" | "Gabungan" | "—";
-type Result = Config &
+export type Result = Config &
   ReturnType<typeof summarize> & {
     intervals: ReturnType<typeof summarize>[];
     at: number;
@@ -158,7 +158,7 @@ function Warm({ task, mode, size }: Config) {
     </section>
   );
 }
-function Run({
+export function Run({
   config,
   finish,
   exit,

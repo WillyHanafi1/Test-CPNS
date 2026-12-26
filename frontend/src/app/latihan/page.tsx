@@ -4,7 +4,7 @@ import Visual from "@/features/latihan/Visual";
 export const metadata = buildNoIndexMetadata("Latihan kecermatan psikotes");
 export default function Page() {
   return (
-    <Lab cat={false}>
+    <Lab>
       <Visual />
     </Lab>
   );

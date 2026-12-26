@@ -4,7 +4,7 @@ import Cat from "@/features/latihan/Cat";
 export const metadata = buildNoIndexMetadata("SKB CAT PTK");
 export default function Page() {
   return (
-    <Lab cat={true}>
+    <Lab>
       <Cat />
     </Lab>
   );

@@ -106,7 +106,8 @@
 .tabs {
   border-bottom: 1px solid var(--line);
   margin: 0 0 24px;
-  gap: 26px;
+  gap: 10px;
+  justify-content: space-between;
 }
 .tabs a {
   padding: 0 2px 10px;
@@ -554,10 +555,34 @@
   color: var(--accent);
   cursor: pointer;
 }
+@media (max-width: 950px) {
+  .lab .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding-bottom: 8px;
+  }
+  .lab .tabs a {
+    padding: 4px 1px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.2;
+    border-radius: 9px;
+    border: 0;
+  }
+  .lab .tabs a[aria-current] {
+    background: var(--accent-soft);
+  }
+}
 @media (max-width: 550px) {
   .lab .tabs {
-    gap: 0;
-    justify-content: space-between;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px;
+    margin-bottom: 16px;
+  }
+  .lab .tabs a:last-child {
+    grid-column: 1/-1;
+    min-height: 32px;
   }
   .lab .tabs a {
     font-size: 13px;

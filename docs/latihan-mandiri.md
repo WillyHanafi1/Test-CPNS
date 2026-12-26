@@ -24,6 +24,46 @@ Karena itu aplikasi melatih beberapa cara merespons dan membaca instruksi. Tidak
 
 Akurasi 98% dan penurunan laju 10% adalah patokan latihan yang dipilih aplikasi. Pada 20 jawaban, satu kesalahan saja menggeser akurasi lima poin persentase. Hindari mengambil keputusan dari satu sesi pendek.
 
+## Tiga latihan tambahan
+
+Mulai dari **Coba tanpa nilai** untuk berlatih dengan umpan balik. Sesi yang dinilai menunda pembahasan hingga selesai. Gunakan satu cara input sepanjang sesi. Latensi perangkat, tampilan dan browser bisa memengaruhi angka milidetik.
+
+### Penjumlahan beruntun
+
+Di [Penjumlahan](https://tocpns.my.id/latihan/penjumlahan), jumlahkan dua angka di dalam bingkai dan tekan angka satuannya. Pada deret 8, 7, 5, masukkan 5 lalu 2. Angka kedua dipakai lagi sebagai awal pasangan berikutnya. Jawaban salah tidak mengubah deret. Panah bawah melewati pasangan aktif.
+
+Bandingkan laju benar per menit, akurasi, jumlah terlewat dan median waktu respons per interval. Jika kesalahan terkumpul pada hasil dua digit, ulangi satu menit dan perhatikan angka satuan. Tinjau hingga 12 kesalahan awal. Selisih laju akhir terhadap awal hanya dihitung jika laju awal positif. Prinsip pasangan bersebelahan diadaptasi dari [prosedur penjumlahan berkelanjutan Kakizaki](https://www.jstage.jst.go.jp/article/indhealth1963/9/3/9_3_105/_pdf#page=2).
+
+### Memori visual
+
+Di [Memori](https://tocpns.my.id/latihan/memori), amati satu rangkaian kotak tanpa pengulangan. Pilih urutannya setelah lampu padam, dari awal atau dari akhir sesuai pengaturan. Sembunyikan nomor ketika kotak menyala untuk berlatih mengingat lokasi. Nomor muncul saat menjawab. Gunakan Backspace untuk mengurungkan satu pilihan sebelum kotak terakhir.
+
+Pilih panjang tetap 2–9 kotak untuk mengisolasi satu tingkat kesulitan. Dalam mode adaptif, dua urutan tepat berturut-turut menaikkan panjang satu langkah dan satu urutan salah menurunkannya. Laporan membedakan urutan benar penuh, posisi tepat, pertukaran urutan dan waktu habis. Panjang terjauh yang pernah tepat merupakan catatan sesi. Lihat [contoh penelitian rentang memori spasial maju dan terbalik](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0138734).
+
+### Pergantian aturan respons
+
+Di [Ganti aturan](https://tocpns.my.id/latihan/aturan), coba masing-masing aturan tanpa batas waktu sebelum menggunakan mode campuran. Untuk angka 7, tekan kiri saat ditanya ganjil-genap dan kanan saat diminta membandingkan dengan 5. Angka 5 dikecualikan. Pada angka 3, kedua aturan meminta kiri.
+
+Dalam setiap blok 16 transisi campuran, jumlah transisi berubah dan tetap sama banyak. Sisi tombol, aturan dan kesesuaian jawaban antaraturan juga diseimbangkan. Butir pertama menjadi acuan transisi pertama. Lihat [penelitian mengenai perubahan aturan](https://pmc.ncbi.nlm.nih.gov/articles/PMC11409542/) dan [penggunaan instruksi untuk tugas numerik](https://pmc.ncbi.nlm.nih.gov/articles/PMC2667949/).
+
+Selisih waktu adalah median respons saat aturan berubah dikurangi median saat tetap. Angka positif berarti lebih lambat saat berganti. Perhitungan hanya memakai pasangan respons berurutan yang keduanya benar dan perlu sedikitnya lima waktu valid per kondisi. Periksa akurasi di samping selisih waktu. Jika banyak butir habis waktu, longgarkan timer.
+
+## Simulasi empat subtes
+
+[Simulasi](https://tocpns.my.id/latihan/simulasi) menjalankan kecermatan, penjumlahan, memori dan pergantian aturan. Jeda 15 detik antarsubtes berjalan otomatis dan bisa dipersingkat. Jawaban refleksi pribadi tetap terpisah. Pilih urutan utama atau terbalik sebelum memulai. Pertahankan urutan ketika membandingkan sesi karena [urutan pengerjaan dapat memengaruhi kinerja](https://pmc.ncbi.nlm.nih.gov/articles/PMC4280140/).
+
+| Profil | Kecermatan | Penjumlahan | Memori | Ganti aturan |
+| --- | --- | --- | --- | --- |
+| Ringkas | 1 menit | 1 menit | 4 putaran | 17 butir |
+| Standar | 5 menit | 5 menit | 8 putaran | 49 butir |
+| Ketahanan | 10 menit | 10 menit | 12 putaran | 81 butir |
+
+Durasi total mengikuti waktu respons. Simulasi memakai deret campuran enam karakter, memori maju adaptif mulai tiga kotak, 800 ms per kotak, batas respons memori 15 detik, dan aturan campuran tiga detik per butir. Parameter, ambang saran dan pembagian sesi merupakan rancangan latihan aplikasi.
+
+Hasil ditinjau per subtes. Bila ada pola yang perlu dilatih, aplikasi menyarankan satu fokus. Prioritas pertama adalah kurangnya respons atau waktu habis. Setelah itu aplikasi memeriksa kesalahan dan penurunan laju sesuai urutan subtes. Coba kembali subtes tersebut sendiri sebelum mengulang simulasi.
+
+Penyimpanan pilihan pengguna mencakup sampai 30 sesi per modul baru di browser. Riwayat memuat rincian jawaban untuk peninjauan. Ekspor dan hapus melalui panel riwayat. Tren memakai median tiga sesi terdahulu dengan pengaturan dan cara input sama. Berpindah tab selama latihan baru mengharuskan pengulangan subtes aktif. Sesi terganggu tidak masuk tren. Memuat ulang menutup sesi yang belum selesai.
+
 ## Refleksi kebiasaan kerja
 
 Di `/latihan/refleksi`, coba sepuluh butir tanpa batas waktu. Gunakan pengalaman kerja yang benar-benar pernah terjadi sebagai acuan. Pilih format berpasangan atau skala Likert. Timer delapan atau empat detik tersedia untuk mengenal tekanan waktu bila diperlukan.

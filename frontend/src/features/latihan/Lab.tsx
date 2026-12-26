@@ -1,38 +1,48 @@
 "use client";
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { ScanEye, ListChecks, Files, Download, Trash2 } from "lucide-react";
+import { usePathname } from "next/navigation";
+import {
+  Calculator,
+  Grid3X3,
+  Shuffle,
+  Layers,
+  ScanEye,
+  ListChecks,
+  Files,
+  Download,
+  Trash2,
+} from "lucide-react";
 import AppShell from "@/components/AppShell";
 import Modal from "@/components/Modal";
 import { useAuth } from "@/context/AuthContext";
 import s from "./lab.module.css";
-export function Lab({
-  cat,
-  children,
-}: {
-  cat: boolean | "reflection";
-  children: ReactNode;
-}) {
+const links = [
+  ["/latihan", "Kecermatan", ScanEye],
+  ["/latihan/penjumlahan", "Penjumlahan", Calculator],
+  ["/latihan/memori", "Memori", Grid3X3],
+  ["/latihan/aturan", "Ganti aturan", Shuffle],
+  ["/latihan/simulasi", "Simulasi", Layers],
+  ["/latihan/refleksi", "Refleksi", ListChecks],
+  ["/latihan/skb-ptk", "SKB CAT PTK", Files],
+] as const;
+export function Lab({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
   const { user, loading } = useAuth();
   return (
     <AppShell>
       <div className={s.lab}>
         <nav className={s.tabs} aria-label="Latihan mandiri">
-          <Link href="/latihan" aria-current={!cat ? "page" : undefined}>
-            <ScanEye size={18} /> Kecermatan
-          </Link>
-          <Link
-            href="/latihan/refleksi"
-            aria-current={cat === "reflection" ? "page" : undefined}
-          >
-            <ListChecks size={18} /> Refleksi
-          </Link>
-          <Link
-            href="/latihan/skb-ptk"
-            aria-current={cat === true ? "page" : undefined}
-          >
-            <Files size={18} /> SKB CAT PTK
-          </Link>
+          {links.map(([href, label, Icon]) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={pathname === href ? "page" : undefined}
+            >
+              <Icon size={17} />
+              {label}
+            </Link>
+          ))}
         </nav>
         {loading ? (
           <p role="status">Menyiapkan latihan…</p>

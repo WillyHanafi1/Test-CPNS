@@ -97,6 +97,7 @@ export default function Dashboard() {
               <h2>Latihan mandiri</h2>
               <div className="inline">
                 <Link href="/latihan" className="button button-secondary">Kecermatan psikotes</Link>
+                <Link href="/latihan/simulasi" className="button button-secondary">Simulasi psikotes</Link>
                 <Link href="/latihan/skb-ptk" className="button button-secondary">SKB CAT PTK</Link>
               </div>
             </section>

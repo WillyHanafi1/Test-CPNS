@@ -4,7 +4,7 @@ import Reflection from "@/features/latihan/Reflection";
 export const metadata = buildNoIndexMetadata("Refleksi kebiasaan kerja");
 export default function Page() {
   return (
-    <Lab cat="reflection">
+    <Lab>
       <Reflection />
     </Lab>
   );
