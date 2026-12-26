@@ -128,3 +128,55 @@ test("Optimasi belanja memiliki satu kombinasi terbaik setelah ongkir, stok, dan
     );
   }
 });
+
+test("Hasil pengayaan dan sprint tetap benar sesudah penataan opsi", () => {
+  const pick = (id: string) =>
+    sessions
+      .find((s) => s.id === id)!
+      .questions.map((q) => q.options[q.answer].text);
+  const labels = sessions
+    .find((s) => s.id === "kecukupan-data")!
+    .questions[0].options.map((o) => o.text);
+  const data = [...pick("data-angka"), ...pick("data-batas")];
+  assert.deepEqual(
+    data.map((text) => labels.indexOf(text)),
+    [4, 2, 0, 3, 1, 2, 2, 0, 4, 3, 1, 2, 2, 1],
+  );
+  const prices = [551, 220, 180, 643, 70, 16];
+  const results: number[][] = prices.map(() => []);
+  for (const a of range(9))
+    for (const b of range(5)) {
+      if (a <= 8 && b <= 3 && 11 * a + 19 * b >= 79)
+        results[0].push(82 * a + 129 * b);
+      if (a <= 7 && b <= 4 && 9 * a + 16 * b >= 62)
+        results[1].push(33 * a + 55 * b + (a * b ? 8 : 0));
+      if (6 * a + 11 * b >= 53)
+        results[2].push(24 * a + (b >= 3 ? 36 : 44) * b);
+      if (a <= 5 && b <= 3 && 18 * a + 27 * b >= 95)
+        results[3].push(121 * a + 174 * b);
+      if (a <= 4 && b <= 4 && 34 * a + 52 * b <= 241)
+        results[4].push(10 * a + 15 * b);
+      if (a <= 7 && b <= 3 && 7 * a + 12 * b >= 50 && 30 * a + 48 * b <= 220)
+        results[5].push(220 - 30 * a - 48 * b);
+    }
+  assert.deepEqual(
+    results.map((v, i) => (i < 4 ? Math.min(...v) : Math.max(...v))),
+    prices,
+  );
+  assert.deepEqual(
+    pick("optimasi-kuota"),
+    prices.map((v, i) => (i === 4 ? v + " pensil" : "Rp" + v + ".000")),
+  );
+  assert.deepEqual(pick("hitung-cepat"), [
+    "Rp216.000",
+    "Rp288.000",
+    "99",
+    "75",
+    "24% dari 150",
+    "16% dari 350",
+    "540",
+    "700",
+    "440",
+    "1023",
+  ]);
+});

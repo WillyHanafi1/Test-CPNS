@@ -9,7 +9,7 @@ import styles from "../latihan-twk/practice.module.css";
 type Topic = (typeof sessions)[number];
 type Question = Topic["questions"][number];
 type Item = { question: Question; order: number[] };
-type Response = { choice: number; unsure: boolean };
+type Response = { choice: number; unsure: boolean; seconds: number };
 type Attempt = {
   topic: Topic;
   items: Item[];
@@ -84,13 +84,25 @@ export default function TiuPractice() {
   const [attempt, setAttempt] = useState<Attempt | null>(null);
   const [choice, setChoice] = useState<number | null>(null);
   const [unsure, setUnsure] = useState(false);
+  const started = useRef(0);
+  const [elapsed, setElapsed] = useState(0);
   const panel = useRef<HTMLDivElement>(null);
 
   function resetView(next: Attempt | null) {
+    setElapsed(0);
     setAttempt(next);
     setChoice(null);
     setUnsure(false);
   }
+
+  useEffect(() => {
+    if (!attempt || attempt.responses[attempt.index] || attempt.index >= attempt.items.length) return;
+    started.current = performance.now();
+    const timer = window.setInterval(() => {
+      setElapsed(Math.floor((performance.now() - started.current) / 1000));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [attempt]);
 
   useEffect(() => {
     if (attempt) {
@@ -127,6 +139,7 @@ export default function TiuPractice() {
           <p>
             {correct * 5} dari {items.length * 5} poin latihan ·{" "}
             {responses.filter((r) => r.unsure).length} ditandai ragu
+            {" · "}{responses.reduce((sum, r) => sum + r.seconds, 0)} detik menjawab
           </p>
           <p className="muted">
             {review.length
@@ -185,7 +198,7 @@ export default function TiuPractice() {
                 {responses[i].choice === entry.question.answer
                   ? "Benar"
                   : "Salah"}
-                {responses[i].unsure && " · Ragu"} — {entry.question.prompt}
+                {responses[i].unsure && " · Ragu"} · {responses[i].seconds} dtk — {entry.question.prompt}
               </summary>
               <Comparison item={entry} response={responses[i]} />
             </details>
@@ -200,7 +213,7 @@ export default function TiuPractice() {
         <div className={styles.row}>
           <span className="eyebrow">{topic.name}</span>
           <span>
-            Soal {index + 1} dari {items.length}
+            Soal {index + 1} dari {items.length} · {response?.seconds ?? elapsed} dtk
           </span>
         </div>
         <progress
@@ -272,7 +285,10 @@ export default function TiuPractice() {
                     topic,
                     items,
                     index,
-                    responses: [...responses, { choice, unsure }],
+                    responses: [
+                      ...responses,
+                      { choice, unsure, seconds: Math.round((performance.now() - started.current) / 1000) },
+                    ],
                   });
                 }}
               >
@@ -296,10 +312,10 @@ export default function TiuPractice() {
         <>
           <h2>Pilih submateri TIU</h2>
           <p className="muted">
-            Latih 30 soal inti dan 10 soal pengayaan tanpa login. Dua sesi
-            pengayaan melatih variasi penalaran, tanpa jaminan format itu akan
-            muncul di SKD. Soal dan opsi diacak setiap sesi. Latihan ini bebas
-            batas waktu dan tidak masuk peringkat atau riwayat tryout.
+            Pilih dari 70 soal tanpa login. Waktu menjawab dicatat per soal
+            tanpa batas waktu atau peringkat. Soal dan opsi diacak setiap sesi.
+            Kecukupan data dan optimasi adalah latihan pengayaan. Bentuk soal
+            tersebut belum dipastikan muncul di SKD.
           </p>
           <div className={styles.grid}>
             {sessions.map((topic, i) => (
@@ -309,7 +325,7 @@ export default function TiuPractice() {
                 onClick={() => start(topic)}
               >
                 <span className="eyebrow">
-                  Sesi 0{i + 1} · {topic.questions.length} soal
+                  Sesi {String(i + 1).padStart(2, "0")} · {topic.questions.length} soal
                 </span>
                 <strong>{topic.name}</strong>
                 <span className="muted">{topic.description}</span>

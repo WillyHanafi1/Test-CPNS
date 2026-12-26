@@ -26,7 +26,7 @@ export function GET() {
 - [Cara Cepat TWK CPNS](https://tocpns.my.id/panduan/cara-cepat-twk): PDF gratis 12 bab, contoh pembeda opsi, pasal kunci, evaluasi argumen dan 60 soal dengan pembahasan.
 - [Latihan TWK per Submateri](https://tocpns.my.id/panduan/latihan-twk): Enam sesi mandiri tanpa login (60 soal), alasan setiap opsi dan pengulangan soal salah atau ragu.
 - [Cara Cepat TIU CPNS](https://tocpns.my.id/panduan/cara-cepat-tiu): Rangkuman PDF gratis dengan cara cepat dan latihan verbal, numerik, dan figural.
-- [Latihan TIU per Submateri](https://tocpns.my.id/panduan/latihan-tiu): Tujuh sesi mandiri tanpa login (40 soal) meliputi lima sesi inti dan dua pengayaan tentang kecukupan data serta optimasi belanja.
+- [Latihan TIU per Submateri](https://tocpns.my.id/panduan/latihan-tiu): Sebelas sesi mandiri tanpa login (70 soal), termasuk 20 kecukupan data, 10 optimasi dan 10 hitungan cepat dengan pencatat waktu.
 - [Cara Cepat TKP CPNS](https://tocpns.my.id/panduan/cara-cepat-tkp): Rangkuman PDF gratis kompas Skor 5 vs Skor 4, aturan prioritas dilema ganda, dan bedah 6 domain resmi TKP.
 - [Latihan TKP 6 Domain](https://tocpns.my.id/panduan/latihan-tkp): Enam sesi studi kasus tanpa login (30 soal) dengan bobot skor 5 hingga 1 dan pembahasan pembeda opsi.
 - [Cara Cepat Deret Angka TIU CPNS](https://tocpns.my.id/panduan/deret-angka-tiu-cpns): Metode 4-lapis (selisih langsung, bertingkat, larik, kombinasi) plus aturan Hard-Cap dan 6 contoh soal terverifikasi.

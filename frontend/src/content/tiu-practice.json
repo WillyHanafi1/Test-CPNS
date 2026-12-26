@@ -1174,5 +1174,877 @@
         "trick": "Untuk 0 sampai 4 pak besar, perlu minimal 8, 6, 4, 3, atau 1 pak kecil. Hitung lagi harga seluruh pak besar begitu ambang diskon tercapai. Total dalam ribuan rupiah adalah 152, 147, 142, 138, dan 127."
       }
     ]
+  },
+  {
+    "id": "data-angka",
+    "name": "Kecukupan data · Nilai dan rasio",
+    "description": "Uji syarat tunggal, informasi berlebih dan pasangan nilai yang masih mungkin.",
+    "chapter": "data",
+    "questions": [
+      {
+        "prompt": "Sebuah rak memuat 24 buku, seluruhnya fiksi atau nonfiksi. Apakah buku fiksi lebih banyak?\n\n(1) Jumlah buku fiksi genap.\n(2) Selisih jumlah kedua jenis buku adalah empat.\n\nInformasi mana yang cukup untuk menjawab pertanyaan?",
+        "options": [
+          {
+            "text": "Masing-masing pernyataan saja sudah cukup.",
+            "why": "Uji kembali secara terpisah. Bisa ada 10 atau 14 buku fiksi. Keduanya genap."
+          },
+          {
+            "text": "Kedua pernyataan bersama-sama masih belum cukup.",
+            "why": "Pasangan (10, 14) dan (14, 10) memenuhi kedua fakta dengan jawaban berbeda."
+          },
+          {
+            "text": "Pernyataan (2) saja cukup, tetapi (1) saja tidak cukup.",
+            "why": "Jika ada 14 buku fiksi, sisanya 10. Kedua jumlah itu juga bisa ditukar."
+          },
+          {
+            "text": "Pernyataan (1) saja cukup, tetapi (2) saja tidak cukup.",
+            "why": "Bisa ada 10 atau 14 buku fiksi. Keduanya genap."
+          },
+          {
+            "text": "Keduanya bersama-sama cukup, tetapi masing-masing saja tidak cukup.",
+            "why": "Masih ada lebih dari satu hasil. Pasangan (10, 14) dan (14, 10) memenuhi kedua fakta dengan jawaban berbeda."
+          }
+        ],
+        "answer": 1,
+        "near": 4,
+        "trick": "Uji pertukaran posisi saat selisih diberikan tanpa arah."
+      },
+      {
+        "prompt": "Tiket dewasa dan anak masing-masing memiliki harga tetap. Berapa harga satu tiket dewasa?\n\n(1) Dua tiket dewasa dan satu tiket anak berharga Rp95.000.\n(2) Satu tiket dewasa dan dua tiket anak berharga Rp85.000.\n\nInformasi mana yang cukup untuk menjawab pertanyaan?",
+        "options": [
+          {
+            "text": "Pernyataan (2) saja cukup, tetapi (1) saja tidak cukup.",
+            "why": "Harga dewasa Rp35.000 atau Rp45.000 cocok jika tiket anak Rp25.000 atau Rp20.000."
+          },
+          {
+            "text": "Kedua pernyataan bersama-sama masih belum cukup.",
+            "why": "Dua kali transaksi pertama dikurangi transaksi kedua menyisakan tiga tiket dewasa. Rp190.000 dikurangi Rp85.000 menghasilkan Rp105.000, jadi satu tiket Rp35.000."
+          },
+          {
+            "text": "Masing-masing pernyataan saja sudah cukup.",
+            "why": "Kedua informasi saling melengkapi. Harga dewasa Rp35.000 atau Rp40.000 cocok jika tiket anak Rp25.000 atau Rp15.000. Harga dewasa Rp35.000 atau Rp45.000 cocok jika tiket anak Rp25.000 atau Rp20.000."
+          },
+          {
+            "text": "Keduanya bersama-sama cukup, tetapi masing-masing saja tidak cukup.",
+            "why": "Harga dewasa Rp35.000 atau Rp40.000 cocok jika tiket anak Rp25.000 atau Rp15.000. Harga dewasa Rp35.000 atau Rp45.000 cocok jika tiket anak Rp25.000 atau Rp20.000. Dua kali transaksi pertama dikurangi transaksi kedua menyisakan tiga tiket dewasa. Rp190.000 dikurangi Rp85.000 menghasilkan Rp105.000, jadi satu tiket Rp35.000."
+          },
+          {
+            "text": "Pernyataan (1) saja cukup, tetapi (2) saja tidak cukup.",
+            "why": "Harga dewasa Rp35.000 atau Rp40.000 cocok jika tiket anak Rp25.000 atau Rp15.000."
+          }
+        ],
+        "answer": 3,
+        "near": 1,
+        "trick": "Hilangkan satu variabel dengan menyamakan banyak tiket anak."
+      },
+      {
+        "prompt": "Apakah bilangan bulat positif n habis dibagi 6?\n\n(1) n adalah kelipatan 12.\n(2) n adalah kelipatan 9.\n\nInformasi mana yang cukup untuk menjawab pertanyaan?",
+        "options": [
+          {
+            "text": "Kedua pernyataan bersama-sama masih belum cukup.",
+            "why": "Gabungan data juga cukup. Semua kelipatan 36 merupakan kelipatan 6."
+          },
+          {
+            "text": "Pernyataan (2) saja cukup, tetapi (1) saja tidak cukup.",
+            "why": "Contoh 9 dan 18 memberi jawaban berbeda."
+          },
+          {
+            "text": "Keduanya bersama-sama cukup, tetapi masing-masing saja tidak cukup.",
+            "why": "Tidak perlu memakai kedua data sekaligus. Setiap kelipatan 12 dapat ditulis sebagai 6 kali bilangan bulat."
+          },
+          {
+            "text": "Masing-masing pernyataan saja sudah cukup.",
+            "why": "Uji kembali secara terpisah. Contoh 9 dan 18 memberi jawaban berbeda."
+          },
+          {
+            "text": "Pernyataan (1) saja cukup, tetapi (2) saja tidak cukup.",
+            "why": "Setiap kelipatan 12 dapat ditulis sebagai 6 kali bilangan bulat. Contoh 9 dan 18 memberi jawaban berbeda."
+          }
+        ],
+        "answer": 4,
+        "near": 3,
+        "trick": "Kelipatan 6 harus memiliki faktor 2 dan 3 sekaligus."
+      },
+      {
+        "prompt": "Kereta bergerak dengan kecepatan tetap tanpa berhenti. Berapa jarak yang ditempuh selama dua jam?\n\n(1) Kereta menempuh 45 km dalam 30 menit.\n(2) Kereta memerlukan 20 menit untuk menempuh 30 km.\n\nInformasi mana yang cukup untuk menjawab pertanyaan?",
+        "options": [
+          {
+            "text": "Keduanya bersama-sama cukup, tetapi masing-masing saja tidak cukup.",
+            "why": "Kedua cara berdiri sendiri. Empat interval setengah jam menghasilkan 4 × 45 = 180 km."
+          },
+          {
+            "text": "Kedua pernyataan bersama-sama masih belum cukup.",
+            "why": "Kedua pengukuran sejalan. Laju tunggal 90 km per jam memberi jarak 180 km."
+          },
+          {
+            "text": "Masing-masing pernyataan saja sudah cukup.",
+            "why": "Empat interval setengah jam menghasilkan 4 × 45 = 180 km. Enam interval 20 menit menghasilkan 6 × 30 = 180 km."
+          },
+          {
+            "text": "Pernyataan (1) saja cukup, tetapi (2) saja tidak cukup.",
+            "why": "Enam interval 20 menit menghasilkan 6 × 30 = 180 km."
+          },
+          {
+            "text": "Pernyataan (2) saja cukup, tetapi (1) saja tidak cukup.",
+            "why": "Empat interval setengah jam menghasilkan 4 × 45 = 180 km."
+          }
+        ],
+        "answer": 2,
+        "near": 0,
+        "trick": "Gunakan waktu target 120 menit secara terpisah untuk tiap pengukuran."
+      },
+      {
+        "prompt": "Berapa banyak peserta yang hadir dari 75 pendaftar lokakarya?\n\n(1) Semua peserta yang hadir menempati kursi dalam baris berisi tiga orang tanpa sisa.\n(2) Sebanyak 12% pendaftar tidak hadir.\n\nInformasi mana yang cukup untuk menjawab pertanyaan?",
+        "options": [
+          {
+            "text": "Pernyataan (2) saja cukup, tetapi (1) saja tidak cukup.",
+            "why": "Yang absen 9 orang. Jadi 75 − 9 = 66 orang hadir. Jumlah 60 atau 63 sama-sama dapat dibagi menjadi baris berisi tiga."
+          },
+          {
+            "text": "Masing-masing pernyataan saja sudah cukup.",
+            "why": "Uji kembali secara terpisah. Jumlah 60 atau 63 sama-sama dapat dibagi menjadi baris berisi tiga."
+          },
+          {
+            "text": "Pernyataan (1) saja cukup, tetapi (2) saja tidak cukup.",
+            "why": "Jumlah 60 atau 63 sama-sama dapat dibagi menjadi baris berisi tiga."
+          },
+          {
+            "text": "Kedua pernyataan bersama-sama masih belum cukup.",
+            "why": "Persentase menentukan jumlah yang hadir secara tunggal."
+          },
+          {
+            "text": "Keduanya bersama-sama cukup, tetapi masing-masing saja tidak cukup.",
+            "why": "Tidak perlu memakai kedua data sekaligus. Yang absen 9 orang. Jadi 75 − 9 = 66 orang hadir."
+          }
+        ],
+        "answer": 0,
+        "near": 4,
+        "trick": "Kurangi jumlah absen dari jumlah terdaftar."
+      },
+      {
+        "prompt": "Berapa usia kakak sekarang jika usia kedua saudara dihitung dalam tahun penuh pada hari ulang tahun mereka yang sama?\n\n(1) Tiga tahun lalu usia kakak dua kali usia adik.\n(2) Jumlah usia mereka sekarang 30 tahun.\n\nInformasi mana yang cukup untuk menjawab pertanyaan?",
+        "options": [
+          {
+            "text": "Pernyataan (2) saja cukup, tetapi (1) saja tidak cukup.",
+            "why": "Pasangan 19 dan 11 atau 18 dan 12 memberi jumlah yang sama."
+          },
+          {
+            "text": "Kedua pernyataan bersama-sama masih belum cukup.",
+            "why": "Tiga tahun lalu jumlahnya 24 tahun dengan rasio 2 : 1. Usia kakak dahulu 16 tahun dan sekarang 19 tahun."
+          },
+          {
+            "text": "Pernyataan (1) saja cukup, tetapi (2) saja tidak cukup.",
+            "why": "Pasangan usia sekarang 17 dan 10 atau 19 dan 11 memenuhi rasio dahulu."
+          },
+          {
+            "text": "Masing-masing pernyataan saja sudah cukup.",
+            "why": "Kedua informasi saling melengkapi. Pasangan usia sekarang 17 dan 10 atau 19 dan 11 memenuhi rasio dahulu. Pasangan 19 dan 11 atau 18 dan 12 memberi jumlah yang sama."
+          },
+          {
+            "text": "Keduanya bersama-sama cukup, tetapi masing-masing saja tidak cukup.",
+            "why": "Pasangan usia sekarang 17 dan 10 atau 19 dan 11 memenuhi rasio dahulu. Pasangan 19 dan 11 atau 18 dan 12 memberi jumlah yang sama. Tiga tahun lalu jumlahnya 24 tahun dengan rasio 2 : 1. Usia kakak dahulu 16 tahun dan sekarang 19 tahun."
+          }
+        ],
+        "answer": 4,
+        "near": 2,
+        "trick": "Saat mundur tiga tahun, kurangi total usia dua orang sebesar enam."
+      },
+      {
+        "prompt": "Sebuah wadah berisi air. Berapa liter air di dalamnya sebelum ada penambahan?\n\n(1) Wadah mula-mula terisi tiga perempat kapasitas.\n(2) Setelah ditambah 6 liter, air tepat memenuhi wadah.\n\nInformasi mana yang cukup untuk menjawab pertanyaan?",
+        "options": [
+          {
+            "text": "Keduanya bersama-sama cukup, tetapi masing-masing saja tidak cukup.",
+            "why": "Wadah berkapasitas 20 atau 24 liter dapat memuat 15 atau 18 liter pada tingkat isi tersebut. Isi awal 10 atau 18 liter dapat ditambah 6 liter jika kapasitasnya 16 atau 24 liter. Ruang kosong seperempat kapasitas sama dengan 6 liter. Kapasitas 24 liter dan isi awal 18 liter."
+          },
+          {
+            "text": "Pernyataan (1) saja cukup, tetapi (2) saja tidak cukup.",
+            "why": "Wadah berkapasitas 20 atau 24 liter dapat memuat 15 atau 18 liter pada tingkat isi tersebut."
+          },
+          {
+            "text": "Pernyataan (2) saja cukup, tetapi (1) saja tidak cukup.",
+            "why": "Isi awal 10 atau 18 liter dapat ditambah 6 liter jika kapasitasnya 16 atau 24 liter."
+          },
+          {
+            "text": "Masing-masing pernyataan saja sudah cukup.",
+            "why": "Kedua informasi saling melengkapi. Wadah berkapasitas 20 atau 24 liter dapat memuat 15 atau 18 liter pada tingkat isi tersebut. Isi awal 10 atau 18 liter dapat ditambah 6 liter jika kapasitasnya 16 atau 24 liter."
+          },
+          {
+            "text": "Kedua pernyataan bersama-sama masih belum cukup.",
+            "why": "Ruang kosong seperempat kapasitas sama dengan 6 liter. Kapasitas 24 liter dan isi awal 18 liter."
+          }
+        ],
+        "answer": 0,
+        "near": 4,
+        "trick": "Bedakan isi awal dari kapasitas penuh."
+      }
+    ]
+  },
+  {
+    "id": "data-batas",
+    "name": "Kecukupan data · Batas dan keputusan",
+    "description": "Bedakan jawaban pasti dari informasi yang sekadar mempersempit kemungkinan.",
+    "chapter": "kuantitatif",
+    "questions": [
+      {
+        "prompt": "Empat bilangan real mempunyai rata-rata 18. Berapa nilai bilangan terbesar?\n\n(1) Tiga bilangan terkecil berjumlah 45.\n(2) Median keempat bilangan adalah 16.\n\nInformasi mana yang cukup untuk menjawab pertanyaan?",
+        "options": [
+          {
+            "text": "Masing-masing pernyataan saja sudah cukup.",
+            "why": "Uji kembali secara terpisah. Data 13, 15, 17, 27 dan 12, 15, 17, 28 sama-sama berjumlah 72 dengan median 16."
+          },
+          {
+            "text": "Pernyataan (2) saja cukup, tetapi (1) saja tidak cukup.",
+            "why": "Data 13, 15, 17, 27 dan 12, 15, 17, 28 sama-sama berjumlah 72 dengan median 16."
+          },
+          {
+            "text": "Pernyataan (1) saja cukup, tetapi (2) saja tidak cukup.",
+            "why": "Total 72 dikurangi 45 menyisakan bilangan terbesar, yaitu 27. Data 13, 15, 17, 27 dan 12, 15, 17, 28 sama-sama berjumlah 72 dengan median 16."
+          },
+          {
+            "text": "Keduanya bersama-sama cukup, tetapi masing-masing saja tidak cukup.",
+            "why": "Tidak perlu memakai kedua data sekaligus. Total 72 dikurangi 45 menyisakan bilangan terbesar, yaitu 27."
+          },
+          {
+            "text": "Kedua pernyataan bersama-sama masih belum cukup.",
+            "why": "Gabungan konsisten dengan 13, 15, 17, 27. Nilai maksimum sudah terkunci oleh jumlah tiga terkecil."
+          }
+        ],
+        "answer": 2,
+        "near": 3,
+        "trick": "Ubah rata-rata menjadi jumlah sebelum mencari satu anggota yang hilang."
+      },
+      {
+        "prompt": "Apakah sebuah kiriman tiba sebelum pukul 15.00 pada hari yang sama?\n\n(1) Waktu tempuh kiriman tepat 90 menit.\n(2) Kiriman berangkat antara pukul 13.00 dan 14.00.\n\nInformasi mana yang cukup untuk menjawab pertanyaan?",
+        "options": [
+          {
+            "text": "Keduanya bersama-sama cukup, tetapi masing-masing saja tidak cukup.",
+            "why": "Masih ada lebih dari satu hasil. Berangkat pukul 13.10 memberi waktu tiba 14.40. Berangkat 13.50 memberi 15.20. Keduanya memenuhi seluruh data."
+          },
+          {
+            "text": "Pernyataan (1) saja cukup, tetapi (2) saja tidak cukup.",
+            "why": "Keberangkatan pukul 13.10 atau 13.50 menghasilkan waktu tiba berbeda terhadap batas."
+          },
+          {
+            "text": "Masing-masing pernyataan saja sudah cukup.",
+            "why": "Uji kembali secara terpisah. Keberangkatan pukul 13.10 atau 13.50 menghasilkan waktu tiba berbeda terhadap batas."
+          },
+          {
+            "text": "Kedua pernyataan bersama-sama masih belum cukup.",
+            "why": "Berangkat pukul 13.10 memberi waktu tiba 14.40. Berangkat 13.50 memberi 15.20. Keduanya memenuhi seluruh data."
+          },
+          {
+            "text": "Pernyataan (2) saja cukup, tetapi (1) saja tidak cukup.",
+            "why": "Berangkat pukul 13.20 dengan durasi 60 atau 120 menit menghasilkan waktu tiba 14.20 atau 15.20."
+          }
+        ],
+        "answer": 3,
+        "near": 0,
+        "trick": "Cari batas keberangkatan pukul 13.30. Selang yang diberikan melintasi batas itu."
+      },
+      {
+        "prompt": "Tiga mesin identik bekerja bersama dengan laju tetap. Berapa menit untuk menghasilkan 360 tutup botol?\n\n(1) Satu mesin menghasilkan 40 tutup dalam 10 menit.\n(2) Dua mesin bersama menghasilkan 120 tutup dalam 15 menit.\n\nInformasi mana yang cukup untuk menjawab pertanyaan?",
+        "options": [
+          {
+            "text": "Pernyataan (2) saja cukup, tetapi (1) saja tidak cukup.",
+            "why": "Satu mesin menghasilkan 4 per menit. Tiga mesin menghasilkan 12 per menit sehingga perlu 30 menit."
+          },
+          {
+            "text": "Masing-masing pernyataan saja sudah cukup.",
+            "why": "Satu mesin menghasilkan 4 per menit. Tiga mesin menghasilkan 12 per menit sehingga perlu 30 menit. Dua mesin menghasilkan 8 per menit. Tiga mesin menghasilkan 12 per menit sehingga perlu 30 menit."
+          },
+          {
+            "text": "Pernyataan (1) saja cukup, tetapi (2) saja tidak cukup.",
+            "why": "Dua mesin menghasilkan 8 per menit. Tiga mesin menghasilkan 12 per menit sehingga perlu 30 menit."
+          },
+          {
+            "text": "Kedua pernyataan bersama-sama masih belum cukup.",
+            "why": "Kedua pengukuran memberi laju satuan sama dan waktu penyelesaian tunggal."
+          },
+          {
+            "text": "Keduanya bersama-sama cukup, tetapi masing-masing saja tidak cukup.",
+            "why": "Kedua cara berdiri sendiri. Satu mesin menghasilkan 4 per menit. Tiga mesin menghasilkan 12 per menit sehingga perlu 30 menit."
+          }
+        ],
+        "answer": 1,
+        "near": 4,
+        "trick": "Samakan satuan menjadi tutup per mesin per menit."
+      },
+      {
+        "prompt": "Apakah saldo akhir koperasi lebih besar daripada saldo awal? Selama bulan ini hanya ada satu penerimaan dan satu pengeluaran.\n\n(1) Penerimaan melebihi Rp4.000.000.\n(2) Pengeluaran sebesar 80% dari penerimaan yang positif.\n\nInformasi mana yang cukup untuk menjawab pertanyaan?",
+        "options": [
+          {
+            "text": "Keduanya bersama-sama cukup, tetapi masing-masing saja tidak cukup.",
+            "why": "Tidak perlu memakai kedua data sekaligus. Selisih masuk dan keluar sama dengan 20% penerimaan dan pasti positif."
+          },
+          {
+            "text": "Pernyataan (2) saja cukup, tetapi (1) saja tidak cukup.",
+            "why": "Selisih masuk dan keluar sama dengan 20% penerimaan dan pasti positif. Penerimaan Rp5 juta dapat disertai pengeluaran Rp3 juta atau Rp6 juta."
+          },
+          {
+            "text": "Masing-masing pernyataan saja sudah cukup.",
+            "why": "Uji kembali secara terpisah. Penerimaan Rp5 juta dapat disertai pengeluaran Rp3 juta atau Rp6 juta."
+          },
+          {
+            "text": "Pernyataan (1) saja cukup, tetapi (2) saja tidak cukup.",
+            "why": "Penerimaan Rp5 juta dapat disertai pengeluaran Rp3 juta atau Rp6 juta."
+          },
+          {
+            "text": "Kedua pernyataan bersama-sama masih belum cukup.",
+            "why": "Gabungan memastikan kenaikan. Untuk pertanyaan arah, besar nominalnya tidak perlu diketahui."
+          }
+        ],
+        "answer": 1,
+        "near": 0,
+        "trick": "Tentukan tanda selisih. Jangan memaksakan perhitungan nominal."
+      },
+      {
+        "prompt": "Berapa luas persegi panjang yang panjangnya melebihi lebarnya?\n\n(1) Selisih panjang dan lebar 5 cm.\n(2) Panjang diagonal 13 cm.\n\nInformasi mana yang cukup untuk menjawab pertanyaan?",
+        "options": [
+          {
+            "text": "Kedua pernyataan bersama-sama masih belum cukup.",
+            "why": "Kuadrat selisih sisi adalah 25. Jumlah kuadrat sisi 169. Dua kali luas adalah 169 − 25 = 144 sehingga luas 72 cm²."
+          },
+          {
+            "text": "Pernyataan (1) saja cukup, tetapi (2) saja tidak cukup.",
+            "why": "Ukuran 12 × 7 dan 8 × 3 sama-sama berselisih 5 cm."
+          },
+          {
+            "text": "Pernyataan (2) saja cukup, tetapi (1) saja tidak cukup.",
+            "why": "Pasangan 5 dan 12 maupun 7 dan √120 memberi diagonal 13 cm, tetapi luasnya berlainan."
+          },
+          {
+            "text": "Keduanya bersama-sama cukup, tetapi masing-masing saja tidak cukup.",
+            "why": "Ukuran 12 × 7 dan 8 × 3 sama-sama berselisih 5 cm. Pasangan 5 dan 12 maupun 7 dan √120 memberi diagonal 13 cm, tetapi luasnya berlainan. Kuadrat selisih sisi adalah 25. Jumlah kuadrat sisi 169. Dua kali luas adalah 169 − 25 = 144 sehingga luas 72 cm²."
+          },
+          {
+            "text": "Masing-masing pernyataan saja sudah cukup.",
+            "why": "Kedua informasi saling melengkapi. Ukuran 12 × 7 dan 8 × 3 sama-sama berselisih 5 cm. Pasangan 5 dan 12 maupun 7 dan √120 memberi diagonal 13 cm, tetapi luasnya berlainan."
+          }
+        ],
+        "answer": 3,
+        "near": 0,
+        "trick": "Gunakan (p − l)² = p² + l² − 2pl. Panjang sisi tidak harus bulat."
+      },
+      {
+        "prompt": "Dari 60 responden, semuanya memilih minimal satu dari dua layanan P dan Q. Berapa yang memilih keduanya?\n\n(1) Sebanyak 38 memilih P.\n(2) Sebanyak 35 memilih Q.\n\nInformasi mana yang cukup untuk menjawab pertanyaan?",
+        "options": [
+          {
+            "text": "Kedua pernyataan bersama-sama masih belum cukup.",
+            "why": "Jumlah pilihan 38 + 35 = 73. Kelebihan 13 atas 60 orang adalah pemilih kedua layanan."
+          },
+          {
+            "text": "Masing-masing pernyataan saja sudah cukup.",
+            "why": "Kedua informasi saling melengkapi. Jika 22 atau 35 memilih Q, irisan masing-masing 0 atau 13. Jika 25 atau 38 memilih P, irisan masing-masing 0 atau 13."
+          },
+          {
+            "text": "Pernyataan (2) saja cukup, tetapi (1) saja tidak cukup.",
+            "why": "Jika 25 atau 38 memilih P, irisan masing-masing 0 atau 13."
+          },
+          {
+            "text": "Pernyataan (1) saja cukup, tetapi (2) saja tidak cukup.",
+            "why": "Jika 22 atau 35 memilih Q, irisan masing-masing 0 atau 13."
+          },
+          {
+            "text": "Keduanya bersama-sama cukup, tetapi masing-masing saja tidak cukup.",
+            "why": "Jika 22 atau 35 memilih Q, irisan masing-masing 0 atau 13. Jika 25 atau 38 memilih P, irisan masing-masing 0 atau 13. Jumlah pilihan 38 + 35 = 73. Kelebihan 13 atas 60 orang adalah pemilih kedua layanan."
+          }
+        ],
+        "answer": 4,
+        "near": 0,
+        "trick": "Orang yang memilih kedua layanan terhitung dua kali dalam penjumlahan."
+      },
+      {
+        "prompt": "Sebuah kode terdiri atas tiga digit berbeda dari 1 sampai 9. Apakah nilainya melebihi 600?\n\n(1) Digit ratusan adalah bilangan prima.\n(2) Digit ratusan lebih besar daripada 6.\n\nInformasi mana yang cukup untuk menjawab pertanyaan?",
+        "options": [
+          {
+            "text": "Pernyataan (1) saja cukup, tetapi (2) saja tidak cukup.",
+            "why": "Kode 512 dan 712 memenuhi syarat bilangan prima pada digit ratusan."
+          },
+          {
+            "text": "Masing-masing pernyataan saja sudah cukup.",
+            "why": "Uji kembali secara terpisah. Kode 512 dan 712 memenuhi syarat bilangan prima pada digit ratusan."
+          },
+          {
+            "text": "Pernyataan (2) saja cukup, tetapi (1) saja tidak cukup.",
+            "why": "Digit pertama minimal 7 sehingga nilai kode pasti melebihi 600. Kode 512 dan 712 memenuhi syarat bilangan prima pada digit ratusan."
+          },
+          {
+            "text": "Keduanya bersama-sama cukup, tetapi masing-masing saja tidak cukup.",
+            "why": "Tidak perlu memakai kedua data sekaligus. Digit pertama minimal 7 sehingga nilai kode pasti melebihi 600."
+          },
+          {
+            "text": "Kedua pernyataan bersama-sama masih belum cukup.",
+            "why": "Kedua syarat menetapkan digit ratusan 7. Dua digit lain tidak menentukan jawaban ya atau tidak."
+          }
+        ],
+        "answer": 2,
+        "near": 3,
+        "trick": "Fokus pada digit dengan nilai tempat terbesar."
+      }
+    ]
+  },
+  {
+    "id": "optimasi-kuota",
+    "name": "Optimasi · Kuota dan anggaran",
+    "description": "Bandingkan kendaraan, batas kontrak, diskon dan ongkos gabungan.",
+    "chapter": "rasio",
+    "questions": [
+      {
+        "prompt": "Sebanyak 79 peserta harus berangkat bersamaan. Tersedia delapan mobil berkapasitas 11 peserta dengan sewa Rp82.000 per mobil dan tiga bus berkapasitas 19 peserta dengan sewa Rp129.000 per bus. Berapa biaya terendah untuk mengangkut semuanya?",
+        "options": [
+          {
+            "text": "Rp551.000",
+            "why": "Tiga bus dan dua mobil memuat tepat 57 + 22 = 79 peserta. Sewanya Rp387.000 + Rp164.000."
+          },
+          {
+            "text": "Rp621.000",
+            "why": "Satu bus dan enam mobil memuat 85 orang. Pemakaian bus lebih banyak mengurangi biaya."
+          },
+          {
+            "text": "Rp586.000",
+            "why": "Dua bus dan empat mobil menyediakan 82 tempat. Tambahan satu bus dapat menggantikan dua mobil dan menghemat Rp35.000."
+          },
+          {
+            "text": "Rp469.000",
+            "why": "Tiga bus dan satu mobil hanya memuat 68 orang. Sebelas peserta belum memperoleh tempat."
+          },
+          {
+            "text": "Rp656.000",
+            "why": "Delapan mobil muat 88 orang, tetapi sewa per kursinya lebih tinggi."
+          }
+        ],
+        "answer": 0,
+        "near": 2,
+        "trick": "Untuk 0, 1, 2, atau 3 bus, bulatkan kebutuhan mobil ke atas. Hasilnya 8, 6, 4, atau 2 mobil. Bandingkan biaya, bukan sekadar jumlah kendaraan."
+      },
+      {
+        "prompt": "Panitia membeli minimal 62 kaus. Pemasok K menyediakan maksimal tujuh pak isi 9 seharga Rp33.000 per pak. Pemasok L menyediakan maksimal empat pak isi 16 seharga Rp55.000 per pak. Jika membeli dari keduanya, ada biaya konsolidasi Rp8.000 sekali. Berapa total minimum?",
+        "options": [
+          {
+            "text": "Rp220.000",
+            "why": "Empat pak L berisi 64 kaus. Pembelian dari satu pemasok bebas biaya konsolidasi."
+          },
+          {
+            "text": "Rp206.000",
+            "why": "Satu pak K dan tiga pak L hanya menyediakan 57 kaus meskipun biaya konsolidasi sudah dihitung."
+          },
+          {
+            "text": "Rp250.000",
+            "why": "Empat pak K dan dua pak L berisi 68 kaus. Biayanya sudah termasuk konsolidasi, tetapi bukan yang terendah."
+          },
+          {
+            "text": "Rp239.000",
+            "why": "Dua pak K dan tiga pak L memenuhi kuota dengan 66 kaus. Biaya konsolidasi membuat kombinasi ini lebih mahal."
+          },
+          {
+            "text": "Rp231.000",
+            "why": "Tujuh pak K berisi 63 kaus. Meski kelebihannya lebih sedikit, totalnya lebih tinggi. Dua pak K dan tiga pak L juga bernilai Rp231.000 sebelum biaya konsolidasi."
+          }
+        ],
+        "answer": 0,
+        "near": 4,
+        "trick": "Untuk 0–4 pak L, jumlah minimum pak K adalah 7, 6, 4, 2, 0. Total dalam ribuan rupiah berturut-turut 231, 261, 250, 239, 220."
+      },
+      {
+        "prompt": "Percetakan menjual kupon cetak dalam pak isi 6 seharga Rp24.000 dan pak isi 11 seharga Rp44.000. Pembelian minimal tiga pak isi 11 mendapat potongan Rp8.000 untuk setiap pak isi 11. Dengan stok sembilan pak kecil dan lima pak besar, berapa biaya terendah untuk minimal 53 kupon?",
+        "options": [
+          {
+            "text": "Rp216.000",
+            "why": "Sembilan pak kecil cukup untuk 54 kupon. Diskon pak besar tidak dimanfaatkan."
+          },
+          {
+            "text": "Rp192.000",
+            "why": "Empat pak besar dan dua pak kecil menghasilkan 56 kupon. Satu pak besar tambahan bisa menggantikan dua pak kecil."
+          },
+          {
+            "text": "Rp180.000",
+            "why": "Lima pak besar menghasilkan 55 kupon dengan harga 5 × Rp36.000 setelah diskon."
+          },
+          {
+            "text": "Rp212.000",
+            "why": "Tujuh pak kecil dan satu pak besar tepat 53 kupon, tetapi diskon belum berlaku."
+          },
+          {
+            "text": "Rp204.000",
+            "why": "Tiga pak besar dan empat pak kecil menghasilkan 57 kupon. Masih ada pilihan yang lebih hemat."
+          }
+        ],
+        "answer": 2,
+        "near": 1,
+        "trick": "Coba 0 sampai 5 pak besar. Jumlah minimum pak kecil adalah 9, 7, 6, 4, 2, 0. Terapkan potongan pada semua pak besar mulai pembelian ketiga."
+      },
+      {
+        "prompt": "Untuk membawa 95 peti sekali jalan tersedia lima kendaraan kecil berkapasitas 18 peti dengan tarif Rp121.000 dan tiga kendaraan besar berkapasitas 27 peti dengan tarif Rp174.000. Setiap kendaraan dipakai paling banyak sekali. Berapa ongkos termurah?",
+        "options": [
+          {
+            "text": "Rp522.000",
+            "why": "Tiga kendaraan besar hanya menyediakan ruang untuk 81 peti."
+          },
+          {
+            "text": "Rp643.000",
+            "why": "Satu kendaraan kecil dan tiga kendaraan besar membawa sampai 99 peti dengan ongkos Rp121.000 + Rp522.000."
+          },
+          {
+            "text": "Rp658.000",
+            "why": "Empat kendaraan kecil dan satu besar juga memuat 99 peti. Kapasitas sama belum berarti biaya sama."
+          },
+          {
+            "text": "Rp711.000",
+            "why": "Tiga kendaraan kecil dan dua besar memuat 108 peti. Biaya tambahan tidak diperlukan."
+          },
+          {
+            "text": "Rp605.000",
+            "why": "Lima kendaraan kecil hanya mengangkut 90 peti. Lima peti tertinggal."
+          }
+        ],
+        "answer": 1,
+        "near": 2,
+        "trick": "Tanpa kendaraan besar, kapasitas kurang. Untuk satu, dua, dan tiga kendaraan besar diperlukan empat, tiga, dan satu kendaraan kecil."
+      },
+      {
+        "prompt": "Satu set alat tulis berisi 10 pensil seharga Rp34.000 atau 15 pensil seharga Rp52.000. Stok tiap jenis empat set. Berapa jumlah pensil terbanyak yang dapat dibeli utuh dengan anggaran Rp241.000?",
+        "options": [
+          {
+            "text": "65 pensil",
+            "why": "Dua set kecil dan tiga set besar seharga Rp224.000 masih dalam anggaran, tetapi empat set kecil dan dua set besar lebih produktif."
+          },
+          {
+            "text": "60 pensil",
+            "why": "Empat set besar memberi 60 pensil dengan biaya Rp208.000. Mengubah komposisi bisa menambah jumlah pensil."
+          },
+          {
+            "text": "80 pensil",
+            "why": "Dua set kecil dan empat set besar membutuhkan Rp276.000."
+          },
+          {
+            "text": "75 pensil",
+            "why": "Kombinasi tiga set kecil dan tiga set besar memerlukan Rp258.000, melebihi anggaran."
+          },
+          {
+            "text": "70 pensil",
+            "why": "Empat set kecil dan dua set besar berharga Rp240.000 untuk 70 pensil. Satu set kecil dan empat set besar justru perlu Rp242.000."
+          }
+        ],
+        "answer": 4,
+        "near": 0,
+        "trick": "Untuk 0 sampai 4 set besar, batas set kecil adalah 4, 4, 4, 2, 0. Bandingkan jumlah pensil 40, 55, 70, 65, 60."
+      },
+      {
+        "prompt": "Perpustakaan membutuhkan minimal 50 lisensi. Paket kecil berisi 7 lisensi seharga Rp30.000 dan paket besar berisi 12 lisensi seharga Rp48.000. Kontrak membatasi pembelian hingga tujuh paket kecil dan tiga paket besar dengan anggaran Rp220.000. Berapa sisa anggaran terbesar?",
+        "options": [
+          {
+            "text": "Rp28.000",
+            "why": "Empat paket besar melampaui batas kontrak dan hanya memuat 48 lisensi."
+          },
+          {
+            "text": "Rp46.000",
+            "why": "Satu paket kecil dan tiga paket besar memberi 43 lisensi. Kebutuhan belum terpenuhi."
+          },
+          {
+            "text": "Rp4.000",
+            "why": "Empat paket kecil dan dua paket besar memberi 52 lisensi dengan biaya Rp216.000. Sisa ini lebih kecil."
+          },
+          {
+            "text": "Rp16.000",
+            "why": "Dua paket kecil dan tiga paket besar menghasilkan tepat 50 lisensi. Sisa Rp220.000 − Rp204.000."
+          },
+          {
+            "text": "Rp10.000",
+            "why": "Tujuh paket kecil menghabiskan Rp210.000, tetapi hanya menyediakan 49 lisensi."
+          }
+        ],
+        "answer": 3,
+        "near": 2,
+        "trick": "Dari 0 hingga 3 paket besar, kebutuhan paket kecil ialah 8, 6, 4, 2. Dua kombinasi pertama melanggar batas jumlah atau anggaran. Bandingkan dua sisa yang sah."
+      }
+    ]
+  },
+  {
+    "id": "hitung-cepat",
+    "name": "Sprint berhitung",
+    "description": "Sepuluh hitungan singkat. Coba selesaikan setiap hitungan dalam 30 detik.",
+    "chapter": "berhitung",
+    "questions": [
+      {
+        "prompt": "Barang seharga Rp240.000 mendapat diskon 15%. Setelah diskon, pembeli membayar ongkos tetap Rp12.000. Berapa total pembayaran?",
+        "options": [
+          {
+            "text": "Rp288.000",
+            "why": "Persentase justru ditambahkan ke harga awal."
+          },
+          {
+            "text": "Rp204.000",
+            "why": "Angka ini baru harga setelah diskon, belum termasuk ongkos."
+          },
+          {
+            "text": "Rp216.000",
+            "why": "Harga setelah diskon Rp204.000. Tambahkan Rp12.000."
+          },
+          {
+            "text": "Rp237.000",
+            "why": "Persen diskon dihitung dari harga semula. Jangan mengurangkan bilangan persen sebagai ribuan rupiah."
+          },
+          {
+            "text": "Rp192.000",
+            "why": "Ongkos adalah tambahan pembayaran, bukan pengurang."
+          }
+        ],
+        "answer": 2,
+        "near": 1,
+        "trick": "Kalikan harga awal dengan 85% lalu tambahkan ongkos sekali."
+      },
+      {
+        "prompt": "Barang seharga Rp360.000 mendapat diskon 25%. Setelah diskon, pembeli membayar ongkos tetap Rp18.000. Berapa total pembayaran?",
+        "options": [
+          {
+            "text": "Rp288.000",
+            "why": "Harga setelah diskon Rp270.000. Tambahkan Rp18.000."
+          },
+          {
+            "text": "Rp270.000",
+            "why": "Angka ini baru harga setelah diskon, belum termasuk ongkos."
+          },
+          {
+            "text": "Rp353.000",
+            "why": "Persen diskon dihitung dari harga semula. Jangan mengurangkan bilangan persen sebagai ribuan rupiah."
+          },
+          {
+            "text": "Rp468.000",
+            "why": "Persentase justru ditambahkan ke harga awal."
+          },
+          {
+            "text": "Rp252.000",
+            "why": "Ongkos adalah tambahan pembayaran, bukan pengurang."
+          }
+        ],
+        "answer": 0,
+        "near": 1,
+        "trick": "Kalikan harga awal dengan 75% lalu tambahkan ongkos sekali."
+      },
+      {
+        "prompt": "Hitung 7/8 dari 96, kemudian tambahkan 37,5% dari 40. Berapa hasilnya?",
+        "options": [
+          {
+            "text": "93",
+            "why": "Tambahan 9 setara 22,5% dari 40. Seharusnya 37,5% × 40 = 15."
+          },
+          {
+            "text": "99",
+            "why": "96 ÷ 8 × 7 = 84. Tambahan 3/8 × 40 bernilai 15."
+          },
+          {
+            "text": "109",
+            "why": "Tambahan 25 berasal dari 62,5%, yaitu komplemen persentase soal."
+          },
+          {
+            "text": "84",
+            "why": "Bagian pecahan sudah tepat, tetapi persentase belum ditambahkan."
+          },
+          {
+            "text": "69",
+            "why": "Nilai persen dikurangkan, padahal diminta penjumlahan."
+          }
+        ],
+        "answer": 1,
+        "near": 3,
+        "trick": "Gunakan 37,5% = 3/8 dan bagi sebelum mengalikan."
+      },
+      {
+        "prompt": "Hitung 5/12 dari 144, kemudian tambahkan 37,5% dari 40. Berapa hasilnya?",
+        "options": [
+          {
+            "text": "45",
+            "why": "Nilai persen dikurangkan, padahal diminta penjumlahan."
+          },
+          {
+            "text": "85",
+            "why": "Tambahan 25 berasal dari 62,5%, yaitu komplemen persentase soal."
+          },
+          {
+            "text": "69",
+            "why": "Tambahan 9 setara 22,5% dari 40. Seharusnya 37,5% × 40 = 15."
+          },
+          {
+            "text": "60",
+            "why": "Bagian pecahan sudah tepat, tetapi persentase belum ditambahkan."
+          },
+          {
+            "text": "75",
+            "why": "144 ÷ 12 × 5 = 60. Tambahan 3/8 × 40 bernilai 15."
+          }
+        ],
+        "answer": 4,
+        "near": 3,
+        "trick": "Gunakan 37,5% = 3/8 dan bagi sebelum mengalikan."
+      },
+      {
+        "prompt": "Manakah yang senilai dengan 15% dari 240?",
+        "options": [
+          {
+            "text": "16% dari 240",
+            "why": "Persentase naik satu poin tanpa pengurangan basis."
+          },
+          {
+            "text": "24% dari 15",
+            "why": "Faktor kedua kehilangan pengali sepuluh sehingga hasil tinggal sepersepuluh."
+          },
+          {
+            "text": "30% dari 240",
+            "why": "Persentase digandakan, tetapi basis tetap sehingga hasil dua kali target."
+          },
+          {
+            "text": "24% dari 150",
+            "why": "Kedua hasil sama dengan 36. Sebelum dibagi 100, 15 × 240 = 15 × 24 × 10 = 24 × 150."
+          },
+          {
+            "text": "15% dari 250",
+            "why": "Besaran yang dikenai persen bertambah sepuluh sehingga hasil terlalu besar."
+          }
+        ],
+        "answer": 3,
+        "near": 1,
+        "trick": "Persen berarti per seratus. Samakan hasil kali pembilang sebelum membagi."
+      },
+      {
+        "prompt": "Manakah yang senilai dengan 35% dari 160?",
+        "options": [
+          {
+            "text": "16% dari 350",
+            "why": "Kedua hasil sama dengan 56. Sebelum dibagi 100, 35 × 160 = 35 × 16 × 10 = 16 × 350."
+          },
+          {
+            "text": "70% dari 160",
+            "why": "Persentase digandakan, tetapi basis tetap sehingga hasil dua kali target."
+          },
+          {
+            "text": "16% dari 35",
+            "why": "Faktor kedua kehilangan pengali sepuluh sehingga hasil tinggal sepersepuluh."
+          },
+          {
+            "text": "35% dari 170",
+            "why": "Besaran yang dikenai persen bertambah sepuluh sehingga hasil terlalu besar."
+          },
+          {
+            "text": "36% dari 160",
+            "why": "Persentase naik satu poin tanpa pengurangan basis."
+          }
+        ],
+        "answer": 0,
+        "near": 2,
+        "trick": "Persen berarti per seratus. Samakan hasil kali pembilang sebelum membagi."
+      },
+      {
+        "prompt": "Hitung 27 × 9 + 33 × 9 tanpa kalkulator.",
+        "options": [
+          {
+            "text": "324",
+            "why": "Suku pertama belum dikalikan dengan faktor yang sama."
+          },
+          {
+            "text": "60",
+            "why": "Jumlah faktor belum dikalikan dengan pengali bersama."
+          },
+          {
+            "text": "549",
+            "why": "Ada satu kelompok tambahan yang tidak diminta."
+          },
+          {
+            "text": "531",
+            "why": "Hasil ini kurang satu kelompok. Periksa penjumlahan kedua faktor."
+          },
+          {
+            "text": "540",
+            "why": "Jumlah kedua faktor adalah 60. Kalikan dengan 9 untuk memperoleh 540."
+          }
+        ],
+        "answer": 4,
+        "near": 3,
+        "trick": "Keluarkan faktor yang sama memakai sifat distributif."
+      },
+      {
+        "prompt": "Hitung 41 × 7 + 59 × 7 tanpa kalkulator.",
+        "options": [
+          {
+            "text": "100",
+            "why": "Jumlah faktor belum dikalikan dengan pengali bersama."
+          },
+          {
+            "text": "700",
+            "why": "Jumlah kedua faktor adalah 100. Kalikan dengan 7 untuk memperoleh 700."
+          },
+          {
+            "text": "454",
+            "why": "Suku pertama belum dikalikan dengan faktor yang sama."
+          },
+          {
+            "text": "707",
+            "why": "Ada satu kelompok tambahan yang tidak diminta."
+          },
+          {
+            "text": "693",
+            "why": "Hasil ini kurang satu kelompok. Periksa penjumlahan kedua faktor."
+          }
+        ],
+        "answer": 1,
+        "near": 4,
+        "trick": "Keluarkan faktor yang sama memakai sifat distributif."
+      },
+      {
+        "prompt": "Berapakah hasil 20 × 22?",
+        "options": [
+          {
+            "text": "442",
+            "why": "Kuadrat jarak harus dikurangkan dari kuadrat titik tengah."
+          },
+          {
+            "text": "420",
+            "why": "Faktor kedua diganti dengan nilai tengah sehingga hasil terlalu kecil."
+          },
+          {
+            "text": "441",
+            "why": "Kuadrat titik tengah kurang satu langkah pengurangan."
+          },
+          {
+            "text": "440",
+            "why": "Hasilnya 21² − 1 = 440."
+          },
+          {
+            "text": "462",
+            "why": "Faktor pertama diganti dengan nilai tengah sehingga hasil terlalu besar."
+          }
+        ],
+        "answer": 3,
+        "near": 2,
+        "trick": "Gunakan (a − 1)(a + 1) = a² − 1."
+      },
+      {
+        "prompt": "Berapakah hasil 31 × 33?",
+        "options": [
+          {
+            "text": "1056",
+            "why": "Faktor pertama diganti dengan nilai tengah sehingga hasil terlalu besar."
+          },
+          {
+            "text": "1024",
+            "why": "Kuadrat titik tengah kurang satu langkah pengurangan."
+          },
+          {
+            "text": "1023",
+            "why": "Hasilnya 32² − 1 = 1023."
+          },
+          {
+            "text": "1025",
+            "why": "Kuadrat jarak harus dikurangkan dari kuadrat titik tengah."
+          },
+          {
+            "text": "992",
+            "why": "Faktor kedua diganti dengan nilai tengah sehingga hasil terlalu kecil."
+          }
+        ],
+        "answer": 2,
+        "near": 1,
+        "trick": "Gunakan (a − 1)(a + 1) = a² − 1."
+      }
+    ]
   }
 ]

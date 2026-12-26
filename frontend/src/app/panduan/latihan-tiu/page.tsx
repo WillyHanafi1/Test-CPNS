@@ -8,7 +8,7 @@ import TiuPractice from "./TiuPractice";
 
 const title = "Latihan TIU per submateri";
 const description =
-  "Latihan gratis 40 soal TIU tanpa login. Lima sesi inti dan dua sesi pengayaan tentang kecukupan data dan optimasi belanja, lengkap dengan pembahasan tiap opsi.";
+  "Latihan gratis 70 soal TIU tanpa login. Latih penalaran, 20 soal kecukupan data, 10 optimasi dan 10 hitungan cepat dengan waktu per soal dan pembahasan tiap opsi.";
 const path = "/panduan/latihan-tiu";
 
 export const metadata = buildPageMetadata({
